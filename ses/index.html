@@ -101,7 +101,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
   </div>
 </div>
 
-<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/qF1X8WsOrJU?autoplay=1&mute=1&loop=1&playlist=qF1X8WsOrJU&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="snd" type="button" aria-label="sound">🔇</button>
+<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube-nocookie.com/embed/xjOYcpR9abk?autoplay=1&mute=1&loop=1&playlist=xjOYcpR9abk&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="snd" type="button" aria-label="sound">🔇</button>
 <div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
 <div class="row" style="justify-content:center;margin-bottom:6px">
   <span class="note" data-i="spin"></span>
@@ -648,7 +648,7 @@ let sndOn=false,YP=null;
 // official YouTube player API: the most reliable way to unmute on phones
 // phones (and in-app browsers) only allow sound when the tap lands on the video itself
 const MOB=matchMedia('(pointer:coarse)').matches; // phones: the video waits for the 🔈 button, which starts it with sound
-if(MOB){const f=$('yt');f.src=f.src.replace('autoplay=1&mute=1&','');$('vid').style.pointerEvents='auto'}
+if(MOB){const f=$('yt');f.src=f.src.replace('autoplay=1&mute=1&','');$('vid').style.pointerEvents='auto';const k=document.createElement('div');k.id='tapTip';k.textContent=LG==='he'?'🎵 לחצו על השמיים כדי לשמוע את המוזיקה':'🎵 Tap the sky to hear the music';document.querySelector('.skyW').appendChild(k)}
 window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('yt',{events:{
  onReady:e=>{if(!MOB){e.target.mute();e.target.playVideo()}},
  onStateChange:e=>{if(e.data===1){e.target.setVolume(70);if(MOB&&!sndOn){e.target.unMute();sndOn=true;$('snd').textContent='🔈';$('vid').style.pointerEvents='none';const k=$('tapTip');k&&k.remove()}}}}})}catch(e){}};

@@ -722,7 +722,7 @@ function proj(ra,dec,lst){const [a,z]=altaz(ra,dec,lst);const [x,y]=xy(a,z);retu
 const isRTL=s=>{const m=s.match(/[\p{L}]/u);return !!(m&&/[֐-ࣿיִ-﷿ﹰ-﻿]/.test(m[0]))};
 function toks(s){if(window.Intl&&Intl.Segmenter){try{return [...new Intl.Segmenter(undefined,{granularity:'word'}).segment(s)].map(x=>x.segment)}catch(e){}}return s.split(/(\s+)/)}
 function wrapLines(ctx,txt,maxW){const L=[];let cur='';for(const w of toks(txt)){const tr=cur+w;if(ctx.measureText(tr.trim()).width>maxW&&cur.trim()){L.push(cur.trim());cur=w.trimStart()}else cur=tr}if(cur.trim())L.push(cur.trim());return L}
-const FONT='"Frank Ruhl Libre","Noto Serif","Noto Serif CJK SC","Noto Naskh Arabic",Georgia,serif';
+const FONT='"SES Stam","Frank Ruhl Libre","Noto Serif","Noto Serif CJK SC","Noto Naskh Arabic",Georgia,serif';
 function drawMask(cxp,cyp,rot){
  mx.clearRect(0,0,W,W);let txt=t.value.trim();if(!txt)return null;
  txt=txt.replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();const LEN=txt.length;cv.style.touchAction=LEN>140?'none':'';if(LEN>140)$('vid').style.pointerEvents='none'; // with vowels and cantillation, as requested
@@ -730,7 +730,7 @@ function drawMask(cxp,cyp,rot){
  let fs=W*0.16,L;
  for(;fs>W*0.03;fs*=0.92){mx.font='800 '+fs+'px '+FONT;L=wrapLines(mx,txt,R*0.95);if(L.length*fs*1.15<R*0.8)break}
  const rtl=isRTL(txt);mx.direction=rtl?'rtl':'ltr';mx.textAlign='center';mx.textBaseline='middle';mx.fillStyle='#000';
- mx.save();mx.translate(cxp,cyp);mx.rotate(rot||0);const top=-(L.length-1)*fs*1.15/2;L.forEach((ln,i)=>mx.fillText(ln,0,top+i*fs*1.15));
+ mx.save();mx.translate(cxp,cyp);mx.rotate(rot||0);const top=-(L.length-1)*fs*1.15/2;L.forEach((ln,i)=>mx.fillText(ln,0,top+i*fs*1.15));if(/[\u05D0-\u05EA]/.test(txt)){mx.lineWidth=Math.max(2,fs*0.045);mx.lineJoin='round';mx.strokeStyle='#000';L.forEach((ln,i)=>mx.strokeText(ln,0,top+i*fs*1.15))}
  const k=pickLang(txt),Lx=k&&LEX[k],feel=[];
  if(Lx){mx.save();mx.globalCompositeOperation='destination-out';
   L.forEach((ln,i)=>{const y=top+i*fs*1.15,Wl=mx.measureText(ln).width;Lx.feelRe.lastIndex=0;let m;

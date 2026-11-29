@@ -79,6 +79,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 #pearlT{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffe7c866;color:#fff3e0;border-radius:999px;padding:7px 16px;font:600 14px Heebo,sans-serif;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .6s}
 #zoomT{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
 .skyW{touch-action:pan-y}
+#pray{flex:1;min-width:0;background:#0d1019;border:1px solid #d8b26a66;color:#f3e7c9;border-radius:12px;padding:10px 12px;font:600 16px Heebo,sans-serif}#pray::placeholder{color:#c9b98f}#prayNote{color:#8e94a8;font:12px Heebo,sans-serif;margin:4px 2px 0;width:100%}
 #snd{position:absolute;top:6%;inset-inline-end:6%;z-index:3;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #2c3350;font-size:18px;padding:0;cursor:pointer}
 #sealO{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center;width:80%}
 .wax2{display:flex;align-items:center;gap:2px;padding:8px 14px;border-radius:999px;background:#8E1F1Ae6;box-shadow:inset 0 0 0 3px #B5372F,0 4px 18px #0008;font:700 24px 'Frank Ruhl Libre',serif;color:#F3D7C7}
@@ -99,6 +100,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 <p class="sub" data-i="sub"></p>
 
 <div class="card">
+  <div class="row" id="prayRow" style="margin-bottom:8px"><input id="pray" list="prayL" autocomplete="off" dir="auto" class="notranslate" translate="no"><datalist id="prayL"></datalist></div>
   <textarea id="t" dir="auto" class="notranslate" translate="no"></textarea>
   <div class="row" style="margin-top:10px">
     <button class="pri" id="geo" data-i="geo"></button>
@@ -837,6 +839,32 @@ document.fonts&&document.fonts.load('40px "SES Stam"').then(()=>{dirty=true}).ca
  sw.addEventListener('touchstart',e=>{if(e.touches.length===2){const w=(t.value||'').trim();if(!w)return;d0=dist(e);on=true;z.textContent=w.length>140?'…'+w.slice(-140):w;z.style.fontSize=(sw.clientWidth*0.07)+'px';z.style.opacity=1;e.preventDefault()}},{passive:false});
  sw.addEventListener('touchmove',e=>{if(on&&e.touches.length===2){const k=Math.max(1,Math.min(4,dist(e)/d0));z.style.fontSize=(sw.clientWidth*0.07*k)+'px';e.preventDefault()}},{passive:false});
  const off=e=>{if(on&&e.touches.length<2){on=false;z.style.opacity=0}};sw.addEventListener('touchend',off);sw.addEventListener('touchcancel',off)}
+
+// 📖 prayers and Psalms, searchable from Aleph to Tav. The chosen text goes into the writing box, from there to the sky and to the sealed letter.
+// Texts come from Sefaria: Psalms "Miqra according to the Masorah" (CC-BY-SA), the siddur "Metsudah, 1981" (CC-BY). Nothing is written for the person: they choose.
+{const inp=$('pray'),dl=$('prayL'),he=LG==='he',S='https://www.sefaria.org/api/';
+ inp.placeholder=he?'📖 תפילות ותהילים: חפשו מ-א׳ עד ת׳':'📖 Prayers & Psalms: search';
+ const note=document.createElement('div');note.id='prayNote';note.textContent=he?'הטקסטים: ספריא · תהילים: מקרא על פי המסורה (CC-BY-SA) · סידור: מצודה 1981 (CC-BY)':'Texts: Sefaria · Psalms: Miqra according to the Masorah (CC-BY-SA) · Siddur: Metsudah 1981 (CC-BY)';$('prayRow').appendChild(note);
+ const gm=n=>{if(n%100===15)return gm(n-15)+'טו';if(n%100===16)return gm(n-16)+'טז';let s='';for(const [v,l] of [[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(n>=v){s+=l;n-=v}return s};
+ const CAT=new Map();let built=false;
+ const add=(label,ref)=>{if(!CAT.has(label))CAT.set(label,ref)};
+ async function build(){if(built)return;built=true;
+  for(let c=1;c<=150;c++)add('תהילים פרק '+gm(c),'Psalms '+c);
+  [['ראשון',1,29],['שני',30,50],['שלישי',51,72],['רביעי',73,89],['חמישי',90,106],['שישי',107,119],['שבת',120,150]].forEach(([d,a,b])=>add('תהילים ליום '+d+' (פרקים '+gm(a)+'–'+gm(b)+')','Psalms '+a+'-'+b));
+  try{const j=await (await fetch(S+'v2/raw/index/Siddur_Ashkenaz')).json();
+   const walk=(n,P,H)=>{const t=(n.titles||[]).find(x=>x.lang==='en'&&x.primary),h=(n.titles||[]).find(x=>x.lang==='he'&&x.primary);const p=t?P.concat(t.text):P,q=h?H.concat(h.text):H;
+    if(n.nodes)n.nodes.forEach(c=>walk(c,p,q));else if(q.length)add(q[q.length-1]+(q.length>2?' · '+q.slice(1,-1).join(' · '):''),p.join(', '))};
+   walk(j.schema,[],[])}catch(e){}
+  [...CAT.keys()].sort((a,b)=>a.localeCompare(b,'he')).forEach(k=>{const o=document.createElement('option');o.value=k;dl.appendChild(o)})}
+ const clean=x=>(Array.isArray(x)?x.map(clean).join(' '):String(x||'')).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+ async function load(label){const ref=CAT.get(label);if(!ref)return;inp.disabled=true;const old=inp.value;inp.value=he?'⏳ טוען…':'⏳ Loading…';
+  try{const j=await (await fetch(S+'v3/texts/'+encodeURIComponent(ref)+'?version=hebrew')).json();const v=j.versions&&j.versions[0];
+   let txt;if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text)&&Array.isArray(v.text[0])){const a=+ref.split(' ')[1].split('-')[0];txt=v.text.map((ch,i)=>'פרק '+gm(a+i)+': '+ch.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ')).join('\n')}
+   else if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text))txt=v.text.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ');
+   else txt=v?clean(v.text):'';
+   if(txt){t.value=label+'\n'+txt;t.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+  inp.disabled=false;inp.value='';inp.blur()}
+ inp.addEventListener('focus',build);inp.addEventListener('input',()=>{if(CAT.has(inp.value))load(inp.value)});inp.addEventListener('change',()=>{if(CAT.has(inp.value))load(inp.value)})}
 
 const CDN='https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/';
 Promise.all([fetch(CDN+'stars.6.json').then(r=>r.json()),fetch(CDN+'constellations.lines.json').then(r=>r.json())]).then(([a,b])=>{

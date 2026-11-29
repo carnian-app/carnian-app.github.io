@@ -77,7 +77,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 #tapTip{position:absolute;top:15%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffd76a66;color:#ffe7a8;border-radius:999px;padding:8px 16px;font:600 15px Heebo,sans-serif;white-space:nowrap;animation:beat 2.4s ease-in-out infinite}
 #pearl{position:absolute;top:6%;inset-inline-start:6%;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#fdf6ee 16%,#eadfe8 38%,#cfc6dc 62%,#a99fbd 86%,#8d84a6 100%);box-shadow:0 0 0 2px #ffd76a88,0 0 14px #ffe7c8aa,inset -4px -6px 10px #7a6f9655,inset 3px 4px 8px #ffffffaa;transition:transform .25s}#pearl:hover{transform:scale(1.08)}#pearl:active{transform:scale(.9)}#pearl.spin{animation:prl .9s ease}@keyframes prl{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(160deg) brightness(1.15);transform:scale(1.15)}100%{filter:hue-rotate(360deg)}}
 #pearlT{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffe7c866;color:#fff3e0;border-radius:999px;padding:7px 16px;font:600 14px Heebo,sans-serif;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .6s}
-#zoomT{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
+#zoomT{pointer-events:none;position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
 .skyW{touch-action:pan-y}
 #prayCat,#prayItem{flex:1 1 100%;min-width:0;max-width:100%;background:#0d1019;border:1px solid #d8b26a66;color:#f3e7c9;border-radius:12px;padding:10px 12px;font:600 16px Heebo,sans-serif}#prayNote{color:#8e94a8;font:12px Heebo,sans-serif;margin:4px 2px 0;width:100%}
 #snd{position:absolute;top:6%;inset-inline-end:6%;z-index:3;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #2c3350;font-size:18px;padding:0;cursor:pointer}
@@ -670,7 +670,11 @@ function lenses(){
 }
 t.addEventListener('input',()=>{lenses();dirty=true});
 t.addEventListener('input',e=>{if(e.isTrusted)window.SCR=null}); // typing shows the newest words
-{let y0=null;cv.addEventListener('pointerdown',e=>{if((t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+{let y0=null;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+{const sw=document.querySelector('.skyW');let ty=null; // one finger on the sky scrolls only the text, not the page
+ sw.addEventListener('touchstart',e=>{if(e.touches.length===1&&e.target===cv&&(t.value||'').length>140){ty=e.touches[0].clientY;e.preventDefault()}else ty=null},{passive:false});
+ sw.addEventListener('touchmove',e=>{if(ty==null||e.touches.length!==1)return;e.preventDefault();const d=e.touches[0].clientY-ty;if(Math.abs(d)>4){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;ty=e.touches[0].clientY;dirty=true}},{passive:false});
+ sw.addEventListener('touchend',()=>{ty=null});sw.addEventListener('touchcancel',()=>{ty=null})}
 // a sealed letter from WhatsApp opens here with the sender's words already casting their shadow
 {const P=new URLSearchParams(location.search);let q=P.get('t');const qw=P.get('w');if(qw){try{const b=atob(qw.replace(/-/g,'+').replace(/_/g,'/'));q=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}catch(e){}}if(q){const w=q.slice(0,600);t.value=w;setTimeout(()=>{lenses();dirty=true},0);
  // the letter arrives sealed in wax: tap to break the seal, read the words, then see them cast on your own sky
@@ -721,7 +725,7 @@ function wrapLines(ctx,txt,maxW){const L=[];let cur='';for(const w of toks(txt))
 const FONT='"SES Stam","Frank Ruhl Libre","Noto Serif","Noto Serif CJK SC","Noto Naskh Arabic",Georgia,serif';
 function drawMask(cxp,cyp,rot){
  mx.clearRect(0,0,W,W);let txt=t.value.trim();if(!txt)return null;
- txt=txt.replace(/&[a-z]+;/g,' ').replace(/\u05BE/g,' ').replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ').trim();const LEN=txt.length;cv.style.touchAction=LEN>140?'none':''; // in the sky the letters are written as in a Torah scroll: no vowels, no cantillation
+ txt=txt.replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();const LEN=txt.length;cv.style.touchAction=LEN>140?'none':''; // with vowels and cantillation, as requested
  if(LEN>140){let st=window.SCR==null?LEN-140:window.SCR;st=Math.max(0,Math.min(LEN-140,Math.round(st)));window.SCR=st;txt=(st>0?'…':'')+txt.slice(st,st+140)+(st+140<LEN?'…':'')} // long texts: a finger on the sky scrolls through them
  let fs=W*0.16,L;
  for(;fs>W*0.03;fs*=0.92){mx.font='800 '+fs+'px '+FONT;L=wrapLines(mx,txt,R*0.95);if(L.length*fs*1.15<R*0.8)break}
@@ -839,7 +843,7 @@ document.fonts&&document.fonts.load('40px "SES Stam"').then(()=>{dirty=true}).ca
 // 👆👆 two fingers on the sky: the words grow in Torah-scribe letters so the crowns (tagin) can be seen; lifting the fingers returns everything to its size
 {const sw=document.querySelector('.skyW'),z=document.createElement('div');z.id='zoomT';z.className='notranslate';z.setAttribute('translate','no');z.dir='auto';sw.appendChild(z);
  let d0=0,on=false;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
- sw.addEventListener('touchstart',e=>{if(e.touches.length===2){const w=(t.value||'').trim();if(!w)return;d0=dist(e);on=true;z.textContent=w.length>140?'…'+w.slice(-140):w;z.style.fontSize=(sw.clientWidth*0.07)+'px';z.style.opacity=1;e.preventDefault()}},{passive:false});
+ sw.addEventListener('touchstart',e=>{if(e.touches.length===2){const w=(t.value||'').trim();if(!w)return;d0=dist(e);on=true;z.textContent=w.length>140?w.slice(Math.max(0,Math.min(w.length-140,window.SCR==null?1e9:window.SCR))).slice(0,140):w;z.style.fontSize=(sw.clientWidth*0.07)+'px';z.style.opacity=1;e.preventDefault()}},{passive:false});
  sw.addEventListener('touchmove',e=>{if(on&&e.touches.length===2){const k=Math.max(1,Math.min(4,dist(e)/d0));z.style.fontSize=(sw.clientWidth*0.07*k)+'px';e.preventDefault()}},{passive:false});
  const off=e=>{if(on&&e.touches.length<2){on=false;z.style.opacity=0}};sw.addEventListener('touchend',off);sw.addEventListener('touchcancel',off)}
 

@@ -719,7 +719,7 @@ function drawMask(cxp,cyp,rot){
  let fs=W*0.16,L;
  for(;fs>W*0.03;fs*=0.92){mx.font='800 '+fs+'px '+FONT;L=wrapLines(mx,txt,R*0.95);if(L.length*fs*1.15<R*0.8)break}
  const rtl=isRTL(txt);mx.direction=rtl?'rtl':'ltr';mx.textAlign='center';mx.textBaseline='middle';mx.fillStyle='#000';
- mx.save();mx.translate(cxp,cyp);mx.rotate(rot||0);const top=-(L.length-1)*fs*1.15/2;L.forEach((ln,i)=>mx.fillText(ln,0,top+i*fs*1.15));
+ mx.save();mx.translate(cxp,cyp);mx.rotate(rot||0);const top=-(L.length-1)*fs*1.15/2;L.forEach((ln,i)=>mx.fillText(ln,0,top+i*fs*1.15));if(/[\u05D0-\u05EA]/.test(txt)){mx.lineWidth=Math.max(2,fs*0.045);mx.lineJoin='round';mx.strokeStyle='#000';L.forEach((ln,i)=>mx.strokeText(ln,0,top+i*fs*1.15))} // thicker strokes so the thin crowns (tagin) survive on small screens
  const k=pickLang(txt),Lx=k&&LEX[k],feel=[];
  if(Lx){mx.save();mx.globalCompositeOperation='destination-out';
   L.forEach((ln,i)=>{const y=top+i*fs*1.15,Wl=mx.measureText(ln).width;Lx.feelRe.lastIndex=0;let m;

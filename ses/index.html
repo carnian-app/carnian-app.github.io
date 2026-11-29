@@ -669,6 +669,8 @@ function lenses(){
  if(!rem.children.length)rem.innerHTML='<span class="note">'+T.noBin+'</span>';
 }
 t.addEventListener('input',()=>{lenses();dirty=true});
+t.addEventListener('input',e=>{if(e.isTrusted)window.SCR=null}); // typing shows the newest words
+{let y0=null;cv.addEventListener('pointerdown',e=>{if((t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 // a sealed letter from WhatsApp opens here with the sender's words already casting their shadow
 {const P=new URLSearchParams(location.search);let q=P.get('t');const qw=P.get('w');if(qw){try{const b=atob(qw.replace(/-/g,'+').replace(/_/g,'/'));q=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}catch(e){}}if(q){const w=q.slice(0,600);t.value=w;setTimeout(()=>{lenses();dirty=true},0);
  // the letter arrives sealed in wax: tap to break the seal, read the words, then see them cast on your own sky
@@ -719,7 +721,8 @@ function wrapLines(ctx,txt,maxW){const L=[];let cur='';for(const w of toks(txt))
 const FONT='"SES Stam","Frank Ruhl Libre","Noto Serif","Noto Serif CJK SC","Noto Naskh Arabic",Georgia,serif';
 function drawMask(cxp,cyp,rot){
  mx.clearRect(0,0,W,W);let txt=t.value.trim();if(!txt)return null;
- if(txt.length>140)txt='…'+txt.slice(-140);
+ txt=txt.replace(/&[a-z]+;/g,' ').replace(/\u05BE/g,' ').replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ').trim();const LEN=txt.length;cv.style.touchAction=LEN>140?'none':''; // in the sky the letters are written as in a Torah scroll: no vowels, no cantillation
+ if(LEN>140){let st=window.SCR==null?LEN-140:window.SCR;st=Math.max(0,Math.min(LEN-140,Math.round(st)));window.SCR=st;txt=(st>0?'…':'')+txt.slice(st,st+140)+(st+140<LEN?'…':'')} // long texts: a finger on the sky scrolls through them
  let fs=W*0.16,L;
  for(;fs>W*0.03;fs*=0.92){mx.font='800 '+fs+'px '+FONT;L=wrapLines(mx,txt,R*0.95);if(L.length*fs*1.15<R*0.8)break}
  const rtl=isRTL(txt);mx.direction=rtl?'rtl':'ltr';mx.textAlign='center';mx.textBaseline='middle';mx.fillStyle='#000';
@@ -859,13 +862,13 @@ document.fonts&&document.fonts.load('40px "SES Stam"').then(()=>{dirty=true}).ca
  cs.addEventListener('focus',siddur);cs.addEventListener('pointerdown',siddur);setTimeout(siddur,2500);
  cs.addEventListener('change',()=>{is.textContent='';const L=CATS.get(cs.value);if(!L){is.style.display='none';return}
   opt(is,'',he?'בחרו ('+L.length+')':'Choose ('+L.length+')');(cs.value===T1||cs.value===T2?L:[...L].sort((a,b)=>a[0].localeCompare(b[0],'he'))).forEach(([l,r])=>opt(is,r,l));is.style.display=''});
- const clean=x=>(Array.isArray(x)?x.map(clean).join(' '):String(x||'')).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+ const clean=x=>(Array.isArray(x)?x.map(clean).join(' '):String(x||'')).replace(/<[^>]+>/g,'').replace(/&(nbsp|thinsp|ensp|emsp);/g,' ').replace(/&[a-z#0-9]+;/g,'').replace(/\{[פס]\}/g,'').replace(/\s+/g,' ').trim();
  is.addEventListener('change',async()=>{const ref=is.value;if(!ref)return;const label=(cs.value===T1?'תהילים ':'')+is.options[is.selectedIndex].textContent;is.disabled=true;
   try{const j=await (await fetch(S+'v3/texts/'+encodeURIComponent(ref)+'?version=hebrew')).json();const v=j.versions&&j.versions[0];
    let txt;if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text)&&Array.isArray(v.text[0])){const a=+ref.split(' ')[1].split('-')[0];txt=v.text.map((ch,i)=>'פרק '+gm(a+i)+': '+ch.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ')).join('\n')}
    else if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text))txt=v.text.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ');
    else txt=v?clean(v.text):'';
-   if(txt){t.value=label+'\n'+txt;t.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+   if(txt){t.value=label+'\n'+txt;t.dispatchEvent(new Event('input',{bubbles:true}));window.SCR=0;dirty=true;if(t.value.length>140){const k=$('pearlT');k.textContent=he?'↕ גררו באצבע על הכדור כדי לקרוא':'↕ Drag your finger on the sky to read';k.style.opacity=1;clearTimeout(k._h);k._h=setTimeout(()=>k.style.opacity=0,5000)}}}catch(e){}
   is.disabled=false})}
 
 const CDN='https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/';

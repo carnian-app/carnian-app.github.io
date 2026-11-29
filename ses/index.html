@@ -683,10 +683,16 @@ if(LG!=='he'){const s=document.querySelector('#sealB span');if(s)s.textContent='
 document.getElementById('sealB').onclick=()=>{const w=(t.value||'').trim();if(!w){t.focus();return}
  const bytes=new TextEncoder().encode(w.slice(0,600));let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));
  const link=location.origin+(LG==='he'?'/ses/':'/ses/en/')+'?w='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- const msg=LG!=='he'?w+'\n\nSES · Words living in secret — a sealed letter:\n'+link:w+'\n\nSES · \u05de\u05d9\u05dc\u05d9\u05dd \u05d7\u05d9\u05d5\u05ea \u05d1\u05e1\u05ea\u05e8 \u2014 \u05de\u05db\u05ea\u05d1 \u05d7\u05ea\u05d5\u05dd:\n'+link;
- const u='https://wa.me/?text='+encodeURIComponent(msg);
- // phones and in-app browsers (Instagram, TikTok, Facebook) block pop-ups, so go straight to WhatsApp; the page stays one step back
- if(matchMedia('(pointer:coarse)').matches){location.href=u}else{const wnd=window.open(u,'_blank');if(!wnd)location.href=u}};
+ const sig=(LG==='he'?'✉️ SES · מכתב חתום':'✉️ SES · a sealed letter')+'\n'+link,msg=sig+'\n\n'+w+'\n\n'+sig;
+ const u='https://wa.me/?text='+encodeURIComponent(msg),MOBW=matchMedia('(pointer:coarse)').matches;
+ // long texts (a whole Psalm with vowels) do not fit inside a WhatsApp link and get cut. Phones: the share sheet carries the full text.
+ // Computers: the full text is copied, WhatsApp opens with the sealed link, and the person pastes (Ctrl+V).
+ const toast=m=>{const k=document.createElement('div');k.textContent=m;k.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#0d1019f2;border:1px solid #d8b26a88;color:#fff3e0;padding:12px 18px;border-radius:14px;font:600 15px Heebo,sans-serif;max-width:90%;text-align:center';document.body.appendChild(k);setTimeout(()=>k.remove(),7000)};
+ const go=x=>{if(MOBW){location.href=x}else{const wnd=window.open(x,'_blank');if(!wnd)location.href=x}};
+ if(MOBW&&navigator.share&&u.length>=2000){navigator.share({text:msg}).catch(e=>{if(e&&e.name!=='AbortError'&&u.length<2000)location.href=u});return}
+ if(u.length<2000){go(u);return}
+ const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg):Promise.reject();
+ cp.then(()=>{toast(LG==='he'?'📋 כל הטקסט הועתק. בוואטסאפ לחצו Ctrl+V כדי להדביק אותו.':'📋 The full text was copied. In WhatsApp press Ctrl+V to paste it.');go('https://wa.me/?text='+encodeURIComponent((LG==='he'?'SES · מכתב חתום:\n':'SES · a sealed letter:\n')+link))}).catch(()=>go(u))};
 
 // ---------- sky ----------
 let W=0,R=0,C=0,dpr=1,MC=null,MD=null,dirty=true,lastCenter='';

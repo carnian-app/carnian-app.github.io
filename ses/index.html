@@ -814,14 +814,14 @@ if(!matchMedia('(pointer:coarse)').matches)['click','keydown','touchend'].forEac
 const ytHello=()=>{try{$('yt').contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*')}catch(e){}};$('yt').addEventListener('load',()=>{ytHello();setTimeout(ytHello,1500)});ytHello();
 // 🦪 the pearl: every tap changes the music inside the sky. Each person gets a personal π, an order that is theirs alone,
 // and the words they are writing choose which pearl comes next. No song repeats until the whole string of pearls has been heard.
-const PEARLS=["5r3ubtKG2uY", "_WBN8700qlE", "ET7UDNY_Bis", "azr-rm3NAlY", "V21xSVHYfw4", "ojMW_6GPGMQ", "Vhak4RuZlj4", "H5uu7pkSnj8", "4wF4-pnZkr8", "sYR_K2yPTME", "tfG79_ocLKI", "C5SG70VZIsc", "WCw0LStVFU8", "S29tmI0MWl8", "XU-6W2wFt4c", "9Voh2rXk0E8", "JNo_MR3jjUk", "a8Cq_z9qy_M", "ikSFmqe1Jgc", "LJ-eWYUFxDU", "cC1Yapb-ESU", "X25PKNX_528", "XE_U5WjXgQU", "qLp5IBZB-fM", "Y3WOGI2VH6k", "NrEd8U6l-5w", "rotizSJBlbo", "xKDeGVh5Gcg", "n9y50LFDfWI", "Kf-9W4PaL20", "iaEn9th7dQY", "DfKePRKliT8", "XSiuHfai9hA", "6TSIXNZini4", "vwBs4P-TW9c", "mVmWipakgEc", "2GAvAJWtlGU", "tXoxi1HWPVc", "Vj8ApLjK-Lo"].map(id=>[id,'','']); // Meir's songs (no ads), then back to the piano // Meir's own list, in his order
+const PEARLS=["5r3ubtKG2uY","_WBN8700qlE","Vj8ApLjK-Lo"].map(id=>[id,'','']); // only Meir's two ad-free links, then back to the piano // Meir's own list, in his order
 const PRL=(()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},p=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  let seed=+g('sesPi');if(!seed){seed=(crypto.getRandomValues(new Uint32Array(1))[0]>>>0)||7;p('sesPi',seed)}
  let heard=[];try{heard=JSON.parse(g('sesPiHeard')||'[]')}catch(e){}
  const h32=s=>{let x=2166136261^seed;for(const ch of s){x^=ch.codePointAt(0);x=Math.imul(x,16777619)>>>0}return x>>>0};
  return {next(){let left=PEARLS.map((_,i)=>i).filter(i=>!heard.includes(i));if(!left.length){heard=[];left=PEARLS.map((_,i)=>i)}
   const words=($('t').value||'').trim();const i=left[h32(words+'|'+heard.length)%left.length];heard.push(i);p('sesPiHeard',JSON.stringify(heard));return [i,heard.length]}}})();
-$('pearl').onclick=e=>{e.stopPropagation();let i=0;try{i=(+(localStorage.getItem('sesPrlSeq3')??-1)+1)%PEARLS.length;localStorage.setItem('sesPrlSeq3',i)}catch(e){i=(window.__prlI=((window.__prlI??-1)+1)%PEARLS.length)}const n=i+1,[id]=PEARLS[i];window.PRL_ON=true;
+$('pearl').onclick=e=>{e.stopPropagation();let i=0;try{i=(+(localStorage.getItem('sesPrlSeq4')??-1)+1)%PEARLS.length;localStorage.setItem('sesPrlSeq4',i)}catch(e){i=(window.__prlI=((window.__prlI??-1)+1)%PEARLS.length)}const n=i+1,[id]=PEARLS[i];window.PRL_ON=true;
  if(YP&&YP.loadVideoById){YP.loadVideoById({videoId:id})}else ytc('loadVideoById',[{videoId:id}]);
  if(!sndOn){$('snd').click()}else setTimeout(()=>{ytc('unMute');ytc('setVolume',[70])},500);
  const b=$('pearl');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');

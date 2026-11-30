@@ -80,6 +80,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 #zoomT{pointer-events:none;position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
 .skyW{touch-action:pan-y}
 #pearl,#pearlT{display:none!important}
+body.writing main>*:not(.skyW):not(#wcard){display:none!important}body.writing #prayRow,body.writing #prayNote,body.writing #sealO{display:none!important}body.writing .skyW{width:min(100%,calc(var(--vvh,100vh) - 140px));margin:2px auto 6px}body.writing #wcard{margin-top:0;padding:8px}body.writing #t{min-height:76px;height:76px}
 #truthT{text-align:center;font:700 24px 'Frank Ruhl Libre',serif;color:#ffd76a;text-shadow:0 0 14px rgba(255,215,106,.55);margin:6px 0 10px}
 #t.land{animation:land .5s ease-out}@keyframes land{0%{box-shadow:0 0 0 0 rgba(255,215,106,.9)}100%{box-shadow:0 0 22px 4px rgba(255,215,106,0)}}
 #prayCat,#prayItem{flex:1 1 100%;min-width:0;max-width:100%;background:#0d1019;border:1px solid #d8b26a66;color:#f3e7c9;border-radius:12px;padding:10px 12px;font:600 16px Heebo,sans-serif}#prayNote{color:#8e94a8;font:12px Heebo,sans-serif;margin:4px 2px 0;width:100%}
@@ -103,13 +104,13 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 <h1 data-i="h1"></h1>
 <p class="sub" data-i="sub"></p>
 
-<div class="card">
+<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="snd" type="button" aria-label="sound">🔇</button>
+<div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
+<div class="card" id="wcard">
   <div class="row" id="prayRow" style="margin-bottom:8px"><select id="prayCat" class="notranslate" translate="no"></select><select id="prayItem" class="notranslate" translate="no" style="display:none"></select></div>
   <textarea id="t" dir="auto" class="notranslate" translate="no"></textarea>
 </div>
 
-<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="snd" type="button" aria-label="sound">🔇</button>
-<div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
 <div class="row" style="justify-content:center;margin:4px 0 10px">
     <button class="pri" id="geo" data-i="geo"></button>
     <select id="city"></select>
@@ -697,6 +698,11 @@ t.addEventListener('input',e=>{if(e.isTrusted)window.SCR=null}); // typing shows
   if(it==='insertText'&&e.data&&!e.isComposing&&[...e.data].length===1){const ch=e.data;if(/\s/.test(ch)){genesOut();return}e.preventDefault();addGene(ch);const due=performance.now()+620;
    q=q.then(()=>new Promise(r=>setTimeout(r,Math.max(0,due-performance.now())))).then(()=>{t.setRangeText(ch,t.selectionStart,t.selectionEnd,'end');t.classList.remove('land');void t.offsetWidth;t.classList.add('land');window.SCR=null;window.__typing=1;t.dispatchEvent(new Event('input',{bubbles:true}));window.__typing=0})}});
  let lastComp='';t.addEventListener('compositionstart',()=>{lastComp=''});t.addEventListener('compositionupdate',e=>{const d=e.data||'';if(d.length>lastComp.length){const c=[...d].pop();if(c&&!/\s/.test(c))addGene(c)}lastComp=d});
+ {const MOBK=matchMedia('(pointer:coarse)').matches; // phone: while writing, the sky sits on top, the writing under it, the keyboard under that; everything else waits behind the keyboard
+  if(MOBK){const vv=window.visualViewport,setVV=()=>document.documentElement.style.setProperty('--vvh',(vv?vv.height:innerHeight)+'px');setVV();
+   (vv||window).addEventListener('resize',()=>{setVV();if(document.body.classList.contains('writing')){if(vv&&vv.height>screen.height*0.8&&document.activeElement===t)t.blur();requestAnimationFrame(size)}});
+   t.addEventListener('focus',()=>{document.body.classList.add('writing');setVV();requestAnimationFrame(()=>{size();scrollTo(0,0)})});
+   t.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==t){document.body.classList.remove('writing');requestAnimationFrame(size)}},150))}}
  if(LG!=='he'){const tt=document.getElementById('truthT');if(tt)tt.textContent='There is truth in the stars'}
  t.addEventListener('input',e=>{if(!e.isTrusted&&!window.__typing)genesOut()})}
 {let y0=null;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
@@ -827,7 +833,7 @@ function geneGlyph(ch,S,spin,seed){const w=Math.ceil(S*1.9),h=Math.ceil(S*1.9);G
  GOX.globalCompositeOperation='source-atop';const bands=['#39ff6a','#b6ffc8','#1fd655','#5dff88','#0fa84a','#8affa6'],bh=Math.max(2,S/11);for(let y=0,i=seed%6;y<h;y+=bh,i++){GOX.fillStyle=bands[i%6];GOX.fillRect(0,y,w,bh)}GOX.globalCompositeOperation='source-over';return GOC3}
 function drawGenes(lst,now){for(const g of GENES){const [x,y,a]=proj(g.s[0],g.s[1],lst);if(a<0)continue;g.x=x;g.y=y;const age=now-g.t0,al=g.out?Math.max(0,1-(now-g.out)/900):1;if(al<=0)continue;
  if(age<700){const k=age/700,rr=(8+70*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(220,255,225,'+(1-k)+')');fg.addColorStop(1,'rgba(57,255,106,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
- if(age>180&&age<1100){const k=Math.min(1,(age-180)/420),fade=age>650?1-(age-650)/450:1,ty=C-R,tx=C;const bx=x+(tx-x)*k,by=y+(ty-y)*k;cx.save();cx.globalAlpha=al*Math.max(0,fade);const lg=cx.createLinearGradient(x,y,bx,by);lg.addColorStop(0,'rgba(200,255,210,.95)');lg.addColorStop(1,'rgba(57,255,106,0.15)');cx.strokeStyle=lg;cx.lineWidth=3*dpr;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=14*dpr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(bx,by);cx.stroke();cx.restore()} // the light of infinity, from the star to your screen
+ if(age>180&&age<1100){const k=Math.min(1,(age-180)/420),fade=age>650?1-(age-650)/450:1,ty=C+R,tx=C;const bx=x+(tx-x)*k,by=y+(ty-y)*k;cx.save();cx.globalAlpha=al*Math.max(0,fade);const lg=cx.createLinearGradient(x,y,bx,by);lg.addColorStop(0,'rgba(200,255,210,.95)');lg.addColorStop(1,'rgba(57,255,106,0.15)');cx.strokeStyle=lg;cx.lineWidth=3*dpr;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=14*dpr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(bx,by);cx.stroke();cx.restore()} // the light of infinity, from the star to your screen
  const S=Math.round(52*dpr*Math.min(1,age/300));if(S<4)continue;const spin=now/650+((g.seed>>3)%628)/100,img=geneGlyph(g.ch,S,spin,g.seed);
  cx.save();cx.globalAlpha=al;cx.shadowColor='rgba(57,255,106,.95)';cx.shadowBlur=S*.5;cx.drawImage(img,x-img.width/2,y-img.height/2);
  for(const [px,py,pa] of (g.beads||[])){const bx=x+px*S*1.25,by=y+py*S*1.25,len=S*(.55+.25*Math.sin(pa*3)),ang=pa+Math.sin(now/900+pa)*.5;cx.strokeStyle='rgba(120,255,150,.75)';cx.lineWidth=1.1*dpr;cx.beginPath();cx.moveTo(bx,by);cx.quadraticCurveTo(bx+Math.cos(ang+.8)*len*.6,by+Math.sin(ang+.8)*len*.6,bx+Math.cos(ang)*len,by+Math.sin(ang)*len);cx.stroke();cx.fillStyle='#7dff9a';cx.shadowBlur=10*dpr;cx.beginPath();cx.arc(bx,by,2.6*dpr,0,7);cx.fill();cx.beginPath();cx.arc(bx+Math.cos(ang)*len,by+Math.sin(ang)*len,1.6*dpr,0,7);cx.fill()} // glowing beads and tendrils, like living genes

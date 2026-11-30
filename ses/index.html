@@ -795,8 +795,8 @@ window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('yt',{events:{
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
 const ytc=(f,a)=>{try{if(YP&&YP[f]){YP[f].apply(YP,a||[]);return}$('yt').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}};
 // the pearl: a practice video over everything; X brings back the stars and the piano
-{const o=$('prO'),f=$('prF');if(LG!=='he'){$('prH').textContent='Practice';$('prB').title='Practice'}
- $('prB').addEventListener('click',e=>{e.stopPropagation();ytc('pauseVideo');f.src='https://www.youtube.com/embed/iDzUG548n6M?autoplay=1&playsinline=1&rel=0';o.classList.add('on')});
+{const o=$('prO'),f=$('prF');document.body.appendChild(o);if(LG!=='he'){$('prH').textContent='Practice';$('prB').title='Practice'}
+ $('prB').addEventListener('click',e=>{e.stopPropagation();try{t.blur()}catch(_){}document.body.classList.remove('writing');ytc('pauseVideo');f.src='https://www.youtube.com/embed/iDzUG548n6M?autoplay=1&playsinline=1&rel=0';o.classList.add('on')});
  $('prX').addEventListener('click',()=>{o.classList.remove('on');f.src='about:blank';ytc('playVideo')})}
 // Instagram / Facebook / TikTok in-app browsers block sound from embedded videos: the 🔈 button reopens the page in the phone's real browser
 const UA=navigator.userAgent||'',INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Twitter|Pinterest|Threads|Barcelona|Line\/|KAKAOTALK|WeChat|MicroMessenger|; wv\)/i.test(UA);

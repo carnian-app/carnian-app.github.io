@@ -79,6 +79,9 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 #pearlT{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffe7c866;color:#fff3e0;border-radius:999px;padding:7px 16px;font:600 14px Heebo,sans-serif;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .6s}
 #zoomT{pointer-events:none;position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
 .skyW{touch-action:pan-y}
+#pearl,#pearlT{display:none!important}
+#truthT{text-align:center;font:700 24px 'Frank Ruhl Libre',serif;color:#ffd76a;text-shadow:0 0 14px rgba(255,215,106,.55);margin:6px 0 10px}
+#t.land{animation:land .5s ease-out}@keyframes land{0%{box-shadow:0 0 0 0 rgba(255,215,106,.9)}100%{box-shadow:0 0 22px 4px rgba(255,215,106,0)}}
 #prayCat,#prayItem{flex:1 1 100%;min-width:0;max-width:100%;background:#0d1019;border:1px solid #d8b26a66;color:#f3e7c9;border-radius:12px;padding:10px 12px;font:600 16px Heebo,sans-serif}#prayNote{color:#8e94a8;font:12px Heebo,sans-serif;margin:4px 2px 0;width:100%}
 #snd{position:absolute;top:6%;inset-inline-end:6%;z-index:3;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #2c3350;font-size:18px;padding:0;cursor:pointer}
 #sealO{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center;width:80%}
@@ -95,6 +98,7 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 </head>
 <body>
 <main>
+<div id="truthT" class="notranslate" translate="no">יש אמת בכוכבים</div>
 <div class="brand"><span class="row"><b>SES</b><button class="ibtn" id="manB">ⓘ <span data-i="man"></span></button><button class="ibtn" id="sealB" type="button">✉️ <span>שלח חתום בוואטסאפ</span></button></span><span class="row"><span data-i="tag"></span><select id="lang" aria-label="language"></select></span></div>
 <h1 data-i="h1"></h1>
 <p class="sub" data-i="sub"></p>
@@ -102,15 +106,15 @@ dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-r
 <div class="card">
   <div class="row" id="prayRow" style="margin-bottom:8px"><select id="prayCat" class="notranslate" translate="no"></select><select id="prayItem" class="notranslate" translate="no" style="display:none"></select></div>
   <textarea id="t" dir="auto" class="notranslate" translate="no"></textarea>
-  <div class="row" style="margin-top:10px">
-    <button class="pri" id="geo" data-i="geo"></button>
-    <select id="city"></select>
-    <span class="loc" id="loc"></span>
-  </div>
 </div>
 
 <div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="snd" type="button" aria-label="sound">🔇</button>
 <div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
+<div class="row" style="justify-content:center;margin:4px 0 10px">
+    <button class="pri" id="geo" data-i="geo"></button>
+    <select id="city"></select>
+    <span class="loc" id="loc"></span>
+</div>
 <div class="row" style="justify-content:center;margin-bottom:6px">
   <span class="note" data-i="spin"></span>
   <input type="range" id="spd" min="0" max="3.6" step="0.01" value="2.6">
@@ -690,9 +694,10 @@ t.addEventListener('input',()=>{lenses();dirty=true});
 t.addEventListener('input',e=>{if(e.isTrusted)window.SCR=null}); // typing shows the newest words
 {let q=Promise.resolve(); // a typed letter waits ~0.65 s: first its light and gene in a star, then the letter itself
  t.addEventListener('beforeinput',e=>{const it=e.inputType||'';if(it.startsWith('delete')){const g=[...GENES].reverse().find(g=>!g.out);if(g)g.out=performance.now();return}
-  if(it==='insertText'&&e.data&&!e.isComposing&&[...e.data].length===1){const ch=e.data;if(/\s/.test(ch)){genesOut();return}e.preventDefault();addGene(ch);const due=performance.now()+650;
-   q=q.then(()=>new Promise(r=>setTimeout(r,Math.max(0,due-performance.now())))).then(()=>{t.setRangeText(ch,t.selectionStart,t.selectionEnd,'end');window.SCR=null;window.__typing=1;t.dispatchEvent(new Event('input',{bubbles:true}));window.__typing=0})}});
- t.addEventListener('compositionend',e=>{[...(e.data||'')].filter(c=>!/\s/.test(c)).slice(-8).forEach((c,i)=>setTimeout(()=>addGene(c),i*120))});
+  if(it==='insertText'&&e.data&&!e.isComposing&&[...e.data].length===1){const ch=e.data;if(/\s/.test(ch)){genesOut();return}e.preventDefault();addGene(ch);const due=performance.now()+620;
+   q=q.then(()=>new Promise(r=>setTimeout(r,Math.max(0,due-performance.now())))).then(()=>{t.setRangeText(ch,t.selectionStart,t.selectionEnd,'end');t.classList.remove('land');void t.offsetWidth;t.classList.add('land');window.SCR=null;window.__typing=1;t.dispatchEvent(new Event('input',{bubbles:true}));window.__typing=0})}});
+ let lastComp='';t.addEventListener('compositionstart',()=>{lastComp=''});t.addEventListener('compositionupdate',e=>{const d=e.data||'';if(d.length>lastComp.length){const c=[...d].pop();if(c&&!/\s/.test(c))addGene(c)}lastComp=d});
+ if(LG!=='he'){const tt=document.getElementById('truthT');if(tt)tt.textContent='There is truth in the stars'}
  t.addEventListener('input',e=>{if(!e.isTrusted&&!window.__typing)genesOut()})}
 {let y0=null;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 {const sw=document.querySelector('.skyW');let ty=null; // one finger on the sky scrolls only the text, not the page
@@ -812,15 +817,18 @@ const GENES=[];
 function pickStar(){const V=(window.__VIS||[]).filter(v=>v[0][2]<4.6&&v[3]!==0);if(!V.length)return null;const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0];for(let k=0;k<40;k++){const v=V[rnd()%V.length];if(GENES.every(g=>g.out||Math.hypot(g.x-v[1],g.y-v[2])>64*dpr))return v}return V[rnd()%V.length]}
 function addGene(ch){const v=pickStar();if(!v)return;GENES.push({ch,s:v[0],x:v[1],y:v[2],t0:performance.now(),seed:crypto.getRandomValues(new Uint32Array(1))[0],out:0});if(GENES.length>28)GENES.shift()}
 function genesOut(){const n=performance.now();GENES.forEach(g=>{if(!g.out)g.out=n})}
+const GOC=document.createElement('canvas'),GOX=GOC.getContext('2d'),GOC2=document.createElement('canvas'),GOX2=GOC2.getContext('2d');
+function geneGlyph(ch,S,spin,seed){const w=Math.ceil(S*1.9),h=Math.ceil(S*1.9);GOC.width=GOC2.width=w;GOC.height=GOC2.height=h;
+ GOX.clearRect(0,0,w,h);GOX.font='800 '+S+'px '+FONT;GOX.direction='rtl';GOX.textAlign='center';GOX.textBaseline='middle';GOX.fillStyle='#fff';GOX.fillText(ch,w/2,h/2);
+ const amp=S*0.09,lam=S*(0.42+(seed%5)*0.04),st=Math.max(1,Math.round(S/22));GOX2.clearRect(0,0,w,h);
+ for(let y=0;y<h;y+=st)GOX2.drawImage(GOC,0,y,w,st,Math.sin(y/lam*Math.PI*2+spin)*amp,y,w,st); // every stroke of the letter curls like a gene
+ const GOC3=GOC;GOX.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)GOX.drawImage(GOC2,x,0,st,h,x,Math.sin(x/lam*Math.PI*2-spin*1.3)*amp*0.7,st,h);
+ GOX.globalCompositeOperation='source-atop';const bands=['#ffd76a','#ffe9b0','#8fc8ff','#ffd76a','#ff9ec4','#fff2cc'],bh=Math.max(2,S/9);for(let y=0,i=seed%6;y<h;y+=bh,i++){GOX.fillStyle=bands[i%6];GOX.fillRect(0,y,w,bh)}GOX.globalCompositeOperation='source-over';return GOC3}
 function drawGenes(lst,now){for(const g of GENES){const [x,y,a]=proj(g.s[0],g.s[1],lst);if(a<0)continue;g.x=x;g.y=y;const age=now-g.t0,al=g.out?Math.max(0,1-(now-g.out)/900):1;if(al<=0)continue;
- if(age<900){const k=age/900,rr=(10+90*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(255,250,230,'+(1-k)+')');fg.addColorStop(1,'rgba(255,215,106,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
- const S=26*dpr*Math.min(1,age/500);if(S<1)continue;const tw=2+(g.seed%3),ph=((g.seed>>3)%628)/100,spin=now/1400+ph,h=S*1.6;
- cx.save();cx.globalAlpha=al;cx.translate(x,y);cx.lineCap='round';
- cx.lineWidth=S*0.2;cx.strokeStyle='rgba(236,150,190,.3)';cx.beginPath();cx.moveTo(-S*.6,-h*.55);cx.quadraticCurveTo(0,0,S*.6,h*.55);cx.moveTo(S*.6,-h*.55);cx.quadraticCurveTo(0,0,-S*.6,h*.55);cx.stroke();
- cx.lineWidth=1.2*dpr;for(let st=0;st<2;st++){cx.strokeStyle=st?'rgba(140,200,255,.9)':'rgba(255,215,106,.95)';cx.beginPath();for(let i=0;i<=40;i++){const yy=-h/2+h*i/40,xx=Math.sin(i/40*tw*Math.PI*2+spin+st*Math.PI)*S*0.55;i?cx.lineTo(xx,yy):cx.moveTo(xx,yy)}cx.stroke()}
- cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=.8*dpr;for(let i=2;i<40;i+=4){const yy=-h/2+h*i/40,a1=i/40*tw*Math.PI*2+spin;cx.beginPath();cx.moveTo(Math.sin(a1)*S*.55,yy);cx.lineTo(Math.sin(a1+Math.PI)*S*.55,yy);cx.stroke()}
- cx.rotate(Math.sin(spin)*0.35);cx.transform(1,0,Math.sin(spin*1.3)*0.35,1,0,0);cx.font='800 '+S+'px '+FONT;cx.direction='rtl';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff6d8';cx.shadowColor='rgba(255,215,106,.95)';cx.shadowBlur=S*.5;cx.fillText(g.ch,0,0);
- cx.restore()}
+ if(age<700){const k=age/700,rr=(8+70*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(255,250,230,'+(1-k)+')');fg.addColorStop(1,'rgba(255,215,106,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
+ if(age>180&&age<1100){const k=Math.min(1,(age-180)/420),fade=age>650?1-(age-650)/450:1,ty=C-R,tx=C;const bx=x+(tx-x)*k,by=y+(ty-y)*k;cx.save();cx.globalAlpha=al*Math.max(0,fade);const lg=cx.createLinearGradient(x,y,bx,by);lg.addColorStop(0,'rgba(255,240,200,.95)');lg.addColorStop(1,'rgba(255,215,106,0.15)');cx.strokeStyle=lg;cx.lineWidth=3*dpr;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=14*dpr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(bx,by);cx.stroke();cx.restore()} // the light of infinity, from the star to your screen
+ const S=Math.round(34*dpr*Math.min(1,age/300));if(S<4)continue;const spin=now/650+((g.seed>>3)%628)/100,img=geneGlyph(g.ch,S,spin,g.seed);
+ cx.save();cx.globalAlpha=al;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=S*.45;cx.drawImage(img,x-img.width/2,y-img.height/2);cx.restore()}
  for(let i=GENES.length-1;i>=0;i--)if(GENES[i].out&&now-GENES[i].out>900)GENES.splice(i,1)}
 function frame(now){
  const dt=now-last;last=now;const mult=Math.round(Math.pow(10,+$('spd').value));simT+=dt*mult;

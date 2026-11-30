@@ -815,7 +815,8 @@ const mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
 // 🧬 every letter you type is first born as a curled gene in a real star above you, then lands on your screen
 const GENES=[];
 function pickStar(){const V=(window.__VIS||[]).filter(v=>v[0][2]<4.6&&v[3]!==0);if(!V.length)return null;const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0];for(let k=0;k<40;k++){const v=V[rnd()%V.length];if(GENES.every(g=>g.out||Math.hypot(g.x-v[1],g.y-v[2])>64*dpr))return v}return V[rnd()%V.length]}
-function addGene(ch){const v=pickStar();if(!v)return;GENES.push({ch,s:v[0],x:v[1],y:v[2],t0:performance.now(),seed:crypto.getRandomValues(new Uint32Array(1))[0],out:0});if(GENES.length>28)GENES.shift()}
+function addGene(ch){const v=pickStar();if(!v)return;const bc=document.createElement('canvas');bc.width=bc.height=64;const bx=bc.getContext('2d');bx.font='800 44px '+FONT;bx.textAlign='center';bx.textBaseline='middle';bx.fillText(ch,32,32);const dd=bx.getImageData(0,0,64,64).data,pts=[];for(let i=0;i<64*64;i+=7)if(dd[i*4+3]>128)pts.push([(i%64)/64-.5,Math.floor(i/64)/64-.5]);const beads=[];for(let k=0;k<7&&pts.length;k++){const p=pts[crypto.getRandomValues(new Uint32Array(1))[0]%pts.length];beads.push([p[0],p[1],Math.random()*6.28])}
+ GENES.push({ch,s:v[0],x:v[1],y:v[2],t0:performance.now(),seed:crypto.getRandomValues(new Uint32Array(1))[0],out:0,beads});if(GENES.length>28)GENES.shift()}
 function genesOut(){const n=performance.now();GENES.forEach(g=>{if(!g.out)g.out=n})}
 const GOC=document.createElement('canvas'),GOX=GOC.getContext('2d'),GOC2=document.createElement('canvas'),GOX2=GOC2.getContext('2d');
 function geneGlyph(ch,S,spin,seed){const w=Math.ceil(S*1.9),h=Math.ceil(S*1.9);GOC.width=GOC2.width=w;GOC.height=GOC2.height=h;
@@ -823,12 +824,14 @@ function geneGlyph(ch,S,spin,seed){const w=Math.ceil(S*1.9),h=Math.ceil(S*1.9);G
  const amp=S*0.09,lam=S*(0.42+(seed%5)*0.04),st=Math.max(1,Math.round(S/22));GOX2.clearRect(0,0,w,h);
  for(let y=0;y<h;y+=st)GOX2.drawImage(GOC,0,y,w,st,Math.sin(y/lam*Math.PI*2+spin)*amp,y,w,st); // every stroke of the letter curls like a gene
  const GOC3=GOC;GOX.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)GOX.drawImage(GOC2,x,0,st,h,x,Math.sin(x/lam*Math.PI*2-spin*1.3)*amp*0.7,st,h);
- GOX.globalCompositeOperation='source-atop';const bands=['#ffd76a','#ffe9b0','#8fc8ff','#ffd76a','#ff9ec4','#fff2cc'],bh=Math.max(2,S/9);for(let y=0,i=seed%6;y<h;y+=bh,i++){GOX.fillStyle=bands[i%6];GOX.fillRect(0,y,w,bh)}GOX.globalCompositeOperation='source-over';return GOC3}
+ GOX.globalCompositeOperation='source-atop';const bands=['#39ff6a','#b6ffc8','#1fd655','#5dff88','#0fa84a','#8affa6'],bh=Math.max(2,S/11);for(let y=0,i=seed%6;y<h;y+=bh,i++){GOX.fillStyle=bands[i%6];GOX.fillRect(0,y,w,bh)}GOX.globalCompositeOperation='source-over';return GOC3}
 function drawGenes(lst,now){for(const g of GENES){const [x,y,a]=proj(g.s[0],g.s[1],lst);if(a<0)continue;g.x=x;g.y=y;const age=now-g.t0,al=g.out?Math.max(0,1-(now-g.out)/900):1;if(al<=0)continue;
- if(age<700){const k=age/700,rr=(8+70*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(255,250,230,'+(1-k)+')');fg.addColorStop(1,'rgba(255,215,106,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
- if(age>180&&age<1100){const k=Math.min(1,(age-180)/420),fade=age>650?1-(age-650)/450:1,ty=C-R,tx=C;const bx=x+(tx-x)*k,by=y+(ty-y)*k;cx.save();cx.globalAlpha=al*Math.max(0,fade);const lg=cx.createLinearGradient(x,y,bx,by);lg.addColorStop(0,'rgba(255,240,200,.95)');lg.addColorStop(1,'rgba(255,215,106,0.15)');cx.strokeStyle=lg;cx.lineWidth=3*dpr;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=14*dpr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(bx,by);cx.stroke();cx.restore()} // the light of infinity, from the star to your screen
- const S=Math.round(34*dpr*Math.min(1,age/300));if(S<4)continue;const spin=now/650+((g.seed>>3)%628)/100,img=geneGlyph(g.ch,S,spin,g.seed);
- cx.save();cx.globalAlpha=al;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=S*.45;cx.drawImage(img,x-img.width/2,y-img.height/2);cx.restore()}
+ if(age<700){const k=age/700,rr=(8+70*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(220,255,225,'+(1-k)+')');fg.addColorStop(1,'rgba(57,255,106,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
+ if(age>180&&age<1100){const k=Math.min(1,(age-180)/420),fade=age>650?1-(age-650)/450:1,ty=C-R,tx=C;const bx=x+(tx-x)*k,by=y+(ty-y)*k;cx.save();cx.globalAlpha=al*Math.max(0,fade);const lg=cx.createLinearGradient(x,y,bx,by);lg.addColorStop(0,'rgba(200,255,210,.95)');lg.addColorStop(1,'rgba(57,255,106,0.15)');cx.strokeStyle=lg;cx.lineWidth=3*dpr;cx.shadowColor='rgba(255,215,106,.9)';cx.shadowBlur=14*dpr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(bx,by);cx.stroke();cx.restore()} // the light of infinity, from the star to your screen
+ const S=Math.round(52*dpr*Math.min(1,age/300));if(S<4)continue;const spin=now/650+((g.seed>>3)%628)/100,img=geneGlyph(g.ch,S,spin,g.seed);
+ cx.save();cx.globalAlpha=al;cx.shadowColor='rgba(57,255,106,.95)';cx.shadowBlur=S*.5;cx.drawImage(img,x-img.width/2,y-img.height/2);
+ for(const [px,py,pa] of (g.beads||[])){const bx=x+px*S*1.25,by=y+py*S*1.25,len=S*(.55+.25*Math.sin(pa*3)),ang=pa+Math.sin(now/900+pa)*.5;cx.strokeStyle='rgba(120,255,150,.75)';cx.lineWidth=1.1*dpr;cx.beginPath();cx.moveTo(bx,by);cx.quadraticCurveTo(bx+Math.cos(ang+.8)*len*.6,by+Math.sin(ang+.8)*len*.6,bx+Math.cos(ang)*len,by+Math.sin(ang)*len);cx.stroke();cx.fillStyle='#7dff9a';cx.shadowBlur=10*dpr;cx.beginPath();cx.arc(bx,by,2.6*dpr,0,7);cx.fill();cx.beginPath();cx.arc(bx+Math.cos(ang)*len,by+Math.sin(ang)*len,1.6*dpr,0,7);cx.fill()} // glowing beads and tendrils, like living genes
+ cx.restore()}
  for(let i=GENES.length-1;i>=0;i--)if(GENES[i].out&&now-GENES[i].out>900)GENES.splice(i,1)}
 function frame(now){
  const dt=now-last;last=now;const mult=Math.round(Math.pow(10,+$('spd').value));simT+=dt*mult;

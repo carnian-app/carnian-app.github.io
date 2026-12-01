@@ -945,6 +945,12 @@ function frameI(now){
   if(M.feel.length){cx.textAlign=M.rtl?'right':'left';cx.fillStyle='#ffe3ec';cx.shadowColor='rgba(255,150,190,.95)';cx.shadowBlur=M.fs*.25;M.feel.forEach(([w,x,y])=>cx.fillText(w,x,y));cx.shadowBlur=0}cx.restore()}
  cx.font='600 '+(11*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.direction=LG==='he'?'rtl':'ltr';
  for(const [s,x,y,st] of vis){const n=NAMES[s[3]];if(!n||s[2]>1.6)continue;cx.fillStyle=st===0?'rgba(150,150,170,.55)':'rgba(230,235,255,'+(.85*Math.max(.35,starA))+')';cx.fillText(LG==='he'?n[0]:n[1],x,y-8*dpr)}
+ // 📍 you: the zenith straight above your real coordinates, the point where you stand in the universe right now
+ {const [ux,uy]=xy(Math.PI/2,0),pl=.5+.5*Math.sin(now/520),ur=(5+2*pl)*dpr;
+  const ug=cx.createRadialGradient(ux,uy,0,ux,uy,ur*5);ug.addColorStop(0,'rgba(200,16,78,'+(.55+.3*pl)+')');ug.addColorStop(1,'rgba(200,16,78,0)');cx.fillStyle=ug;cx.beginPath();cx.arc(ux,uy,ur*5,0,7);cx.fill();
+  cx.fillStyle='#e0245e';cx.shadowColor='rgba(255,60,120,.95)';cx.shadowBlur=14*dpr;cx.beginPath();cx.arc(ux,uy,ur,0,7);cx.fill();cx.shadowBlur=0;cx.fillStyle='#fff';cx.beginPath();cx.arc(ux,uy,ur*.35,0,7);cx.fill();
+  cx.font='700 '+(11*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.fillStyle='rgba(255,170,200,.95)';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=4*dpr;
+  cx.fillText(LG==='he'?'מיקומך האמיתי כעת ביחס ליקום':'Your true position now, relative to the universe',ux,uy+ur*5+6*dpr);cx.shadowBlur=0}
  cx.restore();
  cx.strokeStyle='#2c3350';cx.lineWidth=2*dpr;cx.beginPath();cx.arc(C,C,R,0,7);cx.stroke();
  cx.fillStyle='#9aa1b5';cx.font='700 '+(13*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.textBaseline='middle';

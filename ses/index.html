@@ -107,7 +107,7 @@ body.writing main>*:not(.skyW):not(#wcard){display:none!important}body.writing #
 <h1 data-i="h1"></h1>
 <p class="sub" data-i="sub"></p>
 
-<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div id="bal" aria-hidden="true"><iframe src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" id="balF" title="ballet" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="prB" type="button" aria-label="תרגול" title="תרגול"></button><button id="snd" type="button" aria-label="sound">🔇</button>
+<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/1e9B31FLT-s?autoplay=1&mute=1&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div id="bal" aria-hidden="true"><iframe src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" id="balF" title="ballet" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="prB" type="button" aria-label="תרגול" title="תרגול"></button><button id="snd" type="button" aria-label="sound">🔇</button>
 <div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
 <div class="card" id="wcard">
   <div class="row" id="prayRow" style="margin-bottom:8px"><select id="prayCat" class="notranslate" translate="no"></select><select id="prayItem" class="notranslate" translate="no" style="display:none"></select></div>
@@ -792,7 +792,7 @@ const MOB=matchMedia('(pointer:coarse)').matches; // phones: the video waits for
 if(MOB){const f=$('yt');f.src=f.src.replace('autoplay=1&mute=1&','');$('vid').style.pointerEvents='auto';const h=document.createElement('div');h.id='tapHand';h.textContent='👆';document.querySelector('.skyW').appendChild(h);setTimeout(()=>{h.style.opacity='0';setTimeout(()=>h.remove(),700)},3000)}
 window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('yt',{events:{
  onReady:e=>{if(!MOB){e.target.mute();e.target.playVideo()}},
- onStateChange:e=>{if(e.data===0&&window.PRL_ON){e.target.seekTo(0);e.target.playVideo()}if(e.data===1){e.target.setVolume(70);if(MOB&&!sndOn){e.target.unMute();sndOn=true;$('snd').textContent='🔈';$('vid').style.pointerEvents='none';const k=$('tapTip');k&&k.remove()}}}}})}catch(e){}};
+ onStateChange:e=>{if(e.data===0){let id='';try{id=(e.target.getVideoData()||{}).video_id}catch(_){}if(!window.PRL_ON&&id==='1e9B31FLT-s'){e.target.loadVideoById({videoId:'Vj8ApLjK-Lo'})}else{e.target.seekTo(0);e.target.playVideo()}}if(e.data===1){e.target.setVolume(70);if(MOB&&!sndOn){e.target.unMute();sndOn=true;$('snd').textContent='🔈';$('vid').style.pointerEvents='none';const k=$('tapTip');k&&k.remove()}}}}})}catch(e){}};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
 {const bc=(f,a)=>{try{$('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}};$('balF').addEventListener('load',()=>{bc('mute');bc('setLoop',[true])});setInterval(()=>{bc('mute');bc('nextVideo')},7000)} // the ballet: silent, 7 seconds each, an endless loop
 const ytc=(f,a)=>{try{if(YP&&YP[f]){YP[f].apply(YP,a||[]);return}$('yt').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}};
@@ -826,6 +826,40 @@ $('pearl').onclick=e=>{e.stopPropagation();let i=0;try{i=(+(localStorage.getItem
  if(!sndOn){$('snd').click()}else setTimeout(()=>{ytc('unMute');ytc('setVolume',[70])},500);
  const b=$('pearl');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
  const t=$('pearlT');t.textContent='🦪 '+n+'/'+PEARLS.length;t.style.opacity=1;clearTimeout(t._h);setTimeout(()=>{try{const d=YP&&YP.getVideoData&&YP.getVideoData();if(d&&d.title)t.textContent='🦪 '+n+'/'+PEARLS.length+' · '+d.title}catch(e){}},1800);t._h=setTimeout(()=>t.style.opacity=0,6000)};
+// 🧵 the choreography of life: threads of people walk beside your thread, meet, cross and part; at 50% so the words stay clear.
+// It breathes with the music that plays in the sky: Einaudi's "Experience" first, then the piano.
+const EIN='1e9B31FLT-s',PIANO='Vj8ApLjK-Lo',BPM={[EIN]:99,'1M0DNEWL7tg':99,[PIANO]:60};
+{const lc=document.createElement('canvas');lc.id='life';lc.setAttribute('aria-hidden','true');
+ lc.style.cssText='position:absolute;pointer-events:none;border-radius:50%;opacity:.5;z-index:2';
+ document.querySelector('.skyW').appendChild(lc);const lx=lc.getContext('2d'),sky=$('sky');
+ let beat=0,lastT=performance.now(),ytT=-1,ytAt=0;
+ const N=9,TH=[...Array(N)].map((_,k)=>({home:(k-(N-1)/2)/((N-1)/2),ph:k*1.7+.4,sp:.8+((k*37)%10)/18,cyc:7+((k*53)%9)}));
+ const gold=[255,215,106],rose=[255,120,170],pearl=[235,235,255];
+ function tick(now){requestAnimationFrame(tick);
+  if(lc.style.left!==sky.offsetLeft+'px'||lc.style.width!==sky.offsetWidth+'px'){lc.style.left=sky.offsetLeft+'px';lc.style.top=sky.offsetTop+'px';lc.style.width=lc.style.height=sky.offsetWidth+'px'}
+  const d=Math.min(2,devicePixelRatio||1),S=Math.round(sky.offsetWidth*d);if(!S)return;if(lc.width!==S){lc.width=lc.height=S}
+  // tempo: follow the player's own clock when the music plays, otherwise drift slowly
+  let bpm=50,playing=false;
+  try{if(YP&&YP.getPlayerState&&YP.getPlayerState()===1){playing=true;const id=(YP.getVideoData()||{}).video_id;bpm=BPM[id]||72;const ct=YP.getCurrentTime();if(ct!==ytT){ytT=ct;ytAt=now}}}catch(e){}
+  const dt=Math.min(.1,(now-lastT)/1000);lastT=now;beat+=dt*bpm/60*(playing?1:.4);
+  const b=beat%1,pulse=Math.exp(-b*5),bar=beat/8;
+  lx.clearRect(0,0,S,S);lx.save();lx.beginPath();lx.arc(S/2,S/2,S*.48,0,7);lx.clip();
+  const C=S/2,R=S*.48,yTop=C-R,yBot=C+R;
+  for(let k=0;k<N;k++){const T=TH[k],me=k===(N-1)/2;
+   // life chapters: every few bars someone comes close, walks with you, then goes their way
+   const ch=Math.sin(bar*Math.PI*2/T.cyc+T.ph),near=me?1:Math.max(0,ch)**3;
+   const a=me?1:Math.min(1,.25+.75*(.5+.5*Math.sin(bar*.9/T.sp+T.ph*2)));
+   const col=me?gold:(k%3===0?rose:pearl);
+   lx.beginPath();
+   for(let s=0;s<=60;s++){const y=yTop+(yBot-yTop)*s/60,u=s/60;
+    const base=T.home*R*.62*(1-near*.82),wave=R*.05*Math.sin(u*6.3+beat*.5*T.sp+T.ph)+R*.02*Math.sin(u*17-beat*1.1);
+    const x=C+base+wave*(me?.5:1);s?lx.lineTo(x,y):lx.moveTo(x,y)}
+   lx.strokeStyle=`rgba(${col},${(me?.95:.6)*a})`;lx.lineWidth=d*(me?2.6:1.6)*(1+(me?.6:.3)*pulse);lx.shadowColor=`rgba(${col},.9)`;lx.shadowBlur=d*(6+10*pulse);lx.stroke();
+   // a bead of light travels down each thread on the beat
+   const u=((beat*.25+k*.137)%1),y=yTop+(yBot-yTop)*u,base=T.home*R*.62*(1-near*.82),x=C+base+R*.05*Math.sin(u*6.3+beat*.5*T.sp+T.ph)*(me?.5:1);
+   lx.beginPath();lx.arc(x,y,d*(me?4:2.6)*(1+pulse),0,7);lx.fillStyle=`rgba(${col},${a})`;lx.fill()}
+  lx.restore()}
+ requestAnimationFrame(tick)}
 let lastHz=-1;
 const mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
 // 🧬 every letter you type is first born as a curled gene in a real star above you, then lands on your screen

@@ -844,7 +844,10 @@ const EIN='1e9B31FLT-s',PIANO='Vj8ApLjK-Lo',BPM={[EIN]:99,'1M0DNEWL7tg':99,[PIAN
   const dt=Math.min(.1,(now-lastT)/1000);lastT=now;beat+=dt*bpm/60*(playing?1:.4);
   const b=beat%1,pulse=Math.exp(-b*5),bar=beat/8;
   lx.clearRect(0,0,S,S);lx.save();lx.beginPath();lx.arc(S/2,S/2,S*.48,0,7);lx.clip();
-  const C=S/2,R=S*.48,yTop=C-R,yBot=C+R;
+  const C=S/2,R=S*.48,yTop=C-R*1.45,yBot=C+R*1.45;
+  // the threads turn with the stars, exactly as the words do
+  let srot=0;try{const lst=lstDeg(simT);if(window.LST0!==undefined)srot=-(((lst-window.LST0)%360+360)%360)*Math.PI/180}catch(e){}
+  lx.translate(C,C);lx.rotate(srot);lx.translate(-C,-C);
   for(let k=0;k<N;k++){const T=TH[k],me=k===(N-1)/2;
    // life chapters: every few bars someone comes close, walks with you, then goes their way
    const ch=Math.sin(bar*Math.PI*2/T.cyc+T.ph),near=me?1:Math.max(0,ch)**3;

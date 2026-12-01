@@ -878,7 +878,7 @@ const EIN='1e9B31FLT-s',PIANO='Vj8ApLjK-Lo',BPM={[EIN]:99,'1M0DNEWL7tg':99,[PIAN
  const cap=document.createElement('div');cap.dir='auto';cap.style.cssText='position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;font:800 clamp(16px,3.6vw,22px)/1.4 "Frank Ruhl Libre",serif;color:#ffd76a;text-align:center;width:80%;text-shadow:0 0 12px #000';
  cap.textContent=LG==='he'?'זה מה שיש. את המוכר התודעה מציירת מקידוד האותיות.':'This is what there is. The familiar, consciousness paints from the encoding of the letters.';wrap.appendChild(cap);
  const b=document.createElement('button');b.type='button';b.id='skelB';b.textContent='👁️';b.title=LG==='he'?'הסר תפאורה':'Remove the scenery';b.setAttribute('aria-label',b.title);
- b.style.cssText='position:absolute;bottom:6%;inset-inline-end:6%;z-index:5;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #ffd76a88;font-size:19px;padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none';wrap.appendChild(b);
+ b.style.cssText='position:absolute;bottom:6%;right:6%;z-index:5;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #ffd76a88;font-size:19px;padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none';wrap.appendChild(b);
  let on=false;
  function draw(){if(!on&&+getComputedStyle(oc).opacity<.01)return;requestAnimationFrame(draw);
   oc.style.left=sky.offsetLeft+'px';oc.style.top=sky.offsetTop+'px';oc.style.width=oc.style.height=sky.offsetWidth+'px';

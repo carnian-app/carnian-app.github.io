@@ -577,7 +577,7 @@ const $=id=>document.getElementById(id);
 const UI={
 he:{tag:'Sentio Ergo Sum · אני מרגיש, משמע אני קיים',man:'המניפסט',lgL:'שחור · המיספרה שמאל, הצל הבינארי',lgR:'אור ורוד · המיספרה ימין, מילות הרגש מאירות',lgG:'זהב · השארית, שם הימין קורא את השמאל',h1:'כל הקיים חי צומח דומם מדבר הינו אותיות.',h1b:'תודעה - אותיות הכוכבים נטולות זמן הן תקבלנה צורה מסולסלת במחשבת בעלות או צורה מקורית במחשבה חופשית.',
 sub:'כתוב בכל שפה. השמש, במיקום האמיתי שלה מעליך עכשיו, מאירה את האותיות שלך – והצל שלהן נופל אל הנקודה שמול השמש, בדיוק שם שבו נופל הצל של כדור הארץ עצמו. מה שבצל: 0. מה שבאור: 1. מה שבין האור לחושך – השארית.',
-ph:'כתוב כאן מה שאתה מרגיש, בכל שפה…',def:'אני מרגיש שתמיד אני לבד ואף אחד לא מבין',geo:'📍 השמיים שמעליי',pick:'או בחר מדינה',asking:'מבקש מיקום…',nogeo:'בלי מיקום – בחר מקום מהרשימה',here:'המקום שלך',
+ph:'כתוב כאן מה שאתה מרגיש, בכל שפה…',def:'לחץ על העינית קבוע להשראה',geo:'📍 השמיים שמעליי',pick:'או בחר מדינה',asking:'מבקש מיקום…',nogeo:'בלי מיקום – בחר מקום מהרשימה',here:'המקום שלך',
 spin:'סיבוב כדור הארץ:',real:'זמן אמיתי',kOn:'כוכבים באור · 1',kOff:'כוכבים בצל המילים · 0',kMid:'בין האור לחושך · השארית',
 sunUp:'השמש למעלה · הצל של המילים נוגע באופק',sunDown:'השמש מתחת לאופק · הצל בשמיים',
 leftT:'השמיים שלך בשפת השמאל',leftN:'32 הכוכבים הבהירים מעל האופק, מהבהיר לחלש: 1 באור, 0 בצל, ½ על קו הצל.',
@@ -593,7 +593,7 @@ dirs:['צפון','צפון-מזרח','מזרח','דרום-מזרח','דרום','
 N:'צפון',S:'דרום',E:'מזרח',W:'מערב',err:'לא הצלחתי לטעון את מפת הכוכבים – רענן את העמוד'},
 en:{tag:'Sentio Ergo Sum · I feel, therefore I am',man:'Manifesto',lgL:'Black · the left hemisphere, the binary shadow',lgR:'Rose light · the right hemisphere, words of feeling shine',lgG:'Gold · the remainder, where the right reads the left',h1:'Everything that exists, living, growing, still and speaking, is letters.',h1b:'Consciousness: the letters of the stars are timeless. They take a curled shape in a thought of ownership, or their original shape in free thought.',
 sub:'Write in any language. The Sun, at its true position above you right now, lights your letters – and their shadow falls on the point opposite the Sun, exactly where the shadow of the Earth itself falls. In shadow: 0. In light: 1. Between light and darkness – the remainder.',
-ph:'Write what you feel, in any language…',def:'I feel that I am always alone and no one understands',geo:'📍 The sky above me',pick:'or choose a country',asking:'Asking for location…',nogeo:'No location – choose a place',here:'Your place',
+ph:'Write what you feel, in any language…',def:'Press and hold the eye for inspiration',geo:'📍 The sky above me',pick:'or choose a country',asking:'Asking for location…',nogeo:'No location – choose a place',here:'Your place',
 spin:'Earth rotation:',real:'real time',kOn:'stars in light · 1',kOff:'stars in your words’ shadow · 0',kMid:'between light and dark · remainder',
 sunUp:'Sun is up · your words’ shadow touches the horizon',sunDown:'Sun below horizon · the shadow is in the sky',
 leftT:'Your sky in the language of the left',leftN:'The 32 brightest stars above the horizon, brightest first: 1 in light, 0 in shadow, ½ on the edge.',
@@ -895,6 +895,8 @@ const EIN='1e9B31FLT-s',PIANO='Vj8ApLjK-Lo',BPM={[EIN]:99,'1M0DNEWL7tg':99,[PIAN
  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();show(true)});
  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>show(false)));
  b.addEventListener('click',e=>e.stopPropagation());b.addEventListener('contextmenu',e=>e.preventDefault())}
+// after the words fly to the sky (sealed send), the reminder always comes back in their place
+$('sealB').addEventListener('click',()=>{const tt=$('t');if(!(tt.value||'').trim()||tt.value===T.def)return;setTimeout(()=>{tt.value=T.def;tt.dispatchEvent(new Event('input',{bubbles:true}))},1500)});
 let lastHz=-1;
 const mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
 // 🧬 every letter you type is first born as a curled gene in a real star above you, then lands on your screen

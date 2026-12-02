@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000">
+<title>SES · Sentio Ergo Sum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.v{position:fixed;inset:0;overflow:hidden;opacity:0;will-change:transform,opacity;transform-origin:50% 45%;background:#000;z-index:1;pointer-events:none}
+#w1{opacity:1}
+.v iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#g{position:fixed;inset:0;width:100%;height:100%;z-index:5;opacity:.6;pointer-events:none}
+#pno{position:fixed;inset:0;opacity:.01;pointer-events:none;overflow:hidden;z-index:0}
+#pno iframe,#pnoF{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+</style></head><body>
+<div id="pno" aria-hidden="true"><div id="pnoF"></div></div>
+<div id="w1" class="v"><div id="y1"></div></div>
+<div id="w2" class="v"><div id="y2"></div></div>
+<div id="w3" class="v"><div id="y3"></div></div>
+<canvas id="g"></canvas>
+<script>
+var PNO=null,wantSound=false;
+var YP={},YREADY=0;
+function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:1,mute:1,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{e.target.mute();e.target.playVideo();if(wantSound)soundOn()}}});
+ const mk=(id,vid,start,auto,loop)=>{YP[id]=new YT.Player(id,{videoId:vid,playerVars:Object.assign({autoplay:auto,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:start},loop?{loop:1,playlist:vid}:{}),
+  events:{onReady:e=>{e.target.mute();if(auto)e.target.playVideo();YREADY++;fit()},onError:()=>{YP[id].bad=1}}})};
+ mk('y1','nxdv2hxg1HQ',0,1,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,1)}
+function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90);PNO.playVideo()}catch(e){}}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+// ---------- the weave: creation -> into it -> the brain -> into the planet -> the universe ----------
+const w1=document.getElementById('w1'),w2=document.getElementById('w2'),w3=document.getElementById('w3');
+let stage=0,t2=0,t3=0;
+// each player covers the whole phone screen; the vertical short is enlarged so it fills it too
+function fit(){const W=innerWidth,H=innerHeight;[['y1',0],['y2',1],['y3',0]].forEach(([id,vert])=>{const f=document.getElementById(id);if(!f||f.tagName!=='IFRAME')return;
+ let h=vert?Math.max(H,W*16/9):Math.max(H,W*9/16),w=h*16/9;if(!vert&&w<W){w=W;h=W*9/16}f.style.width=w+'px';f.style.height=h+'px'})}
+addEventListener('resize',fit);
+const P=id=>YP[id],T=id=>{try{return P(id).getCurrentTime()||0}catch(e){return 0}},D=id=>{try{return P(id).getDuration()||0}catch(e){return 0}};
+const go=id=>{try{P(id).mute();P(id).playVideo()}catch(e){}},stop=id=>{try{P(id).pauseVideo()}catch(e){}};
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function weave(){const now=performance.now()/1000;
+ if(stage===0&&P('y1')){const d=D('y1'),left=d?d-T('y1'):99;
+  if(d){const z=sm((2.8-left)/2.8);w1.style.transform='scale('+(1+1.6*z*z)+')'}
+  if(left<1.7||P('y1').bad){stage=1;t2=now;go('y2')}}
+ if(stage===1){const k=sm((now-t2)/1.7);w2.style.opacity=k;w2.style.transform='scale('+(1.35-.35*k)+')';w1.style.opacity=1-k;
+  if(k>=1&&!w1.done){w1.done=1;stop('y1');w1.style.display='none'}
+  const d=D('y2'),left=d?d-T('y2'):99;
+  if(d&&left<3){w2.style.transformOrigin='50% 52%';const z=sm((3-left)/3);w2.style.transform='scale('+(1+1.4*z*z)+')'}
+  if((d&&left<2)||(P('y2')&&P('y2').bad)){stage=2;t3=now;go('y3')}}
+ if(stage===2){const k=sm((now-t3)/2.2);w3.style.opacity=k;w3.style.transform='scale('+(1.6-.6*k)+')';w2.style.opacity=1-k;
+  if(k>=1){stop('y2');w2.style.display='none';stage=3}}
+ requestAnimationFrame(weave)}
+requestAnimationFrame(weave);
+
+// ---------- the grid: letters written in stars from the voice ----------
+const cv=document.getElementById('g'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,COLS=6,ROWS=10,CELL=60,X0=0,Y0=0;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ COLS=W<520?6:Math.round(W/90);CELL=W/COLS;ROWS=Math.floor(H/CELL);X0=0;Y0=(H-ROWS*CELL)/2}
+size();addEventListener('resize',size);
+// one soft star, drawn once
+const star=document.createElement('canvas');star.width=star.height=24;{const s=star.getContext('2d'),gr=s.createRadialGradient(12,12,0,12,12,12);
+ gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,240,205,.9)');gr.addColorStop(.5,'rgba(255,210,150,.25)');gr.addColorStop(1,'rgba(255,200,140,0)');s.fillStyle=gr;s.fillRect(0,0,24,24)}
+// each letter becomes a constellation (with crowns on שעטנז גץ and one tag on בדק חיה)
+const TAG1='בדקחיה',TAG3='שעטנזגץ',shapes={};
+function shape(ch){if(shapes[ch])return shapes[ch];const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.strokeStyle='#fff';x.font='700 96px "Frank Ruhl Libre","David",serif';x.textAlign='center';x.textBaseline='alphabetic';
+ const m=x.measureText(ch),asc=m.actualBoundingBoxAscent||62,base=104;x.fillText(ch,S/2,base);
+ const n=TAG3.includes(ch)?3:TAG1.includes(ch)?1:0,w=m.width,l=S/2-w/2,top=base-asc;x.lineWidth=2.4;
+ for(let k=0;k<n;k++){const tx=l+w*(n===1?.2:.16+k*.22);x.beginPath();x.moveTo(tx,top-4);x.lineTo(tx,top-13);x.stroke();x.beginPath();x.arc(tx,top-13,2.6,0,7);x.fill()}
+ const d=x.getImageData(0,0,S,S).data,p=[];for(let y=0;y<S;y+=5)for(let i=(y/5)%2?2:0;i<S;i+=5)if(d[(y*S+i)*4+3]>120)p.push([i/S,y/S,Math.random()*6.28,.7+Math.random()*.6]);
+ p.sort((a,b)=>a[1]-b[1]||b[0]-a[0]);return shapes[ch]=p}
+const cells=[];let cur=0;
+function put(ch){const now=performance.now()/1000;const i=cur%(COLS*ROWS);
+ cells[i]={ch,born:now+.05,gone:0,p:ch===' '?[]:shape(ch)};cur++}
+function write(text){[...text].forEach((c,k)=>setTimeout(()=>put(c),k*170))}
+function draw(){const now=performance.now()/1000;cx.clearRect(0,0,W,H);
+ // the grid itself: only faint stars at its crossings
+ cx.globalAlpha=.16;for(let r=0;r<=ROWS;r++)for(let c=0;c<=COLS;c++)cx.drawImage(star,X0+c*CELL-3,Y0+r*CELL-3,6,6);
+ for(let i=0;i<cells.length;i++){const e=cells[i];if(!e||!e.p.length)continue;
+  const col=COLS-1-(i%COLS),row=Math.floor(i/COLS),ox=X0+col*CELL,oy=Y0+row*CELL,age=now-e.born,n=e.p.length;
+  const fade=e.gone?Math.max(0,1-(now-e.gone)/1.2):1;if(fade<=0){continue}
+  const shown=Math.min(n,Math.floor(n*Math.min(1,age/1.3)));
+  for(let k=0;k<shown;k++){const q=e.p[k],tw=.62+.38*Math.sin(now*2.3+q[2]),fresh=Math.max(0,1-(age-1.3*k/n)/.5),s=(2.9+3.4*fresh)*q[3]*CELL/64;
+   cx.globalAlpha=fade*Math.min(1,tw+fresh);cx.drawImage(star,ox+q[0]*CELL-s,oy+q[1]*CELL-s,s*2,s*2)}}
+ cx.globalAlpha=1;requestAnimationFrame(draw)}
+document.fonts&&document.fonts.load('700 84px "Frank Ruhl Libre"','אבג').finally(()=>requestAnimationFrame(draw));
+
+// ---------- the voice: any language becomes Hebrew letters ----------
+function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));
+ const M={a:'א',b:'ב',c:'ק',d:'ד',e:'ע',f:'פ',g:'ג',h:'ה',i:'י',j:'ג',k:'כ',l:'ל',m:'מ',n:'נ',o:'ו',p:'פ',q:'ק',r:'ר',s:'ס',t:'ט',u:'ו',v:'ו',w:'ו',x:'ק',y:'י',z:'ז',
+ 'а':'א','б':'ב','в':'ו','г':'ג','д':'ד','е':'ע','ж':'ז','з':'ז','и':'י','й':'י','к':'כ','л':'ל','м':'מ','н':'נ','о':'ו','п':'פ','р':'ר','с':'ס','т':'ט','у':'ו','ф':'פ','х':'ח','ц':'צ','ч':'צ','ш':'ש','щ':'ש','ы':'י','э':'א','ю':'י','я':'י'};
+ return [...t].map(c=>M[c]||c).join('')}
+let rec=null;
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||rec)return;rec=new SR();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ rec.lang=/Jerusalem|Tel_Aviv/.test(tz)?'he-IL':(navigator.language||'he-IL');rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let r=e.resultIndex;r<e.results.length;r++){if(!e.results[r].isFinal)continue;
+  const s=toHeb(e.results[r][0].transcript).replace(/[^א-ת\s]/g,'').replace(/\s+/g,' ').trim();if(s)write(s+' ')}};
+ rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
+addEventListener('pointerdown',()=>{soundOn();listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
+window.sesSay=t=>write(t);
+}
+</script>
+</body></html>

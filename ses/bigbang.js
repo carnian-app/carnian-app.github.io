@@ -37,7 +37,8 @@
   if(n===4){pad('d4',[hz(24),hz(31),hz(36)],.035,'sine')}
   if(n===5){fade('d2',5)}
   if(n===6){fade('d4',4);pad('d6',[hz(0,82.4),hz(7,82.4),hz(10,82.4)],.07,'sawtooth')}
-  if(n===7){fade('d6',6);fade('d1',8);pad('sh',[hz(0,110),hz(4,110),hz(7,110),hz(11,110)],.06,'sine')}}
+  if(n===7){day=6;dayT=-1e9;Object.keys(layers).forEach(k=>fade(k,1.4));ov.style.transition='opacity 1.4s';ov.style.opacity=0;setTimeout(()=>{location.href='/ses/adam.html'},1450);return}
+  if(n===8){fade('d6',6);fade('d1',8);pad('sh',[hz(0,110),hz(4,110),hz(7,110),hz(11,110)],.06,'sine')}}
  let beat=0;function music(dt){if(!AC)return;beat+=dt;
   if(day===3&&Math.random()<dt*3)note(hz(SCALE[(Math.random()*SCALE.length)|0],220),1.6,.07,'triangle');
   if(day===4&&Math.random()<dt*2)note(hz(SCALE[(Math.random()*6)|0]+24,220),3,.04,'sine');

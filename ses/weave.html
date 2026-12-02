@@ -100,7 +100,8 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
  rec.onresult=e=>{for(let r=e.resultIndex;r<e.results.length;r++){if(!e.results[r].isFinal)continue;
   const s=toHeb(e.results[r][0].transcript).replace(/[^א-ת\s]/g,'').replace(/\s+/g,' ').trim();if(s)write(s+' ')}};
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
-addEventListener('pointerdown',()=>{soundOn();listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
+const NOMIC=/[?&]mic=0/.test(location.search);
+addEventListener('pointerdown',()=>{soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
 window.sesSay=t=>write(t);
 }
 </script>

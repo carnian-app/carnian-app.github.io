@@ -13,6 +13,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #band{position:fixed;left:0;right:0;bottom:0;height:21vh;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.93) 38%,#000);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom));font-family:'Frank Ruhl Libre',David,serif;text-align:center}
 #band b{color:#f2dfb4;font-size:15px;letter-spacing:.06em;font-weight:700}
 #band i{display:block;font-style:normal;color:rgba(242,223,180,.55);font-size:11px;margin-top:4px;direction:ltr}
+#fp{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
 #veil{position:fixed;inset:0;background:#000;opacity:.9;z-index:4;pointer-events:none;transition:opacity 2.2s}
 #o{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 #g{position:fixed;inset:0;width:100%;height:100%;z-index:5;opacity:.6;pointer-events:none}
@@ -27,6 +28,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <div id="band"><b>SES · Sentio Ergo Sum · © מאיר ולד</b><i>Video: The Creation of the World – Héctor Pérez · Human Brain Complexity · STARFIELD – zenchantment · via YouTube</i></div>
 <canvas id="g"></canvas>
 <canvas id="o"></canvas>
+<canvas id="fp"></canvas>
 <script>
 var PNO=null,wantSound=false;
 var YP={},YREADY=0;
@@ -108,16 +110,32 @@ function opening(){if(oDone)return;const now=performance.now()/1000;
  if(t>O_END){veil.style.opacity=0;band.style.opacity=1}
  if(stage>0||gone>=1){band.style.opacity=1;oDone=true;veil.style.display='none';ox.clearRect(0,0,W,H);return}
  ox.clearRect(0,0,W,H);
- const cell=Math.min(W*.92/15,H*.8/(LINES.length*1.35),64),rowH=cell*1.35,y0=(H-LINES.length*rowH)/2;
+ const ML=Math.max(...LINES.map(l=>[...l[0]].length)),ADV=.66,cell=Math.min(W*.94/(ML*ADV),H*.7/(LINES.length*1.2),74),rowH=cell*1.2,y0=(H-LINES.length*rowH)/2;
  // the grid under the words: faint stars at its crossings
  ox.globalAlpha=.22*(1-gone);const gc=Math.max(28,cell);for(let y=(H%gc)/2;y<=H;y+=gc)for(let x=(W%gc)/2;x<=W;x+=gc)ox.drawImage(star,x-3,y-3,6,6);
- LINES.forEach(([txt,st],li)=>{const ch=[...txt],heb=/[\u05D0-\u05EA]/.test(txt),wd=ch.length*cell,oy=y0+li*rowH;
+ LINES.forEach(([txt,st],li)=>{const ch=[...txt],heb=/[\u05D0-\u05EA]/.test(txt),wd=ch.length*cell*ADV,oy=y0+li*rowH;
   ch.forEach((c,k)=>{if(c===' ')return;const born=st+k*.12,age=t-born;if(age<=0)return;
-   const ox0=heb?(W+wd)/2-(k+1)*cell:(W-wd)/2+k*cell,p=shape(c),n=p.length,shown=Math.min(n,Math.floor(n*Math.min(1,age/.9)));
+   const ox0=(heb?(W+wd)/2-(k+1)*cell*ADV:(W-wd)/2+k*cell*ADV)-cell*(1-ADV)/2,p=shape(c),n=p.length,shown=Math.min(n,Math.floor(n*Math.min(1,age/.9)));
    for(let j=0;j<shown;j++){const q=p[j],fresh=Math.max(0,1-(age-.9*j/n)/.45),tw=.7+.3*Math.sin(now*2.1+q[2]),s=(2.4+3*fresh)*q[3]*cell/64;
     ox.globalAlpha=(1-gone)*Math.min(1,tw+fresh);ox.drawImage(star,ox0+q[0]*cell-s,oy+q[1]*cell-s,s*2,s*2)}})});
  ox.globalAlpha=1}
 (function oloop(){opening();if(!oDone)requestAnimationFrame(oloop)})();
+
+// ---------- the fingerprint: the only invitation, made of stars ----------
+const fc=document.getElementById('fp'),fx=fc.getContext('2d');let touched=0;
+function fsize(){fc.width=W*DPR;fc.height=H*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}fsize();addEventListener('resize',fsize);
+const FP=[];{let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let r=1;r<=11;r++){const rx=r*4.2,ry=r*5.6,gap=rnd()*6.28,gl=.35+rnd()*.5,n=Math.round(10+r*7);
+  for(let k=0;k<n;k++){const a=k/n*6.283;let d=Math.abs(((a-gap+9.42)%6.283)-3.14);if(d<gl*.5&&r>2)continue;
+   const wob=Math.sin(a*3+r)*.9;FP.push([Math.cos(a)*(rx+wob),Math.sin(a)*(ry+wob)-r*.6,rnd()*6.28,.6+rnd()*.6,(rnd()-.5)*2,(rnd()-.5)*2])}}}
+function fdraw(){const now=performance.now()/1000;fx.clearRect(0,0,W,H);
+ const cx0=W/2,cy0=Math.min(H*.78,H-120),sc=Math.min(W,H)/330,br=.55+.45*Math.sin(now*1.6);
+ const age=touched?now-touched:0;if(touched&&age>1.6){fc.style.display='none';return}
+ for(const q of FP){let x=cx0+q[0]*sc,y=cy0+q[1]*sc,al=(.45+.55*br)*(.7+.3*Math.sin(now*2+q[2]));
+  if(touched){x+=q[4]*age*age*160*sc;y+=q[5]*age*age*160*sc;al*=Math.max(0,1-age/1.6)}
+  const s=(2.2+1.4*br)*q[3]*sc;fx.globalAlpha=al;fx.drawImage(star,x-s,y-s,s*2,s*2)}
+ fx.globalAlpha=1;requestAnimationFrame(fdraw)}
+requestAnimationFrame(fdraw);
 
 // ---------- the voice: any language becomes Hebrew letters ----------
 function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));
@@ -131,7 +149,7 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   const s=toHeb(e.results[r][0].transcript).replace(/[^א-ת\s]/g,'').replace(/\s+/g,' ').trim();if(s)write(s+' ')}};
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
 const NOMIC=/[?&]mic=0/.test(location.search);
-addEventListener('pointerdown',()=>{soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
+addEventListener('pointerdown',()=>{if(!touched)touched=performance.now()/1000;soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
 window.sesSay=t=>write(t);
 }
 </script>

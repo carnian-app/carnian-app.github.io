@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>SES · אדם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;font-family:'Frank Ruhl Libre',David,serif;-webkit-tap-highlight-color:transparent}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+#w{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,90vw);z-index:5;display:none}
+#w.on{display:block}
+#t{width:100%;box-sizing:border-box;background:rgba(5,6,12,.85);color:#fff3dc;border:1px solid rgba(242,200,120,.35);border-radius:999px;padding:12px 18px;font:400 18px 'Frank Ruhl Libre',David,serif;outline:none;text-align:center}
+#t::placeholder{color:rgba(242,223,180,.45)}
+#tmpl{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:20;opacity:.55;cursor:pointer;touch-action:none}
+#tmpl svg{width:100%;height:100%}
+#tmpl .ring{fill:none;stroke:#f2c878;stroke-width:2.2;stroke-dasharray:138;stroke-dashoffset:138;transform:rotate(-90deg);transform-origin:23px 23px}
+#tmpl.hold .ring{transition:stroke-dashoffset .65s linear;stroke-dashoffset:0}
+#start{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.6s}
+#start.gone{opacity:0;pointer-events:none}
+#start h1{font-weight:700;color:#f2dfb4;letter-spacing:.3em;font-size:28px;margin:0 0 6px}
+#start p{margin:0 22px 70px;opacity:.75;text-align:center;font-size:17px;line-height:1.6;max-width:420px}
+#fpw{position:relative;width:52vmin;height:52vmin;max-width:260px;max-height:260px}
+#fpc{position:absolute;inset:-22%;width:144%;height:144%;pointer-events:none;z-index:0}
+#pno{position:absolute;inset:13%;border-radius:50%;overflow:hidden;z-index:2;background:#000;box-shadow:0 0 30px rgba(242,200,120,.35)}
+#pno #pnoF,#pno iframe{position:absolute;top:0;left:-39%;width:178%!important;height:100%!important;border:0}
+#pno.back{position:fixed;inset:auto;left:0;top:0;width:100vw;height:100vh;border-radius:0;box-shadow:none;filter:brightness(0);z-index:0;pointer-events:none}
+#foot{position:fixed;left:0;right:0;bottom:1px;z-index:2;text-align:center;font-size:8px;color:rgba(242,223,180,.3);pointer-events:none}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="w"><input id="t" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתוב מילים…" class="notranslate" translate="no"></div>
+<div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
+<div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
+ <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
+<div id="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div>
+<script>
+var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{try{e.target.setVolume(80)}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- the real genome: GRCh38 chromosome lengths, and the real coding sequence of one gene for each kind of tissue (Ensembl) ----------
+const CHR=[['1',248956422],['2',242193529],['3',198295559],['4',190214555],['5',181538259],['6',170805979],['7',159345973],['8',145138636],['9',138394717],['10',133797422],['11',135086622],['12',133275309],['13',114364328],['14',107043718],['15',101991189],['16',90338345],['17',83257441],['18',80373285],['19',58617616],['20',64444167],['21',46709983],['22',50818468],['X',156040895],['Y',57227415]];
+const GENOME=3088269832;
+const GENES={
+ COL1A1:{he:'עצם',chr:'17',at:50184101,seq:'ATGTTCAGCTTTGTGGACCTCCGGCTCCTGCTCCTCTTAGCGGCCACCGCCCTCCTGACGCACGGCCAAGAGGAAGGCCAAGTCGAGGGCCAAGACGAAGACATCCCACCAATCACCTGCGTACAGAACGGCCTCAGGTACCATGACCGAGACGTGTGGAAACCCGAGCCCTGCCGGATCTGCGTCTGCGACAACGGCAAGGTGTTGTGCGATGACGTGATCTGTGACGAGACCAAGAACTGCCCCGGCGCCGAAGTCCCCGAGGGCGAGTGCTGTCCCGTCTGCCCCGACGGCTCAGAGTCACCCACCGACCAAGAAACCACCGGCGTCGAGGGACCCAAGGGAGACACTGGCCCCCGAGGCCCAAGGGGACCCGCAGGCCCCCCTGGCCGAGATGGCATCCCTGGACAGCCTGGACTTCCCGGACCCCCCGGACCCCCCGGACCTCCCGGACCCCCTGGCCTCGGAGGAAACTTTGCTCCCCAGCTGTCTTATGGCTATGATGAGAAATCAACCGGAGGAATTTCCGTGCCTGGCCCCATGGGTCCCTCTGGTCCTCGTGGTCTCCCTGGCCCCCCTGGTGCACCTGGTCCCCAAGGC',renew:3650,peak:2},
+ ACTA1:{he:'שריר',chr:'1',at:229430365,seq:'ATGTGCGACGAAGACGAGACCACCGCCCTCGTGTGCGACAATGGCTCCGGCCTGGTGAAAGCCGGCTTCGCCGGGGATGACGCCCCTAGGGCCGTGTTCCCGTCCATCGTGGGCCGCCCCCGACACCAGGGCGTCATGGTCGGTATGGGTCAGAAAGATTCCTACGTGGGCGACGAGGCTCAGAGCAAGAGAGGTATCCTGACCCTGAAGTACCCTATCGAGCACGGCATCATCACCAACTGGGATGACATGGAGAAGATCTGGCACCACACCTTCTACAACGAGCTTCGCGTGGCTCCCGAGGAGCACCCCACCCTGCTCACCGAGGCCCCCCTCAATCCCAAGGCCAACCGCGAGAAGATGACCCAGATCATGTTTGAGACCTTCAACGTGCCCGCCATGTACGTGGCCATCCAGGCCGTGCTGTCCCTCTACGCCTCCGGCAGGACCACCGGCATCGTGCTGGACTCCGGCGACGGCGTCACCCACAACGTGCCCATTTATGAGGGCTACGCGCTGCCGCACGCCATCATGCGCCTGGACCTGGCGGGCCGCGATCTCACCGACTACCTGATGAAGATCCTCACTGAGCGTGGCTAC',renew:5475,peak:17},
+ ALB:{he:'כבד',chr:'4',at:73397114,seq:'ATGAAGTGGGTAACCTTTATTTCCCTTCTTTTTCTCTTTAGCTCGGCTTATTCCAGGGGTGTGTTTCGTCGAGATGCACACAAGAGTGAGGTTGCTCATCGGTTTAAAGATTTGGGAGAAGAAAATTTCAAAGCCTTGGTGTTGATTGCCTTTGCTCAGTATCTTCAGCAGTGTCCATTTGAAGATCATGTAAAATTAGTGAATGAAGTAACTGAATTTGCAAAAACATGTGTTGCTGATGAGTCAGCTGAAAATTGTGACAAATCACTTCATACCCTTTTTGGAGACAAATTATGCACAGTTGCAACTCTTCGTGAAACCTATGGTGAAATGGCTGACTGCTGTGCAAAACAAGAACCTGAGAGAAATGAATGCTTCTTGCAACACAAAGATGACAACCCAAACCTCCCCCGATTGGTGAGACCAGAGGTTGATGTGATGTGCACTGCTTTTCATGACAATGAAGAGACATTTTTGAAAAAATACTTATATGAAATTGCCAGAAGACATCCTTACTTTTATGCCCCGGAACTCCTTTTCTTTGCTAAAAGGTATAAAGCTGCTTTTACAGAATGTTGCCAAGCTGCTGATAAAGCTGCC',renew:300,peak:2},
+ TLX1:{he:'טחול',chr:'10',at:101131011,seq:'ATGGAGCACCTGGGTCCGCACCACCTCCACCCGGGTCACGCAGAGCCCATTAGCTTCGGCATCGACCAGATCCTCAACAGCCCGGACCAGGGTGGCTGCATGGGACCCGCCTCGCGCCTCCAGGACGGAGAATACGGCCTTGGCTGCTTGGTCGGAGGCGCCTACACTTACGGCGGCGGGGGCTCCGCGGCCGCGACGGGGGCTGGAGGAGCGGGGGCCTATGGTACTGGAGGTCCCGGCGGCCCCGGAGGCCCGGCAGGCGGCGGCGGCGCCTGCAGCATGGGTCCTCTGACCGGCTCCTACAACGTGAACATGGCCTTGGCAGGCGGCCCCGGTCCTGGCGGCGGCGGCGGCAGCAGCGGCGGTGCCGGGGCACTCAGCGCTGCGGGGGTAATCCGGGTGCCGGCACACAGGCCGCTCGCCGGAGCCGTGGCCCACCCCCAGCCCCTGGCCACCGGCTTGCCCACCGTGCCCTCTGTGCCTGCCATGCCGGGCGTCAACAACCTCACTGGCCTCACCTTCCCCTGGATGGAGAGTAACCGCAGATACACAAAGGACAGGTTCACAGGTCACCCCTATCAGAACCGGACGCCCCCCAAG',renew:120,peak:23},
+ RHO:{he:'עין',chr:'3',at:129528637,seq:'ATGAATGGCACAGAAGGCCCTAACTTCTACGTGCCCTTCTCCAATGCGACGGGTGTGGTACGCAGCCCCTTCGAGTACCCACAGTACTACCTGGCTGAGCCATGGCAGTTCTCCATGCTGGCCGCCTACATGTTTCTGCTGATCGTGCTGGGCTTCCCCATCAACTTCCTCACGCTCTACGTCACCGTCCAGCACAAGAAGCTGCGCACGCCTCTCAACTACATCCTGCTCAACCTAGCCGTGGCTGACCTCTTCATGGTCCTAGGTGGCTTCACCAGCACCCTCTACACCTCTCTGCATGGATACTTCGTCTTCGGGCCCACAGGATGCAATTTGGAGGGCTTCTTTGCCACCCTGGGCGGTGAAATTGCCCTGTGGTCCTTGGTGGTCCTGGCCATCGAGCGGTACGTGGTGGTGTGTAAGCCCATGAGCAACTTCCGCTTCGGGGAGAACCATGCCATCATGGGCGTTGCCTTCACCTGGGTCATGGCGCTGGCCTGCGCCGCACCCCCACTCGCCGGCTGGTCCAGGTACATCCCCGAGGGCCTGCAGTGCTCGTGTGGAATCGACTACTACACGCTCAAGCCGGAGGTCAACAAC',renew:10,peak:12},
+ MYH7:{he:'לב',chr:'14',at:23412732,seq:'ATGGGAGATTCGGAGATGGCAGTCTTTGGGGCTGCCGCCCCCTACCTGCGCAAGTCAGAGAAGGAGCGGCTAGAAGCGCAGACCAGGCCTTTTGACCTCAAGAAGGATGTCTTCGTGCCTGATGACAAACAGGAGTTTGTCAAGGCCAAGATCGTGTCTCGAGAGGGTGGCAAAGTCACTGCCGAGACCGAGTATGGCAAGACAGTGACCGTGAAGGAGGACCAGGTGATGCAGCAGAACCCACCCAAGTTCGACAAAATCGAGGACATGGCCATGCTGACCTTCCTGCATGAGCCCGCGGTGCTCTACAACCTCAAGGATCGCTACGGCTCCTGGATGATCTACACCTACTCGGGCCTCTTCTGTGTCACCGTCAACCCTTACAAGTGGCTGCCGGTGTACACTCCTGAGGTGGTGGCTGCCTACCGGGGCAAGAAGAGGAGCGAGGCCCCGCCCCACATCTTCTCCATCTCCGACAACGCCTATCAGTACATGCTGACAGACAGAGAAAACCAGTCCATCCTGATCACCGGAGAATCCGGAGCAGGGAAGACAGTCAACACCAAGAGGGTCATCCAGTACTTTGCTGTTATTGCAGCC',renew:0,peak:8},
+ NEFL:{he:'עצב',chr:'8',at:24950955,seq:'ATGAGTTCCTTCAGCTACGAGCCGTACTACTCGACCTCCTACAAGCGGCGCTACGTGGAGACGCCCCGGGTGCACATCTCCAGCGTGCGCAGCGGCTACAGCACCGCACGCTCAGCTTACTCCAGCTACTCGGCGCCGGTGTCTTCCTCGCTGTCCGTGCGCCGCAGCTACTCCTCCAGCTCTGGATCGTTGATGCCCAGTCTGGAGAACCTCGACCTGAGCCAGGTAGCCGCCATCAGCAACGACCTCAAGTCCATCCGCACGCAGGAGAAGGCGCAGCTCCAGGACCTCAATGACCGCTTCGCCAGCTTCATCGAGCGCGTGCACGAGCTGGAGCAGCAGAACAAGGTCCTGGAAGCCGAGCTGCTGGTGCTGCGCCAGAAGCACTCCGAGCCATCCCGCTTCCGGGCGCTGTACGAGCAGGAGATCCGCGACCTGCGCCTGGCGGCGGAAGATGCCACCAACGAGAAGCAGGCGCTCCAGGGCGAGCGCGAAGGGCTGGAGGAGACCCTGCGCAACCTGCAGGCGCGCTATGAAGAGGAGGTGCTGAGCCGCGAGGACGCCGAGGGCCGGCTGATGGAAGCGCGCAAAGGCGCCGAC',renew:0,peak:3},
+ GFAP:{he:'מוח',chr:'17',at:44903159,seq:'ATGGAGAGGAGACGCATCACCTCCGCTGCTCGCCGCTCCTACGTCTCCTCAGGGGAGATGATGGTGGGGGGCCTGGCTCCTGGCCGCCGTCTGGGTCCTGGCACCCGCCTCTCCCTGGCTCGAATGCCCCCTCCACTCCCGACCCGGGTGGATTTCTCCCTGGCTGGGGCACTCAATGCTGGCTTCAAGGAGACCCGGGCCAGTGAGCGGGCAGAGATGATGGAGCTCAATGACCGCTTTGCCAGCTACATCGAGAAGGTTCGCTTCCTGGAACAGCAAAACAAGGCGCTGGCTGCTGAGCTGAACCAGCTGCGGGCCAAGGAGCCCACCAAGCTGGCAGACGTCTACCAGGCTGAGCTGCGAGAGCTGCGGCTGCGGCTCGATCAACTCACCGCCAACAGCGCCCGGCTGGAGGTTGAGAGGGACAATCTGGCACAGGACCTGGCCACTGTGAGGCAGAAGCTCCAGGATGAAACCAACCTGAGGCTGGAAGCCGAGAACAACCTGGCTGCCTATAGACAGGAAGCAGATGAAGCCACCCTGGCCCGTCTGGATCTGGAGAGGAAGATTGAGTCGCTGGAGGAGGAGATCCGGTTCTTG',renew:0,peak:1},
+ KRT14:{he:'עור',chr:'17',at:41582279,seq:'ATGACCACCTGCAGCCGCCAGTTCACCTCCTCCAGCTCCATGAAGGGCTCCTGCGGCATCGGGGGCGGCATCGGGGGCGGCTCCAGCCGCATCTCCTCCGTCCTGGCCGGAGGGTCCTGCCGCGCCCCCAGCACCTACGGGGGCGGCCTGTCTGTCTCATCCTCCCGCTTCTCCTCTGGGGGAGCCTGCGGGCTGGGGGGCGGCTATGGCGGTGGCTTCAGCAGCAGCAGCAGCAGCTTTGGTAGTGGCTTTGGGGGAGGATATGGTGGTGGCCTTGGTGCTGGCTTGGGTGGTGGCTTTGGTGGTGGCTTTGCTGGTGGTGATGGGCTTCTGGTGGGCAGTGAGAAGGTGACCATGCAGAACCTCAATGACCGCCTGGCCTCCTACCTGGACAAGGTGCGTGCTCTGGAGGAGGCCAACGCCGACCTGGAAGTGAAGATCCGTGACTGGTACCAGAGGCAGCGGCCTGCTGAGATCAAAGACTACAGTCCCTACTTCAAGACCATTGAGGACCTGAGGAACAAGATTCTCACAGCCACAGTGGACAATGCCAATGTCCTTCTGCAGATTGACAATGCCCGTCTGGCCGCGGATGACTTC',renew:28,peak:0},
+ HBB:{he:'דם',chr:'11',at:5225464,seq:'ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAGGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGACAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAGGCTCCTGGGCAACGTGCTGGTCTGTGTGCTGGCCCATCACTTTGGCAAAGAATTCACCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCACTAA',renew:120,peak:22},
+ INS:{he:'לבלב',chr:'11',at:2159779,seq:'ATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTGGCCCTCTGGGGACCTGACCCAGCCGCAGCCTTTGTGAACCAACACCTGTGCGGCTCACACCTGGTGGAAGCTCTCTACCTAGTGTGCGGGGAACGAGGCTTCTTCTACACACCCAAGACCCGCCGGGAGGCAGAGGACCTGCAGGTGGGGCAGGTGGAGCTGGGCGGGGGCCCTGGTGCAGGCAGCCTGCAGCCCTTGGCCCTGGAGGGGTCCCTGCAGAAGCGTGGCATTGTGGAACAATGCTGTACCAGCATCTGCTCCCTCTACCAGCTGGAGAACTACTGCAACTAG',renew:1000,peak:13},
+ SFTPC:{he:'ריאה',chr:'8',at:22156913,seq:'ATGGATGTGGGCAGCAAAGAGGTCCTGATGGAGAGCCCGCCGGACTACTCCGCAGCTCCCCGGGGCCGATTTGGCATTCCCTGCTGCCCAGTGCACCTGAAACGCCTTCTTATCGTGGTGGTGGTGGTGGTCCTCATCGTCGTGGTGATTGTGGGAGCCCTGCTCATGGGTCTCCACATGAGCCAGAAACACACGGAGATGGTTCTGGAGATGAGCATTGGGGCGCCGGAAGCCCAGCAACGCCTGGCCCTGAGTGAGCACCTGGTTACCACTGCCACCTTCTCCATCGGCTCCACTGGCCTCGTGGTGTATGACTACCAGCAGCTGCTGATCGCCTACAAGCCAGCCCCTGGCACCTGCTGCTACATCATGAAGATAGCTCCAGAGAGCATCCCCAGTCTTGAGGCTCTCACTAGAAAAGTCCACAACTTCCAGGCCAAGCCCGCAGTGCCTACGTCTAAGCTGGGCCAGGCAGAGGGGCGAGATGCAGGCTCAGCACCCTCCGGAGGGGACCCGGCCTTCCTGGGCATGGCCGTGAGCACCCTGTGTGGCGAGGTGCCGCTCTACTACATCTAG',renew:200,peak:6}};
+// renew: days for the tissue to renew itself (0 = it stays: heart, nerves, brain); peak: the hour of day its work is strongest (approximate, from chronobiology)
+
+// ---------- the personal seed and the endless π of this person ----------
+let SEED=0;try{SEED=+localStorage.getItem('ses_seed')||0}catch(e){}if(!SEED){SEED=1+Math.floor(Math.random()*2147483646);try{localStorage.setItem('ses_seed',SEED)}catch(e){}}
+let rs=SEED;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const PD=[];let PG=null;function* piD(){let q=1n,r=0n,t=1n,k=1n,n=3n,l=3n;while(true){if(4n*q+r-t<n*t){yield Number(n);const nr=10n*(r-n*t);n=10n*(3n*q+r)/t-10n*n;q*=10n;r=nr}else{const nr=(2n*q+r)*l,nn=(q*(7n*k)+2n+r*l)/(t*l);q*=k;t*=l;l+=2n;k+=1n;n=nn;r=nr}}}
+const OFF=Math.floor(rnd()*400);setInterval(()=>{if(!PG){PG=piD();PG.next()}const s=performance.now();while(performance.now()-s<4&&PD.length<OFF+20000)PD.push(PG.next().value)},50);
+
+// ---------- the body: man (248 limbs, XY) and woman (252, XX), 365 sinews each; the ten sefirot on it ----------
+// coordinates in a box: x -100..100, y 0..440 (head at the top). Right of the body = right of the page, as in the tree of the sefirot.
+const SEF=[['כתר',0,-14],['חכמה',17,34],['בינה',-17,34],['דעת',0,80],['חסד',50,112],['גבורה',-50,112],['תפארת',0,150],['נצח',24,262],['הוד',-24,262],['יסוד',0,230],['מלכות',0,438]];
+const PATHS=[[0,1],[0,2],[0,6],[1,2],[1,6],[1,4],[2,6],[2,5],[4,5],[4,6],[4,7],[5,6],[5,8],[6,7],[6,9],[6,8],[7,8],[7,9],[7,10],[8,9],[8,10],[9,10]];
+function skeleton(fem){const sh=fem?42:50,wa=fem?27:33,hp=fem?44:36;
+ // [x1,y1,x2,y2,gene,weight]
+ return [
+  [0,82,0,228,'COL1A1',1.2],                                   // spine
+  [-sh,100,sh,100,'COL1A1',.7],                                 // shoulders
+  [sh,102,sh+16,182,'COL1A1',1],[sh+16,182,sh+24,256,'COL1A1',1],[-sh,102,-sh-16,182,'COL1A1',1],[-sh-16,182,-sh-24,256,'COL1A1',1], // arms
+  [sh+24,256,sh+28,276,'COL1A1',.5],[-sh-24,256,-sh-28,276,'COL1A1',.5],   // hands
+  [-hp+14,236,hp-14,236,'COL1A1',.5],                           // pelvis
+  [20,240,24,334,'ACTA1',1],[24,334,24,420,'ACTA1',1],[-20,240,-24,334,'ACTA1',1],[-24,334,-24,420,'ACTA1',1], // legs
+  [24,420,34,436,'COL1A1',.35],[-24,420,-34,436,'COL1A1',.35], // feet
+  [-wa,110,-wa+4,200,'KRT14',.55],[wa,110,wa-4,200,'KRT14',.55],[-wa+4,200,-hp,232,'KRT14',.4],[wa-4,200,hp,232,'KRT14',.4] // body outline: skin
+ ]}
+const ORG=[['MYH7',13,132,9,10],['SFTPC',-22,126,12,7],['SFTPC',24,124,12,7],['ALB',-18,176,12,10],['TLX1',24,172,7,6],['INS',2,188,8,6],['RHO',-9,38,3,2],['RHO',9,38,3,2],['GFAP',0,22,18,4]];
+function buildBody(fem){const P=[],segs=skeleton(fem);let organN=0;ORG.forEach(o=>organN+=o[4]);
+ const limbs=(fem?252:248)-organN-(fem?4:0);
+ const tot=segs.reduce((a,s)=>a+Math.hypot(s[2]-s[0],s[3]-s[1])*s[5],0);
+ // limbs (אברים): along the bones, then the organs
+ segs.forEach(s=>{const L=Math.hypot(s[2]-s[0],s[3]-s[1]),n=Math.max(1,Math.round(limbs*L*s[5]/tot));for(let i=0;i<n;i++){const u=(i+.5)/n;P.push({k:'a',x:s[0]+(s[2]-s[0])*u,y:s[1]+(s[3]-s[1])*u,g:s[4]})}});
+ while(P.length>limbs)P.splice(Math.floor(P.length*.37),1);while(P.length<limbs)P.push({k:'a',x:0,y:90+P.length%120,g:'COL1A1'});
+ ORG.forEach(([g,x,y,r,n])=>{for(let i=0;i<n;i++){const a=i/n*6.283+.4,rr=r*(.45+.55*((i*7)%5)/4);P.push({k:'a',x:x+Math.cos(a)*rr,y:y+Math.sin(a)*rr*.8,g})}});
+ if(fem)for(let i=0;i<4;i++)P.push({k:'a',x:(i<2?-9:9),y:212+(i%2)*9,g:'KRT14',w:1}); // the woman's four more: two hinges and two doors (Bechorot 45a)
+ // sinews (גידים): 365 along the paths of the body, nerves and vessels
+ const sinewSegs=segs.map(s=>[s[0]+3,s[1],s[2]+3,s[3],/ACTA1/.test(s[4])?'ACTA1':(s[0]===0&&s[2]===0?'NEFL':'HBB'),s[5]]);
+ const tot2=sinewSegs.reduce((a,s)=>a+Math.hypot(s[2]-s[0],s[3]-s[1])*s[5],0);const S=[];
+ sinewSegs.forEach(s=>{const L=Math.hypot(s[2]-s[0],s[3]-s[1]),n=Math.max(1,Math.round(365*L*s[5]/tot2));for(let i=0;i<n;i++){const u=(i+.5)/n,w=Math.sin(u*Math.PI*6)*2.2;S.push({k:'g',x:s[0]+(s[2]-s[0])*u+w,y:s[1]+(s[3]-s[1])*u,g:s[4]})}});
+ while(S.length>365)S.splice(Math.floor(S.length*.53),1);while(S.length<365)S.push({k:'g',x:3,y:90+S.length%130,g:'NEFL'});
+ return P.concat(S)}
+const BODY={m:buildBody(false),f:buildBody(true)};
+
+// ---------- what this person has lit, kept only on this phone ----------
+let ST={sex:null,lit:{},n:0};try{const s=JSON.parse(localStorage.getItem('ses_adam')||'null');if(s)ST=s}catch(e){}
+const save=()=>{try{localStorage.setItem('ses_adam',JSON.stringify(ST))}catch(e){}};
+// how bright a lit part is now: tissues that renew fade over their real renewal time; heart, nerves and brain stay
+const glow=(p,i)=>{const t=ST.lit[i];if(!t)return 0;const g=GENES[p.g];if(!g.renew)return 1;const days=(Date.now()-t)/864e5;return Math.max(.25,1-days/g.renew)};
+// which part the next letter lights: the body's clock (the hour on this phone) chooses the tissue, the person's π chooses within it
+function nextPart(){const B=BODY[ST.sex],hr=new Date().getHours()+new Date().getMinutes()/60;
+ const free=[];B.forEach((p,i)=>{const gl=glow(p,i);if(gl<.6)free.push(i)});if(!free.length)return -1;
+ const dig=PD[OFF+ST.n]??((ST.n*7)%10);
+ const w=free.map(i=>{const pk=GENES[B[i].g].peak;let d=Math.abs(hr-pk);d=Math.min(d,24-d);return 1+3*Math.max(0,1-d/6)});
+ const sum=w.reduce((a,b)=>a+b,0);let x=((dig+.5)/10+ (ST.n*0.6180339887)%1)%1*sum;for(let j=0;j<free.length;j++){x-=w[j];if(x<=0)return free[j]}return free[free.length-1]}
+const PER=s=>Math.floor(GENOME/BODY[s].length);
+let RUN=null;// the gene now running on the helix
+function light(){if(!ST.sex)return;const i=nextPart();if(i<0)return;ST.lit[i]=Date.now();ST.n++;save();
+ const p=BODY[ST.sex][i];RUN={i,g:p.g,t:performance.now()/1000,pos:(ST.n-1)*PER(ST.sex),d0:OFF+ST.n*60}}
+
+// ---------- drawing ----------
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
+const STARS=[];for(let i=0;i<220;i++)STARS.push([Math.random(),Math.random(),Math.random()*1.3+.3,Math.random()*6.28]);
+let pick=0;// 0 none, else chosen-time
+function figBox(which){// returns [cx, top, scale]
+ const top=150,bottom=H*.68,sc=Math.min((bottom-top)/460,W/(ST.sex?250:470));
+ if(!ST.sex)return [W/2+(which==='m'?1:-1)*W*.24,top,sc*.98];
+ return [W/2,top,sc]}
+function drawFigure(s,cx,top,sc,al,now){const B=BODY[s],X=x=>cx+x*sc,Y=y=>top+(y+16)*sc;
+ g.save();g.globalAlpha=al;
+ // the tree: 22 paths
+ g.strokeStyle='rgba(242,200,120,.16)';g.lineWidth=1;PATHS.forEach(([a,b])=>{g.beginPath();g.moveTo(X(SEF[a][1]),Y(SEF[a][2]));g.lineTo(X(SEF[b][1]),Y(SEF[b][2]));g.stroke()});
+ // the head, divided in two: חכמה (right) and בינה (left)
+ g.strokeStyle='rgba(242,223,180,.35)';g.lineWidth=1.2;g.beginPath();g.arc(X(2.5),Y(36),30*sc,-Math.PI/2,Math.PI/2);g.stroke();g.beginPath();g.arc(X(-2.5),Y(36),30*sc,Math.PI/2,Math.PI*1.5);g.stroke();
+ // parts
+ B.forEach((p,i)=>{const gl=s===ST.sex?glow(p,i):0,x=X(p.x),y=Y(p.y),run=RUN&&RUN.i===i&&s===ST.sex;
+  const base=p.k==='a'?'242,214,150':'150,195,255';const r=(p.k==='a'?1.5:1.1)*sc*1.2+(gl?1.2:0)+(run?2.5+Math.sin(now*8):0);
+  g.fillStyle='rgba('+base+','+(.18+.82*gl)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  if(gl>.5||run){g.fillStyle='rgba('+base+','+(.12*gl+(run?.3:0))+')';g.beginPath();g.arc(x,y,r*3,0,7);g.fill()}});
+ // the sefirot
+ g.textAlign='center';g.textBaseline='middle';SEF.forEach(([n,x,y],k)=>{const keter=k===0;g.fillStyle=keter?'rgba(255,214,140,.9)':'rgba(242,223,180,.55)';
+  g.beginPath();g.arc(X(x),Y(y),(keter?4:3)*sc*1.2,0,7);g.fill();g.font='600 '+Math.max(8,9*sc)+'px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.6)';if(!keter)g.fillText(n,X(x)+(x>0?14:x<0?-14:0)*sc*1.3,Y(y)-(x===0?9:0)*sc)});
+ // the crown above
+ const cx2=X(0),cy2=Y(-30);g.strokeStyle='rgba(255,214,140,.85)';g.lineWidth=1.4;g.beginPath();g.moveTo(cx2-14*sc,cy2+6*sc);g.lineTo(cx2-14*sc,cy2-4*sc);g.lineTo(cx2-7*sc,cy2+2*sc);g.lineTo(cx2,cy2-8*sc);g.lineTo(cx2+7*sc,cy2+2*sc);g.lineTo(cx2+14*sc,cy2-4*sc);g.lineTo(cx2+14*sc,cy2+6*sc);g.closePath();g.stroke();
+ g.font='italic 400 '+Math.max(8,8.5*sc)+'px Georgia,serif';g.fillStyle='rgba(242,223,180,.55)';g.fillText('Sentio Ergo Sum',cx2,cy2-16*sc);
+ g.restore()}
+function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g.clearRect(0,0,W,H);
+ for(const s of STARS){g.globalAlpha=.2+.4*(.5+.5*Math.sin(now*1.2+s[3]));g.fillStyle='#fff3dc';g.fillRect(s[0]*W,s[1]*H,s[2],s[2])}g.globalAlpha=1;
+ // the genome bar: 22 pairs + X and X or Y, and where the letters have reached
+ const bx=14,bw=W-28,by=62;let acc=0;const tot=ST.sex==='f'?GENOME-57227415+156040895:GENOME;const chrs=ST.sex==='f'?CHR.slice(0,23).concat([['X',156040895]]):CHR;
+ const done=ST.sex?Math.min(tot,ST.n*PER(ST.sex)):0;
+ chrs.forEach(([n,L],k)=>{const x=bx+bw*(1-(acc+L)/tot),w=bw*L/tot-1.5;const f=Math.max(0,Math.min(1,(done-acc)/L));
+  g.fillStyle='rgba(242,223,180,.13)';g.fillRect(x,by,w,8);g.fillStyle='rgba(242,200,120,.8)';g.fillRect(x+w*(1-f),by,w*f,8);
+  if(w>9){g.font='8px Georgia,serif';g.textAlign='center';g.fillStyle='rgba(242,223,180,.5)';g.fillText(n,x+w/2,by+18)}acc+=L});
+ g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.8)';g.direction='rtl';
+ if(ST.sex){const B=BODY[ST.sex],a=ST.sex==='f'?252:248;let la=0,lg=0;B.forEach((p,i)=>{if(ST.lit[i]){p.k==='a'?la++:lg++}});
+  g.direction='ltr';g.fillText((ST.sex==='f'?'XX':'XY')+'  ·  '+done.toLocaleString('en-US')+' / '+tot.toLocaleString('en-US'),W/2,by-14);g.direction='rtl';
+  g.font='400 11px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.55)';g.fillText('איברים '+la+'/'+a+' · גידים '+lg+'/365',W/2,by+32)}
+ // the figures
+ if(!ST.sex){['m','f'].forEach(s=>{const [cx,top,sc]=figBox(s);drawFigure(s,cx,top,sc,.95,now);g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.textAlign='center';
+  g.fillText(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX',cx,top+470*sc)})}
+ else{const [cx,top,sc]=figBox(ST.sex);drawFigure(ST.sex,cx,top,sc,1,now)}
+ // the helix: the real letters of the gene now running, CH3 on every CG, the person's π beneath
+ if(RUN){const G=GENES[RUN.g],age=now-RUN.t,seq=G.seq,yv=H*.76,amp=13,step=13,N=Math.ceil(W/step)+2,sp=26;
+  const head=Math.min(seq.length,Math.floor(age*sp));const off=(age*sp)%1;
+  for(let j=0;j<N;j++){const idx=head-N+j;if(idx<0)continue;const x=W-((N-j-off)*step),ph=idx*.55-age*1.3,y1=yv+Math.sin(ph)*amp,y2=yv-Math.sin(ph)*amp;
+   const b=seq[idx],c={A:'T',T:'A',C:'G',G:'C'}[b],col={A:'#ffd68c',T:'#ffb3c7',C:'#a8d0ff',G:'#c8ffb0'};
+   g.strokeStyle='rgba(242,223,180,.18)';g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+   g.font='700 11px Georgia,serif';g.textAlign='center';g.fillStyle=col[b];g.fillText(b,x,y1);g.fillStyle=col[c];g.globalAlpha=.6;g.fillText(c,x,y2);g.globalAlpha=1;
+   if(b==='C'&&seq[idx+1]==='G'){g.fillStyle='rgba(255,214,140,.95)';g.font='600 8px Georgia,serif';g.fillText('CH₃',x,y1-11)}
+   const dg=PD[RUN.d0+idx];if(dg!==undefined){g.fillStyle='rgba(242,223,180,.55)';g.font='400 10px Georgia,serif';g.fillText(dg,x,yv+amp+20)}}
+  const p=BODY[ST.sex][RUN.i],pos=RUN.pos+Math.floor(Math.min(1,age/4)*PER(ST.sex));
+  g.direction='rtl';g.font='600 14px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.9)';g.textAlign='center';
+  g.fillText((p.k==='a'?'איבר':'גיד')+' · '+G.he+' · '+RUN.g+' · כרומוזום '+G.chr,W/2,yv-amp-26);
+  g.font='400 10px Georgia,serif';g.fillStyle='rgba(242,223,180,.45)';g.direction='ltr';g.fillText(pos.toLocaleString('en-US'),W/2,yv+amp+36)}}
+requestAnimationFrame(frame);
+
+// ---------- choosing: a touch on the figure that is you ----------
+cv.addEventListener('click',e=>{if(ST.sex)return;ST.sex=e.clientX>W/2?'m':'f';save();$('w').classList.add('on');setTimeout(()=>{try{$('t').focus({preventScroll:true})}catch(x){}},400)});
+// every letter written lights one part
+let last='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>setTimeout(light,k*240))}last=v;if(v.length>80){e.target.value='';last=''}});
+
+// ---------- the Temple: short = leave, long = the manifesto ----------
+{const tp=$('tmpl');let tm=0,long=false;tp.addEventListener('pointerdown',e=>{e.preventDefault();long=false;tp.classList.add('hold');tm=setTimeout(()=>{long=true;tp.classList.remove('hold');location.href='/ses/?lang=he&manifest=1'},650)});
+ tp.addEventListener('pointerup',()=>{clearTimeout(tm);tp.classList.remove('hold');if(long)return;try{PNO.pauseVideo()}catch(e){}if(history.length>1)history.back();else location.href='/ses/'});
+ tp.addEventListener('pointercancel',()=>{clearTimeout(tm);tp.classList.remove('hold')})}
+// ---------- the start: the fingerprint, the piano inside it ----------
+const fc=$('fpc'),fx=fc.getContext('2d');const FP=[];{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=1;k<=10;k++){const n=10+k*7,gap=r()*6.28;for(let j=0;j<n;j++){const a=j/n*6.283;if(k>2&&Math.abs(((a-gap+9.42)%6.283)-3.14)<.3)continue;FP.push([Math.cos(a)*k*4.2,Math.sin(a)*k*5.4-k*.6,r()*6.28])}}}
+let begun=0;function fpd(){if(begun&&performance.now()/1000-begun>1.6)return;requestAnimationFrame(fpd);const w=fc.clientWidth,h=fc.clientHeight;fc.width=w*2;fc.height=h*2;fx.setTransform(2,0,0,2,0,0);
+ const now=performance.now()/1000,sc=w/100,br=.55+.45*Math.sin(now*1.6),ag=begun?now-begun:0;
+ for(const q of FP){fx.globalAlpha=(.4+.6*br)*(begun?Math.max(0,1-ag/1.4):1);fx.fillStyle='#f6e2b8';const x=w/2+q[0]*sc*(1+ag*ag*2),y=h/2+q[1]*sc*(1+ag*ag*2);fx.beginPath();fx.arc(x,y,(1+.7*br)*sc*.22,0,7);fx.fill()}}
+requestAnimationFrame(fpd);
+window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none';if(ST.sex){$('w').classList.add('on')}},1500)};
+function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.unMute();PNO.setVolume(80);PNO.playVideo()}}catch(e){}}
+$('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
+addEventListener('click',piano,true);addEventListener('touchend',piano,true);
+setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
+window.sesLight=light;window.sesST=ST;
+}
+</script>
+</body></html>

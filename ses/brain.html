@@ -3,8 +3,8 @@
 <title>SES · יקומוח</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;position:relative;z-index:1}
 #bal{position:fixed;inset:0;opacity:.22;mix-blend-mode:screen;filter:brightness(.55) contrast(2.2) saturate(.8);pointer-events:none;overflow:hidden;z-index:2}
-#bal iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%) scale(1.45);border:0;pointer-events:none}
-#pno{position:fixed;inset:0;opacity:.04;filter:brightness(.4) contrast(2);mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}#pno iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#bal iframe,#balF{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%) scale(1.45);border:0;pointer-events:none}
+#pno{position:fixed;inset:0;opacity:.04;filter:brightness(.4) contrast(2);mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}#pno iframe,#pnoF{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
 #keys{position:fixed;left:0;right:0;bottom:0;height:30vh;display:flex;gap:2px;padding:0 4px;z-index:3;pointer-events:none;opacity:.28;mix-blend-mode:screen}
 #keys .k{flex:1;border-radius:0 0 6px 6px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,240,210,.55));border:1px solid rgba(255,235,200,.4);transform-origin:top;animation:dance 3.7s ease-in-out infinite;transition:background .15s,box-shadow .15s}
 #keys .k.b{flex:.6;height:62%;background:linear-gradient(rgba(40,30,60,.2),rgba(120,90,200,.6));margin:0 -1.2%;z-index:1}
@@ -17,8 +17,8 @@
 @keyframes rip{0%{transform:scale(.25);opacity:1}100%{transform:scale(1.5);opacity:0}}@keyframes br{50%{transform:scale(1.5)}}
 #touch.go{opacity:0;transform:scale(3);pointer-events:none}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-</head><body><div id="bal" aria-hidden="true"><iframe id="balF" src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="ballet" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>
-<div id="keys" aria-hidden="true"></div><div id="pno" aria-hidden="true"><iframe id="pnoF" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="piano" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div><div id="touch"><i></i><i></i><i></i><b></b></div>
+</head><body><div id="bal" aria-hidden="true"><div id="balF"></div></div>
+<div id="pno" aria-hidden="true"><div id="pnoF"></div></div><div id="touch"><i></i><i></i><i></i><b></b></div>
 <script type="module">
 import * as THREE from 'three';
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -87,11 +87,10 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()=>{spawn(c,true);tick(i)},i*120));
 // ---------- one touch: the consent, the birth ----------
 let started=false,speed=0,startT=0;
-const KEYS=[];{const box=document.getElementById('keys');for(let i=0;i<22;i++){const d=document.createElement('div');d.className='k'+([1,3,6,8,10].includes(i%12)?' b':'');d.style.animationDelay=(i*.17)+'s';box.appendChild(d);KEYS.push(d)}}
-function press(i,when){setTimeout(()=>{const k=KEYS[(i%22+22)%22];k.classList.add('on');setTimeout(()=>k.classList.remove('on'),420)},(when||0)*1000)}
-setInterval(()=>{try{document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'nextVideo',args:[]}),'*');document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'mute',args:[]}),'*')}catch(e){}},7000);
+function press(){}
+
 let strikeFn=null;function noteOf(ch,when){if(strikeFn){const k=LET.indexOf(ch);strikeFn(60+[0,2,3,5,7,8,10,12,14,15,17,19,20,22,24,26,27,29,31,32,34,36][k<0?0:k],when||0,.7,3);press(k<0?0:k,when)}else tick(0)}
-function piano(){const f=document.getElementById('pnoF'),send=(fn,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*')}catch(e){}};send('playVideo');send('unMute');send('setVolume',[90]);setTimeout(()=>{send('playVideo');send('unMute')},800);if(master)master.gain.value=0}
+function piano(){return;const f=document.getElementById('pnoF'),send=(fn,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*')}catch(e){}};send('playVideo');send('unMute');send('setVolume',[90]);setTimeout(()=>{send('playVideo');send('unMute')},800);if(master)master.gain.value=0}
 function synthPiano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.currentTime+3);
  const keyHz=n=>440*Math.pow(2,(n-69)/12);
  var strike=function(n,when,vel,len){const t=AC.currentTime+when,f=keyHz(n),out=AC.createGain();out.gain.value=0;out.connect(master);
@@ -101,8 +100,10 @@ function synthPiano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.c
  const prog=[[57,64,69,72],[53,60,65,69],[48,55,64,67],[55,62,67,71]];let bar=0;
  function play(){const ch=prog[bar%4];strike(ch[0]-12,0,.9,6);[0,1,2,3,2,1,2,3].forEach((x,i)=>strike(ch[x],.35+i*.42,.28+.12*Math.random(),3.5));if(bar%2)strike(ch[3]+12,1.6,.35,4);bar++;setTimeout(play,3700)}
  play()}
-addEventListener('pointerdown',()=>{if(started)return;started=true;startT=clock.elapsedTime;document.getElementById('touch').classList.add('go');audio();piano();listen();
- if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})});
+addEventListener('pointerdown',()=>{if(!rec)listen()},{once:true,capture:true});
+let genesisOn=true;addEventListener('sesGenesisDone',()=>{genesisOn=false;begin()});
+function begin(){if(started)return;started=true;startT=clock.elapsedTime;document.getElementById('touch').classList.add('go');audio();piano();if(!rec)listen();
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})}
 // ---------- the endless dive ----------
 const clock=new THREE.Clock();let ambientAt=0;
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),T=clock.elapsedTime;
@@ -131,4 +132,15 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
  renderer.render(scene,cam)}
 frame();
 </script>
+<script>
+var PNO=null,BAL=null,wantSound=false;
+function onYouTubeIframeAPIReady(){
+ PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:1,mute:1,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{e.target.mute();e.target.playVideo();if(wantSound)soundOn()}}});
+ BAL=new YT.Player('balF',{playerVars:{listType:'playlist',list:'PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY',autoplay:1,mute:1,loop:1,controls:0,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{e.target.mute();e.target.playVideo()}}});
+ setInterval(()=>{try{BAL.mute();BAL.nextVideo()}catch(e){}},7000)}
+function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90);PNO.playVideo()}catch(e){}}
+addEventListener('pointerdown',soundOn,{capture:true});
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="genesis.js"></script>
 </body></html>

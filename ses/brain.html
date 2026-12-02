@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SES · יקומוח</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const R=(a,b)=>a+Math.random()*(b-a);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x02010a,.0035);
+const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,3000);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+function glowTex(c1,c2){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,c1);gr.addColorStop(.3,c2);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const GLOW=glowTex('#fff','rgba(255,255,255,.5)');
+// ---------- the universe-brain: neuron-stars and filaments, endless ----------
+const DEPTH=1600,NODES=1400;
+const nodePos=new Float32Array(NODES*3),nodeCol=new Float32Array(NODES*3);
+const PAL=[[1,.82,.45],[.55,.7,1],[.75,.5,1],[.45,1,.9],[1,.55,.8]];
+function placeNode(i,z){const a=R(0,6.283),r=Math.pow(Math.random(),.6)*R(20,260);nodePos[i*3]=Math.cos(a)*r;nodePos[i*3+1]=Math.sin(a)*r*.75;nodePos[i*3+2]=z;nodeCol.set(PAL[(Math.random()*5)|0],i*3)}
+for(let i=0;i<NODES;i++)placeNode(i,R(-DEPTH,0));
+const nodeGeo=new THREE.BufferGeometry();nodeGeo.setAttribute('position',new THREE.BufferAttribute(nodePos,3));nodeGeo.setAttribute('color',new THREE.BufferAttribute(nodeCol,3));
+const nodeMat=new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.Points(nodeGeo,nodeMat));
+// fine dust (stars)
+const DUST=6000,dPos=new Float32Array(DUST*3);for(let i=0;i<DUST;i++){dPos[i*3]=R(-500,500);dPos[i*3+1]=R(-350,350);dPos[i*3+2]=R(-DEPTH,0)}
+const dGeo=new THREE.BufferGeometry();dGeo.setAttribute('position',new THREE.BufferAttribute(dPos,3));
+scene.add(new THREE.Points(dGeo,new THREE.PointsMaterial({size:1.6,map:GLOW,color:0xdfe6ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+// filaments: each node links to near neighbours (dendrites / cosmic web)
+const LINKS=2600,lPos=new Float32Array(LINKS*6),lCol=new Float32Array(LINKS*6),lA=new Int32Array(LINKS),lB=new Int32Array(LINKS);
+function relink(k){const a=(Math.random()*NODES)|0;let best=-1,bd=1e9;for(let t=0;t<40;t++){const b=(Math.random()*NODES)|0;if(b===a)continue;const dx=nodePos[a*3]-nodePos[b*3],dy=nodePos[a*3+1]-nodePos[b*3+1],dz=nodePos[a*3+2]-nodePos[b*3+2],d=dx*dx+dy*dy+dz*dz;if(d<bd){bd=d;best=b}}lA[k]=a;lB[k]=best}
+for(let k=0;k<LINKS;k++)relink(k);
+const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));lGeo.setAttribute('color',new THREE.BufferAttribute(lCol,3));
+const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.LineSegments(lGeo,lineMat));
+// nebula glow far ahead
+const neb=[];[['rgba(150,90,255,.6)','rgba(80,40,200,.2)'],['rgba(60,150,255,.5)','rgba(30,70,190,.18)'],['rgba(255,170,90,.45)','rgba(190,80,40,.14)']].forEach(k=>{for(let j=0;j<3;j++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(k[0],k[1]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.5}));s.scale.setScalar(R(500,900));s.position.set(R(-500,500),R(-300,300),R(-DEPTH-400,-DEPTH));neb.push(s);scene.add(s)}});
+// ---------- tiny crowned letters ----------
+const texCache={};function letterTex(ch){if(texCache[ch])return texCache[ch];const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.font='84px "Frank Ruhl Libre",David,Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ffcf7a';g.shadowBlur=18;g.fillStyle='#ffe9b8';g.fillText(ch,64,74);g.shadowBlur=0;g.strokeStyle='#fff6dc';g.lineWidth=3;g.fillStyle='#fff6dc';[[44,26],[64,22],[84,26]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y+12);g.lineTo(x,y);g.stroke();g.beginPath();g.arc(x,y-3,3.5,0,7);g.fill()});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return texCache[ch]=t}
+const LET='אבגדהוזחטיכלמנסעפצקרשת';const fly=[];
+function spawn(ch,mine){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:letterTex(ch),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+ // from millions of places: anywhere in the deep, ahead of you
+ const a=R(0,6.283),r=R(30,240);const rr=mine?R(10,70):r;s.position.set(cam.position.x+Math.cos(a)*rr,cam.position.y+Math.sin(a)*rr*.7,cam.position.z-(mine?R(160,320):R(250,700)));s.scale.setScalar(mine?16:7);
+ s.userData={mine,t:0,ph:R(0,6),ox:Math.cos(a)*R(3,9),oy:Math.sin(a)*R(3,14)};fly.push(s);scene.add(s);if(mine)wave()}
+const waves=[];function wave(){const m=new THREE.Mesh(new THREE.RingGeometry(.985,1,128),new THREE.MeshBasicMaterial({color:0xffd890,transparent:true,opacity:.7,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));m.userData={t:0,z:cam.position.z-60};scene.add(m);waves.push(m);boost=1}
+let boost=0;
+// ---------- place: real location (if the person allows), else the moment of entry ----------
+let seed=Date.now()%100000,heading=0;
+function fromPlace(lat,lon){seed=Math.abs(Math.round(lat*1e4)*31+Math.round(lon*1e4))%100000;heading=(lon/180)*.6}
+// ---------- sound ----------
+let AC=null,master,wind;
+function audio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.7;master.connect(AC.destination);
+ const rev=AC.createConvolver(),L=AC.sampleRate*4,b=AC.createBuffer(2,L,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.2)}rev.buffer=b;const wet=AC.createGain();wet.gain.value=.5;master.connect(rev);rev.connect(wet).connect(AC.destination);
+ [41.2,55,82.4,123.5].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;lf.frequency.value=.04+i*.03;lg.gain.value=f*.008;lf.connect(lg).connect(o.frequency);g.gain.value=0;g.gain.linearRampToValueAtTime(.09/(i+1),AC.currentTime+5);o.connect(g).connect(master);o.start();lf.start()});
+ const n=AC.createBufferSource(),nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;n.buffer=nb;n.loop=true;wind=AC.createBiquadFilter();wind.type='bandpass';wind.frequency.value=400;wind.Q.value=.7;const wg=AC.createGain();wg.gain.value=.05;n.connect(wind).connect(wg).connect(master);n.start()}catch(e){}}
+function tick(i){if(!AC)return;const f=440*Math.pow(2,[0,3,5,7,10,12,15][i%7]/12),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+1.5)}
+// ---------- voice: what is said becomes tiny crowned letters flying in ----------
+let rec=null,lastLen=0;
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;rec=new SR();rec.lang='he-IL';rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let txt='';for(let i=e.resultIndex;i<e.results.length;i++)txt+=e.results[i][0].transcript;const letters=[...txt].filter(c=>c>='א'&&c<='ת');
+  if(letters.length<lastLen)lastLen=0;for(let i=lastLen;i<letters.length;i++){spawn(letters[i],true);tick(i)}lastLen=letters.length;
+  if(e.results[e.results.length-1].isFinal)lastLen=0};
+ rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
+window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()=>{spawn(c,true);tick(i)},i*120));
+// ---------- one touch: the consent, the birth ----------
+let started=false,speed=0;
+function piano(){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&rel=0';f.allow='autoplay; encrypted-media';f.style.cssText='position:fixed;left:10px;bottom:10px;width:200px;height:112px;border:1px solid rgba(255,220,150,.35);border-radius:10px;z-index:5';document.body.appendChild(f);if(master)master.gain.linearRampToValueAtTime(.3,AC.currentTime+4)}
+addEventListener('pointerdown',()=>{if(started)return;started=true;audio();piano();listen();
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})});
+// ---------- the endless dive ----------
+const clock=new THREE.Clock();let ambientAt=0;
+function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),T=clock.elapsedTime;
+ speed+= ((started?260:6)-speed)*dt*.5;
+ cam.position.z-=speed*dt;cam.position.x=Math.sin(T*.07+heading)*30;cam.position.y=Math.cos(T*.05+seed*.001)*18;
+ cam.rotation.z=Math.sin(T*.05)*.15;cam.lookAt(cam.position.x*.5,cam.position.y*.5,cam.position.z-200);
+ if(wind)wind.frequency.value=200+speed*4;
+ // recycle what passed behind you to the far deep ahead
+ const zc=cam.position.z;for(let i=0;i<NODES;i++){if(nodePos[i*3+2]>zc+20)placeNode(i,zc-DEPTH+R(-60,0))}
+ for(let i=0;i<DUST;i++){if(dPos[i*3+2]>zc+10){dPos[i*3]=R(-500,500)+cam.position.x;dPos[i*3+1]=R(-350,350)+cam.position.y;dPos[i*3+2]=zc-DEPTH}}
+ nodeGeo.attributes.position.needsUpdate=true;nodeGeo.attributes.color.needsUpdate=true;dGeo.attributes.position.needsUpdate=true;
+ for(let k=0;k<LINKS;k++){const a=lA[k],b=lB[k];if(nodePos[a*3+2]>zc+20||Math.random()<.002)relink(k);
+  const A=lA[k],B=lB[k];lPos.set([nodePos[A*3],nodePos[A*3+1],nodePos[A*3+2],nodePos[B*3],nodePos[B*3+1],nodePos[B*3+2]],k*6);
+  const dx=nodePos[A*3]-nodePos[B*3],dy=nodePos[A*3+1]-nodePos[B*3+1],dz=nodePos[A*3+2]-nodePos[B*3+2],far=(dx*dx+dy*dy+dz*dz)>70*70?0:1;const pulse=(.5+.5*Math.sin(T*3+k))*far;lCol.set([nodeCol[A*3]*pulse,nodeCol[A*3+1]*pulse,nodeCol[A*3+2]*pulse,nodeCol[B*3]*.4*far,nodeCol[B*3+1]*.4*far,nodeCol[B*3+2]*.4*far],k*6)}
+ lGeo.attributes.position.needsUpdate=true;lGeo.attributes.color.needsUpdate=true;
+ neb.forEach(n=>{if(n.position.z>zc-200){n.position.z=zc-DEPTH-R(200,600);n.position.x=R(-500,500)+cam.position.x}n.material.rotation+=.0005});
+ // the universe's own letters, always shimmering in the deep
+ if(T>ambientAt){spawn(LET[(Math.random()*22)|0],false);ambientAt=T+R(.08,.3)}
+ // letters fly into the phone: toward you, flickering, crowned
+ for(let i=fly.length-1;i>=0;i--){const s=fly[i],u=s.userData;u.t+=dt;const toCam=new THREE.Vector3().subVectors(cam.position,s.position);const d=toCam.length();
+  if(u.mine){const k=Math.min(1,u.t/3.2),e=k*k;s.position.set(cam.position.x+u.ox*(1-e*.2),cam.position.y+u.oy*(1-e*.2),cam.position.z-(300*(1-e)+22));s.scale.setScalar(4+3*e)}
+  s.material.opacity=Math.min(1,u.t*2)*(u.mine?1:.55)*(.6+.4*Math.sin(T*18+u.ph));s.material.rotation=Math.sin(T*2+u.ph)*.15;
+  if((u.mine&&u.t>4.2)||(!u.mine&&(s.position.z>cam.position.z+2||u.t>14))){scene.remove(s);s.material.dispose();fly.splice(i,1)}}
+ for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.userData.t+=dt;const t=w.userData.t;w.position.set(cam.position.x,cam.position.y,cam.position.z-60-t*40);w.lookAt(cam.position);w.scale.setScalar(4+t*220);w.material.opacity=.7*Math.max(0,1-t/2.2);if(t>2.2){scene.remove(w);waves.splice(i,1)}}
+ boost=Math.max(0,boost-dt*.6);lineMat.opacity=.55+.4*boost;nodeMat.size=7+6*boost;
+ renderer.render(scene,cam)}
+frame();
+</script>
+</body></html>

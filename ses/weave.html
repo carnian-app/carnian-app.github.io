@@ -13,6 +13,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #band{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 16%,#000);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom));font-family:'Frank Ruhl Libre',David,serif;text-align:center}
 #band b{color:#f2dfb4;font-size:15px;letter-spacing:.06em;font-weight:700}
 #band i{display:block;font-style:normal;color:rgba(242,223,180,.55);font-size:11px;margin-top:4px;direction:ltr}
+#pi{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+#uv{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #fp{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
 #veil{position:fixed;inset:0;background:#000;opacity:1;z-index:4;pointer-events:none;transition:opacity 2.2s}
 #o{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
@@ -30,6 +32,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <canvas id="g"></canvas>
 <canvas id="o"></canvas>
 <canvas id="fp"></canvas>
+<canvas id="pi"></canvas>
+<canvas id="uv"></canvas>
 <script>
 var PNO=null,wantSound=false;
 var YP={},YREADY=0;
@@ -37,7 +41,7 @@ function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-L
  events:{onReady:e=>{try{e.target.setVolume(90)}catch(x){}},onStateChange:e=>{if(e.data===1&&window.sesPianoOn)window.sesPianoOn()}}});
  const mk=(id,vid,start,auto,loop)=>{YP[id]=new YT.Player(id,{videoId:vid,playerVars:Object.assign({autoplay:auto,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:start},loop?{loop:1,playlist:vid}:{}),
   events:{onReady:e=>{e.target.mute();if(auto)e.target.playVideo();YREADY++;fit()},onError:()=>{YP[id].bad=1}}})};
- mk('y1','nxdv2hxg1HQ',0,1,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,0)}
+ mk('y1','nxdv2hxg1HQ',22,0,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,0)}
 function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90)}catch(e){}}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -54,7 +58,7 @@ const P=id=>YP[id],T=id=>{try{return P(id).getCurrentTime()||0}catch(e){return 0
 const go=id=>{try{P(id).mute();P(id).playVideo()}catch(e){}},stop=id=>{try{P(id).pauseVideo()}catch(e){}};
 const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function weave(){const now=performance.now()/1000;
- if(stage===0&&P('y1')){const d=D('y1'),left=d?d-T('y1'):99;
+ if(stage===0&&P('y1')&&PI.done){const d=D('y1'),left=d?d-T('y1'):99;
   if(d){const z=sm((2.8-left)/2.8);w1.style.transform='scale('+(1+1.6*z*z)+')'}
   if(left<1.7||P('y1').bad){stage=1;t2=now;go('y2')}}
  if(stage===1){const k=sm((now-t2)/1.7);w2.style.opacity=k;w2.style.transform='scale('+(1.35-.35*k)+')';w1.style.opacity=1-k;
@@ -104,12 +108,11 @@ document.fonts&&document.fonts.load('700 84px "Frank Ruhl Libre"','אבג').fina
 const band=document.getElementById('band');const oc=document.getElementById('o'),ox=oc.getContext('2d'),veil=document.getElementById('veil');
 function osize(){oc.width=W*DPR;oc.height=H*DPR;ox.setTransform(DPR,0,0,DPR,0,0)}osize();addEventListener('resize',osize);
 const LINES=[['SES',1.2],['יש אמת בכוכבים',3.8],['COGITO ERGO SUM',7.8],['SENTIO',11.6],['ציפורים חיות בסתר',14.6]],O_END=22;
-let oDone=false,t0=performance.now()/1000;
+let oDone=false,t0=performance.now()/1000;const PI={on:0,done:0};
 function opening(){if(oDone)return;const now=performance.now()/1000;
- let t=now-t0;try{const v=T('y1');if(v>0&&stage===0)t=v}catch(e){}
- const gone=Math.max(0,Math.min(1,(t-O_END)/2.2));
- if(t>O_END){veil.style.opacity=0;band.style.opacity=1}
- if(stage>0||gone>=1){band.style.opacity=1;oDone=true;veil.style.display='none';ox.clearRect(0,0,W,H);return}
+ const t=now-t0;
+ const gone=Math.max(0,Math.min(1,Math.max((t-O_END)/2.2,PI.on?(now-PI.on)/1.6:0)));
+ if(stage>0||gone>=1){oDone=true;ox.clearRect(0,0,W,H);return}
  ox.clearRect(0,0,W,H);
  const ML=Math.max(...LINES.map(l=>[...l[0]].length)),ADV=.66,cell=Math.min(W*.94/(ML*ADV),H*.7/(LINES.length*1.2),74),rowH=cell*1.2,y0=(H-LINES.length*rowH)/2;
  // the grid under the words: faint stars at its crossings
@@ -131,10 +134,10 @@ const FP=[];{let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
    const wob=Math.sin(a*3+r)*.9;FP.push([Math.cos(a)*(rx+wob),Math.sin(a)*(ry+wob)-r*.6,rnd()*6.28,.6+rnd()*.6,(rnd()-.5)*2,(rnd()-.5)*2])}}}
 const pno=document.getElementById('pno');
 function placePno(){pno.style.top=Math.min(H*.78,H-120)+'px'}placePno();addEventListener('resize',placePno);
-window.sesPianoOn=()=>{if(!touched)touched=performance.now()/1000;pno.classList.add('back');listen()};
+window.sesPianoOn=()=>{if(!touched)touched=performance.now()/1000;pno.classList.add('back');listen();piStart()};
 // a tap that lands inside the piano frame never reaches the page: the page only loses focus
-addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME'&&!touched){touched=performance.now()/1000;pno.classList.add('back');listen()}},50));
-function fdraw(){const now=performance.now()/1000;fx.clearRect(0,0,W,H);
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME'&&!touched){touched=performance.now()/1000;pno.classList.add('back');listen();piStart()}},50));
+function fdraw(){const now=performance.now()/1000;if(PI.on&&!touched)touched=PI.on;fx.clearRect(0,0,W,H);
  const cx0=W/2,cy0=Math.min(H*.78,H-120),sc=Math.min(W,H)/330,br=.55+.45*Math.sin(now*1.6);
  const age=touched?now-touched:0;if(touched&&age>1.6){fc.style.display='none';return}
  for(const q of FP){let x=cx0+q[0]*sc,y=cy0+q[1]*sc,al=(.45+.55*br)*(.7+.3*Math.sin(now*2+q[2]));
@@ -142,6 +145,67 @@ function fdraw(){const now=performance.now()/1000;fx.clearRect(0,0,W,H);
   const s=(2.2+1.4*br)*q[3]*sc;fx.globalAlpha=al;fx.drawImage(star,x-s,y-s,s*2,s*2)}
  fx.globalAlpha=1;requestAnimationFrame(fdraw)}
 requestAnimationFrame(fdraw);
+
+// ---------- the scissors of pi: matter and antimatter, back to back, never closing ----------
+// z(θ) = e^{i(θ+φ1)} + e^{i(πθ+φ2)} : one arm turns at 1, the other at π; because π is endless the flower never closes
+const pc=document.getElementById('pi'),px=pc.getContext('2d'),tr=document.createElement('canvas'),tx=tr.getContext('2d');
+function psize(){pc.width=tr.width=W*DPR;pc.height=tr.height=H*DPR;px.setTransform(DPR,0,0,DPR,0,0);tx.setTransform(DPR,0,0,DPR,0,0)}psize();addEventListener('resize',psize);
+// the personal seed: kept on this phone, so the same person always gets the same flower
+let SEED=0;try{SEED=+localStorage.getItem('ses_seed')||0}catch(e){}
+if(!SEED){SEED=1+Math.floor(Math.random()*2147483646);try{localStorage.setItem('ses_seed',SEED)}catch(e){}}
+let rs=SEED;const prnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const PHI1=prnd()*6.283,PHI2=prnd()*6.283,DIR=prnd()<.5?1:-1;
+const PIDIG='14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196';
+let dOff=Math.floor(prnd()*150);const LET='אבגדהוזחטיכלמנסעפצקרשת';
+const PIDUR=26;let th=0,lastT=0,prevClose=0;const fly=[];
+function piStart(){if(PI.on||PI.done)return;PI.on=performance.now()/1000;lastT=PI.on;th=0;tx.clearRect(0,0,W,H)}
+function arm(p1,p2,col){px.strokeStyle=col;px.lineWidth=1.6;px.beginPath();px.moveTo(p1[0],p1[1]);px.lineTo(p2[0],p2[1]);px.stroke()}
+function crown(x,y,a,c){px.save();px.translate(x,y);px.rotate(a);px.fillStyle=c;px.strokeStyle=c;px.lineWidth=1.2;
+ for(let k=-1;k<=1;k++){px.beginPath();px.moveTo(k*4,0);px.lineTo(k*4,-8);px.stroke();px.beginPath();px.arc(k*4,-9,1.7,0,7);px.fill()}px.restore()}
+function piFrame(){requestAnimationFrame(piFrame);const now=performance.now()/1000;
+ if(!PI.on&&now-t0>34)piStart();
+ if(!PI.on||PI.done)return;
+ const age=now-PI.on,dt=Math.min(.05,now-lastT);lastT=now;
+ const cx=W/2,cy=H*.46,R0=Math.min(W,H)*.215;
+ // the speed follows the digits of π, from this person's own place in them
+ const dig=+PIDIG[(dOff+Math.floor(th/3))%PIDIG.length];const sp=(.9+dig*.11)*(2.6+age*.62);
+ const steps=Math.max(1,Math.ceil(dt*sp*60));
+ tx.globalCompositeOperation='lighter';tx.lineWidth=1;
+ for(let i=0;i<steps;i++){const a=th,b=th+dt*sp/steps;
+  const P=t=>[cx+R0*(Math.cos(DIR*t+PHI1)+Math.cos(DIR*Math.PI*t+PHI2)),cy+R0*(Math.sin(DIR*t+PHI1)+Math.sin(DIR*Math.PI*t+PHI2))];
+  const p=P(a),q=P(b);tx.strokeStyle='rgba(255,232,190,.30)';tx.beginPath();tx.moveTo(p[0],p[1]);tx.lineTo(q[0],q[1]);tx.stroke();th=b;
+  // the scissors close: the two arms almost meet (they never truly do) — a letter is born
+  const cl=Math.floor((Math.PI-1)*th/6.283);if(cl>prevClose){prevClose=cl;const L=LET[(+PIDIG[(dOff+cl)%PIDIG.length]*7+cl)%22];fly.push({c:L,x:q[0],y:q[1],a:Math.atan2(q[1]-cy,q[0]-cx),t:now})}}
+ const end=sm((age-PIDUR+3.2)/3.2),spin=end*4*Math.PI,shrink=1-.94*end;
+ px.clearRect(0,0,W,H);px.save();px.translate(cx,cy);px.rotate(spin);px.scale(shrink,shrink);px.translate(-cx,-cy);
+ px.globalAlpha=Math.min(1,age/.8);px.drawImage(tr,0,0,W,H);
+ const a1=DIR*th+PHI1,a2=DIR*Math.PI*th+PHI2,j=[cx+R0*Math.cos(a1),cy+R0*Math.sin(a1)],tip=[j[0]+R0*Math.cos(a2),j[1]+R0*Math.sin(a2)];
+ // matter (gold) from the centre, antimatter (blue) from the joint: back to back
+ arm([cx,cy],j,'rgba(255,214,140,.95)');arm(j,tip,'rgba(150,200,255,.95)');
+ crown(j[0],j[1],a1+1.57,'rgba(255,214,140,.95)');crown(tip[0],tip[1],a2+1.57,'rgba(170,215,255,.95)');
+ px.globalAlpha=1;px.drawImage(star,cx-5,cy-5,10,10);
+ // letters spin outward through all directions, with crowns and tags
+ for(let i=fly.length-1;i>=0;i--){const f=fly[i],fa=now-f.t;if(fa>5){fly.splice(i,1);continue}
+  const d=fa*fa*10+fa*18,x=f.x+Math.cos(f.a)*d,y=f.y+Math.sin(f.a)*d,sz=34+fa*14,sh=shape(f.c),rot=fa*2.6,sq=Math.cos(fa*3.1);
+  for(let k=0;k<sh.length;k+=1){const q2=sh[k],lx=(q2[0]-.5)*sz*sq,ly=(q2[1]-.62)*sz,rx=x+lx*Math.cos(rot)-ly*Math.sin(rot),ry=y+lx*Math.sin(rot)+ly*Math.cos(rot);
+   px.globalAlpha=Math.max(0,1-fa/5);px.drawImage(star,rx-2.3,ry-2.3,4.6,4.6)}}
+ px.restore();px.globalAlpha=1;
+ // the flower turns 720° and closes into a point; from it, the creation opens
+ if(age>PIDUR){PI.done=now;px.clearRect(0,0,W,H);pc.style.display='none';veil.style.opacity=0;band.style.opacity=1;go('y1');setTimeout(()=>veil.style.display='none',2400)}}
+requestAnimationFrame(piFrame);
+
+// ---------- the universe of personal pi flowers: every consciousness, its own never-closing flower ----------
+const uc=document.getElementById('uv'),ux=uc.getContext('2d');
+function usize(){uc.width=W*DPR;uc.height=H*DPR;ux.setTransform(DPR,0,0,DPR,0,0)}usize();addEventListener('resize',usize);
+const FL=[];for(let n=0;n<6;n++){const c=document.createElement('canvas'),S=220;c.width=c.height=S;const g=c.getContext('2d'),r=S*.24,p1=Math.random()*6.28,p2=Math.random()*6.28,turns=14+n*9;
+ g.globalCompositeOperation='lighter';g.strokeStyle=n%2?'rgba(170,210,255,.22)':'rgba(255,225,170,.22)';g.lineWidth=1;g.beginPath();
+ for(let t=0;t<turns*6.283;t+=.03){const x=S/2+r*(Math.cos(t+p1)+Math.cos(Math.PI*t+p2)),y=S/2+r*(Math.sin(t+p1)+Math.sin(Math.PI*t+p2));t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();FL.push(c)}
+const GAL=[];for(let i=0;i<22;i++)GAL.push({x:Math.random(),y:Math.random(),z:Math.random(),f:i%FL.length,r:Math.random()*6.28,v:(Math.random()-.5)*.25});
+function uvFrame(){requestAnimationFrame(uvFrame);if(stage<2){uc.style.opacity=0;return}uc.style.opacity=1;const now=performance.now()/1000;ux.clearRect(0,0,W,H);
+ for(const g of GAL){g.z+=.0009;if(g.z>1){g.z=0;g.x=Math.random();g.y=Math.random()}
+  const s=(30+g.z*g.z*260)*Math.min(W,H)/500,x=(g.x-.5)*W*(1+g.z*1.4)+W/2,y=(g.y-.5)*H*(1+g.z*1.4)+H/2;
+  ux.save();ux.globalAlpha=Math.min(1,g.z*3)*(1-Math.max(0,(g.z-.8)/.2))*.85;ux.translate(x,y);ux.rotate(g.r+now*g.v);ux.drawImage(FL[g.f],-s/2,-s/2,s,s);ux.restore()}}
+requestAnimationFrame(uvFrame);
 
 // ---------- the voice: any language becomes Hebrew letters ----------
 function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));
@@ -155,7 +219,7 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   const s=toHeb(e.results[r][0].transcript).replace(/[^א-ת\s]/g,'').replace(/\s+/g,' ').trim();if(s)write(s+' ')}};
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
 const NOMIC=/[?&]mic=0/.test(location.search);
-addEventListener('pointerdown',()=>{soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
+addEventListener('pointerdown',()=>{soundOn();if(!NOMIC)listen();piStart();if(PI.done)go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
 window.sesSay=t=>write(t);
 }
 </script>

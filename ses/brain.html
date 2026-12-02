@@ -2,9 +2,9 @@
 <html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SES · יקומוח</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;position:relative;z-index:1}
-#bal{position:fixed;inset:0;opacity:.3;mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}
-#bal iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
-#pno{position:fixed;inset:0;opacity:.12;mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}#pno iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#bal{position:fixed;inset:0;opacity:.22;mix-blend-mode:screen;filter:brightness(.55) contrast(2.2) saturate(.8);pointer-events:none;overflow:hidden;z-index:2}
+#bal iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%) scale(1.45);border:0;pointer-events:none}
+#pno{position:fixed;inset:0;opacity:.04;filter:brightness(.4) contrast(2);mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}#pno iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
 #keys{position:fixed;left:0;right:0;bottom:0;height:30vh;display:flex;gap:2px;padding:0 4px;z-index:3;pointer-events:none;opacity:.28;mix-blend-mode:screen}
 #keys .k{flex:1;border-radius:0 0 6px 6px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,240,210,.55));border:1px solid rgba(255,235,200,.4);transform-origin:top;animation:dance 3.7s ease-in-out infinite;transition:background .15s,box-shadow .15s}
 #keys .k.b{flex:.6;height:62%;background:linear-gradient(rgba(40,30,60,.2),rgba(120,90,200,.6));margin:0 -1.2%;z-index:1}
@@ -116,7 +116,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
  nodeGeo.attributes.position.needsUpdate=true;nodeGeo.attributes.color.needsUpdate=true;dGeo.attributes.position.needsUpdate=true;
  for(let k=0;k<LINKS;k++){const a=lA[k],b=lB[k];if(nodePos[a*3+2]>zc+20||Math.random()<.002)relink(k);
   const A=lA[k],B=lB[k];lPos.set([nodePos[A*3],nodePos[A*3+1],nodePos[A*3+2],nodePos[B*3],nodePos[B*3+1],nodePos[B*3+2]],k*6);
-  const dx=nodePos[A*3]-nodePos[B*3],dy=nodePos[A*3+1]-nodePos[B*3+1],dz=nodePos[A*3+2]-nodePos[B*3+2],far=(dx*dx+dy*dy+dz*dz)>70*70?0:1;const pulse=(.5+.5*Math.sin(T*3+k))*far;lCol.set([nodeCol[A*3]*pulse,nodeCol[A*3+1]*pulse,nodeCol[A*3+2]*pulse,nodeCol[B*3]*.4*far,nodeCol[B*3+1]*.4*far,nodeCol[B*3+2]*.4*far],k*6)}
+  const dx=nodePos[A*3]-nodePos[B*3],dy=nodePos[A*3+1]-nodePos[B*3+1],dz=nodePos[A*3+2]-nodePos[B*3+2],far=((dx*dx+dy*dy+dz*dz)>70*70||nodePos[A*3+2]>zc-60||nodePos[B*3+2]>zc-60)?0:1;const pulse=(.5+.5*Math.sin(T*3+k))*far;lCol.set([nodeCol[A*3]*pulse,nodeCol[A*3+1]*pulse,nodeCol[A*3+2]*pulse,nodeCol[B*3]*.4*far,nodeCol[B*3+1]*.4*far,nodeCol[B*3+2]*.4*far],k*6)}
  lGeo.attributes.position.needsUpdate=true;lGeo.attributes.color.needsUpdate=true;
  neb.forEach(n=>{if(n.position.z>zc-200){n.position.z=zc-DEPTH-R(200,600);n.position.x=R(-500,500)+cam.position.x}n.material.rotation+=.0005});
  // the universe's own letters, always shimmering in the deep

@@ -1,5 +1,7 @@
 // SES · Genesis: a wordless performance in seven acts. Day 1..6, then Shabbat: you are the point, you write.
 (function(){
+ // the one link opens Adam, the man and the woman; the main page stays reachable with ?home or ?manifest
+ if(!/manifest|home|lang/.test(location.search)){location.replace('/ses/adam.html');return}
  const ov=document.createElement('div');ov.id='sesG';
  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;touch-action:none;user-select:none;-webkit-user-select:none';
  const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block';ov.appendChild(cv);

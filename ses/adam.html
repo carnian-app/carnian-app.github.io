@@ -157,19 +157,59 @@ function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g
  if(!ST.sex){['m','f'].forEach(s=>{const [cx,top,sc]=figBox(s);drawFigure(s,cx,top,sc,.95,now);g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.textAlign='center';
   g.fillText(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX',cx,top+470*sc)})}
  else{const [cx,top,sc]=figBox(ST.sex);drawFigure(ST.sex,cx,top,sc,1,now)}
- // the helix: the real letters of the gene now running, CH3 on every CG, the person's π beneath
- if(RUN){const G=GENES[RUN.g],age=now-RUN.t,seq=G.seq,yv=H*.76,amp=13,step=13,N=Math.ceil(W/step)+2,sp=26;
-  const head=Math.min(seq.length,Math.floor(age*sp));const off=(age*sp)%1;
-  for(let j=0;j<N;j++){const idx=head-N+j;if(idx<0)continue;const x=W-((N-j-off)*step),ph=idx*.55-age*1.3,y1=yv+Math.sin(ph)*amp,y2=yv-Math.sin(ph)*amp;
-   const b=seq[idx],c={A:'T',T:'A',C:'G',G:'C'}[b],col={A:'#ffd68c',T:'#ffb3c7',C:'#a8d0ff',G:'#c8ffb0'};
-   g.strokeStyle='rgba(242,223,180,.18)';g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
-   g.font='700 11px Georgia,serif';g.textAlign='center';g.fillStyle=col[b];g.fillText(b,x,y1);g.fillStyle=col[c];g.globalAlpha=.6;g.fillText(c,x,y2);g.globalAlpha=1;
-   if(b==='C'&&seq[idx+1]==='G'){g.fillStyle='rgba(255,214,140,.95)';g.font='600 8px Georgia,serif';g.fillText('CH₃',x,y1-11)}
-   const dg=PD[RUN.d0+idx];if(dg!==undefined){g.fillStyle='rgba(242,223,180,.55)';g.font='400 10px Georgia,serif';g.fillText(dg,x,yv+amp+20)}}
-  const p=BODY[ST.sex][RUN.i],pos=RUN.pos+Math.floor(Math.min(1,age/4)*PER(ST.sex));
-  g.direction='rtl';g.font='600 14px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.9)';g.textAlign='center';
-  g.fillText((p.k==='a'?'איבר':'גיד')+' · '+G.he+' · '+RUN.g+' · כרומוזום '+G.chr,W/2,yv-amp-26);
-  g.font='400 10px Georgia,serif';g.fillStyle='rgba(242,223,180,.45)';g.direction='ltr';g.fillText(pos.toLocaleString('en-US'),W/2,yv+amp+36)}}
+ if(RUN)drawExpr(now)}
+// ---------- from DNA to protein: the gate, the polymerase, the ribosome (the real genetic code) ----------
+const CODE='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',BI={T:0,C:1,A:2,G:3};
+const AAHE={A:'אלנין',R:'ארגינין',N:'אספרגין',D:'חומצה אספרטית',C:'ציסטאין',E:'חומצה גלוטמית',Q:'גלוטמין',G:'גליצין',H:'היסטידין',I:'איזולאוצין',L:'לאוצין',K:'ליזין',M:'מתיונין',F:'פנילאלנין',P:'פרולין',S:'סרין',T:'תראונין',W:'טריפטופן',Y:'טירוזין',V:'ולין'};
+const aaOf=(s,c)=>{const t=s.substr(c*3,3);return t.length<3?'*':CODE[BI[t[0]]*16+BI[t[1]]*4+BI[t[2]]]};
+const COL={A:'#ffd68c',T:'#ffb3c7',U:'#ff9ad0',C:'#a8d0ff',G:'#c8ffb0'};
+const T1=3,T2=6,CPS=.32,CAP=40;
+function drawExpr(now){const G=GENES[RUN.g],seq=G.seq,age=now-RUN.t,yv=H*.76,amp=13,step=13,N=Math.ceil(W/step)+2,sp=26;
+ const p=BODY[ST.sex][RUN.i];
+ if(RUN.K===undefined){let k=0;while(k<CAP&&aaOf(seq,k)!=='*')k++;RUN.K=k;RUN.stop=k<CAP}
+ const K=RUN.K,T3=T2+K*CPS,T4=T3+1.8,T5=T4+3;
+ if(age>T5){RUN=null;return}
+ const cap=(t,y,a)=>{g.direction='rtl';g.textAlign='center';g.font='400 12px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,'+(a??.75)+')';g.fillText(t,W/2,y)};
+ g.direction='rtl';g.font='600 14px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.9)';g.textAlign='center';
+ g.fillText((p.k==='a'?'איבר':'גיד')+' · '+G.he+' · '+RUN.g+' · כרומוזום '+G.chr,W/2,age<T2?yv-amp-34:yv+amp+72);
+ if(age<T2){// 1: the DNA, CH3 on every CG, the π beneath  —  2: the polymerase copies it into RNA (T becomes U)
+  const a=Math.min(age,T1),head=Math.min(seq.length,Math.floor(a*sp)),off=(a*sp)%1;
+  const polX=age<T1?-1e9:((age-T1)/(T2-T1))*(W+40)-20;
+  for(let j=0;j<N;j++){const idx=head-N+j;if(idx<0)continue;const x=W-((N-j-off)*step),ph=idx*.55-a*1.3,open=x<polX?16:0;
+   const y1=yv+Math.sin(ph)*amp*(open?.3:1)-open,y2=yv-Math.sin(ph)*amp*(open?.3:1)+open;
+   const b=seq[idx],c={A:'T',T:'A',C:'G',G:'C'}[b];
+   if(!open){g.strokeStyle='rgba(242,223,180,.18)';g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke()}
+   g.direction='ltr';g.font='700 11px Georgia,serif';g.textAlign='center';g.globalAlpha=open?.45:1;g.fillStyle=COL[b];g.fillText(b,x,y1);g.fillStyle=COL[c];g.globalAlpha=open?.3:.6;g.fillText(c,x,y2);g.globalAlpha=1;
+   if(b==='C'&&seq[idx+1]==='G'){g.fillStyle='rgba(255,214,140,'+(open?.4:.95)+')';g.font='600 8px Georgia,serif';g.fillText('CH₃',x,y1-11)}
+   if(open){const r=b==='T'?'U':b;g.font='700 12px Georgia,serif';g.fillStyle=COL[r];g.fillText(r,x,yv+4)}
+   const dg=PD[RUN.d0+idx];if(dg!==undefined&&!open){g.fillStyle='rgba(242,223,180,.55)';g.font='400 10px Georgia,serif';g.fillText(dg,x,yv+amp+20)}}
+  if(age>=T1){g.fillStyle='rgba(120,190,255,.22)';g.strokeStyle='rgba(160,210,255,.7)';g.beginPath();g.ellipse(polX,yv,22,26,0,0,7);g.fill();g.stroke();
+   cap('RNA פולימראז מעתיק את הגן ל-RNA · כל T נהיה U',yv+amp+52)}
+  else{const pos=RUN.pos+Math.floor(Math.min(1,age/T1)*PER(ST.sex));g.font='400 10px Georgia,serif';g.fillStyle='rgba(242,223,180,.45)';g.direction='ltr';g.textAlign='center';g.fillText(pos.toLocaleString('en-US'),W/2,yv+amp+36);
+   if(age>1.2)cap('תחילת הגן פתוחה ב'+G.he+' · השער פתוח · הגן מתבטא',yv+amp+52)}
+  return}
+ // 3: the ribosome reads three letters at a time and joins the amino acids; 4: the protein goes into its place in the body
+ const tr=Math.min(age,T3)-T2,c=Math.min(K-1,Math.floor(tr/CPS)),fr=age<T3?(tr/CPS)%1:0,xr=W/2;
+ const rna=seq.slice(0,(K+(RUN.stop?1:0))*3+30).replace(/T/g,'U');
+ const al=age<T3?1:Math.max(0,1-(age-T3)/1.2);
+ g.globalAlpha=al;g.direction='ltr';g.textAlign='center';
+ for(let i=0;i<rna.length;i++){const x=xr+(i-(3*Math.max(c,0)+1)-fr*3)*step;if(x<-10||x>W+10)continue;const cd=Math.floor(i/3),cur=cd===c&&age<T3;
+  g.font=(cur?'700 14px':'700 11px')+' Georgia,serif';g.fillStyle=COL[rna[i]];g.globalAlpha=al*(cur?1:cd%2?.55:.8);g.fillText(rna[i],x,yv+4);
+  if(i%3===0){g.fillStyle='rgba(242,223,180,.25)';g.fillRect(x-5,yv+10,step*3-4,1)}}
+ g.globalAlpha=al;g.fillStyle='rgba(242,200,120,.16)';g.strokeStyle='rgba(242,200,120,.6)';
+ g.beginPath();g.ellipse(xr,yv+12,32,11,0,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(xr,yv-14,38,17,0,0,7);g.fill();g.stroke();
+ g.globalAlpha=1;
+ // the chain of amino acids
+ const n=Math.max(0,c+1),[fx,ft,fs]=figBox(ST.sex),ox=fx+p.x*fs,oy=ft+(p.y+16)*fs,fly=age<T3?0:Math.min(1,(age-T3)/1.6);
+ for(let k=0;k<n;k++){const back=n-1-k;if(back>22&&!fly)continue;
+  let x=xr-back*10,y=yv-34-back*4+Math.sin(back*.9+now*2)*5;
+  if(fly){const e=fly*fly*(3-2*fly);x+=(ox-x)*e;y+=(oy-y)*e}
+  const aa=aaOf(seq,k);g.globalAlpha=fly?1-fly*.6:Math.max(.25,1-back/22);g.fillStyle=k===c&&!fly?'rgba(255,214,140,.95)':'rgba(242,214,150,.55)';
+  g.beginPath();g.arc(x,y,fly?3:6,0,7);g.fill();if(!fly){g.fillStyle='#05060c';g.font='700 8px Georgia,serif';g.fillText(aa,x,y+3)}}
+ g.globalAlpha=1;
+ if(age<T3&&c>=0){const cod=rna.substr(c*3,3),aa=aaOf(seq,c);g.direction='ltr';g.font='700 12px Georgia,serif';g.fillStyle='rgba(255,214,140,.9)';g.fillText(cod+'  →  '+aa,xr,yv+amp+36);
+  cap('ריבוזום · '+(AAHE[aa]||'')+' · חלבון: '+(c+1)+' חומצות אמינו',yv+amp+52)}
+ else cap(age<T4?(RUN.stop?'קודון עצירה · החלבון שלם':CAP+' החומצות הראשונות של החלבון')+' · נכנס ל'+G.he:'החלבון ב'+G.he,yv+amp+52,age<T4?.8:Math.max(0,.8*(1-(age-T4)/3)))}
 requestAnimationFrame(frame);
 
 // ---------- choosing: a touch on the figure that is you ----------

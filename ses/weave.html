@@ -17,8 +17,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #veil{position:fixed;inset:0;background:#000;opacity:.9;z-index:4;pointer-events:none;transition:opacity 2.2s}
 #o{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 #g{position:fixed;inset:0;width:100%;height:100%;z-index:5;opacity:.6;pointer-events:none}
-#pno{position:fixed;inset:0;opacity:.01;pointer-events:none;overflow:hidden;z-index:0}
-#pno iframe,#pnoF{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#pno{position:fixed;left:50%;width:78vmin;height:78vmin;transform:translate(-50%,-50%);opacity:.01;overflow:hidden;z-index:9;pointer-events:auto}
+#pno.back{z-index:0;pointer-events:none}
+#pno iframe,#pnoF{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style></head><body>
 <div id="pno" aria-hidden="true"><div id="pnoF"></div></div>
 <div id="w1" class="v"><div id="y1"></div></div>
@@ -32,12 +33,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <script>
 var PNO=null,wantSound=false;
 var YP={},YREADY=0;
-function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:1,mute:1,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
- events:{onReady:e=>{e.target.mute();e.target.playVideo();if(wantSound)soundOn()}}});
+function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{try{e.target.setVolume(90)}catch(x){}},onStateChange:e=>{if(e.data===1&&window.sesPianoOn)window.sesPianoOn()}}});
  const mk=(id,vid,start,auto,loop)=>{YP[id]=new YT.Player(id,{videoId:vid,playerVars:Object.assign({autoplay:auto,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:start},loop?{loop:1,playlist:vid}:{}),
   events:{onReady:e=>{e.target.mute();if(auto)e.target.playVideo();YREADY++;fit()},onError:()=>{YP[id].bad=1}}})};
  mk('y1','nxdv2hxg1HQ',0,1,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,0)}
-function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90);PNO.playVideo()}catch(e){}}
+function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90)}catch(e){}}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -102,7 +103,7 @@ document.fonts&&document.fonts.load('700 84px "Frank Ruhl Libre"','אבג').fina
 // ---------- the opening: his words written in stars, over a veil that hides the credits ----------
 const band=document.getElementById('band');const oc=document.getElementById('o'),ox=oc.getContext('2d'),veil=document.getElementById('veil');
 function osize(){oc.width=W*DPR;oc.height=H*DPR;ox.setTransform(DPR,0,0,DPR,0,0)}osize();addEventListener('resize',osize);
-const LINES=[['SES',1.2],['יש אמת בכוכבים',3.8],['COGITO ERGO SUM',7.8],['SENTIO',11.6],['וציפורים חיות בסתר',14.6]],O_END=22;
+const LINES=[['SES',1.2],['יש אמת בכוכבים',3.8],['COGITO ERGO SUM',7.8],['SENTIO',11.6],['ציפורים חיות בסתר',14.6]],O_END=22;
 let oDone=false,t0=performance.now()/1000;
 function opening(){if(oDone)return;const now=performance.now()/1000;
  let t=now-t0;try{const v=T('y1');if(v>0&&stage===0)t=v}catch(e){}
@@ -128,6 +129,11 @@ const FP=[];{let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let r=1;r<=11;r++){const rx=r*4.2,ry=r*5.6,gap=rnd()*6.28,gl=.35+rnd()*.5,n=Math.round(10+r*7);
   for(let k=0;k<n;k++){const a=k/n*6.283;let d=Math.abs(((a-gap+9.42)%6.283)-3.14);if(d<gl*.5&&r>2)continue;
    const wob=Math.sin(a*3+r)*.9;FP.push([Math.cos(a)*(rx+wob),Math.sin(a)*(ry+wob)-r*.6,rnd()*6.28,.6+rnd()*.6,(rnd()-.5)*2,(rnd()-.5)*2])}}}
+const pno=document.getElementById('pno');
+function placePno(){pno.style.top=Math.min(H*.78,H-120)+'px'}placePno();addEventListener('resize',placePno);
+window.sesPianoOn=()=>{if(!touched)touched=performance.now()/1000;pno.classList.add('back');listen()};
+// a tap that lands inside the piano frame never reaches the page: the page only loses focus
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME'&&!touched){touched=performance.now()/1000;pno.classList.add('back');listen()}},50));
 function fdraw(){const now=performance.now()/1000;fx.clearRect(0,0,W,H);
  const cx0=W/2,cy0=Math.min(H*.78,H-120),sc=Math.min(W,H)/330,br=.55+.45*Math.sin(now*1.6);
  const age=touched?now-touched:0;if(touched&&age>1.6){fc.style.display='none';return}
@@ -149,7 +155,7 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   const s=toHeb(e.results[r][0].transcript).replace(/[^א-ת\s]/g,'').replace(/\s+/g,' ').trim();if(s)write(s+' ')}};
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
 const NOMIC=/[?&]mic=0/.test(location.search);
-addEventListener('pointerdown',()=>{if(!touched)touched=performance.now()/1000;soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
+addEventListener('pointerdown',()=>{soundOn();if(!NOMIC)listen();go(['y1','y2','y3'][Math.min(stage,2)])},{capture:true});
 window.sesSay=t=>write(t);
 }
 </script>

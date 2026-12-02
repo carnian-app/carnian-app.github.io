@@ -26,9 +26,11 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 #pno #pnoF,#pno iframe{position:absolute;top:0;left:-39%;width:178%!important;height:100%!important;border:0}
 #pno.back{position:fixed;inset:auto;left:0;top:0;width:100vw;height:100vh;border-radius:0;box-shadow:none;filter:brightness(0);z-index:0;pointer-events:none}
 #foot{position:fixed;left:0;right:0;bottom:1px;z-index:2;text-align:center;font-size:8px;color:rgba(242,223,180,.3);pointer-events:none}
+#seal{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;z-index:20;opacity:.22;transition:opacity .6s,transform .3s;cursor:pointer;touch-action:manipulation}#seal.has{opacity:.9}#seal.go{transform:scale(.82)}#seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(200,40,60,.5))}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="w"><input id="t" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתוב מילים…" class="notranslate" translate="no"></div>
+<div id="seal" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg></div>
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
 <div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
@@ -133,10 +135,10 @@ const ZOHAR={'ת':['ברא בי את העולם – אני חותם האמת.','
  'ב':['ברא בי – בי מברכים אותך למעלה ולמטה.','כן. בך אברא את העולם – בראשית.'],'א':['לא ביקשה. עמדה בענוה ושתקה.','את ראש כל האותיות; בך אתן את התורה – אנכי.']};
 const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
 
-const BQ=[];let BB=null,PNX=800;
+let NOBIRTH=0;const BQ=[];let BB=null,PNX=800;
 function headBirth(s,cx,cy,r,now){if(s==='m'){if(!BB&&BQ.length){const ch=BQ.shift();const n=BQ.length;BB={ch,t:now,d:n>4?1:n>1?1.8:3.6,d0:OFF+PNX};PNX+=48}
   if(BB&&now-BB.t>BB.d)BB=null}
- const age=BB?now-BB.t:0,on=BB?Math.min(1,age/.25)*Math.min(1,(BB.d-age)/.4):0,rot=now*.9;
+ const age=BB?now-BB.t:0,on=(BB&&!NOBIRTH)?Math.min(1,age/.25)*Math.min(1,(BB.d-age)/.4):0,rot=now*.9;
  g.save();
  // the two rings, always turning: matter (gold) and antimatter (blue)
  for(let k=0;k<2;k++){const rr=r*(k?.93:1)*1.08,m=72;g.fillStyle=k?'#9cc8ff':'#ffd68c';
@@ -156,7 +158,7 @@ function headBirth(s,cx,cy,r,now){if(s==='m'){if(!BB&&BQ.length){const ch=BQ.shi
   g.globalAlpha=on;g.shadowColor='rgba(255,214,140,.9)';g.shadowBlur=14;g.fillStyle='#fff3dc';g.font='700 '+(r*1.05)+'px "Frank Ruhl Libre",David,serif';g.direction='rtl';g.fillText(BB.ch,cx,cy+r*.06);g.shadowBlur=0}
  g.restore()}
 function zoharLine(now){if(!BB||BB.d<3)return;const z=ZOHAR[FIN[BB.ch]||BB.ch];if(!z)return;const age=now-BB.t,ta=Math.min(1,(age-.5)/.6)*Math.min(1,(BB.d-age)/.6);if(ta<=0)return;
- g.save();g.direction='rtl';g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.globalAlpha=ta*.9;g.fillStyle='#f2dfb4';g.fillText(z[0],W/2,110);g.fillStyle='#bcd8ff';g.fillText(z[1],W/2,128);g.restore()}
+ g.save();g.direction='rtl';g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.globalAlpha=ta*.9;g.fillStyle='#f2dfb4';g.fillText((FIN[BB.ch]||BB.ch)+' '+z[0],W/2,110);g.fillStyle='#bcd8ff';g.fillText(z[1],W/2,128);g.restore()}
 // ---------- drawing ----------
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
 function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
@@ -259,7 +261,7 @@ requestAnimationFrame(frame);
 // ---------- choosing: a touch on the figure that is you ----------
 cv.addEventListener('click',()=>{if(begun)try{$('t').focus({preventScroll:true})}catch(x){}});
 // every letter written lights one part
-let last='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
+let last='',WR='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){WR+=[...v].slice(-add).join('');const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
 
 // ---------- the Temple: short = leave, long = the manifesto ----------
 {const tp=$('tmpl');let tm=0,long=false;tp.addEventListener('pointerdown',e=>{e.preventDefault();long=false;tp.classList.add('hold');tm=setTimeout(()=>{long=true;tp.classList.remove('hold');location.href='/ses/?lang=he&manifest=1'},650)});
@@ -276,6 +278,43 @@ function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.u
 $('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
+
+// ---------- the SES seal: the man and the woman as they are now, the words written, sealed, to WhatsApp ----------
+{const sb=$('seal');setInterval(()=>sb.classList.toggle('has',!!WR.trim()),500);
+ function sealImage(words){// the whole screen as it is now, the words in the writing box, the wax seal in the corner
+  const Wd=1080,k=Wd/cv.width,Ht=Math.round(cv.height*k),c=document.createElement('canvas');c.width=Wd;c.height=Ht;const x=c.getContext('2d');
+  x.fillStyle='#03040a';x.fillRect(0,0,Wd,Ht);try{x.drawImage(cv,0,0,Wd,Ht)}catch(e){}
+  const u=Wd/W;// css px -> image px
+  // the writing box with the words
+  const bw=Math.min(520,W*.9)*u,bh=48*u,bx=(Wd-bw)/2,by=Ht-(14+48)*u;x.fillStyle='rgba(5,6,12,.85)';x.strokeStyle='rgba(242,200,120,.45)';x.lineWidth=1.5*u/2;
+  x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,bh/2):x.rect(bx,by,bw,bh);x.fill();x.stroke();
+  x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff3dc';let fs=18*u;x.font='400 '+fs+'px "Frank Ruhl Libre",David,serif';
+  let t=words;while(x.measureText(t).width>bw-40*u&&t.length>4)t='…'+t.slice(-Math.floor(t.length*.85));x.fillText(t,Wd/2,by+bh/2);
+  // Elijah at Carmel (1 Kings 18:21): the two seifim, believing or not, are the two methyls
+  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='rgba(242,223,180,.85)';x.font='600 '+(12.5*u)+'px "Frank Ruhl Libre",David,serif';
+  x.fillText('"עַד מָתַי אַתֶּם פֹּסְחִים עַל שְׁתֵּי הַסְּעִפִּים" (מלכים א יח, כא)',Wd/2,by-30*u);
+  x.fillStyle='rgba(255,214,140,.95)';x.font='600 '+(11.5*u)+'px "Frank Ruhl Libre",David,serif';x.fillText('שני הסעיפים, להאמין או לא, הם שני המתילים · CH₃ · ה\' · CH₃',Wd/2,by-12*u);
+  // the temple, small, at the top left
+  x.save();x.translate(12*u,12*u);x.scale(44*u/46,44*u/46);x.strokeStyle='#f2c878';x.lineWidth=1.6;x.globalAlpha=.6;x.lineJoin='round';
+  [[[10,19],[23,10],[36,19],[10,19]],[[12,19],[34,19]],[[14.5,21],[14.5,31]],[[19.5,21],[19.5,31]],[[26.5,21],[26.5,31]],[[31.5,21],[31.5,31]],[[11,32.5],[35,32.5]],[[9,35.5],[37,35.5]]].forEach(p=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()});x.restore();
+  // the wax seal at the top right, the date beneath it
+  const sx=Wd-40*u,sy=36*u,Rr=24*u,gr=x.createRadialGradient(sx-8*u,sy-9*u,2,sx,sy,Rr);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
+  x.globalAlpha=1;x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=Rr*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();
+  x.strokeStyle='rgba(255,210,190,.35)';x.lineWidth=2;x.beginPath();x.arc(sx,sy,Rr*.72,0,7);x.stroke();
+  x.direction='ltr';x.fillStyle='#ffe2cf';x.font='700 '+(14*u)+'px "Frank Ruhl Libre",serif';x.fillText('SES',sx,sy+1);
+  x.fillStyle='rgba(242,223,180,.6)';x.font='600 '+(8*u)+'px "Frank Ruhl Libre",serif';
+  // the rights line
+  x.direction='rtl';x.fillStyle='rgba(242,223,180,.45)';x.font='400 '+(8*u)+'px "Frank Ruhl Libre",David,serif';x.textBaseline='alphabetic';
+  x.fillText(new Date().toLocaleDateString('he-IL')+' · © 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',Wd/2,Ht-3*u);return c}
+ sb.addEventListener('pointerdown',e=>{e.stopPropagation()});
+ sb.addEventListener('click',async e=>{e.stopPropagation();const w=WR.replace(/\s+/g,' ').trim();if(!w)return;
+  const sig='✉️ SES · אדם · מכתב חתום\nhttps://carnian-app.github.io/ses/',msg=sig+'\n\n'+w;sb.classList.add('go');setTimeout(()=>sb.classList.remove('go'),900);
+  let img=null;try{img=sealImage(w)}catch(x){}
+  let file=null;try{const bl=await new Promise(r=>img.toBlob(r,'image/png'));file=new File([bl],'SES.png',{type:'image/png'})}catch(x){}
+  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});WR='';return}
+   if(navigator.share){await navigator.share({text:msg});WR='';return}}catch(x){if(x&&x.name==='AbortError')return}
+  location.href='https://wa.me/?text='+encodeURIComponent(msg.slice(0,1800));WR=''});
+ window.sesSeal=sealImage;window.sesNoBirth=v=>{NOBIRTH=v};window.sesWR=v=>{WR=v}}
 window.sesLight=light;window.sesST=ST;window.sesSay=c=>{BQ.push(c);light()};window.sesBB=()=>[BB&&BB.ch,BQ.length,PD.length,OFF];
 }
 </script>

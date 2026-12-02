@@ -51,20 +51,22 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;
 #pno #pnoF,#pno iframe{position:absolute;top:0;left:-39%;width:178%!important;height:100%!important;border:0}
 #pno.back{position:fixed;inset:auto;left:0;top:0;width:100vw;height:100vh;border-radius:0;box-shadow:none;filter:brightness(0);z-index:0;pointer-events:none}
 
+.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
 #foot{position:fixed;left:0;right:0;bottom:2px;z-index:1;text-align:center;font-size:9px;color:rgba(242,223,180,.35);pointer-events:none}
 </style></head><body>
 <canvas id="sky"></canvas>
-<div class="orb" id="o-now"></div><div class="orb" id="o-end"></div><div class="orb" id="o-feel"></div><div class="orb" id="o-thx"></div><div class="orb" id="o-step"></div>
+<div class="orb notranslate" translate="no" id="o-now"></div><div class="orb notranslate" translate="no" id="o-end"></div><div class="orb notranslate" translate="no" id="o-feel"></div><div class="orb notranslate" translate="no" id="o-thx"></div><div class="orb notranslate" translate="no" id="o-step"></div>
 <div id="breath"></div>
 <div id="card"><div id="k"></div><div id="q"></div><div id="h"></div>
- <textarea id="t" rows="2" dir="rtl"></textarea>
- <div id="row"><button id="back" type="button">→ חזרה</button><div id="dots"></div><button id="go" type="button">הלאה</button></div></div>
+ <textarea id="t" rows="2" dir="auto" class="notranslate" translate="no"></textarea>
+ <div id="row"><button id="back" type="button" data-i="back">→ חזרה</button><div id="dots"></div><button id="go" type="button">הלאה</button></div></div>
 <div id="done"><svg id="seal" viewBox="0 0 46 46" role="button" aria-label="SES"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg>
- <small>לחתום ולשלוח בוואטסאפ</small><button id="again" type="button">זימון חדש</button></div>
+ <small data-i="sealS">לחתום ולשלוח בוואטסאפ</small><button id="again" type="button" data-i="again">זימון חדש</button></div>
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
-<div id="start"><h1>SES</h1><p>זימון.<br>כמה משפטים בהווה, דקה אחת של דמיון, ותודה.</p>
+<div id="start"><h1>SES</h1><p data-h="start">זימון.<br>כמה משפטים בהווה, דקה אחת של דמיון, ותודה.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
-<div id="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</div>
+<div id="gte" style="display:none"></div>
+<div id="foot" data-i="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</div>
 <script>
 // ---------- piano: SES always has piano; the tap lands inside the (black) player, so it starts with sound ----------
 var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
@@ -74,29 +76,51 @@ var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoI
 <script>
 {
 const $=id=>document.getElementById(id);
+// ---------- language: Hebrew and English written by hand; every other phone language through Google Translate ----------
+const qs=new URLSearchParams(location.search);
+const devL=navigator.language||'en',devC=/^zh/i.test(devL)?(/tw|hk|hant/i.test(devL)?'zh-TW':'zh-CN'):devL.split('-')[0].toLowerCase();
+let LG=qs.get('lang')||(devC==='he'||devC==='iw'?'he':'en');if(LG!=='he')LG='en';
+let TL=null;if(!qs.get('lang')&&!['he','iw','en'].includes(devC))TL=devC;
+if(TL){document.cookie='googtrans=/en/'+TL+';path=/';window.googleTranslateElementInit=()=>{new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gte')};
+ const gs=document.createElement('script');gs.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(gs)}
+const UI={he:{back:'→ חזרה',go:'הלאה',seal:'לחתום',sealS:'לחתום ולשלוח בוואטסאפ',again:'זימון חדש',start:'זימון.<br>כמה משפטים בהווה, דקה אחת של דמיון, ותודה.',
+ foot:'© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',inn:'שאיפה',out:'נשיפה',msg:'✉️ SES · זימון חתום',title:'SES · זימון',
+ lab:{now:'עכשיו',end:'הסיום',feel:'הרגש',thx:'תודה',step:'הצעד'}},
+ en:{back:'← Back',go:'Next',seal:'Seal',sealS:'Seal and send on WhatsApp',again:'New summoning',start:'Summoning.<br>A few sentences in the present, one minute of imagining, and thanks.',
+ foot:'© 2026 SES · Sentio Ergo Sum · All rights reserved to Ofer Meir Vald',inn:'Breathe in',out:'Breathe out',msg:'✉️ SES · a sealed summoning',title:'SES · Summoning',
+ lab:{now:'Now',end:'The end',feel:'The feeling',thx:'Thanks',step:'The step'}}};
+const T=UI[LG];document.documentElement.lang=LG;document.documentElement.dir=LG==='he'?'rtl':'ltr';document.title=T.title;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=T[e.dataset.h]);
+const STEPS_EN=[
+ {id:'now',side:'left',k:'1 · left · now',q:'What is true now, in the present?',h:'One precise sentence, as if it is already happening. Best of all: what your eyes recognise, not only the result.',ph:'Today I recognise the door that leads to…'},
+ {id:'end',side:'right',k:'2 · right · the final scene',q:'Where has it already happened?',h:'The last scene, as in a film: where you are, who is beside you, what you see.',ph:'I am at home, I open the screen and see that…'},
+ {id:'feel',side:'bottom',k:'3 · below · the feeling',q:'What do you feel now that it is here?',h:'Words of the body and the heart.',ph:'Excitement, calm, love…'},
+ {id:'see',side:'center',k:'4 · centre · 60 seconds',q:'',h:'',ph:''},
+ {id:'thx',side:'top',k:'5 · above · thanks',q:'What are you thankful for?',h:'Thanks that releases the summoning to the letters of the universe.',ph:'Thank you for…'},
+ {id:'step',side:'bottom',k:'6 · one step',q:'What small step will you take tomorrow?',h:'What the eyes will see, the hands need to meet.',ph:'Tomorrow I…'}];
 // ---------- the six steps: left, right, below, centre (60 s), above, and one step ----------
-const STEPS=[
+const STEPS_HE=[
  {id:'now',side:'left',k:'1 · שמאל · עכשיו',q:'מה מתקיים עכשיו, בהווה?',h:'משפט אחד מדויק, כאילו זה כבר קורה. עדיף מה שהעיניים שלך מזהות, לא רק התוצאה.',ph:'היום אני מזהה את הדלת שמובילה ל…'},
  {id:'end',side:'right',k:'2 · ימין · סצנת הסיום',q:'איפה זה כבר קרה?',h:'הסצנה האחרונה, כמו בסרט: איפה אתה, מי לידך, מה אתה רואה.',ph:'אני בבית, פותח את המסך ורואה ש…'},
  {id:'feel',side:'bottom',k:'3 · למטה · הרגש',q:'מה אתה מרגיש עכשיו, כשזה כאן?',h:'מילים של גוף ולב.',ph:'התרגשות, שקט, אהבה…'},
  {id:'see',side:'center',k:'4 · באמצע · 60 שניות',q:'',h:'',ph:''},
  {id:'thx',side:'top',k:'5 · למעלה · תודה',q:'על מה אתה מודה?',h:'תודה שמשחררת את הזימון לאותיות היקום.',ph:'תודה על…'},
  {id:'step',side:'bottom',k:'6 · צעד אחד',q:'מה הצעד הקטן שתעשה מחר?',h:'מה שהעיניים יראו, הידיים צריכות לפגוש.',ph:'מחר אני…'}];
-const A={};let cur=0;
+const STEPS=LG==='he'?STEPS_HE:STEPS_EN;const A={};let cur=0;
 const card=$('card'),t=$('t'),go=$('go'),dots=$('dots');
 STEPS.forEach(()=>dots.appendChild(document.createElement('i')));
 function showStep(i){cur=i;const s=STEPS[i];[...dots.children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':'');
  if(s.id==='see'){card.classList.remove('on');setTimeout(see60,700);return}
  card.className='from-'+(s.side==='center'?'bottom':s.side);void card.offsetWidth;
  $('k').textContent=s.k;$('q').textContent=s.q;$('h').textContent=s.h;t.placeholder=s.ph;t.value=A[s.id]||'';go.disabled=!t.value.trim();
- $('back').style.visibility=i?'visible':'hidden';go.textContent=i===STEPS.length-1?'לחתום':'הלאה';
+ $('back').style.visibility=i?'visible':'hidden';go.textContent=i===STEPS.length-1?T.seal:T.go;
  requestAnimationFrame(()=>card.classList.add('on'));setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},750)}
 t.addEventListener('input',()=>{go.disabled=!t.value.trim()});
 go.onclick=()=>{const s=STEPS[cur];A[s.id]=t.value.trim();orb(s.id);t.blur();card.classList.remove('on');
  setTimeout(()=>{if(cur<STEPS.length-1)showStep(cur+1);else finish()},450)};
 $('back').onclick=()=>{let j=cur-1;if(STEPS[j]&&STEPS[j].id==='see')j--;if(j>=0){card.classList.remove('on');setTimeout(()=>showStep(j),400)}};
 // what was written stays around the circle, each on its own side
-const LAB={now:'עכשיו',end:'הסיום',feel:'הרגש',thx:'תודה',step:'הצעד'};
+const LAB=T.lab;
 function orb(id){const o=$('o-'+id);if(!o||!A[id])return;o.innerHTML='<b>'+LAB[id]+'</b>';o.appendChild(document.createTextNode(A[id]));place();o.classList.add('on')}
 function place(){const W=innerWidth,H=innerHeight,cx=W/2,cy=CY(),r=R();
  const set=(id,x,y,ax,ay)=>{const o=$('o-'+id);o.style.left=x+'px';o.style.top=y+'px';o.style.transform='translate('+ax+'%,'+ay+'%)'};
@@ -138,7 +162,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g
  for(let j=0;j<N;j++){const s=j*(6.283/N)+fl,c=Math.cos(s),sn=Math.sin(s),den=1+sn*sn,x=cx+a2*c/den,y=cy+a2*sn*c/den;if(Math.hypot(x-cx,y-cy)<r*1.15)continue;const dg=PD[base+j];if(dg===undefined)continue;
   g.globalAlpha=(.25+.45*glow)*((x<cx?A.now:A.end)?.22:1);g.fillStyle=x<cx?'#ffd68c':'#a8d0ff';g.fillText(dg,x,y)}
  g.globalAlpha=1;
- if(SEE){const a=now-SEE,ph=a%10,left=Math.max(0,Math.ceil(SEC-a));$('breath').textContent=(ph<4?'שאיפה':'נשיפה')+' · '+left;if(a>=SEC){SEE=0;$('breath').classList.remove('on');setTimeout(()=>showStep(cur+1),900)}}}
+ if(SEE){const a=now-SEE,ph=a%10,left=Math.max(0,Math.ceil(SEC-a));$('breath').textContent=(ph<4?T.inn:T.out)+' · '+left;if(a>=SEC){SEE=0;$('breath').classList.remove('on');setTimeout(()=>showStep(cur+1),900)}}}
 requestAnimationFrame(frame);
 function see60(){place();const lines=[A.now,A.end,A.feel].filter(Boolean);$('breath').classList.add('on');SEE=performance.now()/1000;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
 // ---------- the seal ----------
@@ -149,20 +173,20 @@ function sealImage(){const c=document.createElement('canvas'),Wd=1080,Ht=1350;c.
  const cx=Wd/2,cy=470,R=120;for(let k=0;k<2;k++){x.fillStyle=k?'#9cc8ff':'#ffd68c';for(let j=0;j<90;j++){const a=j/90*6.283;x.globalAlpha=.6;x.fillRect(cx+Math.cos(a)*R*(k?.93:1)-2,cy+Math.sin(a)*R*(k?.93:1)-2,4,4)}}
  x.globalAlpha=.25;x.fillStyle='#fff1cf';x.font='700 120px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('G',cx,cy+6);x.globalAlpha=1;
  x.direction='rtl';const wrap=(txt,maxW,font)=>{x.font=font;const ws=txt.split(/\s+/),L=[];let ln='';for(const w of ws){const tt=ln?ln+' '+w:w;if(x.measureText(tt).width>maxW&&ln){L.push(ln);ln=w}else ln=tt}if(ln)L.push(ln);return L.slice(0,4)};
- const block=(txt,lab,col,X,Y,maxW,al)=>{if(!txt)return;x.textAlign=al;x.fillStyle=col;x.globalAlpha=.55;x.font='400 26px "Frank Ruhl Libre",serif';x.fillText(lab,X,Y);x.globalAlpha=1;
+ const block=(txt,lab,col,X,Y,maxW,al)=>{if(!txt)return;x.direction=/[\u0590-\u05FF\u0600-\u06FF]/.test(txt)?'rtl':'ltr';x.textAlign=al;x.fillStyle=col;x.globalAlpha=.55;x.font='400 26px "Frank Ruhl Libre",serif';x.fillText(lab,X,Y);x.globalAlpha=1;
   wrap(txt,maxW,'700 38px "Frank Ruhl Libre",serif').forEach((l,j)=>{x.font='700 38px "Frank Ruhl Libre",serif';x.fillText(l,X,Y+48+j*50)})};
- block(A.thx,'תודה','#f2c878',cx,120,880,'center');
- block(A.now,'עכשיו','#f2dfb4',cx-R-40,cy-60,300,'right');
- block(A.end,'הסיום','#a8d0ff',cx+R+40,cy-60,300,'left');
- block(A.feel,'הרגש','#ffd9e6',cx,cy+R+70,880,'center');
- block(A.step,'הצעד','#d9f2d0',cx,cy+R+300,880,'center');
+ block(A.thx,LAB.thx,'#f2c878',cx,120,880,'center');
+ block(A.now,LAB.now,'#f2dfb4',cx-R-40,cy-60,300,'right');
+ block(A.end,LAB.end,'#a8d0ff',cx+R+40,cy-60,300,'left');
+ block(A.feel,LAB.feel,'#ffd9e6',cx,cy+R+70,880,'center');
+ block(A.step,LAB.step,'#d9f2d0',cx,cy+R+300,880,'center');
  const sx=cx,sy=Ht-250,RR=78,gr=x.createRadialGradient(sx-20,sy-25,6,sx,sy,RR);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
  x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=RR*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();
  x.direction='ltr';x.textAlign='center';x.fillStyle='#ffe2cf';x.font='700 44px "Frank Ruhl Libre",serif';x.fillText('SES',sx,sy+2);
- x.direction='rtl';x.fillStyle='rgba(242,223,180,.7)';x.font='400 24px "Frank Ruhl Libre",serif';x.fillText(new Date().toLocaleDateString('he-IL'),cx,Ht-130);
- x.font='400 20px "Frank Ruhl Libre",serif';x.fillText('© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',cx,Ht-70);return c}
+ x.direction='rtl';x.fillStyle='rgba(242,223,180,.7)';x.font='400 24px "Frank Ruhl Libre",serif';x.fillText(new Date().toLocaleDateString(LG==='he'?'he-IL':undefined),cx,Ht-130);
+ x.font='400 20px "Frank Ruhl Libre",serif';x.fillText(T.foot,cx,Ht-70);return c}
 window.zSeal=sealImage;
-$('seal').onclick=async()=>{const msg='✉️ SES · זימון חתום\n\nעכשיו: '+(A.now||'')+'\nהסיום: '+(A.end||'')+'\nהרגש: '+(A.feel||'')+'\nתודה: '+(A.thx||'')+'\nהצעד: '+(A.step||'')+'\n\n'+location.origin+'/ses/zimun.html';
+$('seal').onclick=async()=>{const msg=T.msg+'\n\n'+LAB.now+': '+(A.now||'')+'\n'+LAB.end+': '+(A.end||'')+'\n'+LAB.feel+': '+(A.feel||'')+'\n'+LAB.thx+': '+(A.thx||'')+'\n'+LAB.step+': '+(A.step||'')+'\n\n'+location.origin+'/ses/zimun.html';
  let file=null;try{const bl=await new Promise(r=>sealImage().toBlob(r,'image/png'));file=new File([bl],'SES-zimun.png',{type:'image/png'})}catch(e){}
  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return}if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==='AbortError')return}
  location.href='https://wa.me/?text='+encodeURIComponent(msg)};

@@ -59,7 +59,7 @@ const P=id=>YP[id],T=id=>{try{return P(id).getCurrentTime()||0}catch(e){return 0
 const go=id=>{try{P(id).mute();P(id).playVideo()}catch(e){}},stop=id=>{try{P(id).pauseVideo()}catch(e){}};
 const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function weave(){const now=performance.now()/1000;
- if(stage===0&&P('y1')&&PI.done){const d=D('y1'),left=d?d-T('y1')-9:99;
+ if(stage===0&&P('y1')&&PI.done){const d=D('y1'),left=d?Math.min(d,183)-T('y1'):99;
   if(d){const z=sm((2.8-left)/2.8);w1.style.transform='scale('+(1+1.6*z*z)+')'}
   if(left<1.7||P('y1').bad){stage=1;t2=now;go('y2')}}
  if(stage===1){const k=sm((now-t2)/1.7);w2.style.opacity=k;w2.style.transform='scale('+(1.35-.35*k)+')';w1.style.opacity=1-k;

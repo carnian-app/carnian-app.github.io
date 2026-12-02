@@ -4,6 +4,7 @@
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;position:relative;z-index:1}
 #bal{position:fixed;inset:0;opacity:.3;mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}
 #bal iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#pno{position:fixed;inset:0;opacity:.12;mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}#pno iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
 #keys{position:fixed;left:0;right:0;bottom:0;height:30vh;display:flex;gap:2px;padding:0 4px;z-index:3;pointer-events:none;opacity:.28;mix-blend-mode:screen}
 #keys .k{flex:1;border-radius:0 0 6px 6px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,240,210,.55));border:1px solid rgba(255,235,200,.4);transform-origin:top;animation:dance 3.7s ease-in-out infinite;transition:background .15s,box-shadow .15s}
 #keys .k.b{flex:.6;height:62%;background:linear-gradient(rgba(40,30,60,.2),rgba(120,90,200,.6));margin:0 -1.2%;z-index:1}
@@ -17,7 +18,7 @@
 #touch.go{opacity:0;transform:scale(3);pointer-events:none}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head><body><div id="bal" aria-hidden="true"><iframe id="balF" src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="ballet" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>
-<div id="keys" aria-hidden="true"></div><div id="touch"><i></i><i></i><i></i><b></b></div>
+<div id="keys" aria-hidden="true"></div><div id="pno" aria-hidden="true"><iframe id="pnoF" src="https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&mute=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="piano" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div><div id="touch"><i></i><i></i><i></i><b></b></div>
 <script type="module">
 import * as THREE from 'three';
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -70,19 +71,18 @@ function fromPlace(lat,lon){seed=Math.abs(Math.round(lat*1e4)*31+Math.round(lon*
 let AC=null,master,wind;
 function audio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.7;master.connect(AC.destination);
  const rev=AC.createConvolver(),L=AC.sampleRate*4,b=AC.createBuffer(2,L,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.2)}rev.buffer=b;const wet=AC.createGain();wet.gain.value=.5;master.connect(rev);rev.connect(wet).connect(AC.destination);
- [41.2,55,82.4,123.5].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;lf.frequency.value=.04+i*.03;lg.gain.value=f*.008;lf.connect(lg).connect(o.frequency);g.gain.value=0;g.gain.linearRampToValueAtTime(.09/(i+1),AC.currentTime+5);o.connect(g).connect(master);o.start();lf.start()});
+ [41.2,55,82.4,123.5].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;lf.frequency.value=.04+i*.03;lg.gain.value=f*.008;lf.connect(lg).connect(o.frequency);g.gain.value=0;g.gain.linearRampToValueAtTime(0,AC.currentTime+.1);o.connect(g).connect(master);o.start();lf.start()});
 }catch(e){}}
-function tick(i){if(!AC)return;const f=440*Math.pow(2,[0,3,5,7,10,12,15][i%7]/12),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+1.5)}
+function tick(i){return;const f=440*Math.pow(2,[0,3,5,7,10,12,15][i%7]/12),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+1.5)}
 // ---------- voice: what is said becomes tiny crowned letters flying in ----------
 let rec=null,lastLen=0;
 function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));
  const M={a:'א',b:'ב',c:'ק',d:'ד',e:'ע',f:'פ',g:'ג',h:'ה',i:'י',j:'ג',k:'כ',l:'ל',m:'מ',n:'נ',o:'ו',p:'פ',q:'ק',r:'ר',s:'ס',t:'ט',u:'ו',v:'ו',w:'ו',x:'ק',y:'י',z:'ז',
  'а':'א','б':'ב','в':'ו','г':'ג','д':'ד','е':'ע','ж':'ז','з':'ז','и':'י','й':'י','к':'כ','л':'ל','м':'מ','н':'נ','о':'ו','п':'פ','р':'ר','с':'ס','т':'ט','у':'ו','ф':'פ','х':'ח','ц':'צ','ч':'צ','ш':'ש','щ':'ש','ы':'י','э':'א','ю':'י','я':'י'};
  return [...t].map(c=>M[c]||c).join('')}
-function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;rec=new SR();rec.lang=(navigator.language||'he-IL');rec.continuous=true;rec.interimResults=true;
- rec.onresult=e=>{let txt='';for(let i=e.resultIndex;i<e.results.length;i++)txt+=e.results[i][0].transcript;const letters=[...toHeb(txt)].filter(c=>c>='א'&&c<='ת');
-  if(letters.length<lastLen)lastLen=0;for(let i=lastLen;i<letters.length;i++){spawn(letters[i],true);noteOf(letters[i],(i-lastLen)*.18)}lastLen=letters.length;
-  if(e.results[e.results.length-1].isFinal)lastLen=0};
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;rec=new SR();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}rec.lang=/Jerusalem|Tel_Aviv/.test(tz)?'he-IL':(navigator.language||'he-IL');rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let r=e.resultIndex;r<e.results.length;r++){if(!e.results[r].isFinal)continue;const letters=[...toHeb(e.results[r][0].transcript)].filter(c=>c>='א'&&c<='ת');letters.forEach((c,k)=>setTimeout(()=>{spawn(c,true);press(LET.indexOf(c),0)},k*140))}};
+
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
 window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()=>{spawn(c,true);tick(i)},i*120));
 // ---------- one touch: the consent, the birth ----------
@@ -91,7 +91,8 @@ const KEYS=[];{const box=document.getElementById('keys');for(let i=0;i<22;i++){c
 function press(i,when){setTimeout(()=>{const k=KEYS[(i%22+22)%22];k.classList.add('on');setTimeout(()=>k.classList.remove('on'),420)},(when||0)*1000)}
 setInterval(()=>{try{document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'nextVideo',args:[]}),'*');document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'mute',args:[]}),'*')}catch(e){}},7000);
 let strikeFn=null;function noteOf(ch,when){if(strikeFn){const k=LET.indexOf(ch);strikeFn(60+[0,2,3,5,7,8,10,12,14,15,17,19,20,22,24,26,27,29,31,32,34,36][k<0?0:k],when||0,.7,3);press(k<0?0:k,when)}else tick(0)}
-function piano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.currentTime+3);
+function piano(){const f=document.getElementById('pnoF'),send=(fn,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a||[]}),'*')}catch(e){}};send('playVideo');send('unMute');send('setVolume',[90]);setTimeout(()=>{send('playVideo');send('unMute')},800);if(master)master.gain.value=0}
+function synthPiano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.currentTime+3);
  const keyHz=n=>440*Math.pow(2,(n-69)/12);
  var strike=function(n,when,vel,len){const t=AC.currentTime+when,f=keyHz(n),out=AC.createGain();out.gain.value=0;out.connect(master);
   [[1,1],[2,.45],[3,.22],[4,.12],[5,.06]].forEach(([h,a],k)=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=f*h*(1+k*.0008);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*vel,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len/(1+k*.6));o.connect(g).connect(out);o.start(t);o.stop(t+len+.1)});

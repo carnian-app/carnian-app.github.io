@@ -26,17 +26,17 @@ const PAL=[[1,.82,.45],[.55,.7,1],[.75,.5,1],[.45,1,.9],[1,.55,.8]];
 function placeNode(i,z){const a=R(0,6.283),r=Math.pow(Math.random(),.6)*R(20,260);nodePos[i*3]=Math.cos(a)*r;nodePos[i*3+1]=Math.sin(a)*r*.75;nodePos[i*3+2]=z;nodeCol.set(PAL[(Math.random()*5)|0],i*3)}
 for(let i=0;i<NODES;i++)placeNode(i,R(-DEPTH,0));
 const nodeGeo=new THREE.BufferGeometry();nodeGeo.setAttribute('position',new THREE.BufferAttribute(nodePos,3));nodeGeo.setAttribute('color',new THREE.BufferAttribute(nodeCol,3));
-const nodeMat=new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.Points(nodeGeo,nodeMat));
+const nodeMat=new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});const nodePts=new THREE.Points(nodeGeo,nodeMat);nodePts.frustumCulled=false;scene.add(nodePts);
 // fine dust (stars)
 const DUST=MOB?2500:6000,dPos=new Float32Array(DUST*3);for(let i=0;i<DUST;i++){dPos[i*3]=R(-500,500);dPos[i*3+1]=R(-350,350);dPos[i*3+2]=R(-DEPTH,0)}
 const dGeo=new THREE.BufferGeometry();dGeo.setAttribute('position',new THREE.BufferAttribute(dPos,3));
-scene.add(new THREE.Points(dGeo,new THREE.PointsMaterial({size:1.6,map:GLOW,color:0xdfe6ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+const dustPts=new THREE.Points(dGeo,new THREE.PointsMaterial({size:1.6,map:GLOW,color:0xdfe6ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));dustPts.frustumCulled=false;scene.add(dustPts);
 // filaments: each node links to near neighbours (dendrites / cosmic web)
 const LINKS=MOB?1100:2600,lPos=new Float32Array(LINKS*6),lCol=new Float32Array(LINKS*6),lA=new Int32Array(LINKS),lB=new Int32Array(LINKS);
 function relink(k){const a=(Math.random()*NODES)|0;let best=-1,bd=1e9;for(let t=0;t<40;t++){const b=(Math.random()*NODES)|0;if(b===a)continue;const dx=nodePos[a*3]-nodePos[b*3],dy=nodePos[a*3+1]-nodePos[b*3+1],dz=nodePos[a*3+2]-nodePos[b*3+2],d=dx*dx+dy*dy+dz*dz;if(d<bd){bd=d;best=b}}lA[k]=a;lB[k]=best}
 for(let k=0;k<LINKS;k++)relink(k);
 const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));lGeo.setAttribute('color',new THREE.BufferAttribute(lCol,3));
-const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.LineSegments(lGeo,lineMat));
+const lineMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending});const linkSeg=new THREE.LineSegments(lGeo,lineMat);linkSeg.frustumCulled=false;scene.add(linkSeg);
 // nebula glow far ahead
 const neb=[];[['rgba(150,90,255,.6)','rgba(80,40,200,.2)'],['rgba(60,150,255,.5)','rgba(30,70,190,.18)'],['rgba(255,170,90,.45)','rgba(190,80,40,.14)']].forEach(k=>{for(let j=0;j<3;j++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(k[0],k[1]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.5}));s.scale.setScalar(R(500,900));s.position.set(R(-500,500),R(-300,300),R(-DEPTH-400,-DEPTH));neb.push(s);scene.add(s)}});
 // ---------- tiny crowned letters ----------
@@ -68,7 +68,14 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()=>{spawn(c,true);tick(i)},i*120));
 // ---------- one touch: the consent, the birth ----------
 let started=false,speed=0;
-function piano(){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&rel=0';f.allow='autoplay; encrypted-media';f.style.cssText='position:fixed;left:10px;bottom:10px;width:200px;height:112px;border:1px solid rgba(255,220,150,.35);border-radius:10px;z-index:5';document.body.appendChild(f);if(master)master.gain.linearRampToValueAtTime(.3,AC.currentTime+4)}
+function piano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.currentTime+3);
+ const keyHz=n=>440*Math.pow(2,(n-69)/12);
+ function strike(n,when,vel,len){const t=AC.currentTime+when,f=keyHz(n),out=AC.createGain();out.gain.value=0;out.connect(master);
+  [[1,1],[2,.45],[3,.22],[4,.12],[5,.06]].forEach(([h,a],k)=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=f*h*(1+k*.0008);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*vel,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len/(1+k*.6));o.connect(g).connect(out);o.start(t);o.stop(t+len+.1)});
+  out.gain.setValueAtTime(.22,t)}
+ const prog=[[57,64,69,72],[53,60,65,69],[48,55,64,67],[55,62,67,71]];let bar=0;
+ function play(){const ch=prog[bar%4];strike(ch[0]-12,0,.9,6);[0,1,2,3,2,1,2,3].forEach((x,i)=>strike(ch[x],.35+i*.42,.45+.2*Math.random(),3.5));if(bar%2)strike(ch[3]+12,1.6,.35,4);bar++;setTimeout(play,3700)}
+ play()}
 addEventListener('pointerdown',()=>{if(started)return;started=true;document.getElementById('touch').classList.add('go');audio();piano();listen();
  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})});
 // ---------- the endless dive ----------

@@ -281,7 +281,7 @@ function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90)}catch(e){}}
 {
 // ---------- the weave: creation -> into it -> the brain -> into the planet -> the universe ----------
 const w1=document.getElementById('w1'),w2=document.getElementById('w2'),w3=document.getElementById('w3');
-let stage=0,t2=0,t3=0;
+let stage=0,t2=0,t3=0,t4=0,toAdam=0;
 // each player covers the whole phone screen; the vertical short is enlarged so it fills it too
 function fit(){const W=innerWidth,H=innerHeight;[['y1',0],['y2',1],['y3',0]].forEach(([id,vert])=>{const f=document.getElementById(id);if(!f||f.tagName!=='IFRAME')return;
  let h=vert?Math.max(H,W*16/9):Math.max(H,W*9/16),w=h*16/9;if(!vert&&w<W){w=W;h=W*9/16}w*=1.16;h*=1.16;f.style.width=w+'px';f.style.height=h+'px'})}
@@ -300,6 +300,8 @@ function weave(){const now=performance.now()/1000;
   if((d&&left<2)||(P('y2')&&P('y2').bad)){stage=2;t3=now;go('y3')}}
  if(stage===2){const k=sm((now-t3)/2.2);w3.style.opacity=k;w3.style.transform='scale('+(1.6-.6*k)+')';w2.style.opacity=1-k;
   if(k>=1){stop('y2');w2.style.display='none';stage=3}}
+ // after three minutes in the universe, when no letter is being born: on to the making of Adam, man and woman
+ if(stage===3){if(!t4)t4=now;if(!toAdam&&now-t4>180&&!B&&!BQ.length){toAdam=1;document.body.style.transition='opacity 2.5s';document.body.style.opacity=0;setTimeout(()=>{location.href='/ses/adam.html'},2600)}}
  requestAnimationFrame(weave)}
 requestAnimationFrame(weave);
 const cred=document.getElementById('cred');let lastSt=-1,piShown=0;

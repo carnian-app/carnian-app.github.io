@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SES · יקומוח</title>
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}</style>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}
+#touch{position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:9;cursor:pointer;transition:opacity 1.2s,transform 1.2s}
+#touch i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,222,160,.75);animation:rip 2.6s ease-out infinite}
+#touch i:nth-child(2){animation-delay:.85s}#touch i:nth-child(3){animation-delay:1.7s}
+#touch b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(#fff8e6,#ffd890 45%,rgba(255,200,120,0) 72%);animation:br 2.6s ease-in-out infinite}
+@keyframes rip{0%{transform:scale(.25);opacity:1}100%{transform:scale(1.5);opacity:0}}@keyframes br{50%{transform:scale(1.5)}}
+#touch.go{opacity:0;transform:scale(3);pointer-events:none}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-</head><body>
+</head><body><div id="touch"><i></i><i></i><i></i><b></b></div>
 <script type="module">
 import * as THREE from 'three';
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -63,7 +69,7 @@ window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()
 // ---------- one touch: the consent, the birth ----------
 let started=false,speed=0;
 function piano(){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/Vj8ApLjK-Lo?autoplay=1&loop=1&playlist=Vj8ApLjK-Lo&controls=0&playsinline=1&rel=0';f.allow='autoplay; encrypted-media';f.style.cssText='position:fixed;left:10px;bottom:10px;width:200px;height:112px;border:1px solid rgba(255,220,150,.35);border-radius:10px;z-index:5';document.body.appendChild(f);if(master)master.gain.linearRampToValueAtTime(.3,AC.currentTime+4)}
-addEventListener('pointerdown',()=>{if(started)return;started=true;audio();piano();listen();
+addEventListener('pointerdown',()=>{if(started)return;started=true;document.getElementById('touch').classList.add('go');audio();piano();listen();
  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})});
 // ---------- the endless dive ----------
 const clock=new THREE.Clock();let ambientAt=0;

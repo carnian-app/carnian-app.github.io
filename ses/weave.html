@@ -10,6 +10,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 .v{position:fixed;inset:0;overflow:hidden;opacity:0;will-change:transform,opacity;transform-origin:50% 45%;background:#000;z-index:1;pointer-events:none}
 #w1{opacity:1}
 .v iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#band{position:fixed;left:0;right:0;bottom:0;height:21vh;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.93) 38%,#000);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom));font-family:'Frank Ruhl Libre',David,serif;text-align:center}
+#band b{color:#f2dfb4;font-size:15px;letter-spacing:.06em;font-weight:700}
+#band i{display:block;font-style:normal;color:rgba(242,223,180,.55);font-size:11px;margin-top:4px;direction:ltr}
+#veil{position:fixed;inset:0;background:#000;opacity:.9;z-index:4;pointer-events:none;transition:opacity 2.2s}
+#o{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 #g{position:fixed;inset:0;width:100%;height:100%;z-index:5;opacity:.6;pointer-events:none}
 #pno{position:fixed;inset:0;opacity:.01;pointer-events:none;overflow:hidden;z-index:0}
 #pno iframe,#pnoF{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
@@ -18,7 +23,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <div id="w1" class="v"><div id="y1"></div></div>
 <div id="w2" class="v"><div id="y2"></div></div>
 <div id="w3" class="v"><div id="y3"></div></div>
+<div id="veil"></div>
+<div id="band"><b>SES · Sentio Ergo Sum · © מאיר ולד</b><i>Video: The Creation of the World – Héctor Pérez · Human Brain Complexity · STARFIELD – zenchantment · via YouTube</i></div>
 <canvas id="g"></canvas>
+<canvas id="o"></canvas>
 <script>
 var PNO=null,wantSound=false;
 var YP={},YREADY=0;
@@ -88,6 +96,28 @@ function draw(){const now=performance.now()/1000;cx.clearRect(0,0,W,H);
    cx.globalAlpha=fade*Math.min(1,tw+fresh);cx.drawImage(star,ox+q[0]*CELL-s,oy+q[1]*CELL-s,s*2,s*2)}}
  cx.globalAlpha=1;requestAnimationFrame(draw)}
 document.fonts&&document.fonts.load('700 84px "Frank Ruhl Libre"','אבג').finally(()=>requestAnimationFrame(draw));
+
+// ---------- the opening: his words written in stars, over a veil that hides the credits ----------
+const band=document.getElementById('band');const oc=document.getElementById('o'),ox=oc.getContext('2d'),veil=document.getElementById('veil');
+function osize(){oc.width=W*DPR;oc.height=H*DPR;ox.setTransform(DPR,0,0,DPR,0,0)}osize();addEventListener('resize',osize);
+const LINES=[['SES',1.2],['יש אמת בכוכבים',3.8],['COGITO ERGO SUM',7.8],['SENTIO',11.6],['וציפורים חיות בסתר',14.6]],O_END=22;
+let oDone=false,t0=performance.now()/1000;
+function opening(){if(oDone)return;const now=performance.now()/1000;
+ let t=now-t0;try{const v=T('y1');if(v>0&&stage===0)t=v}catch(e){}
+ const gone=Math.max(0,Math.min(1,(t-O_END)/2.2));
+ if(t>O_END){veil.style.opacity=0;band.style.opacity=1}
+ if(stage>0||gone>=1){band.style.opacity=1;oDone=true;veil.style.display='none';ox.clearRect(0,0,W,H);return}
+ ox.clearRect(0,0,W,H);
+ const cell=Math.min(W*.92/15,H*.8/(LINES.length*1.35),64),rowH=cell*1.35,y0=(H-LINES.length*rowH)/2;
+ // the grid under the words: faint stars at its crossings
+ ox.globalAlpha=.22*(1-gone);const gc=Math.max(28,cell);for(let y=(H%gc)/2;y<=H;y+=gc)for(let x=(W%gc)/2;x<=W;x+=gc)ox.drawImage(star,x-3,y-3,6,6);
+ LINES.forEach(([txt,st],li)=>{const ch=[...txt],heb=/[\u05D0-\u05EA]/.test(txt),wd=ch.length*cell,oy=y0+li*rowH;
+  ch.forEach((c,k)=>{if(c===' ')return;const born=st+k*.12,age=t-born;if(age<=0)return;
+   const ox0=heb?(W+wd)/2-(k+1)*cell:(W-wd)/2+k*cell,p=shape(c),n=p.length,shown=Math.min(n,Math.floor(n*Math.min(1,age/.9)));
+   for(let j=0;j<shown;j++){const q=p[j],fresh=Math.max(0,1-(age-.9*j/n)/.45),tw=.7+.3*Math.sin(now*2.1+q[2]),s=(2.4+3*fresh)*q[3]*cell/64;
+    ox.globalAlpha=(1-gone)*Math.min(1,tw+fresh);ox.drawImage(star,ox0+q[0]*cell-s,oy+q[1]*cell-s,s*2,s*2)}})});
+ ox.globalAlpha=1}
+(function oloop(){opening();if(!oDone)requestAnimationFrame(oloop)})();
 
 // ---------- the voice: any language becomes Hebrew letters ----------
 function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));

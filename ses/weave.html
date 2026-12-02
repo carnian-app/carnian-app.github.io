@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 .v iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
 #band{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 16%,#000);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom));font-family:'Frank Ruhl Libre',David,serif;text-align:center}
 #band b{color:#f2dfb4;font-size:13px;letter-spacing:.03em;font-weight:700;padding:0 10px;line-height:1.4}
-#band i{display:block;font-style:normal;color:rgba(242,223,180,.55);font-size:11px;margin-top:4px;direction:ltr}
+#band i{display:block;font-style:normal;color:rgba(242,223,180,.5);font-size:11px;margin-top:4px}
 #pi{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 #uv{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #fp{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <div id="w2" class="v"><div id="y2"></div></div>
 <div id="w3" class="v"><div id="y3"></div></div>
 <div id="veil"></div>
-<div id="band"><b>© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</b><i>Video: The Creation of the World – Héctor Pérez · Human Brain Complexity · STARFIELD – zenchantment · via YouTube</i></div>
+<div id="band"><b>© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</b><i>סרטונים שזורים מיוטיוב, באדיבות יוצריהם</i></div>
 <canvas id="g"></canvas>
 <canvas id="o"></canvas>
 <canvas id="fp"></canvas>
@@ -58,12 +58,12 @@ const P=id=>YP[id],T=id=>{try{return P(id).getCurrentTime()||0}catch(e){return 0
 const go=id=>{try{P(id).mute();P(id).playVideo()}catch(e){}},stop=id=>{try{P(id).pauseVideo()}catch(e){}};
 const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function weave(){const now=performance.now()/1000;
- if(stage===0&&P('y1')&&PI.done){const d=D('y1'),left=d?d-T('y1'):99;
+ if(stage===0&&P('y1')&&PI.done){const d=D('y1'),left=d?d-T('y1')-9:99;
   if(d){const z=sm((2.8-left)/2.8);w1.style.transform='scale('+(1+1.6*z*z)+')'}
   if(left<1.7||P('y1').bad){stage=1;t2=now;go('y2')}}
  if(stage===1){const k=sm((now-t2)/1.7);w2.style.opacity=k;w2.style.transform='scale('+(1.35-.35*k)+')';w1.style.opacity=1-k;
   if(k>=1&&!w1.done){w1.done=1;stop('y1');w1.style.display='none'}
-  const d=D('y2'),left=d?d-T('y2'):99;
+  const d=D('y2'),left=d?d-T('y2')-9:99;
   if(d&&left<3){w2.style.transformOrigin='50% 52%';const z=sm((3-left)/3);w2.style.transform='scale('+(1+1.4*z*z)+')'}
   if((d&&left<2)||(P('y2')&&P('y2').bad)){stage=2;t3=now;go('y3')}}
  if(stage===2){const k=sm((now-t3)/2.2);w3.style.opacity=k;w3.style.transform='scale('+(1.6-.6*k)+')';w2.style.opacity=1-k;

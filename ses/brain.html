@@ -13,14 +13,14 @@
 <script type="module">
 import * as THREE from 'three';
 const R=(a,b)=>a+Math.random()*(b-a);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),600)});
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x02010a,.0035);
 const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,3000);
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 function glowTex(c1,c2){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,c1);gr.addColorStop(.3,c2);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const GLOW=glowTex('#fff','rgba(255,255,255,.5)');
 // ---------- the universe-brain: neuron-stars and filaments, endless ----------
-const DEPTH=1600,NODES=1400;
+const MOB=Math.min(innerWidth,innerHeight)<700;const DEPTH=1600,NODES=MOB?650:1400;
 const nodePos=new Float32Array(NODES*3),nodeCol=new Float32Array(NODES*3);
 const PAL=[[1,.82,.45],[.55,.7,1],[.75,.5,1],[.45,1,.9],[1,.55,.8]];
 function placeNode(i,z){const a=R(0,6.283),r=Math.pow(Math.random(),.6)*R(20,260);nodePos[i*3]=Math.cos(a)*r;nodePos[i*3+1]=Math.sin(a)*r*.75;nodePos[i*3+2]=z;nodeCol.set(PAL[(Math.random()*5)|0],i*3)}
@@ -28,11 +28,11 @@ for(let i=0;i<NODES;i++)placeNode(i,R(-DEPTH,0));
 const nodeGeo=new THREE.BufferGeometry();nodeGeo.setAttribute('position',new THREE.BufferAttribute(nodePos,3));nodeGeo.setAttribute('color',new THREE.BufferAttribute(nodeCol,3));
 const nodeMat=new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.Points(nodeGeo,nodeMat));
 // fine dust (stars)
-const DUST=6000,dPos=new Float32Array(DUST*3);for(let i=0;i<DUST;i++){dPos[i*3]=R(-500,500);dPos[i*3+1]=R(-350,350);dPos[i*3+2]=R(-DEPTH,0)}
+const DUST=MOB?2500:6000,dPos=new Float32Array(DUST*3);for(let i=0;i<DUST;i++){dPos[i*3]=R(-500,500);dPos[i*3+1]=R(-350,350);dPos[i*3+2]=R(-DEPTH,0)}
 const dGeo=new THREE.BufferGeometry();dGeo.setAttribute('position',new THREE.BufferAttribute(dPos,3));
 scene.add(new THREE.Points(dGeo,new THREE.PointsMaterial({size:1.6,map:GLOW,color:0xdfe6ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
 // filaments: each node links to near neighbours (dendrites / cosmic web)
-const LINKS=2600,lPos=new Float32Array(LINKS*6),lCol=new Float32Array(LINKS*6),lA=new Int32Array(LINKS),lB=new Int32Array(LINKS);
+const LINKS=MOB?1100:2600,lPos=new Float32Array(LINKS*6),lCol=new Float32Array(LINKS*6),lA=new Int32Array(LINKS),lB=new Int32Array(LINKS);
 function relink(k){const a=(Math.random()*NODES)|0;let best=-1,bd=1e9;for(let t=0;t<40;t++){const b=(Math.random()*NODES)|0;if(b===a)continue;const dx=nodePos[a*3]-nodePos[b*3],dy=nodePos[a*3+1]-nodePos[b*3+1],dz=nodePos[a*3+2]-nodePos[b*3+2],d=dx*dx+dy*dy+dz*dz;if(d<bd){bd=d;best=b}}lA[k]=a;lB[k]=best}
 for(let k=0;k<LINKS;k++)relink(k);
 const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));lGeo.setAttribute('color',new THREE.BufferAttribute(lCol,3));
@@ -56,7 +56,7 @@ let AC=null,master,wind;
 function audio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.7;master.connect(AC.destination);
  const rev=AC.createConvolver(),L=AC.sampleRate*4,b=AC.createBuffer(2,L,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.2)}rev.buffer=b;const wet=AC.createGain();wet.gain.value=.5;master.connect(rev);rev.connect(wet).connect(AC.destination);
  [41.2,55,82.4,123.5].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;lf.frequency.value=.04+i*.03;lg.gain.value=f*.008;lf.connect(lg).connect(o.frequency);g.gain.value=0;g.gain.linearRampToValueAtTime(.09/(i+1),AC.currentTime+5);o.connect(g).connect(master);o.start();lf.start()});
- const n=AC.createBufferSource(),nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;n.buffer=nb;n.loop=true;wind=AC.createBiquadFilter();wind.type='bandpass';wind.frequency.value=400;wind.Q.value=.7;const wg=AC.createGain();wg.gain.value=.05;n.connect(wind).connect(wg).connect(master);n.start()}catch(e){}}
+}catch(e){}}
 function tick(i){if(!AC)return;const f=440*Math.pow(2,[0,3,5,7,10,12,15][i%7]/12),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+1.5)}
 // ---------- voice: what is said becomes tiny crowned letters flying in ----------
 let rec=null,lastLen=0;
@@ -77,7 +77,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
  speed+= ((started?260:6)-speed)*dt*.5;
  cam.position.z-=speed*dt;cam.position.x=Math.sin(T*.07+heading)*30;cam.position.y=Math.cos(T*.05+seed*.001)*18;
  cam.rotation.z=Math.sin(T*.05)*.15;cam.lookAt(cam.position.x*.5,cam.position.y*.5,cam.position.z-200);
- if(wind)wind.frequency.value=200+speed*4;
+ 
  // recycle what passed behind you to the far deep ahead
  const zc=cam.position.z;for(let i=0;i<NODES;i++){if(nodePos[i*3+2]>zc+20)placeNode(i,zc-DEPTH+R(-60,0))}
  for(let i=0;i<DUST;i++){if(dPos[i*3+2]>zc+10){dPos[i*3]=R(-500,500)+cam.position.x;dPos[i*3+1]=R(-350,350)+cam.position.y;dPos[i*3+2]=zc-DEPTH}}

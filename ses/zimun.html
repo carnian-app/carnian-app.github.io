@@ -1,2 +1,191 @@
 <!DOCTYPE html>
-<html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SES</title></head><body style="margin:0;background:#000"></body></html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>SES · זימון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{--gold:#f2c878;--gold2:#f2dfb4;--blue:#a8d0ff;--ink:#ece6d6}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font-family:'Frank Ruhl Libre',David,serif;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.orb{position:fixed;z-index:3;max-width:34vw;font-size:clamp(12px,3.4vw,16px);line-height:1.35;opacity:0;transition:opacity 1.4s,transform 1.4s;pointer-events:none;text-align:center;text-shadow:0 0 12px #000,0 0 4px #000}
+.orb.on{opacity:.95}
+.orb b{display:block;font-size:.72em;letter-spacing:.08em;opacity:.6;font-weight:400;margin-bottom:2px}
+#o-now{color:var(--gold2)}#o-end{color:var(--blue)}#o-feel{color:#ffd9e6}#o-thx{color:var(--gold)}#o-step{color:#d9f2d0}
+#card{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:min(560px,92vw);transform:translate(-50%,0);z-index:5;
+ background:rgba(8,9,18,.82);border:1px solid rgba(242,200,120,.28);border-radius:22px;padding:16px 18px 14px;box-sizing:border-box;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .7s,transform .7s;opacity:0;pointer-events:none}
+#card.on{opacity:1;pointer-events:auto}
+#card.from-left{transform:translate(-90%,0)}#card.from-right{transform:translate(-10%,0)}#card.from-bottom{transform:translate(-50%,40px)}#card.from-top{transform:translate(-50%,-40px)}
+#card.on.from-left,#card.on.from-right,#card.on.from-bottom,#card.on.from-top{transform:translate(-50%,0)}
+#k{font-size:13px;letter-spacing:.06em;opacity:.65;margin-bottom:2px}
+#q{font-size:clamp(19px,5vw,24px);font-weight:700;color:var(--gold2);margin-bottom:4px}
+#h{font-size:14px;opacity:.7;margin-bottom:10px;line-height:1.45}
+#t{width:100%;box-sizing:border-box;min-height:76px;resize:none;background:#05060c;color:#fff7e6;border:1px solid #2c3350;border-radius:14px;padding:10px 12px;font:400 18px/1.5 'Frank Ruhl Libre',David,serif;outline:none}
+#t:focus{border-color:rgba(242,200,120,.6)}
+#row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+#dots{display:flex;gap:7px;direction:rtl}#dots i{width:8px;height:8px;border-radius:50%;background:#2c3350}#dots i.d{background:var(--gold)}#dots i.c{background:#fff;box-shadow:0 0 8px var(--gold)}
+#go{border:0;border-radius:999px;padding:10px 22px;font:700 17px 'Frank Ruhl Libre',serif;background:linear-gradient(#f6d79a,#d9a94e);color:#1b1408;cursor:pointer}
+#go:disabled{opacity:.35}
+#back{background:none;border:0;color:var(--ink);opacity:.55;font:400 15px 'Frank Ruhl Libre',serif;cursor:pointer;padding:8px}
+#breath{position:fixed;left:0;right:0;z-index:4;text-align:center;font-size:15px;opacity:0;transition:opacity 1s;pointer-events:none;color:var(--gold2)}
+#breath.on{opacity:.85}
+#done{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;flex-direction:column;align-items:center;gap:8px}
+#done.on{display:flex}
+#seal{width:92px;height:92px;cursor:pointer;filter:drop-shadow(0 0 14px rgba(200,40,60,.6));animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#done small{opacity:.6;font-size:13px}
+#again{background:none;border:0;color:var(--ink);opacity:.5;font:400 14px 'Frank Ruhl Libre',serif;cursor:pointer}
+#tmpl{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:20;opacity:.55;cursor:pointer;touch-action:none}
+#tmpl svg{width:100%;height:100%}
+#tmpl .ring{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:138;stroke-dashoffset:138;transform:rotate(-90deg);transform-origin:23px 23px}
+#tmpl.hold .ring{transition:stroke-dashoffset .65s linear;stroke-dashoffset:0}
+#start{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.6s}
+#start.gone{opacity:0;pointer-events:none}
+#start h1{font-weight:700;color:var(--gold2);letter-spacing:.3em;font-size:28px;margin:0 0 6px}
+#start p{margin:0 22px 70px;opacity:.75;text-align:center;font-size:17px;line-height:1.6;max-width:420px}
+#fpw{position:relative;width:52vmin;height:52vmin;max-width:260px;max-height:260px}
+#fpc{position:absolute;inset:-22%;width:144%;height:144%;pointer-events:none;z-index:0}
+#pno{position:absolute;inset:13%;border-radius:50%;overflow:hidden;z-index:2;background:#000;box-shadow:0 0 30px rgba(242,200,120,.35)}
+#pno #pnoF,#pno iframe{position:absolute;top:0;left:-39%;width:178%!important;height:100%!important;border:0}
+#pno.back{position:fixed;inset:auto;left:0;top:0;width:100vw;height:100vh;border-radius:0;box-shadow:none;filter:brightness(0);z-index:0;pointer-events:none}
+
+#foot{position:fixed;left:0;right:0;bottom:2px;z-index:1;text-align:center;font-size:9px;color:rgba(242,223,180,.35);pointer-events:none}
+</style></head><body>
+<canvas id="sky"></canvas>
+<div class="orb" id="o-now"></div><div class="orb" id="o-end"></div><div class="orb" id="o-feel"></div><div class="orb" id="o-thx"></div><div class="orb" id="o-step"></div>
+<div id="breath"></div>
+<div id="card"><div id="k"></div><div id="q"></div><div id="h"></div>
+ <textarea id="t" rows="2" dir="rtl"></textarea>
+ <div id="row"><button id="back" type="button">→ חזרה</button><div id="dots"></div><button id="go" type="button">הלאה</button></div></div>
+<div id="done"><svg id="seal" viewBox="0 0 46 46" role="button" aria-label="SES"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg>
+ <small>לחתום ולשלוח בוואטסאפ</small><button id="again" type="button">זימון חדש</button></div>
+<div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
+<div id="start"><h1>SES</h1><p>זימון.<br>כמה משפטים בהווה, דקה אחת של דמיון, ותודה.</p>
+ <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
+<div id="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</div>
+<script>
+// ---------- piano: SES always has piano; the tap lands inside the (black) player, so it starts with sound ----------
+var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{try{e.target.setVolume(80)}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.zBegin)zBegin()}}}})}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- the six steps: left, right, below, centre (60 s), above, and one step ----------
+const STEPS=[
+ {id:'now',side:'left',k:'1 · שמאל · עכשיו',q:'מה מתקיים עכשיו, בהווה?',h:'משפט אחד מדויק, כאילו זה כבר קורה. עדיף מה שהעיניים שלך מזהות, לא רק התוצאה.',ph:'היום אני מזהה את הדלת שמובילה ל…'},
+ {id:'end',side:'right',k:'2 · ימין · סצנת הסיום',q:'איפה זה כבר קרה?',h:'הסצנה האחרונה, כמו בסרט: איפה אתה, מי לידך, מה אתה רואה.',ph:'אני בבית, פותח את המסך ורואה ש…'},
+ {id:'feel',side:'bottom',k:'3 · למטה · הרגש',q:'מה אתה מרגיש עכשיו, כשזה כאן?',h:'מילים של גוף ולב.',ph:'התרגשות, שקט, אהבה…'},
+ {id:'see',side:'center',k:'4 · באמצע · 60 שניות',q:'',h:'',ph:''},
+ {id:'thx',side:'top',k:'5 · למעלה · תודה',q:'על מה אתה מודה?',h:'תודה שמשחררת את הזימון לאותיות היקום.',ph:'תודה על…'},
+ {id:'step',side:'bottom',k:'6 · צעד אחד',q:'מה הצעד הקטן שתעשה מחר?',h:'מה שהעיניים יראו, הידיים צריכות לפגוש.',ph:'מחר אני…'}];
+const A={};let cur=0;
+const card=$('card'),t=$('t'),go=$('go'),dots=$('dots');
+STEPS.forEach(()=>dots.appendChild(document.createElement('i')));
+function showStep(i){cur=i;const s=STEPS[i];[...dots.children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':'');
+ if(s.id==='see'){card.classList.remove('on');setTimeout(see60,700);return}
+ card.className='from-'+(s.side==='center'?'bottom':s.side);void card.offsetWidth;
+ $('k').textContent=s.k;$('q').textContent=s.q;$('h').textContent=s.h;t.placeholder=s.ph;t.value=A[s.id]||'';go.disabled=!t.value.trim();
+ $('back').style.visibility=i?'visible':'hidden';go.textContent=i===STEPS.length-1?'לחתום':'הלאה';
+ requestAnimationFrame(()=>card.classList.add('on'));setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},750)}
+t.addEventListener('input',()=>{go.disabled=!t.value.trim()});
+go.onclick=()=>{const s=STEPS[cur];A[s.id]=t.value.trim();orb(s.id);t.blur();card.classList.remove('on');
+ setTimeout(()=>{if(cur<STEPS.length-1)showStep(cur+1);else finish()},450)};
+$('back').onclick=()=>{let j=cur-1;if(STEPS[j]&&STEPS[j].id==='see')j--;if(j>=0){card.classList.remove('on');setTimeout(()=>showStep(j),400)}};
+// what was written stays around the circle, each on its own side
+const LAB={now:'עכשיו',end:'הסיום',feel:'הרגש',thx:'תודה',step:'הצעד'};
+function orb(id){const o=$('o-'+id);if(!o||!A[id])return;o.innerHTML='<b>'+LAB[id]+'</b>';o.appendChild(document.createTextNode(A[id]));place();o.classList.add('on')}
+function place(){const W=innerWidth,H=innerHeight,cx=W/2,cy=CY(),r=R();
+ const set=(id,x,y,ax,ay)=>{const o=$('o-'+id);o.style.left=x+'px';o.style.top=y+'px';o.style.transform='translate('+ax+'%,'+ay+'%)'};
+ set('now',Math.max(8,cx-r*1.15),cy,-100,-50);set('end',Math.min(W-8,cx+r*1.15),cy,0,-50);
+ set('thx',cx,cy-r*1.66,-50,-100);set('feel',cx,cy+r*1.72,-50,0);set('step',cx,cy+r*1.72+74,-50,0);
+ ['now','end'].forEach(k=>$('o-'+k).style.maxWidth=Math.max(70,cx-r*1.15-12)+'px');
+ $('breath').style.top=(cy-r*1.75-28)+'px'}
+addEventListener('resize',place);
+// ---------- the sky, and the circle: 360/360 matter–antimatter, the personal π flowing around it ----------
+const cv=$('sky'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
+const CY=()=>H*(H>W?.3:.36),R=()=>Math.min(W,H)*(H>W?.15:.16);
+let SEED=0;try{SEED=+localStorage.getItem('ses_seed')||0}catch(e){}if(!SEED){SEED=1+Math.floor(Math.random()*2147483646);try{localStorage.setItem('ses_seed',SEED)}catch(e){}}
+let rs=SEED;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;const PHI1=rnd()*6.283,PHI2=rnd()*6.283;
+const STARS=[];for(let i=0;i<260;i++)STARS.push([Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*6.28]);
+const PD=[];let PG=null;function* piD(){let q=1n,r=0n,t=1n,k=1n,n=3n,l=3n;while(true){if(4n*q+r-t<n*t){yield Number(n);const nr=10n*(r-n*t);n=10n*(3n*q+r)/t-10n*n;q*=10n;r=nr}else{const nr=(2n*q+r)*l,nn=(q*(7n*k)+2n+r*l)/(t*l);q*=k;t*=l;l+=2n;k+=1n;n=nn;r=nr}}}
+const OFF=Math.floor(rnd()*300);setInterval(()=>{if(!PG){PG=piD();PG.next()}const s=performance.now();while(performance.now()-s<4&&PD.length<OFF+6000)PD.push(PG.next().value)},60);
+const SEC=/[?&]fast/.test(location.search)?4:60;let SEE=0,SEEend=0,glow=0;const t0=performance.now()/1000;
+function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g.clearRect(0,0,W,H);
+ for(const s of STARS){g.globalAlpha=.25+.45*(.5+.5*Math.sin(now*1.3+s[3]));g.fillStyle='#fff3dc';g.fillRect(s[0]*W,s[1]*H,s[2],s[2])}
+ const cx=W/2,cy=CY();let r=R();
+ // the 60 seconds: the circle breathes (4 in, 6 out) and the ring fills
+ let br=0,prog=0;if(SEE){const a=now-SEE;prog=Math.min(1,a/SEC);const ph=a%10;br=ph<4?Math.sin(ph/4*Math.PI/2):Math.cos((ph-4)/6*Math.PI/2);r*=1+.28*br}
+ glow+=((SEE?1:0)-glow)*.03;
+ // personal π flower behind the circle, never closing
+ g.globalCompositeOperation='lighter';g.lineWidth=1;g.strokeStyle='rgba(255,225,170,'+(.05+.08*glow)+')';g.beginPath();
+ for(let th=0;th<40;th+=.05){const k=r*.48,x=cx+k*(Math.cos(th+PHI1+now*.05)+Math.cos(Math.PI*th+PHI2)),y=cy+k*(Math.sin(th+PHI1+now*.05)+Math.sin(Math.PI*th+PHI2));th?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.globalCompositeOperation='source-over';
+ // two rings: matter and antimatter, back to back
+ for(let s=0;s<2;s++){const rr=r*(s?.93:1),rot=(s?-1:1)*now*.5,m=90;g.fillStyle=s?'#9cc8ff':'#ffd68c';
+  for(let j=0;j<m;j++){const a=j/m*6.283+rot;g.globalAlpha=.35+.5*((j%6)===0);const z=(j%6)?1.2:2.2;g.fillRect(cx+Math.cos(a)*rr-z/2,cy+Math.sin(a)*rr-z/2,z,z)}}
+ if(prog>0){g.globalAlpha=.9;g.strokeStyle='#f2c878';g.lineWidth=2.4;g.beginPath();g.arc(cx,cy,r*1.08,-Math.PI/2,-Math.PI/2+prog*6.283);g.stroke()}
+ // 6 + 6 methyls, G at the heart, A T C turning
+ g.textAlign='center';g.textBaseline='middle';g.font='600 '+Math.max(9,r*.13)+'px Georgia,serif';
+ for(let j=0;j<12;j++){const a=(j<6?-Math.PI*.82+j*.128*Math.PI:Math.PI*.18+(j-6)*.128*Math.PI),rr=r*1.24;g.globalAlpha=.55;g.fillStyle=j<6?'#ffd68c':'#a8d0ff';g.fillText('CH₃',cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
+ g.globalAlpha=.16+.3*glow;g.font='700 '+(r*.95)+'px Georgia,serif';g.fillStyle='#fff1cf';g.fillText('G',cx,cy+r*.04);
+ g.font='600 '+(r*.17)+'px Georgia,serif';g.globalAlpha=.7;['A','T','C'].forEach((c,j)=>{const a=now*.5+j*2.094;g.fillStyle='#e8e0ff';g.fillText(c,cx+Math.cos(a)*r*.66,cy+Math.sin(a)*r*.66)});
+ // the remainder of π as an ∞ around the circle: 6 on the gold side, 9 on the blue
+ const a2=r*2.05,N=SEE?90:46,fl=now*(SEE?.5:.2);g.font='600 '+Math.max(8,r*.13)+'px Georgia,serif';const base=OFF+Math.floor(now*(SEE?6:1.5));
+ for(let j=0;j<N;j++){const s=j*(6.283/N)+fl,c=Math.cos(s),sn=Math.sin(s),den=1+sn*sn,x=cx+a2*c/den,y=cy+a2*sn*c/den;if(Math.hypot(x-cx,y-cy)<r*1.15)continue;const dg=PD[base+j];if(dg===undefined)continue;
+  g.globalAlpha=(.25+.45*glow)*((x<cx?A.now:A.end)?.22:1);g.fillStyle=x<cx?'#ffd68c':'#a8d0ff';g.fillText(dg,x,y)}
+ g.globalAlpha=1;
+ if(SEE){const a=now-SEE,ph=a%10,left=Math.max(0,Math.ceil(SEC-a));$('breath').textContent=(ph<4?'שאיפה':'נשיפה')+' · '+left;if(a>=SEC){SEE=0;$('breath').classList.remove('on');setTimeout(()=>showStep(cur+1),900)}}}
+requestAnimationFrame(frame);
+function see60(){place();const lines=[A.now,A.end,A.feel].filter(Boolean);$('breath').classList.add('on');SEE=performance.now()/1000;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+// ---------- the seal ----------
+function finish(){$('done').classList.add('on');try{const L=JSON.parse(localStorage.getItem('ses_zimun')||'[]');L.unshift({d:Date.now(),a:A});localStorage.setItem('ses_zimun',JSON.stringify(L.slice(0,60)))}catch(e){}}
+function sealImage(){const c=document.createElement('canvas'),Wd=1080,Ht=1350;c.width=Wd;c.height=Ht;const x=c.getContext('2d');
+ x.fillStyle='#03040a';x.fillRect(0,0,Wd,Ht);let s=SEED;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let j=0;j<380;j++){x.globalAlpha=.2+r()*.6;x.fillStyle='#fff3dc';const z=r()*2.6+.6;x.fillRect(r()*Wd,r()*Ht,z,z)}x.globalAlpha=1;
+ const cx=Wd/2,cy=470,R=120;for(let k=0;k<2;k++){x.fillStyle=k?'#9cc8ff':'#ffd68c';for(let j=0;j<90;j++){const a=j/90*6.283;x.globalAlpha=.6;x.fillRect(cx+Math.cos(a)*R*(k?.93:1)-2,cy+Math.sin(a)*R*(k?.93:1)-2,4,4)}}
+ x.globalAlpha=.25;x.fillStyle='#fff1cf';x.font='700 120px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('G',cx,cy+6);x.globalAlpha=1;
+ x.direction='rtl';const wrap=(txt,maxW,font)=>{x.font=font;const ws=txt.split(/\s+/),L=[];let ln='';for(const w of ws){const tt=ln?ln+' '+w:w;if(x.measureText(tt).width>maxW&&ln){L.push(ln);ln=w}else ln=tt}if(ln)L.push(ln);return L.slice(0,4)};
+ const block=(txt,lab,col,X,Y,maxW,al)=>{if(!txt)return;x.textAlign=al;x.fillStyle=col;x.globalAlpha=.55;x.font='400 26px "Frank Ruhl Libre",serif';x.fillText(lab,X,Y);x.globalAlpha=1;
+  wrap(txt,maxW,'700 38px "Frank Ruhl Libre",serif').forEach((l,j)=>{x.font='700 38px "Frank Ruhl Libre",serif';x.fillText(l,X,Y+48+j*50)})};
+ block(A.thx,'תודה','#f2c878',cx,120,880,'center');
+ block(A.now,'עכשיו','#f2dfb4',cx-R-40,cy-60,300,'right');
+ block(A.end,'הסיום','#a8d0ff',cx+R+40,cy-60,300,'left');
+ block(A.feel,'הרגש','#ffd9e6',cx,cy+R+70,880,'center');
+ block(A.step,'הצעד','#d9f2d0',cx,cy+R+300,880,'center');
+ const sx=cx,sy=Ht-250,RR=78,gr=x.createRadialGradient(sx-20,sy-25,6,sx,sy,RR);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
+ x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=RR*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();
+ x.direction='ltr';x.textAlign='center';x.fillStyle='#ffe2cf';x.font='700 44px "Frank Ruhl Libre",serif';x.fillText('SES',sx,sy+2);
+ x.direction='rtl';x.fillStyle='rgba(242,223,180,.7)';x.font='400 24px "Frank Ruhl Libre",serif';x.fillText(new Date().toLocaleDateString('he-IL'),cx,Ht-130);
+ x.font='400 20px "Frank Ruhl Libre",serif';x.fillText('© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',cx,Ht-70);return c}
+window.zSeal=sealImage;
+$('seal').onclick=async()=>{const msg='✉️ SES · זימון חתום\n\nעכשיו: '+(A.now||'')+'\nהסיום: '+(A.end||'')+'\nהרגש: '+(A.feel||'')+'\nתודה: '+(A.thx||'')+'\nהצעד: '+(A.step||'')+'\n\n'+location.origin+'/ses/zimun.html';
+ let file=null;try{const bl=await new Promise(r=>sealImage().toBlob(r,'image/png'));file=new File([bl],'SES-zimun.png',{type:'image/png'})}catch(e){}
+ try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return}if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==='AbortError')return}
+ location.href='https://wa.me/?text='+encodeURIComponent(msg)};
+$('again').onclick=()=>{for(const k in A)delete A[k];document.querySelectorAll('.orb').forEach(o=>o.classList.remove('on'));$('done').classList.remove('on');showStep(0)};
+// ---------- the Temple: short = leave, long = the manifesto ----------
+{const tp=$('tmpl');let tm=0,long=false;tp.addEventListener('pointerdown',e=>{e.preventDefault();long=false;tp.classList.add('hold');tm=setTimeout(()=>{long=true;tp.classList.remove('hold');location.href='/ses/?lang=he&manifest=1'},650)});
+ tp.addEventListener('pointerup',()=>{clearTimeout(tm);tp.classList.remove('hold');if(long)return;try{PNO.pauseVideo()}catch(e){}if(history.length>1)history.back();else location.href='/ses/weave.html'});
+ tp.addEventListener('pointercancel',()=>{clearTimeout(tm);tp.classList.remove('hold')})}
+// ---------- the start: a fingerprint of stars over the black piano ----------
+const fc=$('fpc'),fx=fc.getContext('2d');const FP=[];{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=1;k<=10;k++){const n=10+k*7,gap=r()*6.28;for(let j=0;j<n;j++){const a=j/n*6.283;if(k>2&&Math.abs(((a-gap+9.42)%6.283)-3.14)<.3)continue;FP.push([Math.cos(a)*k*4.2,Math.sin(a)*k*5.4-k*.6,r()*6.28])}}}
+let begun=0;function fpd(){if(begun&&performance.now()/1000-begun>1.6)return;requestAnimationFrame(fpd);const w=fc.clientWidth,h=fc.clientHeight;fc.width=w*2;fc.height=h*2;fx.setTransform(2,0,0,2,0,0);
+ const now=performance.now()/1000,sc=w/100,br=.55+.45*Math.sin(now*1.6),ag=begun?now-begun:0;
+ for(const q of FP){fx.globalAlpha=(.4+.6*br)*(begun?Math.max(0,1-ag/1.4):1);fx.fillStyle='#f6e2b8';const x=w/2+q[0]*sc*(1+ag*ag*2),y=h/2+q[1]*sc*(1+ag*ag*2);fx.beginPath();fx.arc(x,y,(1+.7*br)*sc*.22,0,7);fx.fill()}}
+requestAnimationFrame(fpd);
+window.zBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none';place();showStep(0)},1500)};
+// a touch counts as permission for sound only when the finger lifts (click), so the piano is started there
+function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.unMute();PNO.setVolume(80);PNO.playVideo()}}catch(e){}}
+// the tap must land on the piano itself (YouTube on phones plays only from a tap on its own visible player); a tap elsewhere opens SES in silence
+$('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();zBegin()});
+addEventListener('click',piano,true);addEventListener('touchend',piano,true);
+// if the piano can't start (offline), a touch still opens the way
+setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
+place();
+}
+</script>
+</body></html>

@@ -8,7 +8,7 @@
 <style>
 html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;font-family:'Frank Ruhl Libre',David,serif;-webkit-tap-highlight-color:transparent}
 #cv{position:fixed;inset:0;width:100%;height:100%;z-index:1}
-#w{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,90vw);z-index:5;display:none}
+#w{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));transform:translateX(-50%);width:min(520px,90vw);z-index:5;display:none}
 #w.on{display:block}
 #t{width:100%;box-sizing:border-box;background:rgba(5,6,12,.85);color:#fff3dc;border:1px solid rgba(242,200,120,.35);border-radius:999px;padding:12px 18px;font:400 18px 'Frank Ruhl Libre',David,serif;outline:none;text-align:center}
 #t::placeholder{color:rgba(242,223,180,.45)}
@@ -241,7 +241,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
 <div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
-<div id="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div>
+<div id="foot"><div dir="rtl">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div><div dir="ltr">jalivald2@gmail.com · Jabothinsky 54 2 Givataym Israel 5331318</div></div>
 <script>
 var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
  events:{onReady:e=>{try{e.target.setVolume(80)}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
@@ -401,7 +401,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g
   g.fillStyle='rgba(242,223,180,.13)';g.fillRect(x,by,w,8);g.fillStyle='rgba(242,200,120,.8)';g.fillRect(x+w*(1-f),by,w*f,8);
   if(w>9||n==='Y'){g.font='8px Georgia,serif';g.textAlign='center';g.fillStyle='rgba(242,223,180,.5)';g.fillText(n,x+w/2,by+18)}acc+=L});
  g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.8)';g.direction='rtl';
- g.direction='ltr';g.font='600 12px "Frank Ruhl Libre",serif';g.fillText('XY · '+done.toLocaleString('en-US')+'   ·   XX · '+doneF.toLocaleString('en-US')+'   / 3,088,269,832',W/2,by-14);g.direction='rtl';
+ g.direction='ltr';{const tx='XY · '+done.toLocaleString('en-US')+'   ·   XX · '+doneF.toLocaleString('en-US')+'   / 3,088,269,832';let fz=12;g.font='600 '+fz+'px "Frank Ruhl Libre",serif';while(fz>7&&g.measureText(tx).width>W-130){fz-=.5;g.font='600 '+fz+'px "Frank Ruhl Libre",serif'}g.fillText(tx,W/2,by-14)}g.direction='rtl';
  // the figures
  ['m','f'].forEach(s=>{const [cx,top,sc]=figBox(s);drawFigure(s,cx,top,sc,1,now);const B=BODY[s];let la=0,lg=0;B.forEach((p,i)=>{if(ST[s].lit[i]){p.k==='a'?la++:lg++}});
   g.direction='rtl';g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.fillText(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX',cx,top+468*sc);
@@ -497,7 +497,7 @@ setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
   x.fillStyle='#03040a';x.fillRect(0,0,Wd,Ht);try{x.drawImage(cv,0,0,Wd,Ht)}catch(e){}
   const u=Wd/W;// css px -> image px
   // the writing box with the words
-  const bw=Math.min(520,W*.9)*u,bh=48*u,bx=(Wd-bw)/2,by=Ht-(14+48)*u;x.fillStyle='rgba(5,6,12,.85)';x.strokeStyle='rgba(242,200,120,.45)';x.lineWidth=1.5*u/2;
+  const bw=Math.min(520,W*.9)*u,bh=48*u,bx=(Wd-bw)/2,by=Ht-(24+48)*u;x.fillStyle='rgba(5,6,12,.85)';x.strokeStyle='rgba(242,200,120,.45)';x.lineWidth=1.5*u/2;
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,bh/2):x.rect(bx,by,bw,bh);x.fill();x.stroke();
   x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff3dc';let fs=18*u;x.font='400 '+fs+'px "Frank Ruhl Libre",David,serif';
   let t=words;while(x.measureText(t).width>bw-40*u&&t.length>4)t='…'+t.slice(-Math.floor(t.length*.85));x.fillText(t,Wd/2,by+bh/2);
@@ -516,7 +516,8 @@ setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
   x.fillStyle='rgba(242,223,180,.6)';x.font='600 '+(8*u)+'px "Frank Ruhl Libre",serif';
   // the rights line
   x.direction='rtl';x.fillStyle='rgba(242,223,180,.45)';x.font='400 '+(8*u)+'px "Frank Ruhl Libre",David,serif';x.textBaseline='alphabetic';
-  x.fillText(new Date().toLocaleDateString('he-IL')+' · © 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',Wd/2,Ht-3*u);return c}
+  x.fillText(new Date().toLocaleDateString('he-IL')+' · © 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',Wd/2,Ht-12*u);
+  x.direction='ltr';x.fillText('jalivald2@gmail.com · Jabothinsky 54 2 Givataym Israel 5331318',Wd/2,Ht-3*u);return c}
  sb.addEventListener('pointerdown',e=>{e.stopPropagation()});
  sb.addEventListener('click',async e=>{e.stopPropagation();const w=WR.replace(/\s+/g,' ').trim();if(!w)return;
   const sig='✉️ SES · אדם · מכתב חתום\nhttps://carnian-app.github.io/ses/',msg=sig+'\n\n'+w;sb.classList.add('go');setTimeout(()=>sb.classList.remove('go'),900);

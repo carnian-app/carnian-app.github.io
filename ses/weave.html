@@ -12,7 +12,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 .v iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
 #band{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 16%,#000);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom));font-family:'Frank Ruhl Libre',David,serif;text-align:center}
 #band b{color:#f2dfb4;font-size:13px;letter-spacing:.03em;font-weight:700;padding:0 10px;line-height:1.4}
-#band i{display:block;font-style:normal;color:rgba(242,223,180,.5);font-size:11px;margin-top:4px}
+#band i{display:block;font-style:normal;color:rgba(242,223,180,.32);font-size:9px;margin-top:3px;opacity:0;transition:opacity 1.6s}
+#band i.on{opacity:1}
 #pi{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 #uv{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #fp{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
@@ -28,7 +29,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 <div id="w2" class="v"><div id="y2"></div></div>
 <div id="w3" class="v"><div id="y3"></div></div>
 <div id="veil"></div>
-<div id="band"><b>© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</b><i>סרטונים שזורים מיוטיוב, באדיבות יוצריהם</i></div>
+<div id="band"><b>© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</b><i id="cred">סרטונים שזורים מיוטיוב, באדיבות יוצריהם</i></div>
 <canvas id="g"></canvas>
 <canvas id="o"></canvas>
 <canvas id="fp"></canvas>
@@ -70,6 +71,8 @@ function weave(){const now=performance.now()/1000;
   if(k>=1){stop('y2');w2.style.display='none';stage=3}}
  requestAnimationFrame(weave)}
 requestAnimationFrame(weave);
+const cred=document.getElementById('cred');let lastSt=-1,piShown=0;
+setInterval(()=>{const k=PI.done?Math.min(stage,2):-1;if(k!==lastSt&&k>=0){lastSt=k;cred.classList.add('on');setTimeout(()=>cred.classList.remove('on'),5000)}},400);
 
 // ---------- the grid: letters written in stars from the voice ----------
 const cv=document.getElementById('g'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,COLS=6,ROWS=10,CELL=60,X0=0,Y0=0;

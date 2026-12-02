@@ -26,7 +26,7 @@ function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-L
  events:{onReady:e=>{e.target.mute();e.target.playVideo();if(wantSound)soundOn()}}});
  const mk=(id,vid,start,auto,loop)=>{YP[id]=new YT.Player(id,{videoId:vid,playerVars:Object.assign({autoplay:auto,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:start},loop?{loop:1,playlist:vid}:{}),
   events:{onReady:e=>{e.target.mute();if(auto)e.target.playVideo();YREADY++;fit()},onError:()=>{YP[id].bad=1}}})};
- mk('y1','nxdv2hxg1HQ',0,1,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,1)}
+ mk('y1','nxdv2hxg1HQ',0,1,0);mk('y2','SVYG4aib8QE',16,0,0);mk('y3','fTySVh_47Ak',3540,0,0)}
 function soundOn(){wantSound=true;try{PNO.unMute();PNO.setVolume(90);PNO.playVideo()}catch(e){}}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -37,7 +37,7 @@ const w1=document.getElementById('w1'),w2=document.getElementById('w2'),w3=docum
 let stage=0,t2=0,t3=0;
 // each player covers the whole phone screen; the vertical short is enlarged so it fills it too
 function fit(){const W=innerWidth,H=innerHeight;[['y1',0],['y2',1],['y3',0]].forEach(([id,vert])=>{const f=document.getElementById(id);if(!f||f.tagName!=='IFRAME')return;
- let h=vert?Math.max(H,W*16/9):Math.max(H,W*9/16),w=h*16/9;if(!vert&&w<W){w=W;h=W*9/16}f.style.width=w+'px';f.style.height=h+'px'})}
+ let h=vert?Math.max(H,W*16/9):Math.max(H,W*9/16),w=h*16/9;if(!vert&&w<W){w=W;h=W*9/16}w*=1.16;h*=1.16;f.style.width=w+'px';f.style.height=h+'px'})}
 addEventListener('resize',fit);
 const P=id=>YP[id],T=id=>{try{return P(id).getCurrentTime()||0}catch(e){return 0}},D=id=>{try{return P(id).getDuration()||0}catch(e){return 0}};
 const go=id=>{try{P(id).mute();P(id).playVideo()}catch(e){}},stop=id=>{try{P(id).pauseVideo()}catch(e){}};

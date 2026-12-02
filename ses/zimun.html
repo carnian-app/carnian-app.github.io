@@ -53,6 +53,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;
 
 .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
 #foot{position:fixed;left:0;right:0;bottom:2px;z-index:1;text-align:center;font-size:9px;color:rgba(242,223,180,.35);pointer-events:none}
+#pkey{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 0px);right:12px;width:44px;height:44px;border-radius:50%;z-index:46;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#fffef7 0%,#f6eedb 45%,#e4d6b2 80%,#cdb98a 100%);box-shadow:0 0 0 1px rgba(242,200,120,.75),0 0 16px rgba(255,236,190,.35),inset 0 -3px 6px rgba(140,110,50,.28),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .25s,box-shadow .4s}#pkey:active{transform:scale(.92)}#pkey.flash{box-shadow:0 0 0 1px rgba(242,200,120,.95),0 0 28px rgba(255,226,160,.9),inset 0 -3px 6px rgba(140,110,50,.28)}
 </style></head><body>
 <canvas id="sky"></canvas>
 <div class="orb notranslate" translate="no" id="o-now"></div><div class="orb notranslate" translate="no" id="o-end"></div><div class="orb notranslate" translate="no" id="o-feel"></div><div class="orb notranslate" translate="no" id="o-thx"></div><div class="orb notranslate" translate="no" id="o-step"></div>
@@ -62,6 +63,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;
  <div id="row"><button id="back" type="button" data-i="back">→ חזרה</button><div id="dots"></div><button id="go" type="button">הלאה</button></div></div>
 <div id="done"><svg id="seal" viewBox="0 0 46 46" role="button" aria-label="SES"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg>
  <small data-i="sealS">לחתום ולשלוח בוואטסאפ</small><button id="again" type="button" data-i="again">זימון חדש</button></div>
+<div id="pkey" role="button" aria-label="♪"><svg viewBox="0 0 24 24" width="22" height="22"><g stroke="#9a7a3c" stroke-width="1" fill="#fffdf6"><rect x="3" y="5" width="6" height="14" rx="1"/><rect x="9" y="5" width="6" height="14" rx="1"/><rect x="15" y="5" width="6" height="14" rx="1"/></g><rect x="7.2" y="5" width="3.6" height="8.5" rx=".6" fill="#3a2c14"/><rect x="13.2" y="5" width="3.6" height="8.5" rx=".6" fill="#3a2c14"/></svg></div>
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
 <div id="start"><h1>SES</h1><p data-h="start">זימון.<br>כמה משפטים בהווה, דקה אחת של דמיון, ותודה.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
@@ -69,7 +71,8 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;
 <div id="foot" data-i="foot">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</div>
 <script>
 // ---------- piano: SES always has piano; the tap lands inside the (black) player, so it starts with sound ----------
-var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+var PL=['Vj8ApLjK-Lo','ssN7_u08HFY','Vd_d_cZ3wCg','MyIP0SCIl4s','iF3uv7Num84','MXoiqBY5TQQ','HuJynF-ntrM','RZj8N9UZehM','r7XOa2hms6A'],PLi=0;try{PLi=(+localStorage.getItem('ses_piano')||0)%PL.length}catch(e){}
+var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:PL[PLi],playerVars:{autoplay:0,loop:1,playlist:PL[PLi],controls:0,playsinline:1,rel:0,modestbranding:1},
  events:{onReady:e=>{try{e.target.setVolume(80)}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.zBegin)zBegin()}}}})}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -208,5 +211,13 @@ addEventListener('click',piano,true);addEventListener('touchend',piano,true);
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
 place();
 }
+</script>
+
+<script>
+// the ivory key: the next piece of music; the choice is kept on this phone
+(function(){const k=document.getElementById('pkey');const stop=e=>{e.stopPropagation()};k.addEventListener('pointerdown',stop);k.addEventListener('touchstart',stop,{passive:true});
+ k.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();PLi=(PLi+1)%PL.length;try{localStorage.setItem('ses_piano',PLi)}catch(x){}
+  try{PNO.loadVideoById(PL[PLi]);PNO.unMute();PNO.setVolume(90);PNO.playVideo()}catch(x){}k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),700)});
+ setInterval(()=>{try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()===0){PNO.seekTo(0);PNO.playVideo()}}catch(x){}},1500)})();
 </script>
 </body></html>

@@ -92,20 +92,18 @@ const UI={he:{back:'→ חזרה',go:'הלאה',seal:'לחתום',sealS:'לחת�
 const T=UI[LG];document.documentElement.lang=LG;document.documentElement.dir=LG==='he'?'rtl':'ltr';document.title=T.title;
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=T[e.dataset.h]);
 const STEPS_EN=[
- {id:'now',side:'left',k:'1 · left · now',q:'What is true now, in the present?',h:'One precise sentence, as if it is already happening. Best of all: what your eyes recognise, not only the result.',ph:'Today I recognise the door that leads to…'},
- {id:'end',side:'right',k:'2 · right · the final scene',q:'Where has it already happened?',h:'The last scene, as in a film: where you are, who is beside you, what you see.',ph:'I am at home, I open the screen and see that…'},
- {id:'feel',side:'bottom',k:'3 · below · the feeling',q:'What do you feel now that it is here?',h:'Words of the body and the heart.',ph:'Excitement, calm, love…'},
- {id:'see',side:'center',k:'4 · centre · 60 seconds',q:'',h:'',ph:''},
- {id:'thx',side:'top',k:'5 · above · thanks',q:'What are you thankful for?',h:'Thanks that releases the summoning to the letters of the universe.',ph:'Thank you for…'},
- {id:'step',side:'bottom',k:'6 · one step',q:'What small step will you take tomorrow?',h:'What the eyes will see, the hands need to meet.',ph:'Tomorrow I…'}];
+ {id:'now',side:'left',k:'1 · left · now',q:'What is true now, in the present?',h:'The words now, in the present: I receive…, I feel…',ph:'Now I receive…'},
+ {id:'end',side:'right',k:'2 · right · the final scene',q:'Where does the summoning arrive?',h:'The final scene: at home, in the bank account, who is beside you, what you see.',ph:'I am at home and I see that…'},
+ {id:'feel',side:'bottom',k:'3 · the feelings',q:'What do you feel?',h:'The excitement, the joy, the thrill.',ph:'Excitement…'},
+ {id:'see',side:'center',k:'in the middle · 60 seconds',q:'',h:'',ph:''},
+ {id:'thx',side:'top',k:'4 · gratitude',q:'Release your gratitude to the world',h:'Thanks for the summoning you received from the letters of the universe.',ph:'Thank you for…'}];
 // ---------- the six steps: left, right, below, centre (60 s), above, and one step ----------
 const STEPS_HE=[
- {id:'now',side:'left',k:'1 · שמאל · עכשיו',q:'מה מתקיים עכשיו, בהווה?',h:'משפט אחד מדויק, כאילו זה כבר קורה. עדיף מה שהעיניים שלך מזהות, לא רק התוצאה.',ph:'היום אני מזהה את הדלת שמובילה ל…'},
- {id:'end',side:'right',k:'2 · ימין · סצנת הסיום',q:'איפה זה כבר קרה?',h:'הסצנה האחרונה, כמו בסרט: איפה אתה, מי לידך, מה אתה רואה.',ph:'אני בבית, פותח את המסך ורואה ש…'},
- {id:'feel',side:'bottom',k:'3 · למטה · הרגש',q:'מה אתה מרגיש עכשיו, כשזה כאן?',h:'מילים של גוף ולב.',ph:'התרגשות, שקט, אהבה…'},
- {id:'see',side:'center',k:'4 · באמצע · 60 שניות',q:'',h:'',ph:''},
- {id:'thx',side:'top',k:'5 · למעלה · תודה',q:'על מה אתה מודה?',h:'תודה שמשחררת את הזימון לאותיות היקום.',ph:'תודה על…'},
- {id:'step',side:'bottom',k:'6 · צעד אחד',q:'מה הצעד הקטן שתעשה מחר?',h:'מה שהעיניים יראו, הידיים צריכות לפגוש.',ph:'מחר אני…'}];
+ {id:'now',side:'left',k:'1 · שמאל · עכשיו',q:'מה מתקיים עכשיו, בהווה?',h:'המילים עכשיו, בהווה: אני מקבל…, אני מרגיש…',ph:'בהווה אני מקבל…'},
+ {id:'end',side:'right',k:'2 · ימין · סצנת הסיום',q:'איפה מתקבל הזימון?',h:'הסצנה של הסיום: בבית, בחשבון הבנק, מי לידך, מה אתה רואה.',ph:'אני בבית ורואה ש…'},
+ {id:'feel',side:'bottom',k:'3 · הרגשות',q:'מה אתה מרגיש?',h:'ההתלהבות, השמחה, ההתרגשות.',ph:'התלהבות…'},
+ {id:'see',side:'center',k:'באמצע · 60 שניות',q:'',h:'',ph:''},
+ {id:'thx',side:'top',k:'4 · הכרת תודה',q:'משחררים לעולם את הכרת התודה',h:'תודה על הזימון שקיבלת מאותיות היקום.',ph:'תודה על…'}];
 const STEPS=LG==='he'?STEPS_HE:STEPS_EN;const A={};let cur=0;
 const card=$('card'),t=$('t'),go=$('go'),dots=$('dots');
 STEPS.forEach(()=>dots.appendChild(document.createElement('i')));
@@ -179,14 +177,13 @@ function sealImage(){const c=document.createElement('canvas'),Wd=1080,Ht=1350;c.
  block(A.now,LAB.now,'#f2dfb4',cx-R-40,cy-60,300,'right');
  block(A.end,LAB.end,'#a8d0ff',cx+R+40,cy-60,300,'left');
  block(A.feel,LAB.feel,'#ffd9e6',cx,cy+R+70,880,'center');
- block(A.step,LAB.step,'#d9f2d0',cx,cy+R+300,880,'center');
  const sx=cx,sy=Ht-250,RR=78,gr=x.createRadialGradient(sx-20,sy-25,6,sx,sy,RR);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
  x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=RR*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();
  x.direction='ltr';x.textAlign='center';x.fillStyle='#ffe2cf';x.font='700 44px "Frank Ruhl Libre",serif';x.fillText('SES',sx,sy+2);
- x.direction='rtl';x.fillStyle='rgba(242,223,180,.7)';x.font='400 24px "Frank Ruhl Libre",serif';x.fillText(new Date().toLocaleDateString(LG==='he'?'he-IL':undefined),cx,Ht-130);
+ x.direction=LG==='he'?'rtl':'ltr';x.fillStyle='rgba(242,223,180,.7)';x.font='400 24px "Frank Ruhl Libre",serif';x.fillText(new Date().toLocaleDateString(LG==='he'?'he-IL':undefined),cx,Ht-130);
  x.font='400 20px "Frank Ruhl Libre",serif';x.fillText(T.foot,cx,Ht-70);return c}
 window.zSeal=sealImage;
-$('seal').onclick=async()=>{const msg=T.msg+'\n\n'+LAB.now+': '+(A.now||'')+'\n'+LAB.end+': '+(A.end||'')+'\n'+LAB.feel+': '+(A.feel||'')+'\n'+LAB.thx+': '+(A.thx||'')+'\n'+LAB.step+': '+(A.step||'')+'\n\n'+location.origin+'/ses/zimun.html';
+$('seal').onclick=async()=>{const msg=T.msg+'\n\n'+LAB.now+': '+(A.now||'')+'\n'+LAB.end+': '+(A.end||'')+'\n'+LAB.feel+': '+(A.feel||'')+'\n'+LAB.thx+': '+(A.thx||'')+'\n\n'+location.origin+'/ses/zimun.html';
  let file=null;try{const bl=await new Promise(r=>sealImage().toBlob(r,'image/png'));file=new File([bl],'SES-zimun.png',{type:'image/png'})}catch(e){}
  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return}if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==='AbortError')return}
  location.href='https://wa.me/?text='+encodeURIComponent(msg)};

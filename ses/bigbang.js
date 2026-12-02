@@ -45,7 +45,7 @@
   if(day===5&&Math.random()<dt*5)note(R(1200,2600),.18,.03,'sine',R(.6,1.6));
   if(day===6&&beat>.6){beat=0;note(60,.35,.5,'sine',.4);if(Math.random()<.7)noise(.08,.25,6000);note(hz(SCALE[(Math.random()*5)|0],220),.4,.06,'square')}}
  ov.addEventListener('pointerdown',()=>{audio();if(AC&&AC.state==='suspended')AC.resume();
-  if(phase===-1){phase=0;ov.style.transition='opacity 1.2s';ov.style.opacity=0;setTimeout(()=>{location.href='/ses/adam.html'},1250);return}
+  if(phase===-1){phase=0;ov.style.transition='opacity 1.2s';ov.style.opacity=0;setTimeout(()=>{location.href='/ses/weave.html'},1250);return}
   if(day>=1&&day<=6&&dayT>2.5){startDay(day+1)}});
  let line=null,kb=null;const flying=[];const down={};const mobile=innerWidth<700;
  function ins(n){line.insertBefore(n,line._c)}

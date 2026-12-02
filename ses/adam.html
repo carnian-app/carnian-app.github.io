@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 #w.on{display:block}
 #t{width:100%;box-sizing:border-box;background:rgba(5,6,12,.85);color:#fff3dc;border:1px solid rgba(242,200,120,.35);border-radius:999px;padding:12px 18px;font:400 18px 'Frank Ruhl Libre',David,serif;outline:none;text-align:center}
 #t::placeholder{color:rgba(242,223,180,.45)}
-#tmpl{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:45;opacity:.55;cursor:pointer;touch-action:none}
+#tmpl{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:45;opacity:.55;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #tmpl svg{width:100%;height:100%}
 #tmpl .ring{fill:none;stroke:#f2c878;stroke-width:2.2;stroke-dasharray:138;stroke-dashoffset:138;transform:rotate(-90deg);transform-origin:23px 23px}
 #tmpl.hold .ring{transition:stroke-dashoffset .65s linear;stroke-dashoffset:0}
@@ -475,7 +475,7 @@ let last='',WR='';$('t').addEventListener('input',e=>{const v=e.target.value,add
  const openMan=()=>{long=true;tp.classList.remove('hold');man.classList.add('on');man.scrollTop=0;try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
  tp.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();long=false;if(man.classList.contains('on')){man.classList.remove('on');long=true;return}tp.classList.add('hold');tm=setTimeout(openMan,650)});
  tp.addEventListener('pointerup',e=>{e.stopPropagation();clearTimeout(tm);tp.classList.remove('hold');if(long)return;long=true;leave()});
- tp.addEventListener('pointercancel',()=>{clearTimeout(tm);tp.classList.remove('hold');long=true});tp.addEventListener('contextmenu',e=>e.preventDefault());
+ tp.addEventListener('pointercancel',()=>{tp.classList.remove('hold')});tp.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(tm);if(!man.classList.contains('on'))openMan()});
  man.addEventListener('click',e=>{if(e.target===man)man.classList.remove('on')});
  function leave(){ex.style.display='block';requestAnimationFrame(()=>ex.classList.add('on'));let v=80;const f=setInterval(()=>{v-=8;try{PNO.setVolume(Math.max(0,v))}catch(e){}if(v<=0){clearInterval(f);try{PNO.pauseVideo()}catch(e){}}},110);
   setTimeout(()=>{try{window.close()}catch(e){}setTimeout(()=>{location.replace('about:blank')},250)},1300)}}// ---------- the start: the fingerprint, the piano inside it ----------

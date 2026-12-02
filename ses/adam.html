@@ -190,7 +190,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g
  const done=Math.min(tot,ST.m.n*PER('m')),totF=GENOME-57227415+156040895,doneF=Math.min(totF,ST.f.n*PER('f'));
  chrs.forEach(([n,L],k)=>{const x=bx+bw*(1-(acc+L)/tot),w=bw*L/tot-1.5;const f=Math.max(0,Math.min(1,(done-acc)/L));
   g.fillStyle='rgba(242,223,180,.13)';g.fillRect(x,by,w,8);g.fillStyle='rgba(242,200,120,.8)';g.fillRect(x+w*(1-f),by,w*f,8);
-  if(w>9){g.font='8px Georgia,serif';g.textAlign='center';g.fillStyle='rgba(242,223,180,.5)';g.fillText(n,x+w/2,by+18)}acc+=L});
+  if(w>9||n==='Y'){g.font='8px Georgia,serif';g.textAlign='center';g.fillStyle='rgba(242,223,180,.5)';g.fillText(n,x+w/2,by+18)}acc+=L});
  g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.8)';g.direction='rtl';
  g.direction='ltr';g.font='600 12px "Frank Ruhl Libre",serif';g.fillText('XY · '+done.toLocaleString('en-US')+'   ·   XX · '+doneF.toLocaleString('en-US')+'   / 3,088,269,832',W/2,by-14);g.direction='rtl';
  // the figures

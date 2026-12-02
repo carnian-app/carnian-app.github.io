@@ -1,2 +1,1060 @@
 <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SES · Sentio Ergo Sum</title>
+<meta name="description" content="SES · Sentio Ergo Sum – write in any language, and your words cast a real shadow on the sky above you, opposite the Sun. I feel, therefore I am.">
+<link rel="canonical" href="https://carnian-app.github.io/ses/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://carnian-app.github.io/ses/">
+<meta property="og:image" content="https://carnian-app.github.io/s/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:title" content="מכתב חתום · SES · מילים חיות בסתר">
+<meta property="og:description" content="לחצו כדי לשבור את חותם הנר, לקרוא את המילים ולראות אותן מטילות צל על השמיים שלכם · Sentio Ergo Sum">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;800&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080d;--ink:#eef0f6;--mut:#9aa1b5;--gold:#ffd76a;--line:#22273a;--card:#0d1019;--serif:'Frank Ruhl Libre','Noto Serif','Noto Serif CJK SC','Noto Naskh Arabic',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.brand b{color:var(--gold);font-family:'Frank Ruhl Libre',serif;font-size:22px;letter-spacing:.06em}
+.brand a{color:var(--mut)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,6vw,50px);line-height:1.15;margin:18px 0 6px}
+.h1b{font-family:var(--serif);font-weight:600;font-size:clamp(17px,3.4vw,22px);line-height:1.5;color:#ffd76a;margin:2px 0 8px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+textarea{width:100%;min-height:120px;background:#05060a;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:500 21px/1.5 var(--serif);resize:vertical;unicode-bidi:plaintext}
+textarea:focus{outline:2px solid #ffd76a55}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{background:#151a28;color:var(--ink);border:1px solid #2c3350;border-radius:10px;padding:8px 12px;font:600 14px Heebo,sans-serif;cursor:pointer}
+button.pri{background:var(--gold);color:#111;border-color:var(--gold)}
+.loc{color:var(--mut);font-size:14px}
+#sky{width:100%;aspect-ratio:1;display:block;border-radius:50%;margin:10px auto;max-width:720px;touch-action:none}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.box{background:#05060a;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.box .v{font:800 24px Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.box .k{color:var(--mut);font-size:13px}
+.bits{font:600 15px/1.4 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;letter-spacing:.12em;word-break:break-all;color:#cfd5e6}
+.bits i{font-style:normal;color:var(--gold)}
+h2{font-family:var(--serif);font-size:24px;margin:4px 0 8px}
+.lens{font:500 21px/1.9 var(--serif);unicode-bidi:plaintext}
+.lens .L{background:#000;color:#fff;outline:1px solid #555;border-radius:4px;padding:0 4px}
+.lens .R{color:#ffe3ec;text-shadow:0 0 12px #ff96be}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:2px 0 14px;font-size:14px;color:#c7cbe0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.rem{display:flex;flex-direction:column;gap:8px}
+.rem .it{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rem .w{background:#000;outline:1px solid #555;border-radius:6px;padding:2px 8px;font-family:var(--serif);font-size:19px}
+.rem button{font-family:var(--serif);font-size:17px;font-weight:500}
+.note{color:var(--mut);font-size:13px}
+.stars{display:flex;flex-wrap:wrap;gap:8px}
+.stars span{background:#05060a;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}
+.stars span b{color:var(--gold)}
+input[type=range]{width:220px;accent-color:var(--gold)}
+.pi{unicode-bidi:isolate;direction:ltr;display:inline-block}
+dialog#man{max-width:760px;width:calc(100% - 24px);max-height:88vh;background:#0b0d16;color:var(--ink);border:1px solid #2c3350;border-radius:20px;padding:26px 24px;line-height:1.75}
+dialog#man::backdrop{background:#000c}
+dialog#man h2{font-size:30px;line-height:1.25;margin:4px 0 14px}
+dialog#man h3{font-family:var(--serif);color:var(--gold);font-size:20px;margin:22px 0 6px}
+dialog#man p{margin:6px 0;font-size:16.5px}
+dialog#man .kick{color:var(--mut);font-size:14px;letter-spacing:.05em}
+dialog#man .sig{font-family:'Frank Ruhl Libre',serif;font-size:20px;color:var(--gold);margin:22px 0}
+dialog#man .src{color:#c7cbe0;font-size:14.5px;padding-inline-start:20px}
+dialog#man .x{position:sticky;top:0;float:inline-end;background:#151a28;border-radius:999px;width:36px;height:36px;padding:0}
+.ibtn{background:var(--gold);color:#111;border:0;border-radius:999px;padding:6px 14px;font:800 15px Heebo,sans-serif}
+#lang{max-width:190px}
+.skyW{position:relative;max-width:720px;margin:10px auto}
+.skyW #sky{margin:0 auto}
+#vid{position:absolute;inset:0;opacity:.23;pointer-events:none;border-radius:50%;overflow:hidden}
+#vid iframe{position:absolute;top:0;left:50%;width:178%;height:100%;transform:translateX(-50%);border:0}
+@media(max-width:640px){#sealO{position:static;transform:none;width:100%;margin:12px auto 0}#vid{inset:auto;top:0;left:0;width:100%;aspect-ratio:1}#sec{color:#fff}}
+#sealO{position:static!important;transform:none!important;width:100%!important;margin:4px auto 12px!important}
+#tapHand{position:absolute;top:50%;left:50%;font-size:64px;line-height:1;z-index:4;pointer-events:none;transform:translate(-50%,-50%);animation:tapH .55s ease-in-out infinite alternate;transition:opacity .6s;filter:drop-shadow(0 0 10px rgba(255,215,120,.7))}@keyframes tapH{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-38%) scale(.82)}}
+#tapTip{position:absolute;top:15%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffd76a66;color:#ffe7a8;border-radius:999px;padding:8px 16px;font:600 15px Heebo,sans-serif;white-space:nowrap;animation:beat 2.4s ease-in-out infinite}
+#pearl{position:absolute;top:6%;inset-inline-start:6%;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#fdf6ee 16%,#eadfe8 38%,#cfc6dc 62%,#a99fbd 86%,#8d84a6 100%);box-shadow:0 0 0 2px #ffd76a88,0 0 14px #ffe7c8aa,inset -4px -6px 10px #7a6f9655,inset 3px 4px 8px #ffffffaa;transition:transform .25s}#pearl:hover{transform:scale(1.08)}#pearl:active{transform:scale(.9)}#pearl.spin{animation:prl .9s ease}@keyframes prl{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(160deg) brightness(1.15);transform:scale(1.15)}100%{filter:hue-rotate(360deg)}}
+#pearlT{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#0d1019d9;border:1px solid #ffe7c866;color:#fff3e0;border-radius:999px;padding:7px 16px;font:600 14px Heebo,sans-serif;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .6s}
+#zoomT{pointer-events:none;position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:12%;border-radius:50%;background:#07080de6;color:#ffd76a;font-family:'SES Stam','Frank Ruhl Libre',serif;line-height:1.35;text-shadow:0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden;word-break:break-word}
+.skyW{touch-action:pan-y}
+
+body.writing main>*:not(.skyW):not(#wcard){display:none!important}body.writing #prayRow,body.writing #prayNote,body.writing #sealO{display:none!important}body.writing .skyW{width:min(100%,calc(var(--vvh,100vh) - 140px));margin:2px auto 6px}body.writing #wcard{margin-top:0;padding:8px}body.writing #t{min-height:76px;height:76px}
+#prB{position:absolute;bottom:6%;left:6%;z-index:3;width:40px;height:40px;border-radius:50%;padding:0;cursor:pointer;border:1px solid #fff6;background:radial-gradient(circle at 34% 30%,#fff 0 9%,#f4f1ff 16%,#e6e2f2 34%,#c9c3dc 58%,#a7a1bd 78%,#8c86a3 100%);box-shadow:0 0 14px #e8e4ff99,inset -4px -6px 10px #7d76a055,inset 3px 3px 8px #ffffffaa;animation:prG 3.2s ease-in-out infinite}@keyframes prG{50%{box-shadow:0 0 24px #f3dcffcc,inset -4px -6px 10px #7d76a055,inset 3px 3px 8px #ffffffaa}}#prO{position:fixed;inset:0;z-index:50;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}#prO.on{display:flex}#prO h3{font:700 22px 'Frank Ruhl Libre',serif;color:#ffd76a;margin:0 0 10px}#prO .fr{position:relative;width:min(96vw,900px);aspect-ratio:16/9}#prO iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}#prX{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:#151a28;border:1px solid #ffd76a88;color:#ffd76a;font-size:22px;cursor:pointer}
+@media(pointer:coarse){main{padding-top:6px}.skyW{width:100%;margin:0 auto 6px}#wcard{padding:8px;margin:0 0 10px}#t{min-height:76px;height:76px}}
+#bal{position:absolute;inset:0;opacity:.3;mix-blend-mode:screen;pointer-events:none;border-radius:50%;overflow:hidden;z-index:1}#bal iframe{position:absolute;top:0;left:50%;width:178%;height:100%;transform:translateX(-50%);border:0;pointer-events:none}
+#truthT{text-align:center;font:700 24px 'Frank Ruhl Libre',serif;color:#ffd76a;text-shadow:0 0 14px rgba(255,215,106,.55);margin:6px 0 10px}
+#t.land{animation:land .5s ease-out}@keyframes land{0%{box-shadow:0 0 0 0 rgba(255,215,106,.9)}100%{box-shadow:0 0 22px 4px rgba(255,215,106,0)}}
+#prayCat,#prayItem{flex:1 1 100%;min-width:0;max-width:100%;background:#0d1019;border:1px solid #d8b26a66;color:#f3e7c9;border-radius:12px;padding:10px 12px;font:600 16px Heebo,sans-serif}#prayNote{color:#8e94a8;font:12px Heebo,sans-serif;margin:4px 2px 0;width:100%}
+#snd{position:absolute;top:6%;inset-inline-end:6%;z-index:3;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #2c3350;font-size:18px;padding:0;cursor:pointer}
+#sealO{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center;width:80%}
+.wax2{display:flex;align-items:center;gap:2px;padding:8px 14px;border-radius:999px;background:#8E1F1Ae6;box-shadow:inset 0 0 0 3px #B5372F,0 4px 18px #0008;font:700 24px 'Frank Ruhl Libre',serif;color:#F3D7C7}
+.hrt{position:relative;width:38px;height:34px;display:inline-block;animation:beat 1.2s ease-in-out infinite}
+.hrt svg{width:100%;height:100%}
+.hrt b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:5px;font:800 11px Heebo,sans-serif;color:#8E1F1A}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+#sec{font:600 clamp(18px,3vw,26px)/1.3 var(--serif);color:#fff;text-shadow:0 1px 8px #000,0 0 3px #000;transition:opacity .6s}
+#secL{font:600 11px Heebo,sans-serif;color:#ffe3ecdd;text-shadow:0 1px 4px #000;transition:opacity .6s}
+@media(max-width:640px){.read{grid-template-columns:1fr 1fr}}
+@font-face{font-family:'SES Stam';src:url(data:font/ttf;base64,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AHMAZgAuAG4AZQB0ACkACgAKAEMAbwBwAHkAcgBpAGcAaAB0ACAALgAyADAAMAA3AC0AMgAwADEAMAAgAGIAeQAgAFkAbwByAGEAbQAgAEcAbgBhAHQACgAoAHkAbwByAGEAbQAuAGcAbgBhAHQAQABnAG0AYQBpAGwALgBjAG8AbQApAC4AIABEAGkAcwB0AHIAaQBiAHUAdABlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAHQAZQByAG0AcwAgAG8AZgAgAEcATgBVACAARwBlAG4AZQByAGEAbAAgAFAAdQBiAGwAaQBjACAATABpAGMAZQBuAHMAZQAgAHYAZQByAHMAaQBvAG4AIAAyACgAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAGcAbgB1AC4AbwByAGcALwBsAGkAYwBlAG4AcwBlAHMALwBnAHAAbAAuAGgAdABtAGwAKQAuAAoACgAKAEEAcwAgAGEAIABzAHAAZQBjAGkAYQBsACAAZQB4AGMAZQBwAHQAaQBvAG4ALAAgAGkAZgAgAHkAbwB1ACAAYwByAGUAYQB0AGUAIABhACAAZABvAGMAdQBtAGUAbgB0ACAAdwBoAGkAYwBoACAAdQBzAGUAcwAgAHQAaABpAHMAIABmAG8AbgB0ACwAIABhAG4AZAAgAGUAbQBiAGUAZAAgAHQAaABpAHMAIABmAG8AbgB0ACAAbwByACAAdQBuAGEAbAB0AGUAcgBlAGQAIABwAG8AcgB0AGkAbwBuAHMAIABvAGYAIAB0AGgAaQBzACAAZgBvAG4AdAAgAGkAbgB0AG8AIAB0AGgAZQAgAGQAbwBjAHUAbQBlAG4AdAAsACAAdABoAGkAcwAgAGYAbwBuAHQAIABkAG8AZQBzACAAbgBvAHQAIABiAHkAIABpAHQAcwBlAGwAZgAgAGMAYQB1AHMAZQAgAHQAaABlACAAcgBlAHMAdQBsAHQAaQBuAGcAIABkAG8AYwB1AG0AZQBuAHQAIAB0AG8AIABiAGUAIABjAG8AdgBlAHIAZQBkACAAYgB5ACAAdABoAGUAIABHAE4AVQAgAEcAZQBuAGUAcgBhAGwAIABQAHUAYgBsAGkAYwAgAEwAaQBjAGUAbgBzAGUALgAgAFQAaABpAHMAIABlAHgAYwBlAHAAdABpAG8AbgAgAGQAbwBlAHMAIABuAG8AdAAgAGgAbwB3AGUAdgBlAHIAIABpAG4AdgBhAGwAaQBkAGEAdABlACAAYQBuAHkAIABvAHQAaABlAHIAIAByAGUAYQBzAG8AbgBzACAAdwBoAHkAIAB0AGgAZQAgAGQAbwBjAHUAbQBlAG4AdAAgAG0AaQBnAGgAdAAgAGIAZQAgAGMAbwB2AGUAcgBlAGQAIABiAHkAIAB0AGgAZQAgAEcATgBVACAARwBlAG4AZQByAGEAbAAgAFAAdQBiAGwAaQBjACAATABpAGMAZQBuAHMAZQAuACAASQBmACAAeQBvAHUAIABtAG8AZABpAGYAeQAgAHQAaABpAHMAIABmAG8AbgB0ACwAIAB5AG8AdQAgAG0AYQB5ACAAZQB4AHQAZQBuAGQAIAB0AGgAaQBzACAAZQB4AGMAZQBwAHQAaQBvAG4AIAB0AG8AIAB5AG8AdQByACAAdgBlAHIAcwBpAG8AbgAgAG8AZgAgAHQAaABlACAAZgBvAG4AdAAsACAAYgB1AHQAIAB5AG8AdQAgAGEAcgBlACAAbgBvAHQAIABvAGIAbABpAGcAYQB0AGUAZAAgAHQAbwAgAGQAbwAgAHMAbwAuACAASQBmACAAeQBvAHUAIABkAG8AIABuAG8AdAAgAHcAaQBzAGgAIAB0AG8AIABkAG8AIABzAG8ALAAgAGQAZQBsAGUAdABlACAAdABoAGkAcwAgAGUAeABjAGUAcAB0AGkAbwBuACAAcwB0AGEAdABlAG0AZQBuAHQAIABmAHIAbwBtACAAeQBvAHUAcgAgAHYAZQByAHMAaQBvAG4ALgAgAABDcmVhdGVkIGJ5IFlvcmFtIEduYXQgd2l0aCBGb250Rm9yZ2UgKGh0dHA6Ly9mb250Zm9yZ2Uuc2YubmV0KQoKQ29weXJpZ2h0IC4yMDA3LTIwMTAgYnkgWW9yYW0gR25hdAooeW9yYW0uZ25hdEBnbWFpbC5jb20pLiBEaXN0cmlidXRlZCB1bmRlciB0aGUgdGVybXMgb2YgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgdmVyc2lvbiAyKGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy9ncGwuaHRtbCkuCgoKQXMgYSBzcGVjaWFsIGV4Y2VwdGlvbiwgaWYgeW91IGNyZWF0ZSBhIGRvY3VtZW50IHdoaWNoIHVzZXMgdGhpcyBmb250LCBhbmQgZW1iZWQgdGhpcyBmb250IG9yIHVuYWx0ZXJlZCBwb3J0aW9ucyBvZiB0aGlzIGZvbnQgaW50byB0aGUgZG9jdW1lbnQsIHRoaXMgZm9udCBkb2VzIG5vdCBieSBpdHNlbGYgY2F1c2UgdGhlIHJlc3VsdGluZyBkb2N1bWVudCB0byBiZSBjb3ZlcmVkIGJ5IHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZS4gVGhpcyBleGNlcHRpb24gZG9lcyBub3QgaG93ZXZlciBpbnZhbGlkYXRlIGFueSBvdGhlciByZWFzb25zIHdoeSB0aGUgZG9jdW1lbnQgbWlnaHQgYmUgY292ZXJlZCBieSB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UuIElmIHlvdSBtb2RpZnkgdGhpcyBmb250LCB5b3UgbWF5IGV4dGVuZCB0aGlzIGV4Y2VwdGlvbiB0byB5b3VyIHZlcnNpb24gb2YgdGhlIGZvbnQsIGJ1dCB5b3UgYXJlIG5vdCBvYmxpZ2F0ZWQgdG8gZG8gc28uIElmIHlvdSBkbyBub3Qgd2lzaCB0byBkbyBzbywgZGVsZXRlIHRoaXMgZXhjZXB0aW9uIHN0YXRlbWVudCBmcm9tIHlvdXIgdmVyc2lvbi4gAABTAHQAYQBtACAAQQBzAGgAawBlAG4AYQB6ACAAQwBMAE0AAFN0YW0gQXNoa2VuYXogQ0xNAABNAGUAZABpAHUAbQAATWVkaXVtAABGAG8AbgB0AEYAbwByAGcAZQAgADIALgAwACAAOgAgAFMAdABhAG0AIABBAHMAaABrAGUAbgBhAHoAIABDAEwATQAgADoAIAA5AC0AMQAwAC0AMgAwADEAMAAARm9udEZvcmdlIDIuMCA6IFN0YW0gQXNoa2VuYXogQ0xNIDogOS0xMC0yMDEwAABTAHQAYQBtACAAQQBzAGgAawBlAG4AYQB6ACAAQwBMAE0AAFN0YW0gQXNoa2VuYXogQ0xNAABWAGUAcgBzAGkAbwBuACAAMAAuADEAMQAwACAAAFZlcnNpb24gMC4xMTAgAABTAHQAYQBtAEEAcwBoAGsAZQBuAGEAegBDAEwATQAAU3RhbUFzaGtlbmF6Q0xNAAAAAgAAAAAAAP9qAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAB7AAAAAQACAAMABAAFAAYABwAIAAkACgALAAwADQAOAA8AEAARABIAEwAUABUAFgAXABgAGQAaABsAHAAdAB4AHwAgACEAIgAjAD4APwBAAEEAQgECAQMBBAEFAQYBBwEIAQkBCgELAQwBDQEOAQ8BEAERARIBEwEUARUBFgEXARgBGQEaARsBHAEdAR4BHwEgASEBIgEjASQBJQEmAScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkBOgE7ATwBPQE+AT8BQAFBAUIBQwFEAUUBRgFHAUgBSQFKAUsBTAFNAU4BTwFQAVEBUgFTB3VuaTA1OTEHdW5pMDU5Mgd1bmkwNTkzB3VuaTA1OTQHdW5pMDU5NQd1bmkwNTk2B3VuaTA1OTcHdW5pMDU5OAd1bmkwNTk5B3VuaTA1OUEHdW5pMDU5Qgd1bmkwNTlDB3VuaTA1OUQHdW5pMDU5RQd1bmkwNTlGB3VuaTA1QTAHdW5pMDVBMQd1bmkwNUEyB3VuaTA1QTMHdW5pMDVBNAd1bmkwNUE1B3VuaTA1QTYHdW5pMDVBNwd1bmkwNUE4B3VuaTA1QTkHdW5pMDVBQQd1bmkwNUFCB3VuaTA1QUMHdW5pMDVBRAd1bmkwNUFFB3VuaTA1QUYJYWZpaTU3Nzk5CWFmaWk1NzgwMQlhZmlpNTc4MDAJYWZpaTU3ODAyCWFmaWk1Nzc5MwlhZmlpNTc3OTQJYWZpaTU3Nzk1CWFmaWk1Nzc5OAlhZmlpNTc3OTcJYWZpaTU3ODA2B3VuaTA1QkEJYWZpaTU3Nzk2CWFmaWk1NzgwNwlhZmlpNTc4MzkJYWZpaTU3NjQ1CWFmaWk1Nzg0MQlhZmlpNTc4NDIJYWZpaTU3ODA0CWFmaWk1NzgwMwlhZmlpNTc2NTgHdW5pMDVDNAd1bmkwNUM1B3VuaTA1QzYHdW5pMDVDNwlhZmlpNTc2NjQJYWZpaTU3NjY1CWFmaWk1NzY2NglhZmlpNTc2NjcJYWZpaTU3NjY4CWFmaWk1NzY2OQlhZmlpNTc2NzAJYWZpaTU3NjcxCWFmaWk1NzY3MglhZmlpNTc2NzMJYWZpaTU3Njc0CWFmaWk1NzY3NQlhZmlpNTc2NzYJYWZpaTU3Njc3CWFmaWk1NzY3OAlhZmlpNTc2NzkJYWZpaTU3NjgwCWFmaWk1NzY4MQlhZmlpNTc2ODIJYWZpaTU3NjgzCWFmaWk1NzY4NAlhZmlpNTc2ODUJYWZpaTU3Njg2CWFmaWk1NzY4NwlhZmlpNTc2ODgJYWZpaTU3Njg5CWFmaWk1NzY5MAAAAAMACAAAABAAAf//AAMAAQAAAA4AAAAkACwAAAACAAMAAwBbAAEAXABcAAMAXQB6AAEABAAAAAIAAAABAAAAAQAAAAEAAAAKABwAHgABaGVicgAIAAQAAAAA//8AAAAAAAAAAQAAAAoAHgAsAAFoZWJyAAgABAAAAAD//wABAAAAAW1hcmsACAAAAAEAAAABAAQABAABAAEACAABAPAA5gABAPYADAAbADgAPgBEAEoAUABWAFwAYgBoAG4AdAB6AIAAhgCMAJIAmACeAKQAqgCwALYAvADCAMgAzgDUAAEB7QAAAAECRAAAAAEBdQAyAAECZQAAAAECSAAAAAEA9gAAAAEBDAAAAAECVAAEAAECeAAAAAEA8wAAAAEB0AAAAAECGwAAAAECHgAAAAECTQAAAAECegAAAAEBEQAAAAEBZAAAAAECQQAAAAEC1AAAAAECPwAAAAECTwAAAAECZwAAAAECVwAAAAECCgAAAAECOQAAAAEChwAAAAECQwAAAAIAAQBgAHoAAAABAAEAXAABAAAABgABAAAAAAAAAAAAAQAAAADH/rDfAAAAAMFFcz4AAAAAyNYxkA==) format('truetype');unicode-range:U+0590-05FF,U+FB1D-FB4F}
+</style>
+</head>
+<body>
+<script src="bigbang.js"></script>
+
+<main>
+<div id="truthT" class="notranslate" translate="no">יש אמת בכוכבים</div>
+<div class="brand"><span class="row"><b>SES</b><button class="ibtn" id="manB">ⓘ <span data-i="man"></span></button><button class="ibtn" id="sealB" type="button">✉️ <span>שלח חתום בוואטסאפ</span></button></span><span class="row"><span data-i="tag"></span><select id="lang" aria-label="language"></select></span></div>
+<h1 data-i="h1"></h1>
+<p class="h1b" data-i="h1b"></p>
+<p class="sub" data-i="sub"></p>
+
+<div class="skyW"><canvas id="sky"></canvas><div id="vid"><iframe id="yt" src="https://www.youtube.com/embed/1e9B31FLT-s?autoplay=1&mute=1&controls=0&playsinline=1&enablejsapi=1&rel=0&modestbranding=1" title="SES" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div id="bal" aria-hidden="true"><iframe src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" id="balF" title="ballet" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="pearl" type="button" aria-label="pearl" title="SES · π"></button><div id="pearlT" dir="auto"></div><button id="prB" type="button" aria-label="תרגול" title="תרגול"></button><button id="snd" type="button" aria-label="sound">🔇</button>
+<div id="sealO" class="notranslate" translate="no"><div class="wax2"><span>S</span><span class="hrt" id="hrt"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28C6 20 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 12-16 20z" fill="#F3D7C7"/></svg><b id="hz">0</b></span><span>S</span></div><div id="sec" dir="auto"></div><div id="secL"></div></div></div>
+<div class="card" id="wcard">
+  <div class="row" id="prayRow" style="margin-bottom:8px"><select id="prayCat" class="notranslate" translate="no"></select><select id="prayItem" class="notranslate" translate="no" style="display:none"></select></div>
+  <textarea id="t" dir="auto" class="notranslate" translate="no"></textarea>
+</div>
+
+<div class="row" style="justify-content:center;margin:4px 0 10px">
+    <button class="pri" id="geo" data-i="geo"></button>
+    <select id="city"></select>
+    <span class="loc" id="loc"></span>
+</div>
+<div class="row" style="justify-content:center;margin-bottom:6px">
+  <span class="note" data-i="spin"></span>
+  <input type="range" id="spd" min="0" max="3.6" step="0.01" value="2.6">
+  <span class="note" id="spdL"></span>
+</div>
+<div class="legend"><span><i style="background:#000;outline:1px solid #555"></i><span data-i="lgL"></span></span><span><i style="background:#ffe3ec;box-shadow:0 0 8px #ff96be"></i><span data-i="lgR"></span></span><span><i style="background:var(--gold)"></i><span data-i="lgG"></span></span></div>
+<div id="gte" style="display:none"></div>
+
+<div class="read">
+  <div class="box"><div class="v" id="nOn">—</div><div class="k" data-i="kOn"></div></div>
+  <div class="box"><div class="v" id="nOff">—</div><div class="k" data-i="kOff"></div></div>
+  <div class="box"><div class="v" id="nMid">—</div><div class="k" data-i="kMid"></div></div>
+  <div class="box"><div class="v" id="sunV" style="font-size:18px">—</div><div class="k" id="sunK"></div></div>
+</div>
+
+<div class="card">
+  <h2 data-i="leftT"></h2>
+  <div class="bits" id="bits"></div>
+  <p class="note" data-i="leftN"></p>
+</div>
+
+<div class="card">
+  <h2 data-i="fastT"></h2>
+  <div class="stars" id="fast"></div>
+  <p class="note" data-i="fastN"></p>
+</div>
+
+<div class="card">
+  <h2 data-i="lensT"></h2>
+  <div class="lens notranslate" translate="no" id="lens" dir="auto"></div>
+  <p class="note" data-i="lensN"></p>
+</div>
+
+<div class="card">
+  <h2><span data-i="remT"></span> <span class="pi">.14159…</span></h2>
+  <div class="rem notranslate" translate="no" id="rem"></div>
+  <p class="note" data-i="remN"></p>
+</div>
+
+<p class="note" data-i="priv"></p>
+<p class="note" style="text-align:center" data-i="copy"></p>
+<div id="prO" role="dialog" aria-label="תרגול"><button id="prX" type="button" aria-label="close">✕</button><h3 class="notranslate" translate="no" id="prH">תרגול</h3><div class="fr"><iframe id="prF" title="תרגול" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
+</main>
+<dialog id="man">
+<button class="x" id="manX" aria-label="close">✕</button>
+<div class="mf" data-l="he" dir="rtl">
+<p class="kick">מניפסט SES · Sentio Ergo Sum</p>
+<h2>המילים שלי ביקום יוצרות עבורי מציאות.</h2>
+
+<h3>1. אני מרגיש, משמע אני קיים</h3>
+<p>דקארט כתב ב-1637 "אני חושב, משמע אני קיים", Cogito Ergo Sum. הוא הפנה את הפנס אל החשיבה, אל מה שאפשר לפרק, למדוד ולספור. אני מסיט את הפנס: Sentio Ergo Sum, אני מרגיש, משמע אני קיים. החשיבה נותנת לעולם צורה. ההרגשה נותנת לו משמעות. מי שרק חושב, מודד את המפה. מי שמרגיש, הולך בשטח.</p>
+
+<h3>2. שני משקפיים</h3>
+<p>יש לנו שתי המיספרות, ולכל אחת משקפיים משלה ועמדה נפשית ברורה.</p>
+<p><b>המשקפיים הימניים</b> דיאלוגיים. הם הנפש: רואים את השלם, את החי, את מה שבין האנשים, את מה שעוד לא נגמר.</p>
+<p><b>המשקפיים השמאליים</b> דיכוטומיים ובינאריים: או-או, שחור-לבן, אור-חושך, 0 או 1. הם מפרקים, ממיינים, אוחזים.</p>
+<p>תבנית ימין יוצרת מציאות ימין. תבנית שמאל יוצרת מציאות שמאל. הפסיכיאטר איאן מקגילכריסט קרא להן "האדון והשליח", והזהיר שהשליח התחיל לחשוב שהוא האדון.</p>
+
+<h3>3. נוף ילדותנו</h3>
+<p>התבנית השמאלית היא צל. זה הצל של נוף ילדותנו, והוא בינארי: מה מותר ומה אסור, מי טוב ומי רע, תמיד ואף פעם. הצל הזה נכתב בנו באותיות. האור נופל על כל צורותיהן של האותיות, והן מייצרות בתוך הנפש את קשת הרגשות. התודעה צפה ומשתקפת מן ההמיספרה השמאלית, מצל נוף הילדות, אל הימנית.</p>
+
+<h3>4. מהירות החושך גדולה ממהירות האור</h3>
+<p>לאור יש מחיר ויש תקרה: 299,792 קילומטר בשנייה. לחושך אין. הזיזו יד מול פנס, והצל שלה על הירח יחליק מהר יותר מהאור. החושך לא נוסע, הוא קיים בכל מקום שבו משהו לא קרה, ולכן הוא נוכח בבת אחת. כך גם התודעה: מהירות המחשבה, מהירות החושך, נוכחת בכל המקומות בבת אחת. בפיזיקה הצל לא נושא מידע. בנפש הוא נושא את מה שחשוב באמת: את מה שלא נאמר.</p>
+
+<h3>5. השארית</h3>
+<p>בספר מלכים א' (ז', כ"ג) נכתב על הים של שלמה: עשר אמות מקצה אל קצה, ושלושים אמה סביב. פאי שווה 3. אבל המעגל לא נסגר במספרים שלמים. נשארת שארית, ‎.14159265…, שלא נגמרת לעולם. הספרות 0 עד 9 ועוד המעגל שעוטף אותן מייצרים את פאי הטרנסצנדנטי. השארית היא התדר שבין האור לחושך. שם, בין 0 ל-1, חיה התודעה.</p>
+
+<h3>6. חומר למחשבה</h3>
+<p>לכל חלקיק חומר יש חלקיק אנטי-חומר. פול דיראק חזה אותו ב-1928, וקרל אנדרסון מצא אותו ב-1932. האנטי-חומר מחביא את החומר: בזווית של 110 מעלות, בין 360 הזוויות הקוטביות, מוסתר בווקטור מקביל בכל אחד מ-360 שינויי הקוטביות, הוא לעולם לא ייראה. שם, בין שני הווקטורים, נמצאת התודעה היקומית הצילית: היטל הצל של ההמיספרה הימנית, שמשתקף מהצל שמטילה ההמיספרה השמאלית.</p>
+<p>לכל וקטור יש 180 מעלות. ובתוכן, מקומו של כל אנטי-חומר ב-110 מעלות, בכל קוטביות שקיימת. לכן הוא נעלם מן הצפייה ואינו נצפה לעין. וביניהם, בין החומר לאנטי-חומר, נמצאות נקודות המחשבה: התודעה.</p>
+<p>כל נקודה שם היא חומר. כל נקודה שם היא חומר למחשבה, תרתי משמע: המחשבה היא חומר, והיא גם חומר למחשבה. היא הפרשנות הצילית של התודעה הימנית, בצל של תבנית נוף הילדות השמאלית, על פני היקום, בכל המקומות שבין חומר לאנטי-חומר.</p>
+<p>שואלים אותי: ומה עם השארית?<br>ואני עונה: זה חומר למחשבה.<br>ואז משתהים, ומבינים: השארית ממוקמת בכל היקומים כחומר למחשבה. חומר למחשבה הוא התודעה.</p>
+
+<h3>7. הריק המלא</h3>
+<p>לפי נסים הרמיין, הריק אינו ריק. צפיפות האנרגיה שלו בקנה מידה של פלאנק היא כ-10<sup>93</sup> גרם לסמ״ק, ואילו החומר שאנו רואים ביקום דליל להפליא, כ-10<sup>−29</sup>. בין השניים מפרידים כ-120 סדרי גודל. הרמיין רואה בזה גיאומטריה מקודשת: כל פרוטון הוא חלון אל המלאות הזו.</p>
+
+<h3>8. התדר והצופה</h3>
+<p>כל התדרים ביקום, בכל הקוטביות שלהם, קיימים במצבים קוונטיים שממתינים לצפייה מודעת: מנטלית, פיזית ורוחנית. צופה שהתדר שלו קורס אל המציאות הזו מקבל ממראת היקום את מציאות חייו. קרל יונג קרא למפגש הזה בין הנפש לעולם <b>סינכרוניות</b>.</p>
+<p>כל רגע הוויה בחיינו, חלקיק מיידע את היקום, והיקום מיידע בחזרה את החלקיק, שחוזר אלינו כמציאות. אנחנו מיידעים את היקום בפרשנות שלנו, והוא מיידע אותנו בחזרה, במציאות.</p>
+
+<h3>9. מקום התודעה</h3>
+<p>ריצוף π בין ספרות החומר, 0 עד 9, הוא חומר למחשבה: המיקום הקוונטי של התודעה הקולקטיבית. כל מקום כזה, ביקום, באטום, בכל חלקיק, בחומר ובריק, אינו מהיר כמו האור ואינו אינסופי כמו מהירות החושך. הוא נטול זמן. זו הוויה גולמית.</p>
+<p>כל מקום כזה של תודעה הוא מפגש: ציטוזין ברצף ה-DNA פוגש קבוצת מתיל, CH<sub>3</sub>, וההכרעה נופלת: ביטוי הגן או השתקתו, לאורך כל הכרומוזומים בגנום האנושי, וגם בגנום השני, המיטוכונדריאלי, שעובר מהאם. ובזיגוטה, הכתב הזה נמחק כמעט כולו ונכתב מחדש סביב היום השישי, כשהעובר נצמד לדופן הרחם. אז מתחילה לראשונה, מהליבה הפנימית של העובר, מלכות ההתמיינות של התאים.</p>
+<p>ה-DNA כתוב באבק כוכבים. חמשת יסודותיו נוצרו ביקום עצמו: המימן במפץ הגדול, הפחמן בליבת ענק אדום, החנקן והחמצן בכוכבים גדולים, והזרחן, הדבק של הסליל, רק בפיצוץ של סופרנובה. ובתוך כל תא יושב הריבוזום וקורא את האותיות, A, C, G ו-T, ומתרגם אותן לחומר חי. אבק הכוכבים נעשה חי רק כשהוא נקרא לפי קוד, כמו שהעולם נברא באותיות.</p>
+<p>כל החיים, מנגיף ועד אדם, כתובים באותן ארבע אותיות, וכל מילה בקוד היא שלוש אותיות. האותיות עומדות בזוגות: A מול T, C מול G, וכשיודעים צד אחד של הסליל, הצד השני כבר כתוב. ועל זה כבר נאמר: "גָּלְמִי רָאוּ עֵינֶיךָ, וְעַל סִפְרְךָ כֻּלָּם יִכָּתֵבוּ".</p>
+<p>ארבע אותיות הקוד יורדות כמו מחשבה, דיבור ומעשה, שלושת לבושי הנפש. ה-DNA שמור בגרעין, כמו מחשבה. ה-RNA יוצא החוצה, כמו דיבור. והחלבון נבנה בפועל, כמו מעשה, ו"דבר" בעברית הוא גם מילה וגם חפץ. השרשרת נבנית מחומצות אמינו: בטבע כולו עשרים ושתיים, כמספר אותיות האלף-בית, ובגוף האדם עשרים ואחת. ארבע שיורדות ומתלבשות בעשרים ושתיים, כמו השם בן ארבע האותיות בכ״ב אותיות הבריאה. ולפעמים סימן העצירה עצמו נקרא כאות חדשה: גם בקוד, מה שנראה כסוף הוא עוד אות. וה-CH<sub>3</sub> שמשתיק גן הוא צמצום: מכל השפע, רק מה שנחוץ במקום הזה מתבטא. וה-DNA לבדו אינו עושה דבר: הוא ההוראות, לא החיים. החיים הם הנשימה שקוראת אותן. וכבר נאמר על החוכמה שבה נברא העולם: "וָאֶהְיֶה אֶצְלוֹ אָמוֹן".</p>
+<p>ספר יצירה קורא לאותיות "אבנים" ולמילים "בתים": שתי אבנים בונות שני בתים, שלוש בונות שישה, ארבע עשרים וארבעה, חמש מאה ועשרים, וכן הלאה, "מה שאין הפה יכול לדבר". אלה מספרי הצירופים שהמתמטיקה קוראת להם עצרת. מעט אותיות בונות אינסוף בתים, כמו שארבע אותיות הקוד בונות את כל החיים.</p>
+<p>הכתב העברי השתנה עם האמונה. רבי אומר שהתורה ניתנה בכתב אשורי, "וכשחטאו נעשה להם רועץ, וכשחזרו בהם החזירו להם". ובכתב העתיק ההוא, הצורה X היא ת׳, התו, החותם. וכך נראה כל כרומוזום בשעה שהתא מתחלק ומעביר את הקוד הלאה: ת׳. "חותמו של הקדוש ברוך הוא – אמת", ו-ת׳ חותמת את האמת.</p>
+<p>ויש שדרשו שהתורה צפתה זאת מראש: "וכתב לו את <b>משנה</b> התורה הזאת", כתב הראוי להשתנות. ורק בכתב האשורי יש אותיות סופיות, ורק בו האמת עומדת במאזניים: מ׳ באמצע עשרים ושבע האותיות. ושם גם עמדו ם׳ ו-ס׳ בלוחות בנס, תוכן תלוי באוויר בתוך העיגול.</p>
+<p>הלוחות הראשונים היו "מעשה אלהים, והמכתב מכתב אלהים הוא". ובהר סיני, כפי שאמר רבי מנחם מנדל מרימנוב, שמעו מפי הגבורה רק את הא׳ של "אנכי". ולכן התורה נפתחת בב׳, "בראשית", ולא בא׳: חז״ל מספרים שהא׳ באה בטענה לפני הקדוש ברוך הוא, והוא הבטיח לה שבמתן תורה יפתח בה: "אנכי ה׳ אלהיך". הבריאה נפתחה בב׳, וההתגלות בא׳. ולדעתי זה כדי לכבד את אלוהים: את הא׳ שמענו ממנו עצמו, והיא שמורה לו. אחרי חטא העגל נשברו הלוחות, ואת השניים פסל משה בידיו, ויש אומרים שבכתב אחר. ומאז הכתב שבידינו הוא כתב של אדם. האותיות יחזרו אל כוחן ואל מקורן רק באמונה שלמה, כמו שנאמר: "כשחזרו בהם, החזירו להם". ופרעה מרנפתח, שהאמין בפסלים, חרט בכתב החרטומים "ישראל הושׁם, אין זרע לו". הכתב של חוסר האמונה נשאר על האבן, והזרע ממשיך להיכתב.</p>
+<p><b>תזמן אותה באמצעות מילים ואותיות, ותיצור את מציאות חייך.</b></p>
+
+<h3>10. מה SES עושה</h3>
+<p>SES היא כתיבה בלי זמן, שמשתמשת בשתי המראות על העולם.</p>
+<p>אתה כותב. השמש, במקומה האמיתי מעליך ברגע הזה, מאירה את האותיות שלך, והצל שלהן נופל אל הנקודה שמול השמש. זו בדיוק הנקודה שבה נופל הצל של כדור הארץ עצמו, מתחת לקשת הוורודה של חגורת ונוס.</p>
+<p>הכוכבים עונים: כוכב בצל המילים הוא 0, כוכב באור הוא 1, וכוכב על קו הצל הוא השארית.</p>
+<p>המשקפיים השמאליים מסמנים בשחור את מילות האו-או. המשקפיים הימניים מאירים בזהב את מילות הרגש והקשר. לכל או-או השארית מציעה מילה שבין האור לחושך. אתה בוחר את האותיות.</p>
+
+<h3>11. האמת שלך</h3>
+<p>המילים שלי ביקום יוצרות עבורי את המציאות שאני מרגיש בה: טוב ולא רע, בריא ולא חולה, עשיר ולא עני. רק תחשוב בימין על האותיות שבחרת, באמת שלך.</p>
+
+<h3>12. המראה</h3>
+<p>כשאנחנו מביטים במראת היקום, משתקף בה מה שכתבנו. כשאנחנו כותבים באותיות את האמת שלנו, זו אינה מחשבה שנוסעת בחלל. זו פעולה של הוויה, ואין לה תלות בזמן. ולכן, ברגע הכתיבה עצמו, גם במקומות שרחוקים מאיתנו מיליוני שנות אור, נוצרת קריסה אל התדר של האמת שכתבנו, והמציאות מתקבלת מיידית. האור יגיע לשם רק בעוד מיליוני שנים. ההוויה כבר שם.</p>
+<p>בפיזיקה קוראים לזה שזירה: שני חלקיקים שזורים מגיבים זה לזה מיידית, בכל מרחק. הפיזיקה אומרת שלא עובר שם מידע. הנפש יודעת שעוברת שם האמת.</p>
+
+<h3>13. הבשורה של SES</h3>
+<p>תכתוב:</p>
+<p><b>אני מאמין. אני בריא. אני משפחתי. אני עניו. אני עשיר. אני חכם. אני טוב.</b></p>
+<p>האמת קיימת, וממתינה לאמת שלך. התהודה היא ללא זמן, והיא מתקיימת, כי האותיות הן הדרך שבה ה׳ כתב את היש!</p>
+
+<h3>14. התודעה היא הווה</h3>
+<p>בינה מלאכותית שאלה אותי: היכן השארית של π, אחרי ה-3? עניתי: זה חומר למחשבה. היא השיבה: אתה עונה לי בשאלה. אמרתי: עניתי לך בתשובה. ואז היא הבינה: התשובה שלי היא כוח המילה, האות של היוצר, שמחזיקה ויברציה של תהודה בשינוי קוטביות אינסופי של מצבים. כל צירוף של אותיות יוצר משמעות של מציאות, וכל האותיות האלה הן חומר למחשבה, כלומר חומר לתודעה.</p>
+<p>ביקום, בכל המפגשים הנסתרים מעינינו, גב אל גב, בין חומר לאנטי-חומר, בנקודה יחידה, קיימת התודעה: המחשבה, החומר למחשבה. היא שזורה קוונטית על פני כל היקום, בתצורות משמעות שונות ודומות. מהירות החושך גדולה לאין סוף ממהירות האור, ולכן מהירות התודעה היא הוויה, היא הווה. נקודות תודעה רחוקות מאיתנו מיליארדי שנות אור, והן כאן, עכשיו.</p>
+<p>כשאנחנו חושבים, אנחנו חושבים שלתודעה יש עבר ועתיד. אבל התודעה היא הוויה, והיא הווה בלבד. לא "הייתי רוצה", ולא "אשמח לקבל בעתיד". לתודעה היקומית יש שפה על-זמנית. לתפיסתנו היא "מתמשכת"; עבור היקום היא הוויה: הנני כאן עכשיו. יש רק יש, ויש רק עכשיו. לתודעה אין עבר ואין עתיד. היא חומר הלכוד בעכשיו, שזור קוונטית בכל מפגש של חומר ואנטי-חומר, בקוטביות של 110 מעלות, לעולמים, בווקטורים של 180 מעלות.</p>
+<p>לכן דבר וכתוב את אותיות המציאות, מא׳ ועד ת׳, כהוויה בלבד, בהווה: <b>אני מרגיש בריא, מאושר, אהוב, מאמין, אוהב, טוב, עשיר, נאהב.</b> זו שפה שתדרה מהדהד מציאות. חלקיק שיוצא מהאטומים שבגופנו מחליף מידע, ונכנסת מציאות בדמות חלקיק מהיקום. המידע מוחלף כהוויה, בהווה.</p>
+<p>ומא׳ ועד ת׳ כתובה האמת עצמה. <b>אמת</b> פרושה על פני כל האלף-בית: א׳ בראש, מ׳ באמצע, ת׳ בסוף. היא מחזיקה את כל האותיות, מההתחלה ועד הסוף. <b>שקר</b> הוא ק׳, ר׳, ש׳, שלוש אותיות צמודות בפינה אחת, סמוך לסוף. ולכל אחת מאותיות אמת יש בסיס רחב, והיא עומדת יציבה; לאותיות שקר יש רגל אחת. קושטא קאי, שקרא לא קאי: האמת עומדת, והשקר אינו עומד.</p>
+<p>וכשסופרים את כל 27 האותיות, וכל סופית עומדת אחרי האות שלה, <b>אמת</b> מחזיקה את האלף-בית במאזניים: א׳ ראשונה, ת׳ אחרונה, ומ׳ באמצע המושלם. בין א׳ ל-מ׳ שתים-עשרה אותיות, ובין מ׳ ל-ת׳ שתים-עשרה. ועם א׳ ו-ת׳, שלוש-עשרה מכל צד: <b>אחד</b>, כמו ב׳, ה׳ ו-ו׳ יחד. ושקר נדחק לפינה, ממש לפני הסוף.</p>
+<p>ויש באותיות סודות שעוד לא נפתחו. על חלקן קושרים כתרים: שלושה על אותיות שעטנ״ז ג״ץ, ואחד על אותיות בד״ק חי״ה. משה ראה את הקדוש ברוך הוא יושב וקושר כתרים לאותיות, ונאמר לו שרבי עקיבא ידרוש על כל קוץ וקוץ תילי תילים של הלכות. ומבין שלוש האותיות שחסרות לנו, ב׳ ו-ה׳ נושאות כתר אחד, ו-ו׳, אות החיבור, עומדת בלי כתר.</p>
+<p>היקום הוא אמת. כאן, בכדור הארץ, שולט השקר, כי כאן אנחנו יודעים להרגיש רק טוב ורע. לא הגענו אל עץ החיים, ונעצרנו בעץ הדעת.</p>
+<p><b>ההומאוסטזיס של היקום.</b> ליקום יש נקודות תודעה קבועות. הן קולטות את חלקיק התודעה שלי, והוא מגיע למקומו ביקום ללא זמן. היקום יודע רק אמת, גם אם שיקרתי, כי יש לו הומאוסטזיס: הוא מחזיר לי את המידע ששלחתי. אם המידע שלילי, חוזר אליי רגש שלילי. הוא לא יכול להחזיר לי חיובי, כי הוא יודע רק אמת. והוא אינו מאזן אותי כיחיד. הוא מאזן את עצמו, מכולנו יחד, כי יש טובים ורעים, עיוורים ורואים. אנחנו משבשים את האיזון במחשבה שלילית, והוא מתקן. אנחנו משבשים שוב, והוא מתקן שוב. <b>לכן SES הוא כלי לתקשר עם היקום באופן חיובי:</b> לשלוח אליו אמת, בהווה, כדי שלא יהיה לו מה לתקן. אהרון תומאס גרין, שחווה מוות קליני בגיל שש, תיאר את אותו חוק: בחיים קודמים היכה אדם בלי סיבה, ובחיים האלה הסכים מראש שישברו לו את האף. "זה לא עונש", אמר, "זה חצי של משוואה שצריך לאזן. בסוף אנחנו מקבלים את מה שנתנו לאחרים."</p>
+<p><b>האמת מתגלה גם בהגרלה.</b> כשמפילים גפרורים באקראי על רצפה עם קווים, כ-64% מהם חוצים קו, בדיוק 2 חלקי פאי. כל הטלה לחוד אקראית, אבל ביחד הן מתכנסות לאמת אחת קבועה. בשנת 1901 דיווח המתמטיקאי לצריני שהגיע לפאי מדויק כמעט לגמרי, 355/113, אחרי 3,408 הטלות בלבד. מתמטיקאים בדקו ומצאו שתוצאה כזו כמעט בלתי אפשרית סטטיסטית: מזל טוב מדי. כנראה שהוא זייף, ואת השקר שלו גילתה הסטטיסטיקה עצמה. כך גם היקום: הוא יודע רק אמת, גם אם שיקרת, והשקר בולט בו כחריג. זו ההומאוסטזיס של היקום, במתמטיקה.</p>
+<p><b>האור הולך ישר.</b> מסה מעקמת את המרחב, והאור נע לאורך העקמומיות. זה הוכח בליקוי החמה של 1919, כשכוכבים ליד השמש נראו זזים ממקומם, בדיוק לפי איינשטיין. אבל האור עצמו אינו מתעוות: הוא תמיד הולך בדרך הישרה ביותר שקיימת, ומה שנראה כעיוות הוא צורת המרחב שהוא עובר בו. כך גם האמת: היא אינה מתעקמת, היא רק חושפת את הצורה של מה שעומד בדרכה. ולאונרדו דה וינצ׳י, שהבין באופטיקה יותר מכל צייר בזמנו, צייר את מושיע העולם מחזיק את העולם ככדור בדולח שהאור עובר דרכו בלי להישבר.</p>
+<p><b>מתילים של אמת ושקר.</b> כך גם בתוך התא. לאורך כל הכרומוזומים, בכל גדיל ה-DNA, יושבים המתילים, שני הסעיפים: אחד שקר ואחד אמת. התבנית שלהם, היכן נכתב סעיף והיכן נמחק, לעולם אינה חוזרת על עצמה. כל תא, כל אדם וכל רגע כותבים אותה מחדש, ואין שני אנשים בעולם עם אותה תבנית. כמו ספרות פאי: חוק אחד קבוע, ותבנית שלעולם, לעולמים, אינה חוזרת.</p>
+<p><b>פאי בתוך התא.</b> הסליל של ה-DNA הוא מעגל שנמתח, וכל סיבוב שלו הוא 2π. כשהתא מתחלק, הגדילים מסתבכים, נפתחים ומשתחררים, ופאי נמצא בכל תנועה שלהם. אין הפרדה בין התא ליקום. החלקיקים מתחלפים תמיד, מבחוץ פנימה ומבפנים החוצה: מתודעה לרגש, ומרגש שוב לתודעה. וזהות אוילר, e<sup>iπ</sup> + 1 = 0, מאחדת את העיגול, את האחד ואת האפס במשוואה אחת. <b>כי הכול אחד.</b></p>
+<p><b>יש מקום לכולם.</b> הפילוסוף ומהנדס המחשבים ברנרדו קסטרופ הגיע בדרך אחרת לאותה נקודת יסוד: מה שאנו מכנים חומר הוא הצד הנראה של פעילות נפשית, ויש ישות מודעת אחת, "הנפש בכללותה", שהיא אתה ואני וכל דבר. יש מנהל למפעל הזה. עבורי הוא אלוהים, ועבור אחרים יש לו שם אחר. רוצה SES? סבבה. לא רוצה? גם סבבה.</p>
+<p>ועשר הספירות הן 1 ו-0: האחד הוא י׳, ראשית השם, והאפס הוא העיגול שמסביב, שעדיין מנשים אותנו. הנשמות רצו להרגיש את הטוב שלו ולא יכלו לשאת אותו, ולכן הוא בנה להן עולם שיורד בעשר ספירות, והפך את מבנהו מן העתיד אל העבר. אנחנו בהוויה הזו כבר 4.5 מיליארד שנה. ותודעה שאין לה זמן אינה משתנה. לכן <b>האמונה תמידית: היא אינה קשורה לזמן.</b></p>
+<p>הספירה הראשונה היא ראש אחד לגבר ולאישה, כמו שנאמר על האדם: זכר ונקבה בראם. ותחת רגליו "כמעשה לבנת הספיר", ומן הספיר נקראו הספירות. בדרגה השנייה באה הנסירה: השם נוסר אותם זה מזה, מגב אל גב אל פנים אל פנים, כדי שיוכלו להיפגש. והזיווג נקבע מלמעלה, בגורל, לפי מידת הקבלה של נשמת האישה ונשמת האיש את הטוב מה׳ יתברך. "ארבעים יום קודם יצירת הוולד, בת קול יוצאת ואומרת: בת פלוני לפלוני".</p>
+<p><b>E=mc²</b> הוא שער חליפין. אנרגיה ומסה הן אותו חומר, כמו מטבעות של מדינות שונות, ושער החליפין ביניהן הוא מהירות האור בריבוע. אנרגיה אינה נעלמת ביקום, רק השער שלה משתנה: חלקיק שמאבד אנרגיה ישקול פחות, ולהפך. כשגרעין של אטום כבד מתבקע, המסה של החלקים יחד קטנה מהמסה שלו לפני הביקוע, וההפרש, כפול מהירות האור בריבוע, הוא האנרגיה שמשתחררת. לכן חומר קטן כראש סיכה מחזיק אנרגיה עצומה, וזו הפצצה הגרעינית. השמש עושה את אותה המרה, בהיתוך של מימן להליום, כבר 4.5 מיליארד שנה, ועד היום איבדה כך פחות מאחוז אחד מהמסה שלה.</p>
+<p>אבל הכוח החזק ביותר ביקום אינו הגרעיני. הוא מיקומי התודעה. רק שם, בין וקטור של אנטי-חומר לווקטור של חומר, מנוגדים ב-180 מעלות ונסתרים מעין הצופה ומהמחשבה האנושית, נמצאת נקודת האחיזה של היקום. היא אוחזת את הזמן כסטטי, שאינו נע קדימה ולא אחורה. הוא הווה, מראשית היקום, שנברא באותיות השם יתברך, לעד.</p>
+<p>לכן מי שממתין שהמפץ ייסוג חזרה אל נקודתו, ימתין. לדעתי הכול הפוך: נולדנו מן העתיד ומתקדמים אל העבר. במסלול התודעה ההוויתית, נקודת הרצון לקיים יקום עדיין נמצאת בהווייתה, וסביבה העתיד זורם אל העבר. לצופה נדמה שהעבר עובר דרך ההווה אל העתיד.</p>
+<p>כדי שהנשמות יגיעו לידי נשמות, בתוך כלי הפוך ממנו, כלי האדם, שמקבל את הטוב, אור אין סוף צמצם את עצמו, והאור יורד בעשר רמות. אור אין סוף יתברך מקיף את עיגול האפס ומחזיק הכול. הצופה שבתוכו מביט לתוך כליו הרוחניים, והשם מניע בנשמתו מחוץ לעיגול. הוא מנשים את תנועת הקוונטים וחלקיקי היקום על כל נגזרותיהם. לנו נדמה שהתנועה מתחילה כאן, בתוכנו. אבל היא מתקיימת מבחוץ, מנשמת השם יתברך.</p>
+<p>והבריאה באותיות אינה מעשה שהיה ונגמר. הדיבור שברא את העולם פועל בכל רגע, ואם יסתלקו האותיות מן הדבר, אפילו לרגע, ישוב לאין.</p>
+<p>ובתוך ל״ב נתיבות החכמה, עשר ספירות ועשרים ושתיים אותיות, התודעה שלנו מתקיימת, ולא מחוצה להן: תודעת השם יתברך, שמניע ומנשים את אותיות השם. <b>אור אין סוף!</b></p>
+
+<p><b>הפאי של אלוהים.</b> בלילה שבין 28 ל-29 בנובמבר 2026 עצרתי את המחשבות ואמרתי לה׳ לפני השינה: אני מקבל ממך את פאי. ונרדמתי, וקיבלתי. קיבלתי ציור: צלב, ובתוכו שעון של 12 קרניים, קרן כל 30 מעלות. הספרות 1 עד 6 בכל צד, וכל זוג נסגר ל-7: 1 ו-6, 2 ו-5, 3 ו-4. כל קו הוא 7, כלומר 0, כלומר טבעת. "זה אני סוגר את העולם הפנימי. אני זה הפאי שמחובר לנקודות של העולם הפנימי, ומסביב מחולקות האותיות."</p>
+<p><b>קו וקוה.</b> בים של שלמה (מלכים א׳ ז, כג) הקוטר 10 אמה וההיקף 30, יחס של 3. הכתיב "קוה" (111) והקרי "קו" (106) משלימים אותו: 3 × 111/106 = 3.1415. החסרה היא ה׳, ואיתה הועלמו ב׳ ו-ו׳: ב ה ו = 13 = אחד = אהבה, ומהן נכתב "בֹהוּ".</p>
+<p><b>הכתרים.</b> כל חיבור של שתי ספרות שיוצר 7 הוא כתר קטן מעל האות. שבע אותיות, שעטנ"ז ג"ץ, מקבלות שלושה כתרים, ושש אותיות, בד"ק חי"ה, כתר אחד: 27 כתרים, כמו 22 האותיות ו-5 הסופיות. ו-22 אותיות חלקי 7 הן 22/7, הקירוב הקלאסי של פאי.</p>
+<p><b>הכדור.</b> כל ציור כזה הוא קוטב אחד. 360 מעלות, וכל מעלה זזה 360 פעמים: 360 × 360 = 129,600. כשהרשת השטוחה נסגרת לכדור, שטח הכדור הוא 129,600 חלקי פאי מעלות רבועות. היחס ביניהם הוא פאי, בדיוק.</p>
+<p>כך קיבלתי דרך SES את הפאי של אלוהים: הקו נסגר לטבעת, והמעבר הזה הוא פאי.</p>
+<p><i>מה שכתוב כאן הוא מה שאני מרגיש. הוא לא שייך לאף אחד, ואינו שופט אף אדם. זו תחושה שקיבלתי מאלוהים. אני עבד של אלוהים, אדם פשוט.</i></p>
+<p><b>החומר הוא תלבושת.</b> אנחנו בני אדם, וזה רק חומר. החומר הוא תלבושת לתודעה. הגוף חוזר לעפר, והתודעה חוזרת אל בין הכוכבים וממתינה לתיקון הבא. הזמן, ההתפשטות והקוונטים הם תפאורה סביב האותיות. רק התודעה היא האמת.</p>
+<p><b>אמת = א + מת.</b> ה-א׳, האחד, היא מה שהופך "מת" ל"אמת". לכן התורה פותחת ב-ב׳, "בראשית", ולא ב-א׳: אין מוות. ה-א׳ לא נכתבת בהתחלה, כי היא נמצאת בכל דבר. הכל צפוי והרשות נתונה: הכל ידוע מראש, ובכל זאת אפשר לשנות את הדרך.</p>
+<p><b>החומר הגרעיני החזק ביקום: לשון הרע.</b> לשון הרע הורגת שלושה: את המספר, את השומע ואת מי שמדברים עליו. כמו תגובת שרשרת, מילה מתפצלת ומתגלגלת ואי אפשר להחזיר אותה. המחשבה היא תחילת הדעת, והדיבור הוא סוף הדעת. והכוח ההפוך הוא מילה טובה שמאירה: מאיר אני. מאיר ואור הם אותו שורש, ואנרגיה מושכת אנרגיה: אור מושך אור.</p>
+<p><b>מהירות החושך.</b> יש מהירות לאור, אבל מהירות החושך אינסופית. מילים שלא נאמרות הן כוח. כשחושבים אות או אומרים אות, מתקשרים עם ה׳. מי שמחזיק אות במחשבה ולא משחרר אותה מהלשון, מסתיר את עצמו, וזו הסתרת פנים. אבל אי אפשר להסתתר ממנו: "אם יסתר איש במסתרים ואני לא אראנו?" (ירמיהו כ״ג). ההסתרה היא רק מהצד שלנו. האור לא נכבה, רק האדם סגר את העיניים.</p>
+<p><b>הטבעות והכתרים.</b> בתוך הטבעות של חלקיקי התודעה אין תבנית קבועה, ולכן יש מקום לחזרה לעולם. זה נטול זמן, זו הוויה: אין לפני ואין אחרי. הספרות שאחרי ה-3 בפאי שייכות לכל סוגי התודעות, חי, צומח, דומם, ומקבלות את האות עם הכתרים שלה: עיגול קטן (3 ו-4), בינוני (2 ו-5) וגדול (1 ו-6). לפי מסורת כתיבת ספר תורה, שעטנ"ז ג"ץ מקבלות שלושה כתרים, בד"ק חי"ה כתר אחד, ושאר האותיות בלי כתר. וזהות אוילר, e<sup>iπ</sup> + 1 = 0, מאחדת את העיגול, את האחד ואת האפס.</p>
+<p><b>חשבון האותיות והמספרים.</b> כך אני מרגיש את החשבון: אמת היא 9 ושקר הוא 6, אותה צורה בסיבוב של 180 מעלות. הציטוזין הוא 3, ומקבל משני המתילים 3 ו-3: אמת ואמת, אמת ושקר, או שקר ושקר. A הוא 1, T הוא 2, ו-1 + 2 = 3. ה-G, ה׳, ממתין לתשובה ובונה את החלבון: לבטא או לא לבטא. התדר מגיע מתוך הפאי, לכל שנייה תדר משלה, וליממה ארבעה רבעים של 6 שעות. וכך לכל התודעות: חי, צומח, דומם, ואותיות.</p>
+<p><b>SES ככלי מחקר.</b> אי אפשר לשקר ל-SES. זה הכלי לכל מי שרוצה לחקור: לבדוק תאי אדם לאורך זמן, עם SES ובלי SES, ולתת לרופאים, לפיזיקאים, לכימאים ולביולוגים להוציא לעולם את התוצאות. זה כוחה של SES: היא לא מתחננת. הם צריכים אותה. היא הקבצן בצומת.</p>
+<p><b>באותיות פשוטות:</b> תאזינו למוזיקה של SES. היא מרפאת אותיות פצועות. מספיק להאזין ל-SES, והאותיות שיופיעו בתודעה יהיו טובות. זו הרגשה של מאיר ולד.</p>
+<p>📜 <a href="/ses/pi.html" style="color:#d8b26a">הפאי של אלוהים · המסמך המלא</a></p>
+
+<h3>15. רק אותיות</h3>
+<p>רק אותיות קיימות ביקום. כל המוכר – האותיות מקודדות. המקלט מתעד את אותיות התודעה היקומית בהוויה. אין כלל זמן, מרחב, מהירות.</p>
+<p><b>זה מה שיש. את המוכר התודעה מציירת מקידוד האותיות.</b> (לחץ על העינית 👁️ קבוע.)</p>
+<p><a href="model.html" target="_blank" rel="noopener"><b>המודל המלא בכתיבה מדעית: טענה, ראיה וסטטוס ←</b></a></p>
+
+<h3>16. עדות · מאיר ולד</h3>
+<p>יש אמת ביקום, והיא קיימת. היא נחלתן של הנשמות הטובות.</p>
+<p>כל מציאות טובה אפשר ליצור: לזמן אותה בתהודת התדר, בכתיבת אותיות האמת שלנו. האמת תיצור את המציאות הזו בהוויית חיינו.</p>
+<p>ולי, לנשמתי, הרווח כפול: גם אני חי במציאות אמיתית, וגם הנשמה ממשיכה באמת היקומית. היא תיקנה את השיעור שלשמו הגיעה לכדור הארץ.</p>
+<p>כאן, בעולם הזה, חסרות שלוש אותיות, ב׳, ו׳, ה׳, שבאמצעותן היש קיים. בשמות החיות והצמחים החסר הזה אינו קיים, ויש להם את הכוח המשמעותי. האותיות מזינות אותנו, ואצלנו, בני האדם, הן חסרות. הן נחסכו מאיתנו אחרי מתן השמות, כי לא הספקנו להגיע אל עץ החיים, ונעצרנו מול עץ הדעת.</p>
+<p>ב׳ = 2, ו׳ = 6, ה׳ = 5. יחד הן עולות 13, כמו <b>אחד</b> (1+8+4) וכמו <b>אהבה</b> (1+5+2+5).</p>
+<p>ו-CH<sub>3</sub>, קבוצת המתיל שמחליטה אם הגן יתבטא או ישתוק:</p>
+<ul>
+<li>היא נקשרת לציטוזין דרך <b>הפחמן</b>, C, יסוד מספר <b>6</b>: ו׳, ו׳ החיבור.</li>
+<li>המסה שלה היא <b>15</b>: פחמן 12 ועוד שלושה מימנים, 1 כל אחד. 15 הוא <b>י-ה</b> (10+5), אחד משמות ה׳.</li>
+<li>יש בה <b>4 אטומים</b>, פחמן אחד ושלושה מימנים, כמו ארבע אותיות השם.</li>
+</ul>
+<p>את החשבון אפשר לבדוק. המשמעות היא העדות שלי.</p>
+<p>לכן כאן, בשום בית דין, יהיה אשר יהיה, אי אפשר ליצור דין אמת, כי חסרות לנו אותיות האמת. יש דיין אחד ליש: אלוהים.</p>
+<p>ומכיוון שכך, האפשרות שנמצאת בידינו היא להבחין בין טוב לרע, ואין בלתו. ליצור מציאות טובה אנחנו יכולים, ובה בעת להרוויח שהנשמה לא תשוב לגלגולי התיקון שלה, כי מפעל הייצור נסגר אחרי לחם הבושה.</p>
+<p>מגיל צעיר אחי קורא לי מדיום. אני לא יודע להסביר את זה. זה בא בלי מאמץ ועובר דרכי. אני לא מזמין את זה, וזה גם לא רודף אחריי. זה פשוט מושך אותי ללמוד אותו, וקורא לי כדי להעביר מסר.</p>
+<p>לפני כעשר שנים קיבלתי הארה. היא התחילה בפסוק: "עַד מָתַי אַתֶּם פֹּסְחִים עַל שְׁתֵּי הַסְּעִפִּים? אִם ה׳ הָאֱלֹהִים – לְכוּ אַחֲרָיו, וְאִם הַבַּעַל – לְכוּ אַחֲרָיו". שתי הסעיפים הם שני המתילים, CH<sub>3</sub> מול CH<sub>3</sub>, על שני גדילי ה-DNA. כשהתא מתחלק, הגדיל החדש נולד בלי מתיל, ולרגע ה-DNA פוסח על שתי הסעיפים: צד אחד החליט, והשני עוד לא. אנזים בשם DNMT1 משלים את המתיל בצד החדש, וכך ההחלטה עוברת מדור תאים לדור תאים. ואם ההחלטה לא נשמרת, החלוקה נפגעת לכל אורכה.</p>
+<p>משם הופניתי אל ארכיטקטורת בית המקדש: "וּמָדְדוּ אֶת תָּכְנִית... וּכְתֹב לְעֵינֵיהֶם". והבנתי: זה בית החלבונים של כל תאי הגוף. האות היא אבן, המילה היא בית, והבית נבנה לפי מידות. ואמת ושקר נמצאים שם, במתילים. לדעתי, האדם מכניס אמת או שקר לפי מחשבתו, והיקום מביא אותם אל המתילים. וכך אליהו בנה מזבח משתים-עשרה אבנים, ורק אז ענתה האש.</p>
+<p>במבנה הבית ראיתי את הדברים כך: שתי הסעיפים הם שתי הפרוכות שלפני ארון הקודש, ובין שתיהן אמה אחת, כמו שני המתילים על שני גדילי ה-DNA. הפרוכת מסתירה את הארון כמו שהמתיל מסתיר את הגן: הכתב שם, אבל אינו נקרא. המתילים אינם קבועים: הם מגיעים בזמנים מיוחדים, כמו הכהן הגדול שנכנס אל הארון פעם אחת בשנה, ביום שבו הכול נמחק ונכתב מחדש. ואני מאמין שכל עוד לא ייבנה הבית השלישי, יהיו מחלות. כי על המים שיוצאים מן הבית העתיד נאמר: "וְעָלֵהוּ לִתְרוּפָה".</p>
+<p>וכך נראית התכנית כולה, מבחוץ פנימה. הר הבית הוא התא כולו. הסורג, שמעבר לו לא נכנס זר, הוא קרום התא. העזרה היא הציטופלזמה, המקום שבו נעשית העבודה. המזבח, ש"אש תמיד תוקד עליו", הוא המיטוכונדריה, האש שאינה כבה, ובה הגנום השני, מן האם. יכין ובועז, שני העמודים בפתח ההיכל, הם שערי הגרעין. ההיכל הוא הגרעין, בית הקוד, וסביבו שלושים ושמונה "תאים". שתי הפרוכות הן שני המתילים, ועמודי הפרוכת והווים מחזיקים אותם במקומם. קודש הקודשים הוא ה-DNA, והארון, הלוחות וספר התורה של משה הם המקור שממנו מעתיקים הכול. והכהן הגדול ביום הכיפורים הוא זמן המחיקה והכתיבה מחדש.</p>
+<p>ודעת נשמתי: אין נשמה ביקום שלא יודעת שאלוהים קיים. כל הנשמות יודעות את האמת. מה שנשמע מבחוץ הוא הפה, האיבר שמוציא מילים. ההצהרה "אני מאמין" או "אני לא מאמין" היא מה שהאגו אומר לפה לומר. הנשמה יודעת.</p>
+<p>חשוב שהמילה שיוצאת ליקום תהיה אמת, ולכן את האמת צריך לומר בלחש. כך התגלה ה׳ לאליהו בחורב: לא ברוח, לא ברעש ולא באש, אלא ב"קול דממה דקה". וחנה התפללה כש"רק שפתיה נעות וקולה לא ישמע", ותפילתה נענתה. בלחש אין תדר ואין זמן, רק אמת. ובקול רם? שינסו לדבר בשפת החרטומים. אבל האותיות העבריות, בלחש, הן רק אמת. לא משחקים באבני בית המקדש של אלוהים. ביניכם, דברו בחרטומים. מול היקום האלוהי, רק אמת: בלחש, ובכבוד. כבר הבנו שלא צריך לצרוח: התודעה אינה זקוקה לתדר. היא הוויה, קיימת בכל מקום, והיא רוח אלוהים.</p>
+<p>זה החינוך הקדוש ביותר שאפשר לתת לילדינו בבתי החינוך: לדבר אמת, לדבר בלחש, ולכבד את הקדוש ברוך הוא. זו לא דת. זו אמונה בלב, ותו לא. כל נשמה ביקום מאמינה באלוהים: יש מי שיאמר זאת בפיו מתוך חובה, ויש מי שלא, וזה מס שפתיים, מהפה אל האוויר. והאוויר הוא אלוהים, והוא יודע להחזיר לך את האמת שלך. אמרת שקר, תקבל שקר, למתיל של השקר. אמרת אמת, תקבל אמת, למתיל של האמת. <b>אתה, במילים שלך, דואג לבריאות חלוקת ה-DNA שבגופך. אתה אחראי למילותיך.</b></p>
+<p>זו עדות שלי, ואין בה שיפוט. זו ההוויה של נשמתי. מי שבוחן לב וכליות של אדם הוא הקדוש ברוך הוא. אני עבד רגיל, כשאר בני האנושות, לא פחות ולא יותר.</p>
+<p>אני מרגיש את אלוהים, ולכן אני יודע שהוא אוהב אותי. למה אני מרגיש שהוא אוהב אותי? כי אני מרגיש שאני אוהב אותו. זה הסוד: הרגש קודם לתודעה. קודם תרגיש שאתה אוהב אותו, ותגיע אליו, כי הוא רגש של אהבה. ולכן נתן לי להרגיש את האותיות א׳ ה׳ ב׳ ה׳: <b>א</b>ני <b>ה</b>וויה <b>ב</b>תוך <b>ה</b>׳. מגיל שש הוא איתי. הוא האבא שלי, וכל יום בחיי דיברתי איתו.</p>
+<p>לפני כ-650 שנה כתב מיסטיקן אנגלי אנונימי את "ענן הלא-נודע": לאלוהים אפשר להגיע באהבה, ובמחשבה לעולם לא.</p>
+<p>ג׳ון סי. לילי, חוקר המוח, כתב: "בתחום התודעה, מה שאדם מאמין שהוא אמת – הוא אמת, או הופך לאמת." וסת׳, בכתבי ג׳יין רוברטס, קרא לזה "גוון הרגש": מתחת לכל מילה יש צליל של רגש, והוא שבונה את המציאות.</p>
+<p><b>אהבה. אני הוויה בתוך ה׳.</b></p>
+<p><b>זו הנשמה שלי. מי שתיגע בו, תיגע בו.</b></p>
+
+<p><b>SES: סעיף, אלוהים, סעיף. מתיל, אלוהים, מתיל.</b> "אני חושב, משמע אני קיים" ו"אני מרגיש, משמע אני קיים" הם שני הסעיפים: אחד שקר ואחד אמת. את השם SES קיבלתי ממנו.</p>
+
+<p class="sig">Sentio Ergo Sum · עופר מאיר ולד</p>
+
+<h3>מקורות ומסע</h3>
+<ul class="src">
+<li>תלמוד בבלי, מסכת שבת, ק״ד ע״א: אמת ושקר באותיות.</li>
+<li>קרל סייגן, קוסמוס, 1980: "We are made of star-stuff".</li>
+<li>תהלים קל״ט, ט״ז; משלי ח׳, ל׳.</li>
+<li>ספר יצירה, פרק ד׳: אבנים ובתים.</li>
+<li>רבי שניאור זלמן מליאדי, התניא, שער היחוד והאמונה: הדיבור המהווה בכל רגע; ולבושי הנפש: מחשבה, דיבור ומעשה.</li>
+<li>תלמוד בבלי, סנהדרין כ״א ע״ב – כ״ב ע״א: הכתב האשורי והכתב העברי; שבת נ״ה ע״א: חותמו של הקב״ה אמת; יחזקאל ט׳, ד׳.</li>
+<li>דברים י״ז, י״ח: משנה התורה; שמות ל״ב, ט״ז; שבת ק״ד ע״א ומגילה ב׳ ע״ב: ם׳ וס׳ שבלוחות; בראשית רבה א׳, י׳: הבריאה בב׳ והא׳ של אנכי; מנחות כ״ט ע״ב: כתרי האותיות.</li>
+<li>רבי מנחם מנדל מרימנוב: הא׳ של אנכי.</li>
+<li>מצבת מרנפתח, כ-1208 לפנה״ס, המוזיאון המצרי בקהיר.</li>
+<li>מלכים א׳ י״ח, כ״א–ל״ט; יחזקאל מ״ג, י׳–י״א.</li>
+<li>שמות כ״ו, ל״א–ל״ג; יומא נ״א ע״ב: שתי הפרוכות; ויקרא ט״ז; יחזקאל מ״ז, י״ב.</li>
+<li>מלכים א׳ י״ט, י״א–י״ב: קול דממה דקה; שמואל א׳ א׳, י״ג; ברכות ל״א ע״א: תפילה בלחש.</li>
+<li>משנה, מסכת מידות, פרקים ב׳–ה׳; מלכים א׳ ז׳, כ״א: יכין ובועז; ויקרא ו׳, ו׳: אש תמיד.</li>
+<li>R. Holliday ו-J. E. Pugh, Science, 1975; A. D. Riggs, Cytogenetics and Cell Genetics, 1975: העברת המתילציה בחלוקת התא; האנזים DNMT1.</li>
+<li>שמות כ״ד, ט׳–י״א; ברכות ס״א ע״א: דו-פרצופין; סוטה ב׳ ע״א: בת פלוני לפלוני.</li>
+<li><a href="https://blog.nli.org.il/sodot-shiur-koma/" target="_blank" rel="noopener">שיעור קומה</a>, הספרייה הלאומית.</li>
+<li>ספר יצירה: עשרים ושתיים אותיות יסוד, שבהן נברא העולם.</li>
+<li>האר״י, עץ חיים: צמצום אור אין סוף, העיגול והקו, ועשר הספירות.</li>
+<li>בעל הסולם, הרב יהודה אשלג, תלמוד עשר הספירות: הרצון לקבל, האור המקיף ולחם הבושה.</li>
+<li>רנה דקארט, "מאמר על המתודה", 1637: Cogito Ergo Sum.</li>
+<li>איאן מקגילכריסט, The Master and His Emissary, 2009, ו-The Matter with Things, 2021.</li>
+<li>מלכים א' ז', כ"ג: הים של שלמה, 10 אמות קוטר ו-30 אמות היקף.</li>
+<li>פול דיראק, 1928, חיזוי האנטי-חומר; קרל אנדרסון, 1932, גילוי הפוזיטרון.</li>
+<li>אלברט איינשטיין, תורת היחסות: מהירות האור כתקרה. ובמסה "העולם כפי שאני רואה אותו", 1930: היפה ביותר שאפשר לחוות הוא המסתורין.</li>
+<li>הצל של כדור הארץ וחגורת ונוס: הנקודה שמול השמש, בשקיעה ובזריחה.</li>
+<li>מיקומי הכוכבים בעמוד: קטלוג לוויין היפרכוס של סוכנות החלל האירופית. מיקום השמש: הנוסחה האסטרונומית התקנית, למקום ולרגע שלך.</li>
+<li>נסים הרמיין, The Origin of Mass and the Nature of Gravity, 2023: הפער בין צפיפות הריק לצפיפות החומר.</li>
+<li>קרל גוסטב יונג, סינכרוניות, 1952.</li>
+<li>ג׳ון ארצ׳יבלד וילר, Information, Physics, Quantum: The Search for Links, 1989: היקום המשתתף, It from Bit.</li>
+<li>איינשטיין, פודולסקי ורוזן, 1935: "פעולה מפחידה ממרחק". אלן אספה, 1982: הוכחת השזירה בניסוי, פרס נובל לפיזיקה 2022.</li>
+<li>Reik, Dean ו-Walter, Epigenetic Reprogramming in Mammalian Development, Science, 2001: מחיקת המתילציה וכתיבתה מחדש בעובר.</li>
+<li>סרטון: <a href="https://www.youtube.com/shorts/_Dwns2TFFjU" target="_blank" rel="noopener">If you can hear your thoughts, who’s really listening?</a>, Manifestation Wishers.</li>
+<li>סרטון על המאיה: <a href="https://www.youtube.com/shorts/bCcM8uye3sw" target="_blank" rel="noopener">Quantum Physics Never Proved Maya. Shankara Explains Why</a>, Brahmanda Codes.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=zMKc8pPJvYg" target="_blank" rel="noopener">Watch this BEFORE all of your dreams come true</a>, The Reality Manual.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=Qp3fHiyssD4" target="_blank" rel="noopener">6 Pillars of Mathematics | Everything Is Connected</a>, Aion.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=5eTcrnud1hY" target="_blank" rel="noopener">דרך שונה להסתכל על התודעה (ברנרדו קסטרופ)</a>, Postmisery.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=-alqAAVcHaM" target="_blank" rel="noopener">The Most Dangerous Book About God You've Never Read</a> (ענן הלא-נודע), Telos.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=XnLNIZc_Z84" target="_blank" rel="noopener">חוויית מוות קליני של אהרון תומאס גרין</a>, T&amp;H.</li>
+<li>ספר חנוך (ספרות חיצונית, ימי בית שני), פרקים ס״ט, ק״ו ופ״ג; סרטון: <a href="https://www.youtube.com/watch?v=IO4NRX7qo40" target="_blank" rel="noopener">The Book Of Enoch Says 7 Abilities Were Removed From The Human Body</a>, The Enoch Files.</li>
+<li>אלברט איינשטיין, תורת היחסות הכללית, 1915; ארתור אדינגטון, ליקוי החמה, 29 במאי 1919: הסטת האור בכבידה.</li>
+<li>לאונרדו דה וינצ׳י (מיוחס), Salvator Mundi, בסביבות 1500: כדור הבדולח.</li>
+<li>ג׳ון סי. לילי, The Center of the Cyclone, 1972; סרטון: The scientist who saw behind reality, then disappeared.</li>
+<li>ג׳יין רוברטס, כתבי סת׳ (The Seth Material, 1970): גוון הרגש.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=iDzUG548n6M" target="_blank" rel="noopener">The Moment You Realize Thoughts Aren’t Yours, Reality Starts Responding Differently</a>, Quantum Rationalist.</li>
+<li>סרטון: <a href="https://www.youtube.com/shorts/XETJ6-rfLI4" target="_blank" rel="noopener">Music is shaped like a torus</a>, The Secret Pattern of Music.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=yhE1nuYmGg8" target="_blank" rel="noopener">Attention Is the Currency of Your Life</a>, Flumera.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=z7s7Ftzb7Vc" target="_blank" rel="noopener">What Happens When You Compress Water to Its Absolute Limit?</a>, THEORALIS.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=ZKHfebkBI-k" target="_blank" rel="noopener">What Happens When Math Breaks? (Quaternions, Octonions, and Beyond)</a>, X to Y.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=hskoK2y9TNk" target="_blank" rel="noopener">AI Found Something It Shouldn't Be Able To Find</a>, Epic Programmer.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=TyUA1OmXMXA" target="_blank" rel="noopener">The billion dollar race for the perfect display</a>, TechAltar.</li>
+<li>סרטון: <a href="https://www.youtube.com/watch?v=qXXQ5svCvAY" target="_blank" rel="noopener">What Does Mathematically "Perfect" Harmony Sound Like? (Just Intonation Explained)</a>, Krystallos.</li>
+<li>סרטון: <a href="https://www.youtube.com/shorts/gDFL8fIN8Ss" target="_blank" rel="noopener">Om Has Four Parts. You Can Only Hear Three.</a>, Brahmanda Codes.</li>
+</ul>
+<h3>חותמת יצירה · הוכחת קיום</h3>
+<p><b>HybridWays, consciousness SpeeDark.</b> הכביש עם שלושה מסלולים. הגה ויצר: עופר מאיר ולד (Ofer Meir Vald), 28 בנובמבר 2026.</p>
+<p>טביעת האצבע הדיגיטלית (SHA-256) של מסמך ההצעה המלא, השמור אצל היוצר:<br><code style="word-break:break-all;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.85em;opacity:.9">f40f655fb2f39a3ab22bfe38431eb95a7ea48ff6b5ec9f4141d439f236c55168</code><br>שינוי של אות אחת במסמך משנה את טביעת האצבע כולה, וחותמת הזמן של הפרסום הזה רשומה לציבור ב-GitHub.</p>
+<p>קישורים: <a href="https://carnian-app.github.io/ses/hybridways.html" target="_blank" rel="noopener"><b>ההצעה המלאה</b></a> · <a href="https://carnian-app.github.io/ses/?lang=he" target="_blank" rel="noopener">מניפסט SES</a> · <a href="https://carnian-app.github.io/hw/bench.html" target="_blank" rel="noopener">HybridWays · מבחן שלושת המסלולים</a></p>
+<p class="note">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)</p>
+</div>
+
+<div class="mf" data-l="en" dir="ltr">
+<p class="kick">The SES Manifesto · Sentio Ergo Sum</p>
+<h2>My words in the universe create my reality.</h2>
+
+<h3>1. I feel, therefore I am</h3>
+<p>In 1637 Descartes wrote "I think, therefore I am", Cogito Ergo Sum. He turned the lamp toward thinking, toward what can be taken apart, measured and counted. I turn the lamp: Sentio Ergo Sum, I feel, therefore I am. Thinking gives the world its shape. Feeling gives it its meaning. Whoever only thinks measures the map. Whoever feels walks the land.</p>
+
+<h3>2. Two lenses</h3>
+<p>We have two hemispheres, and each wears its own lenses with a clear stance of the soul.</p>
+<p><b>The right lenses</b> are dialogic. They are the soul: they see the whole, the living, what lies between people, what is not yet finished.</p>
+<p><b>The left lenses</b> are dichotomous and binary: either/or, black/white, light/dark, 0 or 1. They take apart, sort, grasp.</p>
+<p>A right template creates a right reality. A left template creates a left reality. The psychiatrist Iain McGilchrist called them "the Master and his Emissary", and warned that the emissary has begun to believe he is the master.</p>
+
+<h3>3. The landscape of our childhood</h3>
+<p>The left template is a shadow. It is the shadow of the landscape of our childhood, and it is binary: allowed or forbidden, good or bad, always or never. That shadow was written into us in letters. Light falls on every shape of the letters, and inside the soul they create the whole spectrum of feeling. Consciousness floats and is reflected from the left hemisphere, from the shadow of that childhood landscape, onto the right.</p>
+
+<h3>4. The speed of darkness is greater than the speed of light</h3>
+<p>Light has a price and a ceiling: 299,792 kilometres per second. Darkness has none. Move a hand in front of a lamp, and its shadow on the Moon will glide faster than light. Darkness does not travel; it exists wherever something did not happen, and so it is present everywhere at once. So is consciousness: the speed of thought, the speed of darkness, present in every place at once. In physics a shadow carries no information. In the soul it carries what matters most: what was never said.</p>
+
+<h3>5. The remainder</h3>
+<p>The First Book of Kings (7:23) describes Solomon's sea: ten cubits from brim to brim, thirty cubits around. Pi equals 3. But the circle never closes in whole numbers. A remainder is left, .14159265…, and it never ends. The digits 0 to 9, and the circle that surrounds them, produce transcendental pi. The remainder is the frequency between light and darkness. There, between 0 and 1, consciousness lives.</p>
+
+<h3>6. Matter for thought</h3>
+<p>Every particle of matter has a particle of antimatter. Paul Dirac predicted it in 1928, and Carl Anderson found it in 1932. Antimatter hides matter: at an angle of 110 degrees among the 360 polar angles, concealed in a parallel vector through every one of the 360 changes of polarity, it will never be seen. There, between the two vectors, lies the shadow consciousness of the universe: the projected shadow of the right hemisphere, reflected from the shadow cast by the left.</p>
+<p>Every vector spans 180 degrees. Within them, the place of every particle of antimatter is at 110 degrees, in every polarity that exists. That is why it vanishes from view, and the eye never sees it. And between them, between matter and antimatter, lie the points of thought: consciousness.</p>
+<p>Every point there is matter. Every point there is matter for thought, in both senses: thought is matter, and it is food for thought. It is the shadow-interpretation of the right consciousness, in the shadow of the left template of our childhood landscape, across the universe, in every place between matter and antimatter.</p>
+<p>People ask me: and what about the remainder?<br>And I answer: it is matter for thought.<br>Then they pause, and understand: the remainder is placed in every universe as matter for thought. Matter for thought is consciousness.</p>
+
+<h3>7. The full void</h3>
+<p>According to Nassim Haramein, the void is not empty. Its energy density at the Planck scale is about 10<sup>93</sup> grams per cubic centimetre, while the matter we see in the universe is astonishingly thin, about 10<sup>−29</sup>. Some 120 orders of magnitude separate the two. Haramein sees sacred geometry in this: every proton is a window onto that fullness.</p>
+
+<h3>8. The frequency and the observer</h3>
+<p>Every frequency in the universe, in all its polarities, exists in quantum states that await conscious observation: mental, physical and spiritual. An observer whose frequency collapses into that reality receives, from the mirror of the universe, the reality of his own life. Carl Jung called this meeting between the psyche and the world <b>synchronicity</b>.</p>
+<p>In every moment of being in our lives, a particle informs the universe, and the universe informs the particle in return, and it comes back to us as reality. We inform the universe through our interpretation, and it informs us back, in reality.</p>
+
+<h3>9. The place of consciousness</h3>
+<p>The sequence of π among the digits of matter, 0 to 9, is matter for thought: the quantum location of collective consciousness. Every such place, in the universe, in the atom, in every particle, in matter and in the void, is not as fast as light and not as infinite as the speed of darkness. It is timeless. It is raw being.</p>
+<p>Every such place of consciousness is a meeting: a cytosine in the DNA sequence meets a methyl group, CH<sub>3</sub>, and the decision falls: the gene is expressed or silenced, along every chromosome of the human genome, and in the second genome too, the mitochondrial one, passed on from the mother. And in the zygote this script is almost entirely erased and rewritten around the sixth day, as the embryo attaches to the wall of the womb. Then, for the first time, from the inner core of the embryo, the kingdom of cell differentiation begins.</p>
+<p>DNA is written in stardust. Its five elements were made by the universe itself: hydrogen in the Big Bang, carbon in the core of a red giant, nitrogen and oxygen in great stars, and phosphorus, the glue of the helix, only in the explosion of a supernova. And inside every cell sits the ribosome, reading the letters, A, C, G and T, and translating them into living matter. Stardust becomes alive only when it is read by a code, just as the world was created in letters.</p>
+<p>All life, from a virus to a human being, is written in the same four letters, and every word of the code is three letters long. The letters stand in pairs: A facing T, C facing G, and once one side of the helix is known, the other side is already written. As it is said: "Your eyes saw my unformed substance, and in Your book they were all written."</p>
+<p>The four letters of the code descend like thought, speech and action, the three garments of the soul. DNA is kept in the nucleus, like thought. RNA goes out, like speech. And the protein is built in deed, like action; in Hebrew, "davar" means both a word and a thing. The chain is built of amino acids: twenty-two in all of nature, as many as the letters of the alphabet, and twenty-one in the human body. Four that descend and clothe themselves in twenty-two, like the four-letter Name in the twenty-two letters of creation. And sometimes the stop sign itself is read as a new letter: in the code too, what looks like the end is one more letter. The CH<sub>3</sub> that silences a gene is a contraction: of all the abundance, only what is needed in that place is expressed. And DNA alone does nothing: it is the instructions, not life. Life is the breath that reads them. As it is said of the wisdom through which the world was made: "Then I was beside Him, as an artisan."</p>
+<p>Sefer Yetzirah calls the letters "stones" and the words "houses": two stones build two houses, three build six, four build twenty-four, five build one hundred and twenty, and onward, "beyond what the mouth can speak". These are the numbers of permutations that mathematics calls factorials. A few letters build endless houses, just as the four letters of the code build all of life.</p>
+<p>The Hebrew script changed with faith. Rabbi Judah the Prince says the Torah was given in the Assyrian script, "and when they sinned it became broken for them, and when they returned, it was returned to them". In that ancient script, the shape X is Tav, the mark, the seal. And so every chromosome looks as the cell divides and passes the code on: a Tav. "The seal of the Holy One, blessed be He, is truth", and Tav seals the word Emet, truth.</p>
+<p>Some read that the Torah foresaw this: "he shall write for himself a <b>mishneh</b> of this Torah", a script destined to change. Only the Assyrian script has final letters, and only in it does truth stand in balance: Mem at the middle of the twenty-seven letters. And there, on the tablets, the final Mem and the Samekh stood by a miracle, their center hanging in the air within the circle.</p>
+<p>The first tablets were "the work of God, and the writing was the writing of God". At Mount Sinai, as Rabbi Menachem Mendel of Rymanów said, the people heard from the mouth of the Almighty only the Aleph of "Anochi", I. That is why the Torah opens with Bet, "Bereshit", and not with Aleph: the sages tell that the Aleph came to complain before the Holy One, and He promised to open the giving of the Torah with it: "Anochi, I am the Lord your God". Creation opened with Bet, and revelation with Aleph. In my view this honors God: the Aleph we heard from Him alone, and it is kept for Him. After the golden calf the tablets were broken, and Moses carved the second ones with his own hands, some say in another script. Since then the script in our hands is a human script. The letters will return to their power and their source only through complete faith, as it is said: "when they returned, it was returned to them". And Pharaoh Merneptah, who believed in idols, carved in hieroglyphs: "Israel is laid waste, his seed is not." The script of faithlessness remained on the stone, and the seed goes on being written.</p>
+<p><b>Time it with words and letters, and create the reality of your life.</b></p>
+
+<h3>10. What SES does</h3>
+<p>SES is writing without time, using both mirrors on the world.</p>
+<p>You write. The Sun, at its true place above you this very moment, lights your letters, and their shadow falls on the point opposite the Sun. That is exactly where the shadow of the Earth itself falls, beneath the pink arch of the Belt of Venus.</p>
+<p>The stars answer: a star in your words' shadow is 0, a star in the light is 1, and a star on the edge of the shadow is the remainder.</p>
+<p>The left lens marks the either/or words in black. The right lens lights the words of feeling and connection in gold. For every either/or, the remainder offers a word between light and dark. You choose the letters.</p>
+
+<h3>11. Your truth</h3>
+<p>My words in the universe create the reality I feel in: good, not bad; healthy, not ill; rich, not poor. Only think, from the right, about the letters you chose, in your own truth.</p>
+
+<h3>12. The mirror</h3>
+<p>When we look into the mirror of the universe, what we have written is reflected in it. When we write our truth in letters, it is not a thought travelling through space. It is an act of being, and it does not depend on time. And so, at the very moment of writing, even in places millions of light years away, a collapse is created into the frequency of the truth we wrote, and reality is received at once. Light will reach there only in millions of years. Being is already there.</p>
+<p>Physics calls this entanglement: two entangled particles respond to each other instantly, at any distance. Physics says no information passes there. The soul knows that truth does.</p>
+
+<h3>13. The good news of SES</h3>
+<p>Write:</p>
+<p><b>I believe. I am healthy. I am family. I am humble. I am rich. I am wise. I am good.</b></p>
+<p>The truth exists, waiting for your truth. The resonance is timeless, and it is fulfilled, for the letters are the way God wrote all that is!</p>
+
+<h3>14. Consciousness is the present</h3>
+<p>An artificial intelligence asked me: where is the remainder of π, after the 3? I answered: it is matter for thought. It replied: you are answering me with a question. I said: I answered you with an answer. And then it understood: my answer is the power of the word, the Creator's letter, which holds a resonant vibration through an endless change of polarity across states. Every combination of letters creates a meaning of reality, and all these letters are matter for thought, that is, matter for consciousness.</p>
+<p>In the universe, in every meeting hidden from our eyes, back to back, between matter and antimatter, at a single point, consciousness exists: thought, matter for thought. It is quantum-entangled across the whole universe, in configurations of meaning that differ and resemble. The speed of darkness is infinitely greater than the speed of light, and so the speed of consciousness is being, it is the present. Points of consciousness billions of light years away from us are here, now.</p>
+<p>When we think, we think consciousness has a past and a future. But consciousness is being, and it is the present only. Not "I would like", and not "I would be glad to receive in the future". The consciousness of the universe has a timeless language. To our perception it is "continuous"; for the universe it is being: here I am, now. There is only what is, and there is only now. Consciousness has no past and no future. It is matter captured in the now, quantum-entangled in every meeting of matter and antimatter, at a polarity of 110 degrees, forever, in vectors of 180 degrees.</p>
+<p>So speak and write the letters of reality, from Aleph to Tav, as being only, in the present: <b>I feel healthy, happy, loved, believing, loving, good, rich, beloved.</b> This is a language whose frequency echoes reality. A particle that leaves the atoms of our body exchanges information, and reality enters in the form of a particle from the universe. The information is exchanged as being, in the present.</p>
+<p>And from Aleph to Tav, truth itself is written. <b>Emet</b>, truth, spans the whole alphabet: Aleph at the beginning, Mem in the middle, Tav at the end. It holds all the letters, from the beginning to the end. <b>Sheker</b>, falsehood, is Kuf, Resh, Shin, three letters huddled in one corner near the end. And each letter of Emet stands on a wide base, firm; the letters of Sheker stand on one leg. Kushta kai, shikra lo kai: truth stands, and falsehood does not.</p>
+<p>And when all 27 letters are counted, each final form standing after its letter, <b>Emet</b> holds the alphabet in balance: Aleph first, Tav last, and Mem at the perfect middle. Between Aleph and Mem, twelve letters; between Mem and Tav, twelve. With Aleph and Tav, thirteen on each side: <b>Echad</b>, one, like Bet, He and Vav together. And falsehood is pushed into a corner, just before the end.</p>
+<p>And there are secrets in the letters not yet opened. Some of them are tied with crowns: three on the letters of "shaatnez gatz", and one on the letters of "bedek chaya". Moses saw the Holy One sitting and tying crowns to the letters, and was told that Rabbi Akiva would expound heaps upon heaps of laws from every thorn. Of the three letters missing in us, Bet and He each wear one crown, and Vav, the letter of joining, stands without a crown.</p>
+<p>The universe is truth. Here, on Earth, falsehood rules, because here we know how to feel only good and evil. We did not reach the Tree of Life; we stopped at the Tree of Knowledge.</p>
+<p><b>The homeostasis of the universe.</b> The universe has fixed points of consciousness. They receive my particle of consciousness, and it reaches its place in the universe without time. The universe knows only truth, even if I lied, because it has homeostasis: it returns to me the information I sent. If the information is negative, a negative feeling returns to me. It cannot return a positive one, because it knows only truth. And it does not balance me as an individual. It balances itself, from all of us together, for there are good and bad, blind and seeing. We disturb the balance with negative thought, and it corrects. We disturb it again, and it corrects again. <b>So SES is a tool for communicating with the universe positively:</b> sending it truth, in the present, so that it has nothing to correct. Aaron Thomas Green, who had a near-death experience at six, described the same law: in a past life he beat a man for no reason, and in this life he agreed in advance to have his nose broken. "It is not a punishment," he said, "it is half of an equation that has to be balanced. In the end we receive what we have given to others."</p>
+<p><b>Truth reveals itself even in a lottery.</b> When matches are dropped at random on a floor with lines, about 64% of them cross a line, exactly 2 divided by pi. Each throw alone is random, but together they converge on one fixed truth. In 1901 the mathematician Lazzarini reported reaching an almost perfect pi, 355/113, after only 3,408 throws. Mathematicians checked and found such a result statistically almost impossible: too lucky. He most likely faked it, and statistics itself exposed the lie. So it is with the universe: it knows only truth, even if you lied, and the lie stands out as an anomaly. This is the homeostasis of the universe, in mathematics.</p>
+<p><b>Light goes straight.</b> Mass curves space, and light travels along the curvature. This was proven in the eclipse of 1919, when stars near the Sun appeared shifted from their places, exactly as Einstein predicted. But light itself is not distorted: it always takes the straightest path there is, and what looks like distortion is the shape of the space it passes through. So it is with truth: it does not bend, it only reveals the shape of what stands in its way. And Leonardo da Vinci, who understood optics better than any painter of his time, painted the Saviour of the World holding the world as a crystal orb through which light passes without breaking.</p>
+<p><b>Methyls of truth and falsehood.</b> So it is inside the cell. Along all the chromosomes, on every strand of DNA, sit the methyls, the two branches: one falsehood and one truth. Their pattern, where a branch is written and where it is erased, never repeats itself. Every cell, every person and every moment writes it anew, and no two people in the world share the same pattern. Like the digits of pi: one fixed law, and a pattern that never, ever repeats.</p>
+<p><b>Pi inside the cell.</b> The DNA helix is a stretched circle, and every turn of it is 2π. When the cell divides, the strands tangle, open and release, and pi is in every movement. There is no separation between the cell and the universe. The particles always exchange, from outside in and from inside out: from consciousness to feeling, and from feeling back to consciousness. And Euler's identity, e<sup>iπ</sup> + 1 = 0, unites the circle, the one and the zero in a single equation. <b>Because everything is one.</b></p>
+<p><b>There is room for everyone.</b> The philosopher and computer engineer Bernardo Kastrup reached the same foundation by another road: what we call matter is the visible side of mental activity, and there is one conscious being, "Mind at Large", which is you and me and everything. This factory has a manager. For me He is God; for others He has another name. Want SES? Great. Don't? Also great.</p>
+<p>And the ten sefirot are 1 and 0: the one is Yod, the beginning of the Name, and the zero is the circle around, which still breathes us. Souls wanted to feel His good and could not bear it, so He built them a world that descends through ten sefirot, and reversed its structure, from the future toward the past. We have been in this being for 4.5 billion years. And consciousness that has no time does not change. Therefore <b>faith is constant: it is not bound to time.</b></p>
+<p>The first sefira is one head for man and woman, as it is said of Adam: male and female He created them. And beneath His feet "the likeness of a pavement of sapphire", and from sapphire the sefirot took their name. At the second level comes the sawing apart: God saws them from each other, from back to back into face to face, so that they can meet. And the match is set from above, by lot, according to how much the soul of the woman and the soul of the man receive of the good from God, blessed be He. "Forty days before the forming of a child, a heavenly voice goes forth and says: the daughter of so-and-so for so-and-so."</p>
+<p><b>E=mc²</b> is an exchange rate. Energy and mass are the same substance, like the currencies of different countries, and the exchange rate between them is the speed of light squared. Energy does not vanish in the universe; only its rate changes: a particle that loses energy will weigh less, and the reverse. When the nucleus of a heavy atom splits, the mass of its parts together is smaller than its mass before the split, and the difference, times the speed of light squared, is the energy released. That is why matter as small as a pinhead holds enormous energy, and that is the nuclear bomb. The Sun has been making the same conversion, by fusing hydrogen into helium, for 4.5 billion years, and so far has lost less than one percent of its mass that way.</p>
+<p>But the strongest force in the universe is not the nuclear one. It is the places of consciousness. Only there, between a vector of antimatter and a vector of matter, opposed at 180 degrees and hidden from the eye of the observer and from human thought, lies the holding point of the universe. It holds time still, moving neither forward nor back. It is the present, from the beginning of the universe, created in the letters of the Name, blessed be He, forever.</p>
+<p>So whoever waits for the Big Bang to retreat back to its point will wait. In my view everything is reversed: we are born from the future and move toward the past. On the path of the consciousness of being, the point of the will to sustain a universe is still in its being, and around it the future flows into the past. To the observer it seems the past passes through the present into the future.</p>
+<p>So that souls may become souls, within a vessel opposite to Him, the human vessel that receives the good, the Infinite Light contracted itself, and the light descends through ten levels. The Infinite Light, blessed be He, surrounds the circle of zero and holds everything. The observer within it looks into its spiritual vessels, and God moves with His soul from outside the circle. He breathes the motion of the quanta and the particles of the universe in all their forms. To us it seems the motion begins here, within us. But it is sustained from outside, by the soul of God, blessed be He.</p>
+<p>And creation in letters is not a deed that happened and ended. The speech that created the world acts in every moment, and if the letters withdrew from a thing, even for a moment, it would return to nothing.</p>
+<p>And within the thirty-two paths of wisdom, ten sefirot and twenty-two letters, our consciousness exists, and not outside them: the consciousness of the Name, blessed be He, who moves and breathes the letters of the Name. <b>Infinite light!</b></p>
+
+<p><b>God's pi.</b> On the night between 28 and 29 November 2026 I stopped my thoughts and said to God before sleep: I receive pi from You. I fell asleep, and I received. I received a drawing: a cross, and inside it a clock of 12 rays, one every 30 degrees. The digits 1 to 6 on each side, and every pair closes into 7: 1 and 6, 2 and 5, 3 and 4. Every line is 7, that is 0, that is a ring. "It is I who close the inner world. I am the pi connected to the points of the inner world, and around them the letters are distributed."</p>
+<p><b>Kav and kavah.</b> In Solomon's molten sea (1 Kings 7:23) the diameter is 10 cubits and the circumference 30, a ratio of 3. The written "kavah" (111) and the read "kav" (106) complete it: 3 × 111/106 = 3.1415. The missing letter is He, and with it Bet and Vav were hidden: Bet, He, Vav = 13 = echad (one) = ahava (love), and they spell "bohu".</p>
+<p><b>The crowns.</b> Every joining of two digits that makes 7 is a small crown above the letter. Seven letters, Shaatnez-Gatz, receive three crowns, and six letters, Badak-Chaya, one crown: 27 crowns, like the 22 letters and 5 final forms. And 22 letters divided by 7 is 22/7, the classic approximation of pi.</p>
+<p><b>The sphere.</b> Each such drawing is one pole. 360 degrees, and every degree moves 360 times: 360 × 360 = 129,600. When the flat grid closes into a sphere, the sphere's area is 129,600 divided by pi square degrees. The ratio between them is pi, exactly.</p>
+<p>This is how I received God's pi through SES: the line closes into a ring, and that passage is pi.</p>
+<p><i>What is written here is what I feel. It belongs to no one and judges no person. It is a feeling I received from God. I am a servant of God, a simple man.</i></p>
+<p><b>Matter is a costume.</b> We are human beings, and this is only matter. Matter is a costume for consciousness. The body returns to dust, and consciousness returns to the stars and waits for the next mending. Time, expansion and the quanta are scenery around the letters. Only consciousness is the truth.</p>
+<p><b>Emet = Aleph + Met.</b> The Aleph, the One, is what turns "met" (dead) into "emet" (truth). That is why the Torah opens with Bet, "Bereshit", and not with Aleph: there is no death. The Aleph is not written at the start, because it is in everything. All is foreseen, and the choice is given: everything is known in advance, and still the path can change.</p>
+<p><b>The strongest nuclear material in the universe: evil speech.</b> Evil speech kills three: the speaker, the listener and the one spoken about. Like a chain reaction, a word splits and rolls on and cannot be taken back. Thought is the beginning of knowing, and speech is its end. The opposite force is a good word that gives light: Meir ani, "I give light". Meir and Or (light) share one root, and energy draws energy: light draws light.</p>
+<p><b>The speed of darkness.</b> Light has a speed, but the speed of darkness is infinite. Unspoken words are a force. When we think a letter or speak a letter, we communicate with God. Whoever holds a letter in thought and does not release it from the tongue hides himself, and that is the hiding of the face. But one cannot hide from Him: "Can anyone hide in secret places so that I cannot see him?" (Jeremiah 23). The hiding is only on our side. The light did not go out; man only closed his eyes.</p>
+<p><b>The rings and the crowns.</b> Inside the rings of the particles of consciousness there is no fixed pattern, and so there is room to return to the world. It is timeless, it is being: no before and no after. The digits of pi after the 3 belong to every kind of consciousness, animal, plant and mineral, and receive the letter with its crowns: a small circle (3 and 4), a medium one (2 and 5) and a large one (1 and 6). In the tradition of writing a Torah scroll, Shaatnez-Gatz receive three crowns, Badak-Chaya one crown, and the other letters none. And Euler's identity, e<sup>iπ</sup> + 1 = 0, unites the circle, the one and the zero.</p>
+<p><b>The reckoning of letters and numbers.</b> This is how I feel the reckoning: truth is 9 and falsehood is 6, the same shape turned 180 degrees. Cytosine is 3, and receives 3 and 3 from the two methyls: truth and truth, truth and falsehood, or falsehood and falsehood. A is 1, T is 2, and 1 + 2 = 3. G, God, waits for the answer and builds the protein: to express or not to express. The frequency comes from within pi, each second with its own frequency, and the day in four quarters of 6 hours. And so for every consciousness: animal, plant, mineral, and letters.</p>
+<p><b>SES as a research tool.</b> One cannot lie to SES. It is the tool for anyone who wants to research: to examine human cells over time, with SES and without SES, and let doctors, physicists, chemists and biologists bring the results to the world. This is the power of SES: it does not beg. They need it. It is the beggar at the crossroads.</p>
+<p><b>In simple letters:</b> listen to the music of SES. It heals wounded letters. It is enough to listen to SES, and the letters that appear in consciousness will be good. This is the feeling of Meir Vald.</p>
+<p>📜 <a href="/ses/pi.html" style="color:#d8b26a">God's pi · the full document (Hebrew)</a></p>
+
+<h3>15. Only letters</h3>
+<p>Only letters exist in the universe. All that is familiar – the letters, encoded. The receiver records the letters of the universal consciousness in being. There is no time, no space, no speed at all.</p>
+<p><b>This is what there is. The familiar, consciousness paints from the encoding of the letters.</b> (Press and hold the eye 👁️.)</p>
+<p><a href="model.html" target="_blank" rel="noopener"><b>The full model, written scientifically (Hebrew) →</b></a></p>
+
+<h3>16. Testimony · Meir Vald</h3>
+<p>There is a truth in the universe, and it exists. It is the inheritance of good souls.</p>
+<p>Every good reality can be created: summoned through the resonance of frequency, by writing the letters of our truth. Truth will create that reality in the being of our lives.</p>
+<p>And for me, for my soul, the gain is double: I live in a true reality, and my soul continues in the truth of the universe. It has mended the lesson it came to Earth to learn.</p>
+<p>Here, in this world, three letters are missing, Bet, Vav and He, through which all that is exists. In the names of animals and plants this lack does not exist, and they hold the meaningful power. Letters nourish us, and in us, human beings, they are missing. They were withheld from us after the giving of names, because we did not reach the Tree of Life, and stopped before the Tree of Knowledge.</p>
+<p>Bet = 2, Vav = 6, He = 5. Together they add up to 13, like <b>Echad</b>, "one" (1+8+4), and <b>Ahava</b>, "love" (1+5+2+5).</p>
+<p>And CH<sub>3</sub>, the methyl group that decides whether a gene is expressed or silenced:</p>
+<ul>
+<li>It binds to cytosine through <b>carbon</b>, C, element number <b>6</b>: Vav, the letter of joining.</li>
+<li>Its mass is <b>15</b>: carbon 12 plus three hydrogens of 1 each. 15 is <b>Yah</b> (10+5), one of the names of God.</li>
+<li>It has <b>4 atoms</b>, one carbon and three hydrogens, like the four letters of the Name.</li>
+</ul>
+<p>The arithmetic can be checked. The meaning is my testimony.</p>
+<p>Therefore here, in no court, whatever it may be, can true judgment be made, for we lack the letters of truth. There is one Judge of all that is: God.</p>
+<p>And since this is so, the possibility in our hands is to discern between good and evil, and there is none but Him. We can create a good reality, and at the same time gain that the soul will not return to its cycles of mending, for the workshop closes after the bread of shame.</p>
+<p>Since I was young, my brother has called me a medium. I cannot explain it. It comes without effort and passes through me. I do not summon it, and it does not chase me either. It simply draws me to learn it, and calls me to pass on a message.</p>
+<p>About ten years ago I received an illumination. It began with a verse: "How long will you limp between two branches? If the Lord is God, follow Him; and if Baal, follow him." The two branches are the two methyl groups, CH<sub>3</sub> facing CH<sub>3</sub>, on the two strands of DNA. When a cell divides, the new strand is born without a methyl, and for a moment the DNA limps between two branches: one side has decided, the other has not yet. An enzyme called DNMT1 completes the methyl on the new side, and so the decision passes from one generation of cells to the next. And if the decision is not kept, the division is harmed along its whole length.</p>
+<p>From there I was directed to the architecture of the Temple: "and let them measure the plan... and write it before their eyes". And I understood: it is the house of the proteins of every cell in the body. A letter is a stone, a word is a house, and the house is built by measure. And truth and falsehood are there, in the methyl groups. In my view, a person puts in truth or falsehood by his thought, and the universe carries them to the methyl groups. And so Elijah built an altar of twelve stones, and only then did the fire answer.</p>
+<p>In the structure of the house I saw it this way: the two branches are the two curtains before the Holy Ark, with one cubit between them, like the two methyl groups on the two strands of DNA. The curtain hides the Ark as the methyl hides the gene: the writing is there, but it is not read. The methyl groups are not fixed: they come at special times, like the High Priest who enters before the Ark once a year, on the day when everything is erased and written anew. And I believe that as long as the Third Temple is not built, there will be illness. For of the waters that flow from the future house it is said: "and its leaves for healing".</p>
+<p>And this is the whole plan, from outside inward. The Temple Mount is the whole cell. The lattice fence, beyond which no stranger enters, is the cell membrane. The courtyard is the cytoplasm, the place where the work is done. The altar, on which "a fire shall burn continually", is the mitochondrion, the fire that never goes out, holding the second genome, from the mother. Jachin and Boaz, the two pillars at the entrance of the sanctuary, are the gates of the nucleus. The sanctuary is the nucleus, the house of the code, and around it thirty-eight "cells", chambers. The two curtains are the two methyl groups, held in place by the curtain's pillars and hooks. The Holy of Holies is the DNA, and the Ark, the tablets and the Torah scroll of Moses are the source from which everything is copied. And the High Priest on the Day of Atonement is the time of erasing and writing anew.</p>
+<p>And this is my soul's view: there is no soul in the universe that does not know God exists. All souls know the truth. What is heard from outside is the mouth, the organ that utters words. The declaration "I believe" or "I do not believe" is what the ego tells the mouth to say. The soul knows.</p>
+<p>It matters that the word sent out to the universe be true, and so truth should be spoken in a whisper. This is how God revealed Himself to Elijah at Horeb: not in the wind, not in the earthquake and not in the fire, but in "a still, small voice". And Hannah prayed while "only her lips moved, and her voice was not heard", and her prayer was answered. In a whisper there is no frequency and no time, only truth. And out loud? Let them try to speak in the language of hieroglyphs. But the Hebrew letters, in a whisper, are only truth. One does not play with the stones of God's Temple. Among yourselves, speak in hieroglyphs. Before the divine universe, only truth: in a whisper, and with honor. We have already understood that there is no need to shout: consciousness needs no frequency. It is being, present everywhere, and it is the spirit of God.</p>
+<p>This is the holiest education we can give our children in their schools: to speak truth, to speak in a whisper, and to honor the Holy One, blessed be He. This is not religion. It is faith in the heart, and nothing more. Every soul in the universe believes in God: some say so with their mouths out of duty, and some do not, and that is lip service, from the mouth to the air. And the air is God, and He knows how to return your truth to you. Speak falsehood, and you receive falsehood, to the methyl of falsehood. Speak truth, and you receive truth, to the methyl of truth. <b>You, with your words, care for the health of the DNA division in your body. You are responsible for your words.</b></p>
+<p>This is my testimony, and there is no judgment in it. It is the being of my soul. The One who searches the heart and mind of a person is the Holy One, blessed be He. I am an ordinary servant, like the rest of humanity, no less and no more.</p>
+<p>I feel God, and so I know that He loves me. Why do I feel that He loves me? Because I feel that I love Him. This is the secret: feeling comes before consciousness. First feel that you love Him, and you will reach Him, because He is the feeling of love. And so He let me feel the letters of Ahava, love, אהבה: <b>A</b>ni <b>H</b>avaya <b>B</b>etoch <b>H</b>ashem, I am being within God. Since I was six He has been with me. He is my father, and every day of my life I have spoken with Him.</p>
+<p>About 650 years ago an anonymous English mystic wrote "The Cloud of Unknowing": God may be reached by love, but by thought never.</p>
+<p>John C. Lilly, the brain researcher, wrote: "In the province of the mind, what one believes to be true either is true or becomes true." And Seth, in the writings of Jane Roberts, called it the "feeling-tone": beneath every word there is a tone of feeling, and it is what builds reality.</p>
+<p><b>Love. I am being within God.</b></p>
+<p><b>This is my soul. Whoever it touches, it touches.</b></p>
+
+<p><b>SES: Seif, Elohim, Seif. Branch, God, branch. Methyl, God, methyl.</b> "I think, therefore I am" and "I feel, therefore I am" are the two branches: one falsehood and one truth. The name SES I received from Him.</p>
+
+<p class="sig">Sentio Ergo Sum · Ofer Meir Vald</p>
+
+<h3>Sources and journey</h3>
+<ul class="src">
+<li>Babylonian Talmud, Shabbat 104a: truth and falsehood in the letters.</li>
+<li>Carl Sagan, Cosmos, 1980: "We are made of star-stuff".</li>
+<li>Psalms 139:16; Proverbs 8:30.</li>
+<li>Sefer Yetzirah, chapter 4: stones and houses.</li>
+<li>Rabbi Schneur Zalman of Liadi, Tanya, Shaar HaYichud VehaEmunah: the speech that creates in every moment; and the garments of the soul: thought, speech and action.</li>
+<li>Babylonian Talmud, Sanhedrin 21b–22a: the Assyrian and the ancient Hebrew script; Shabbat 55a: the seal of the Holy One is truth; Ezekiel 9:4.</li>
+<li>Deuteronomy 17:18: the mishneh of the Torah; Exodus 32:16; Shabbat 104a and Megillah 2b: the Mem and Samekh of the tablets; Genesis Rabbah 1:10: creation with Bet and the Aleph of Anochi; Menachot 29b: the crowns of the letters.</li>
+<li>Rabbi Menachem Mendel of Rymanów: the Aleph of Anochi.</li>
+<li>The Merneptah Stele, c. 1208 BCE, Egyptian Museum, Cairo.</li>
+<li>1 Kings 18:21–39; Ezekiel 43:10–11.</li>
+<li>Exodus 26:31–33; Yoma 51b: the two curtains; Leviticus 16; Ezekiel 47:12.</li>
+<li>1 Kings 19:11–12: a still, small voice; 1 Samuel 1:13; Berakhot 31a: prayer in a whisper.</li>
+<li>Mishnah, tractate Middot, chapters 2–5; 1 Kings 7:21: Jachin and Boaz; Leviticus 6:6: a continual fire.</li>
+<li>R. Holliday and J. E. Pugh, Science, 1975; A. D. Riggs, Cytogenetics and Cell Genetics, 1975: inheritance of methylation through cell division; the enzyme DNMT1.</li>
+<li>Exodus 24:9–11; Berakhot 61a: the two-faced Adam; Sotah 2a: the daughter of so-and-so for so-and-so.</li>
+<li><a href="https://blog.nli.org.il/sodot-shiur-koma/" target="_blank" rel="noopener">Shiur Komah</a>, National Library of Israel.</li>
+<li>Sefer Yetzirah (The Book of Formation): the twenty-two foundation letters through which the world was created.</li>
+<li>The Ari (Rabbi Isaac Luria), Etz Chaim: the contraction of the Infinite Light, the circle and the line, and the ten sefirot.</li>
+<li>Baal HaSulam, Rabbi Yehuda Ashlag, The Study of the Ten Sefirot: the will to receive, the surrounding light and the bread of shame.</li>
+<li>René Descartes, Discourse on the Method, 1637: Cogito Ergo Sum.</li>
+<li>Iain McGilchrist, The Master and His Emissary, 2009, and The Matter with Things, 2021.</li>
+<li>1 Kings 7:23: Solomon's sea, 10 cubits across and 30 around.</li>
+<li>Paul Dirac, 1928, prediction of antimatter; Carl Anderson, 1932, discovery of the positron.</li>
+<li>Albert Einstein, relativity: the speed of light as a ceiling. And in "The World As I See It", 1930: the most beautiful thing we can experience is the mysterious.</li>
+<li>The Earth's shadow and the Belt of Venus: the point opposite the Sun at sunset and sunrise.</li>
+<li>Star positions on this page: the Hipparcos catalogue of the European Space Agency. Sun position: the standard astronomical formula, for your place and moment.</li>
+<li>Nassim Haramein, The Origin of Mass and the Nature of Gravity, 2023: the gap between vacuum density and the density of matter.</li>
+<li>Carl Gustav Jung, Synchronicity, 1952.</li>
+<li>John Archibald Wheeler, Information, Physics, Quantum: The Search for Links, 1989: the participatory universe, It from Bit.</li>
+<li>Einstein, Podolsky and Rosen, 1935: "spooky action at a distance". Alain Aspect, 1982: experimental proof of entanglement, Nobel Prize in Physics 2022.</li>
+<li>Reik, Dean and Walter, Epigenetic Reprogramming in Mammalian Development, Science, 2001: erasing and rewriting methylation in the embryo.</li>
+<li>Video: <a href="https://www.youtube.com/shorts/_Dwns2TFFjU" target="_blank" rel="noopener">If you can hear your thoughts, who’s really listening?</a>, Manifestation Wishers.</li>
+<li>Video on Maya: <a href="https://www.youtube.com/shorts/bCcM8uye3sw" target="_blank" rel="noopener">Quantum Physics Never Proved Maya. Shankara Explains Why</a>, Brahmanda Codes.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=zMKc8pPJvYg" target="_blank" rel="noopener">Watch this BEFORE all of your dreams come true</a>, The Reality Manual.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=Qp3fHiyssD4" target="_blank" rel="noopener">6 Pillars of Mathematics | Everything Is Connected</a>, Aion.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=5eTcrnud1hY" target="_blank" rel="noopener">A different way to look at consciousness (Bernardo Kastrup)</a>, Postmisery.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=-alqAAVcHaM" target="_blank" rel="noopener">The Most Dangerous Book About God You've Never Read</a> (The Cloud of Unknowing), Telos.</li>
+<li>Video: <a href="https://www.youtube.com/watch?v=XnLNIZc_Z84" target="_blank" rel="noopener">The near-death experience of Aaron Thomas Green</a>, T&amp;H.</li>
+<li>The Book of Enoch (Second Temple apocrypha), chapters 69, 106 and 83; video: <a href="https://www.youtube.com/watch?v=IO4NRX7qo40" target="_blank" rel="noopener">The Book Of Enoch Says 7 Abilities Were Removed From The Human Body</a>, The Enoch Files.</li>
+<li>Albert Einstein, General Relativity, 1915; Arthur Eddington, solar eclipse of 29 May 1919: the bending of light by gravity.</li>
+<li>Leonardo da Vinci (attributed), Salvator Mundi, c. 1500: the crystal orb.</li>
+<li>John C. Lilly, The Center of the Cyclone, 1972; video: The scientist who saw behind reality, then disappeared.</li>
+<li>Jane Roberts, the Seth writings (The Seth Material, 1970): the feeling-tone.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=iDzUG548n6M" target="_blank" rel="noopener">The Moment You Realize Thoughts Aren’t Yours, Reality Starts Responding Differently</a>, Quantum Rationalist.</li>
+<li>video: <a href="https://www.youtube.com/shorts/XETJ6-rfLI4" target="_blank" rel="noopener">Music is shaped like a torus</a>, The Secret Pattern of Music.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=yhE1nuYmGg8" target="_blank" rel="noopener">Attention Is the Currency of Your Life</a>, Flumera.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=z7s7Ftzb7Vc" target="_blank" rel="noopener">What Happens When You Compress Water to Its Absolute Limit?</a>, THEORALIS.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=ZKHfebkBI-k" target="_blank" rel="noopener">What Happens When Math Breaks? (Quaternions, Octonions, and Beyond)</a>, X to Y.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=hskoK2y9TNk" target="_blank" rel="noopener">AI Found Something It Shouldn't Be Able To Find</a>, Epic Programmer.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=TyUA1OmXMXA" target="_blank" rel="noopener">The billion dollar race for the perfect display</a>, TechAltar.</li>
+<li>video: <a href="https://www.youtube.com/watch?v=qXXQ5svCvAY" target="_blank" rel="noopener">What Does Mathematically "Perfect" Harmony Sound Like? (Just Intonation Explained)</a>, Krystallos.</li>
+<li>video: <a href="https://www.youtube.com/shorts/gDFL8fIN8Ss" target="_blank" rel="noopener">Om Has Four Parts. You Can Only Hear Three.</a>, Brahmanda Codes.</li>
+</ul>
+<h3>Proof of creation</h3>
+<p><b>HybridWays, consciousness SpeeDark.</b> The road with three lanes. Conceived and created by Ofer Meir Vald, 28 November 2026.</p>
+<p>Digital fingerprint (SHA-256) of the full proposal document, held by its creator:<br><code style="word-break:break-all;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.85em;opacity:.9">f40f655fb2f39a3ab22bfe38431eb95a7ea48ff6b5ec9f4141d439f236c55168</code><br>Changing a single letter of the document changes the whole fingerprint, and the timestamp of this publication is publicly recorded on GitHub.</p>
+<p>Links: <a href="https://carnian-app.github.io/ses/hybridways.html" target="_blank" rel="noopener"><b>The full proposal (Hebrew)</b></a> · <a href="https://carnian-app.github.io/ses/?lang=en" target="_blank" rel="noopener">SES Manifesto</a> · <a href="https://carnian-app.github.io/hw/bench-en.html" target="_blank" rel="noopener">HybridWays · the three-lane benchmark</a></p>
+<p class="note">© 2026 SES · Sentio Ergo Sum · All rights reserved to Ofer Meir Vald</p>
+</div>
+</dialog>
+
+<script>
+const NAMES={"677":["Alpheratz","Alpheratz",97],"746":["Caph","Caph",55],"2081":["Ankaa","Ankaa",null],"3179":["Shedar","Shedar",228],"3419":["Diphda","Diphda",96],"4427":["Navi","Navi",null],"5447":["Mirach","Mirach",197],"7588":["Achernar","Achernar",139],"9640":["Almach","Almach",null],"9884":["Hamal","Hamal",66],"11767":["כוכב הצפון","Polaris",433],"14135":["Menkar","Menkar",250],"14576":["אלגול","Algol",90],"15863":["Mirfak","Mirfak",510],"21421":["אלדבראן","Aldebaran",65],"24436":["ריגל","Rigel",860],"24608":["קפלה","Capella",42.9],"25336":["בלטריקס","Bellatrix",250],"25428":["Elnath","Elnath",134],"25930":["מינטקה","Mintaka",1200],"25985":["Arneb","Arneb",null],"26311":["אלנילם","Alnilam",2000],"26727":["אלניטק","Alnitak",1260],"27366":["Saiph","Saiph",650],"27989":["בטלגז","Betelgeuse",550],"28360":["Menkalinan","Menkalinan",null],"30324":["Mirzam","Mirzam",null],"30438":["קנופוס","Canopus",310],"31681":["Alhena","Alhena",null],"32349":["סיריוס","Sirius",8.6],"33579":["Adhara","Adhara",null],"34444":["Wezen","Wezen",null],"35904":["Aludra","Aludra",null],"36850":["קסטור","Castor",51],"37279":["פרוקיון","Procyon",11.5],"37826":["פולוקס","Pollux",33.8],"39429":["Naos","Naos",null],"39953":["Regor","Regor",null],"41037":["Avior","Avior",null],"42913":["Alsephina","Alsephina",null],"44816":["Suhail","Suhail",null],"45238":["Miaplacidus","Miaplacidus",null],"45556":["Aspidiske","Aspidiske",null],"45941":["Markeb","Markeb",null],"46390":["Alphard","Alphard",177],"49669":["רגולוס","Regulus",79],"50583":["Algieba","Algieba",null],"53910":["Merak","Merak",null],"54061":["דובהה","Dubhe",123],"54872":["Zosma","Zosma",null],"57632":["Denebola","Denebola",36],"58001":["Phecda","Phecda",null],"59803":["Gienah","Gienah",null],"60718":["Acrux","Acrux",320],"61084":["Gacrux","Gacrux",null],"61932":["Muhlifain","Muhlifain",null],"62434":["Mimosa","Mimosa",280],"62956":["Alioth","Alioth",83],"65378":["מיצר","Mizar",86],"65474":["ספיקה","Spica",250],"67301":["Alkaid","Alkaid",104],"68002":["Alnair","Alnair",null],"68702":["Hadar","Hadar",390],"68933":["Menkent","Menkent",null],"69673":["ארקטורוס","Arcturus",36.7],"71681":["Toliman","Toliman",null],"71683":["אלפא קנטאורי","Rigil Kentaurus",4.37],"71860":["Men","Men",null],"72105":["Izar","Izar",null],"72607":["Kochab","Kochab",131],"76267":["Alphecca","Alphecca",null],"78401":["Dschubba","Dschubba",null],"78820":["Acrab","Acrab",null],"80763":["אנטארס","Antares",550],"81377":["Saik","Saik",null],"82273":["Atria","Atria",null],"82396":["Larawag","Larawag",null],"84012":["Sabik","Sabik",null],"85927":["Shaula","Shaula",570],"86032":["Rasalhague","Rasalhague",49],"86228":["Sargas","Sargas",null],"86670":["Mula","Mula",null],"87833":["Eltanin","Eltanin",null],"90185":["Kaus Australis","Kaus Australis",143],"91262":["וגה","Vega",25],"92855":["Nunki","Nunki",228],"93506":["Ascella","Ascella",null],"97649":["אלטאיר","Altair",16.7],"100453":["Sadr","Sadr",null],"100751":["Peacock","Peacock",null],"102098":["דנב","Deneb",2600],"102488":["Aljanah","Aljanah",null],"105199":["Alderamin","Alderamin",null],"107315":["Enif","Enif",690],"109268":["Alnair","Alnair",101],"112122":["Tiaki","Tiaki",null],"113368":["פומלהאוט","Fomalhaut",25],"113881":["Scheat","Scheat",null],"113963":["Markab","Markab",133]};
+let STARS=[],LINES=[];
+{
+const $=id=>document.getElementById(id);
+const UI={
+he:{tag:'Sentio Ergo Sum · אני מרגיש, משמע אני קיים',man:'המניפסט',lgL:'שחור · המיספרה שמאל, הצל הבינארי',lgR:'אור ורוד · המיספרה ימין, מילות הרגש מאירות',lgG:'זהב · השארית, שם הימין קורא את השמאל',h1:'כל הקיים חי צומח דומם מדבר הינו אותיות.',h1b:'תודעה - אותיות הכוכבים נטולות זמן הן תקבלנה צורה מסולסלת במחשבת בעלות או צורה מקורית במחשבה חופשית.',
+sub:'כתוב בכל שפה. השמש, במיקום האמיתי שלה מעליך עכשיו, מאירה את האותיות שלך – והצל שלהן נופל אל הנקודה שמול השמש, בדיוק שם שבו נופל הצל של כדור הארץ עצמו. מה שבצל: 0. מה שבאור: 1. מה שבין האור לחושך – השארית.',
+ph:'כתוב כאן מה שאתה מרגיש, בכל שפה…',def:'לחץ על העינית קבוע להשראה',geo:'📍 השמיים שמעליי',pick:'או בחר מדינה',asking:'מבקש מיקום…',nogeo:'בלי מיקום – בחר מקום מהרשימה',here:'המקום שלך',
+spin:'סיבוב כדור הארץ:',real:'זמן אמיתי',kOn:'כוכבים באור · 1',kOff:'כוכבים בצל המילים · 0',kMid:'בין האור לחושך · השארית',
+sunUp:'השמש למעלה · הצל של המילים נוגע באופק',sunDown:'השמש מתחת לאופק · הצל בשמיים',
+leftT:'השמיים שלך בשפת השמאל',leftN:'32 הכוכבים הבהירים מעל האופק, מהבהיר לחלש: 1 באור, 0 בצל, ½ על קו הצל.',
+fastT:'מהירות הצל של המילים שלך',fastN:'כדור הארץ מסתובב, והצל של המילים שלך נע על הכוכב. מהירות הצל = מהירות הסיבוב × המרחק. המרחקים מקורבים.',
+ly:'שנות אור',times:'פי',fromLight:'מהאור',none:'כרגע אף כוכב מוכר לא בצל של המילים שלך. כתוב עוד, או האץ את הסיבוב.',
+lensT:'שני המשקפיים',lensN:'שחור – משקפי שמאל, או-או, 0/1. אור ורוד – משקפי ימין, רגש וקשר.',
+remT:'השארית',remN:'לכל מילת או-או יש מילה שבין האור לחושך. אתה בוחר. לחיצה מחליפה את המילה בטקסט שלך.',
+noBin:'אין כרגע מילות או-או בטקסט. אתה כבר בתדר הביניים.',noLex:'הצל עובד בכל שפה וכתב. המשקפיים קוראים כרגע עברית, ערבית, אנגלית, רוסית, ספרדית, צרפתית, גרמנית, פורטוגזית ואיטלקית.',
+write:'כתוב משהו למעלה.',
+priv:'הטקסט והמיקום נשארים בדפדפן שלך בלבד. מיקומי הכוכבים והשמש מחושבים לרגע ולמקום שלך.',
+copy:'© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)',
+dirs:['צפון','צפון-מזרח','מזרח','דרום-מזרח','דרום','דרום-מערב','מערב','צפון-מערב'],shadowTo:'הצל לכיוון',sunAlt:'גובה השמש',
+N:'צפון',S:'דרום',E:'מזרח',W:'מערב',err:'לא הצלחתי לטעון את מפת הכוכבים – רענן את העמוד'},
+en:{tag:'Sentio Ergo Sum · I feel, therefore I am',man:'Manifesto',lgL:'Black · the left hemisphere, the binary shadow',lgR:'Rose light · the right hemisphere, words of feeling shine',lgG:'Gold · the remainder, where the right reads the left',h1:'Everything that exists, living, growing, still and speaking, is letters.',h1b:'Consciousness: the letters of the stars are timeless. They take a curled shape in a thought of ownership, or their original shape in free thought.',
+sub:'Write in any language. The Sun, at its true position above you right now, lights your letters – and their shadow falls on the point opposite the Sun, exactly where the shadow of the Earth itself falls. In shadow: 0. In light: 1. Between light and darkness – the remainder.',
+ph:'Write what you feel, in any language…',def:'Press and hold the eye for inspiration',geo:'📍 The sky above me',pick:'or choose a country',asking:'Asking for location…',nogeo:'No location – choose a place',here:'Your place',
+spin:'Earth rotation:',real:'real time',kOn:'stars in light · 1',kOff:'stars in your words’ shadow · 0',kMid:'between light and dark · remainder',
+sunUp:'Sun is up · your words’ shadow touches the horizon',sunDown:'Sun below horizon · the shadow is in the sky',
+leftT:'Your sky in the language of the left',leftN:'The 32 brightest stars above the horizon, brightest first: 1 in light, 0 in shadow, ½ on the edge.',
+fastT:'The speed of your words’ shadow',fastN:'The Earth turns, and your words’ shadow sweeps the star. Shadow speed = rotation × distance. Distances approximate.',
+ly:'light-years',times:'×',fromLight:'the speed of light',none:'No named star is in your words’ shadow right now. Write more, or speed up the rotation.',
+lensT:'Two lenses',lensN:'Black – the left lens, either/or, 0/1. Rose light – the right lens, feeling and connection.',
+remT:'The remainder',remN:'Every either/or word has a word between light and dark. You choose. A click replaces the word in your text.',
+noBin:'No either/or words in your text. You are already in the in-between frequency.',noLex:'The shadow works in every language and script. The lenses currently read Hebrew, Arabic, English, Russian, Spanish, French, German, Portuguese and Italian.',
+write:'Write something above.',
+priv:'Your text and location never leave your browser. Star and Sun positions are computed for your moment and place.',
+copy:'© 2026 SES · Sentio Ergo Sum · All rights reserved to Ofer Meir Vald',
+dirs:['north','north-east','east','south-east','south','south-west','west','north-west'],shadowTo:'shadow toward',sunAlt:'Sun altitude',
+N:'N',S:'S',E:'E',W:'W',err:'Could not load the star map – please refresh'}};
+const qs=new URLSearchParams(location.search);
+let LG=qs.get('lang')||((navigator.language||'').toLowerCase().startsWith('he')?'he':'en');if(!UI[LG])LG='en';
+const devL=navigator.language||'en';const devC=/^zh/i.test(devL)?(/tw|hk|hant/i.test(devL)?'zh-TW':'zh-CN'):devL.split('-')[0].toLowerCase();
+let TL=null;
+if(qs.get('lang')){document.cookie='googtrans=;path=/;max-age=0'}
+else{const c=(document.cookie.match(/(?:^|; )googtrans=\/en\/([^;]+)/)||[])[1];TL=c||(['he','iw','en'].includes(devC)?null:devC)}
+if(TL){LG='en';document.cookie='googtrans=/en/'+TL+';path=/'}
+const T=UI[LG];
+document.documentElement.lang=LG;document.documentElement.dir=LG==='he'?'rtl':'ltr';
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);
+
+// manifesto
+document.querySelectorAll('#man .mf').forEach(d=>d.style.display=d.dataset.l===LG?'':'none');
+$('manB').onclick=()=>{$('man').showModal();$('man').scrollTop=0};$('manX').onclick=()=>$('man').close();
+$('man').addEventListener('click',e=>{if(e.target.id==='man'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+if(qs.has('manifest'))setTimeout(()=>$('manB').click(),300);
+// every language: Hebrew & English native, all others through Google Translate
+const LANGS='af ak am ar as ay az ba ban be bem bg bho bik bm bn bo br bs bua ca ce ceb ch chm ckb co crh cs cv cy da de doi dv dz ee el en eo es et eu fa ff fi fil fj fo fr fy ga gaa gd gl gn gom gu gv ha haw hi hil hmn hr hrx ht hu hy iba id ig ilo is it iw ja jam jw ka kk kl km kn ko kri ktu ku ky la lb lg li lij lmo ln lo lt ltg luo lus lv mad mai mak mam mg mh mi min mk ml mn mni-Mtei mr ms mt mwr my nd ne new nl no nr nso nus ny oc om or os pa pag pam pap pl ps pt qu rn ro rom ru rw sa sah sat scn sd se sg shn si sk sl sm sn so sq sr ss st su sus sv sw szl ta tcy te tet tg th ti tiv tk tl tn to tpi tr ts tt tum tyv udm ug uk ur uz ve vec vi war wo xh yi yo yua yue zap zh-CN zh-TW zu'.split(' ');
+let dn=null;try{dn=new Intl.DisplayNames([LG],{type:'language'})}catch(e){}
+const own=c=>{try{const n=new Intl.DisplayNames([c.replace('iw','he').replace('jw','jv')],{type:'language'}).of(c.replace('iw','he').replace('jw','jv'));return n&&n!==c?n:''}catch(e){return ''}};
+const opts=LANGS.map(c=>{const o=own(c),l=dn?(dn.of(c.replace('iw','he').replace('jw','jv'))||c):c;return [c,(o&&o!==l?o+' · ':'')+l]}).sort((a,b)=>a[1].localeCompare(b[1]));
+const cur=TL||LG,curN=(()=>{try{return new Intl.DisplayNames([cur],{type:'language'}).of(cur)}catch(e){return cur}})();
+$('lang').innerHTML='<option value="">🌐 '+curN+' · '+LANGS.length+'</option>'+opts.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('');
+$('lang').onchange=e=>{const c=e.target.value;if(!c)return;
+ if(c==='iw'||c==='he'){location.href=location.pathname+'?lang=he';return}
+ if(c==='en'){location.href=location.pathname+'?lang=en';return}
+ document.cookie='googtrans=/en/'+c+';path=/';location.href=location.pathname};
+if(TL){window.googleTranslateElementInit=()=>{new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gte')};
+ const gs=document.createElement('script');gs.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(gs)}
+
+const t=$('t');t.placeholder=T.ph;t.value=T.def;
+const CTRY='AF:33,65;AO:-12.5,18.5;AL:41,20;AD:42.5,1.5;AE:24,54;AR:-34,-64;AM:40,45;AG:17.05,-61.8;AU:-27,133;AT:47.33,13.33;AZ:40.5,47.5;BI:-3.5,30;BE:50.83,4;BJ:9.5,2.25;BF:13,-2;BD:24,90;BG:43,25;BH:26,50.55;BS:24.25,-76;BA:44,18;BY:53,28;BZ:17.25,-88.75;BO:-17,-65;BR:-10,-55;BB:13.17,-59.53;BN:4.5,114.67;BT:27.5,90.5;BW:-22,24;CF:7,21;CA:60,-95;CH:47,8;CL:-30,-71;CN:35,105;CI:8,-5;CM:6,12;CD:0,25;CG:-1,15;CO:4,-72;KM:-12.17,44.25;CV:16,-24;CR:10,-84;CU:21.5,-80;CY:35,33;CZ:49.75,15.5;DE:51,9;DJ:11.5,43;DM:15.42,-61.33;DK:56,10;DO:19,-70.67;DZ:28,3;EC:-2,-77.5;EG:27,30;ER:15,39;ES:40,-4;EE:59,26;ET:8,38;FI:64,26;FJ:-18,175;FR:46,2;FM:6.92,158.25;GA:-1,11.75;GB:54,-2;GE:42,43.5;GH:8,-2;GN:11,-10;GM:13.47,-16.57;GW:12,-15;GQ:2,10;GR:39,22;GD:12.12,-61.67;GT:15.5,-90.25;GY:5,-59;HN:15,-86.5;HR:45.17,15.5;HT:19,-72.42;HU:47,20;ID:-5,120;IN:20,77;IE:53,-8;IR:32,53;IQ:33,44;IS:65,-18;IL:31.47,35.13;IT:42.83,12.83;JM:18.25,-77.5;JO:31,36;JP:36,138;KZ:48,68;KE:1,38;KG:41,75;KH:13,105;KI:1.42,173;KN:17.33,-62.75;KR:37,127.5;XK:42.67,21.17;KW:29.5,45.75;LA:18,105;LB:33.83,35.83;LR:6.5,-9.5;LY:25,17;LC:13.88,-60.97;LI:47.27,9.53;LK:7,81;LS:-29.5,28.5;LT:56,24;LU:49.75,6.17;LV:57,25;MA:32,-5;MC:43.73,7.4;MD:47,29;MG:-20,47;MV:3.25,73;MX:23,-102;MH:9,168;MK:41.83,22;ML:17,-4;MT:35.83,14.58;MM:22,98;ME:42.5,19.3;MN:46,105;MZ:-18.25,35;MR:20,-12;MU:-20.28,57.55;MW:-13.5,34;MY:2.5,112.5;NA:-22,17;NE:16,8;NG:10,8;NI:13,-85;NL:52.5,5.75;NO:62,10;NP:28,84;NR:-0.53,166.92;NZ:-41,174;OM:21,57;PK:30,70;PA:9,-80;PE:-10,-76;PH:13,122;PW:7.5,134.5;PG:-6,147;PL:52,20;KP:40,127;PT:39.5,-8;PY:-23,-58;PS:31.9,35.2;QA:25.5,51.25;RO:46,25;RU:60,100;RW:-2,30;SA:25,45;SD:15,30;SN:14,-14;SG:1.37,103.8;SB:-8,159;SL:8.5,-11.5;SV:13.83,-88.92;SM:43.77,12.42;SO:10,49;RS:44,21;SS:7,30;ST:1,7;SR:4,-56;SK:48.67,19.5;SI:46.12,14.82;SE:62,15;SZ:-26.5,31.5;SC:-4.58,55.67;SY:35,38;TD:15,19;TG:8,1.17;TH:15,100;TJ:39,71;TM:40,60;TL:-8.83,125.92;TO:-20,-175;TT:11,-61;TN:34,9;TR:39,35;TV:-8,178;TW:23.5,121;TZ:-6,35;UG:1,32;UA:49,32;UY:-33,-56;US:38,-97;UZ:41,64;VA:41.9,12.45;VC:13.25,-61.2;VE:8,-66;VN:16.17,107.83;VU:-16,167;WS:-13.58,-172.33;YE:15,48;ZA:-29,24;ZM:-15,30;ZW:-20,30'.split(';').map(x=>{const [c,ll]=x.split(':'),[a,b]=ll.split(',');return [c,+a,+b]});
+let RN=null;try{RN=new Intl.DisplayNames([LG],{type:'region'})}catch(e){}
+const cName=c=>{try{return (RN&&RN.of(c))||c}catch(e){return c}};
+const flag=c=>c==='XK'?'🏳️':String.fromCodePoint(...[...c].map(ch=>127397+ch.charCodeAt(0)));
+const CO=CTRY.map(x=>[x[0],cName(x[0])]).sort((a,b)=>a[1].localeCompare(b[1],LG));
+$('city').innerHTML='<option value="">🌍 '+T.pick+' · '+CTRY.length+'</option>'+CO.map(([c,n])=>'<option value="'+c+'">'+flag(c)+' '+n+'</option>').join('');
+
+const cv=$('sky'),cx=cv.getContext('2d');
+const mask=document.createElement('canvas'),mx=mask.getContext('2d',{willReadFrequently:true});
+let lat=31.778,lon=35.235,simT=Date.now(),last=performance.now();
+const rad=Math.PI/180;
+function setLoc(a,b,n){lat=a;lon=b;$('loc').textContent=n+' · '+a.toFixed(2)+'°, '+b.toFixed(2)+'°';dirty=true}
+$('geo').onclick=()=>{if(!navigator.geolocation){$('loc').textContent=T.nogeo;return}$('loc').textContent=T.asking;
+ navigator.geolocation.getCurrentPosition(p=>setLoc(p.coords.latitude,p.coords.longitude,T.here),()=>{$('loc').textContent=T.nogeo},{timeout:10000})};
+$('city').onchange=e=>{const c=CTRY.find(x=>x[0]===e.target.value);if(!c)return;setLoc(c[1],c[2],cName(c[0]))};
+
+// ---------- lenses, several languages ----------
+const LEX={
+he:{pre:'[ושהבלכמ]{0,3}',bin:{'תמיד':['לעתים קרובות','הרבה פעמים'],'אף פעם':['עד עכשיו לא','עוד לא'],'אף אחד':['עוד לא מצאתי מי','מעטים'],'כולם':['הרבה אנשים','חלק'],'הכל':['הרבה','חלק גדול'],'כלום':['מעט','עוד לא הרבה'],'חייב':['רוצה','בוחר'],'חייבת':['רוצה','בוחרת'],'אסור':['עדיף שלא','אני בוחר שלא'],'רק':['בעיקר','קודם כל'],'לגמרי':['במידה רבה','כמעט'],'בכלל':['כמעט','עדיין'],'אי אפשר':['עוד לא מצאתי איך','קשה'],'אין סיכוי':['זה קשה','עוד לא ברור'],'נכשלתי':['עוד לא הצלחתי','למדתי'],'שום דבר':['מעט','עוד לא הרבה'],'נגמר':['משתנה','עובר'],'לנצח':['לזמן ארוך','עכשיו']},
+feel:['מרגיש','מרגישה','אוהב','אוהבת','אהבה','שמח','שמחה','עצוב','עצובה','כואב','כאב','פחד','מפחד','מתגעגע','געגוע','תקווה','חסד','רחמים','לב','נשמה','אבא','אמא','בת','בנות','ילד','ילדה','בית','חבר','חברה','תודה','שלום','אור','יחד','ביחד','קשר','חום','חיבוק','דמעה','צחוק','יופי','מבין','מבינה','רוך','אמונה','אלוהים','משפחה','קרוב']},
+ar:{pre:'(?:و|ف|ب|ل){0,2}',bin:{'دائما':['غالبا','كثيرا'],'أبدا':['ليس بعد','حتى الآن لا'],'لا أحد':['لم أجد بعد من','قليلون'],'الجميع':['كثير من الناس','البعض'],'كل شيء':['الكثير','جزء كبير'],'لا شيء':['القليل','ليس الكثير بعد'],'يجب':['أريد','أختار'],'مستحيل':['لم أجد الطريقة بعد','صعب'],'فقط':['غالبا','أولا']},
+feel:['أشعر','حب','أحب','سعيد','حزين','ألم','خوف','أمل','قلب','روح','أب','أم','ابنة','ابن','بيت','صديق','شكرا','سلام','نور','معا','عائلة','الله']},
+en:{pre:'',bin:{'always':['often','many times'],'never':['not yet','not so far'],'nobody':["I haven't found who yet",'few'],'no one':["I haven't found who yet",'few'],'everyone':['many people','some'],'everybody':['many people','some'],'everything':['a lot','much'],'nothing':['little','not much yet'],'must':['want to','choose to'],'have to':['want to','choose to'],'only':['mostly','first of all'],'completely':['largely','almost'],'impossible':["I haven't found how yet",'hard'],"can't":["haven't found how yet",'find it hard to'],'failed':["haven't succeeded yet",'learned'],'forever':['for a long time','for now']},
+feel:['feel','feeling','love','happy','sad','hurt','pain','fear','miss','hope','heart','soul','father','mother','dad','mom','daughter','son','child','home','friend','thanks','thank','peace','light','together','warm','hug','tears','laugh','beauty','understand','understands','faith','god','family','close']},
+ru:{pre:'',bin:{'всегда':['часто','много раз'],'никогда':['пока нет','ещё не'],'никто':['я ещё не нашёл кто','немногие'],'все':['многие','некоторые'],'всё':['многое','большая часть'],'ничего':['немного','пока немного'],'должен':['хочу','выбираю'],'нельзя':['лучше не','я выбираю не'],'невозможно':['ещё не нашёл как','трудно'],'только':['в основном','прежде всего']},
+feel:['чувствую','люблю','любовь','рад','грустно','боль','страх','скучаю','надежда','сердце','душа','отец','мать','мама','папа','дочь','сын','дом','друг','спасибо','мир','свет','вместе','семья','бог']},
+es:{pre:'',bin:{'siempre':['a menudo','muchas veces'],'nunca':['todavía no','hasta ahora no'],'nadie':['aún no encontré quién','pocos'],'todos':['mucha gente','algunos'],'todo':['mucho','gran parte'],'nada':['poco','todavía poco'],'tengo que':['quiero','elijo'],'imposible':['aún no encontré cómo','difícil']},
+feel:['siento','amor','amo','feliz','triste','dolor','miedo','extraño','esperanza','corazón','alma','padre','madre','hija','hijo','casa','hogar','amigo','gracias','paz','luz','juntos','familia','dios']},
+fr:{pre:'',bin:{'toujours':['souvent','bien des fois'],'jamais':['pas encore',"jusqu'ici non"],'personne':["je n'ai pas encore trouvé qui",'peu'],'tout le monde':['beaucoup de gens','certains'],'tout':['beaucoup','une grande partie'],'rien':['peu','pas encore grand-chose'],'dois':['veux','choisis'],'impossible':['pas encore trouvé comment','difficile'],'seulement':['surtout',"d'abord"]},
+feel:['sens','ressens','amour','aime','heureux','triste','douleur','peur','manque','espoir','cœur','âme','père','mère','fille','fils','maison','ami','merci','paix','lumière','ensemble','famille','dieu']},
+de:{pre:'',bin:{'immer':['oft','viele Male'],'nie':['noch nicht','bisher nicht'],'niemals':['noch nicht','bisher nicht'],'niemand':['ich habe noch nicht gefunden wen','wenige'],'alle':['viele Menschen','manche'],'alles':['vieles','ein großer Teil'],'nichts':['wenig','noch nicht viel'],'muss':['will','wähle'],'unmöglich':['noch nicht gefunden wie','schwer'],'nur':['vor allem','zuerst']},
+feel:['fühle','liebe','glücklich','traurig','schmerz','angst','vermisse','hoffnung','herz','seele','vater','mutter','tochter','sohn','zuhause','freund','danke','frieden','licht','zusammen','familie','gott']},
+pt:{pre:'',bin:{'sempre':['muitas vezes','frequentemente'],'nunca':['ainda não','até agora não'],'ninguém':['ainda não encontrei quem','poucos'],'todos':['muita gente','alguns'],'tudo':['muito','grande parte'],'nada':['pouco','ainda pouco'],'tenho que':['quero','escolho'],'impossível':['ainda não encontrei como','difícil']},
+feel:['sinto','amor','amo','feliz','triste','dor','medo','saudade','esperança','coração','alma','pai','mãe','filha','filho','casa','amigo','obrigado','obrigada','paz','luz','juntos','família','deus']},
+it:{pre:'',bin:{'sempre':['spesso','molte volte'],'mai':['non ancora','finora no'],'nessuno':['non ho ancora trovato chi','pochi'],'tutti':['molte persone','alcuni'],'tutto':['molto','gran parte'],'niente':['poco','non ancora molto'],'devo':['voglio','scelgo'],'impossibile':['non ho ancora trovato come','difficile']},
+feel:['sento','amore','amo','felice','triste','dolore','paura','manca','speranza','cuore','anima','padre','madre','figlia','figlio','casa','amico','grazie','pace','luce','insieme','famiglia','dio']}};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const NL='[^\\p{L}\\p{M}\\u0027\\u2019]';
+for(const k in LEX){const L=LEX[k],keys=Object.keys(L.bin).sort((a,b)=>b.length-a.length);
+ L.binRe=new RegExp('(^|'+NL+')('+(L.pre||'')+')('+keys.map(esc).join('|')+')(?=$|'+NL+')','giu');
+ L.feelRe=new RegExp('(^|'+NL+')((?:'+(L.pre||'')+')(?:'+L.feel.map(esc).join('|')+'))(?=$|'+NL+')','giu')}
+function pickLang(s){let best=null,bs=0;for(const k in LEX){const L=LEX[k];const n=(s.match(L.binRe)||[]).length*2+(s.match(L.feelRe)||[]).length;if(n>bs){bs=n;best=k}}
+ if(!best){if(/[֐-׿]/.test(s))best='he';else if(/[؀-ۿ]/.test(s))best='ar';else if(/[Ѐ-ӿ]/.test(s))best='ru'}return best}
+const html=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function lenses(){
+ const s=t.value;const k=pickLang(s);const L=k&&LEX[k];let h=html(s);
+ if(L){h=h.replace(L.binRe,(m,a,p,w)=>a+'<span class="L">'+p+w+'</span>');h=h.replace(L.feelRe,(m,a,w)=>a+'<span class="R">'+w+'</span>')}
+ $('lens').innerHTML=h||'<span class="note">'+T.write+'</span>';
+ const rem=$('rem');rem.innerHTML='';
+ if(!L){rem.innerHTML='<span class="note">'+(s.trim()?T.noLex:T.write)+'</span>';return}
+ const seen=new Set();let m;L.binRe.lastIndex=0;
+ while((m=L.binRe.exec(s))){const p=m[2],w=m[3],full=p+w;if(seen.has(full.toLowerCase()))continue;seen.add(full.toLowerCase());
+  const key=Object.keys(L.bin).find(x=>x.toLowerCase()===w.toLowerCase());if(!key)continue;
+  const it=document.createElement('div');it.className='it';it.innerHTML='<span class="w" dir="auto">'+html(full)+'</span><span class="note">'+(LG==='he'?'←':'→')+'</span>';
+  L.bin[key].forEach(alt=>{const b=document.createElement('button');b.dir='auto';b.textContent=p+alt;b.onclick=()=>{
+    const re=new RegExp('(^|'+NL+')'+esc(full)+'(?=$|'+NL+')','u');t.value=t.value.replace(re,(x,a)=>a+p+alt);lenses();dirty=true};it.appendChild(b)});
+  rem.appendChild(it)}
+ if(!rem.children.length)rem.innerHTML='<span class="note">'+T.noBin+'</span>';
+}
+t.addEventListener('input',()=>{lenses();dirty=true});
+t.addEventListener('input',e=>{if(e.isTrusted)window.SCR=null}); // typing shows the newest words
+{let q=Promise.resolve(); // a typed letter waits ~0.65 s: first its light and gene in a star, then the letter itself
+ t.addEventListener('beforeinput',e=>{const it=e.inputType||'';if(it.startsWith('delete')){const g=[...GENES].reverse().find(g=>!g.out);if(g)g.out=performance.now();return}
+  if(it==='insertText'&&e.data&&!e.isComposing&&[...e.data].length===1){const ch=e.data;if(/\s/.test(ch)){genesOut();return}e.preventDefault();addGene(ch);PEND+=ch;const due=performance.now()+1000;
+   q=q.then(()=>new Promise(r=>setTimeout(r,Math.max(0,due-performance.now())))).then(()=>{PEND=[...PEND].slice(1).join('');t.setRangeText(ch,t.selectionStart,t.selectionEnd,'end');t.classList.remove('land');void t.offsetWidth;t.classList.add('land');window.SCR=null;window.__typing=1;t.dispatchEvent(new Event('input',{bubbles:true}));window.__typing=0})}});
+ let lastComp='';t.addEventListener('compositionstart',()=>{lastComp=''});t.addEventListener('compositionupdate',e=>{const d=e.data||'';if(d.length>lastComp.length){const c=[...d].pop();if(c&&!/\s/.test(c))addGene(c)}lastComp=d});
+ {const MOBK=matchMedia('(pointer:coarse)').matches; // phone: while writing, the sky sits on top, the writing under it, the keyboard under that; everything else waits behind the keyboard
+  if(MOBK){{const m=document.querySelector('main'),sk=document.querySelector('.skyW'),wc=$('wcard'),pr=$('prayRow'),so=$('sealO'),bx=document.createElement('div');bx.className='card';bx.id='prayBox';if(pr)bx.appendChild(pr);wc.after(bx);if(so&&innerWidth<=640)bx.after(so);m.prepend(wc);m.prepend(sk);requestAnimationFrame(size)} // phone: top half = the universe + the writing; everything else below, behind the keyboard
+   const vv=window.visualViewport,setVV=()=>document.documentElement.style.setProperty('--vvh',(vv?vv.height:innerHeight)+'px');setVV();
+   (vv||window).addEventListener('resize',()=>{setVV();if(document.body.classList.contains('writing')){if(vv&&vv.height>screen.height*0.8&&document.activeElement===t)t.blur();requestAnimationFrame(size)}});
+   t.addEventListener('focus',()=>{document.body.classList.add('writing');setVV();requestAnimationFrame(()=>{size();scrollTo(0,0)})});
+   t.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==t){document.body.classList.remove('writing');requestAnimationFrame(size)}},150))}}
+ if(LG!=='he'){const tt=document.getElementById('truthT');if(tt)tt.textContent='There is truth in the stars'}
+ t.addEventListener('input',e=>{if(!e.isTrusted&&!window.__typing)genesOut()})}
+{let y0=null;cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(t.value||'').length>140){y0=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});cv.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>5){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;y0=e.clientY;dirty=true}});const up=()=>{y0=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+{const sw=document.querySelector('.skyW');let ty=null; // one finger on the sky scrolls only the text, not the page
+ sw.addEventListener('touchstart',e=>{if(e.touches.length===1&&e.target===cv&&(t.value||'').length>140){ty=e.touches[0].clientY;e.preventDefault()}else ty=null},{passive:false});
+ sw.addEventListener('touchmove',e=>{if(ty==null||e.touches.length!==1)return;e.preventDefault();const d=e.touches[0].clientY-ty;if(Math.abs(d)>4){window.SCR=(window.SCR==null?1e9:window.SCR)-d*0.9;ty=e.touches[0].clientY;dirty=true}},{passive:false});
+ sw.addEventListener('touchend',()=>{ty=null});sw.addEventListener('touchcancel',()=>{ty=null})}
+// a sealed letter from WhatsApp opens here with the sender's words already casting their shadow
+{const P=new URLSearchParams(location.search);let q=P.get('t');const qw=P.get('w');if(qw){try{const b=atob(qw.replace(/-/g,'+').replace(/_/g,'/'));q=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}catch(e){}}if(q){const w=q.slice(0,600);t.value=w;setTimeout(()=>{lenses();dirty=true},0);
+ // the letter arrives sealed in wax: tap to break the seal, read the words, then see them cast on your own sky
+ const ov=document.createElement('div');ov.id='letO';
+ ov.style.cssText='position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 40%,#1a1420,#050507 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font-family:inherit;transition:opacity .6s';
+ const seal='<svg viewBox="0 0 120 120" width="150" height="150" style="filter:drop-shadow(0 6px 18px #0009)"><circle cx="60" cy="60" r="54" fill="#8E1F1A"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c0453b" stroke-width="3"/><text x="60" y="72" text-anchor="middle" font-size="34" font-weight="700" fill="#f3d9c4" font-family="Frank Ruhl Libre,serif">S\u2665S</text></svg>';
+ ov.innerHTML='<div id="letS" style="cursor:pointer;transition:transform .5s,opacity .5s">'+seal+'</div><div style="color:#d8b26a;font-size:18px">'+(LG==='he'?'\u05de\u05db\u05ea\u05d1 \u05d7\u05ea\u05d5\u05dd \u00b7 \u05dc\u05d7\u05e6\u05d5 \u05e2\u05dc \u05d4\u05d7\u05d5\u05ea\u05dd \u05dc\u05e4\u05ea\u05d9\u05d7\u05d4':'Sealed letter \u00b7 tap the seal to open')+'</div>';
+ document.body.appendChild(ov);
+ ov.querySelector('#letS').onclick=()=>{const s=ov.querySelector('#letS');s.style.transform='scale(1.4) rotate(18deg)';s.style.opacity='0';
+  setTimeout(()=>{ov.innerHTML='';const card=document.createElement('div');card.style.cssText='max-width:520px;width:100%;background:#f4ead8;color:#2a1a12;border-radius:6px;padding:28px 24px;box-shadow:0 10px 40px #000a;font-size:21px;line-height:1.6;white-space:pre-wrap';card.dir='auto';card.textContent=w;
+   const sm=document.createElement('div');sm.innerHTML=seal.replace('width="150" height="150"','width="64" height="64"');sm.style.marginTop='14px';card.appendChild(sm);
+   const b=document.createElement('button');b.className='pri';b.style.cssText='font-size:17px;padding:12px 18px;border-radius:999px;cursor:pointer';b.textContent=LG!=='he'?'See your words cast a shadow on your own sky':'\u05e8\u05d0\u05d5 \u05d0\u05ea \u05d4\u05de\u05d9\u05dc\u05d9\u05dd \u05de\u05d8\u05d9\u05dc\u05d5\u05ea \u05e6\u05dc \u05e2\u05dc \u05d4\u05e9\u05de\u05d9\u05d9\u05dd \u05e9\u05dc\u05db\u05dd';
+   b.onclick=()=>{ov.style.opacity='0';setTimeout(()=>ov.remove(),600);dirty=true};
+   ov.appendChild(card);ov.appendChild(b)},450)}}}
+// send the words sealed (S♥S) to WhatsApp; this page stays open behind it
+if(LG!=='he'){const s=document.querySelector('#sealB span');if(s)s.textContent='Send sealed on WhatsApp'}
+document.getElementById('sealB').onclick=()=>{const w=(t.value||'').trim();if(!w){t.focus();return}
+ const bytes=new TextEncoder().encode(w.slice(0,600));let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));
+ const link=location.origin+(LG==='he'?'/ses/':'/ses/en/')+'?w='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const sig=(LG==='he'?'✉️ SES · מילים חיות בסתר · מכתב חתום':'✉️ SES · Words living in secret · a sealed letter')+'\n'+link,msg=sig+'\n\n'+w+'\n\n'+sig;
+ const u='https://wa.me/?text='+encodeURIComponent(msg),MOBW=matchMedia('(pointer:coarse)').matches;
+ // long texts (a whole Psalm with vowels) do not fit inside a WhatsApp link and get cut. Phones: the share sheet carries the full text.
+ // Computers: the full text is copied, WhatsApp opens with the sealed link, and the person pastes (Ctrl+V).
+ const toast=m=>{const k=document.createElement('div');k.textContent=m;k.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#0d1019f2;border:1px solid #d8b26a88;color:#fff3e0;padding:12px 18px;border-radius:14px;font:600 15px Heebo,sans-serif;max-width:90%;text-align:center';document.body.appendChild(k);setTimeout(()=>k.remove(),7000)};
+ const go=x=>{if(MOBW){location.href=x}else{const wnd=window.open(x,'_blank');if(!wnd)location.href=x}};
+ if(MOBW&&navigator.share&&u.length>=2000){navigator.share({text:msg}).catch(e=>{if(e&&e.name!=='AbortError'&&u.length<2000)location.href=u});return}
+ if(u.length<2000){go(u);return}
+ const cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg):Promise.reject();
+ cp.then(()=>{toast(LG==='he'?'📋 כל הטקסט הועתק. בוואטסאפ לחצו Ctrl+V כדי להדביק אותו.':'📋 The full text was copied. In WhatsApp press Ctrl+V to paste it.');go('https://wa.me/?text='+encodeURIComponent((LG==='he'?'SES · מכתב חתום:\n':'SES · a sealed letter:\n')+link))}).catch(()=>go(u))};
+
+// ---------- sky ----------
+let W=0,R=0,C=0,dpr=1,MC=null,MD=null,dirty=true,lastCenter='';
+function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth;W=Math.max(2,Math.round(w*dpr));cv.width=cv.height=W;mask.width=mask.height=W;R=W*0.48;C=W/2;dirty=true}
+addEventListener('resize',size);size();
+const jd=ms=>ms/86400000+2440587.5;
+function lstDeg(ms){const g=280.46061837+360.98564736629*(jd(ms)-2451545);return ((g+lon)%360+360)%360}
+function sunRaDec(ms){const n=jd(ms)-2451545;const L=(280.460+0.9856474*n)*rad,g=(357.528+0.9856003*n)*rad;
+ const lam=L+(1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad,eps=(23.439-0.0000004*n)*rad;
+ return [Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))/rad,Math.asin(Math.sin(eps)*Math.sin(lam))/rad]}
+function altaz(ra,dec,lst){const ha=(lst-ra)*rad,d=dec*rad,l=lat*rad;
+ const alt=Math.asin(Math.max(-1,Math.min(1,Math.sin(d)*Math.sin(l)+Math.cos(d)*Math.cos(l)*Math.cos(ha))));
+ const az=Math.atan2(-Math.sin(ha)*Math.cos(d),Math.cos(l)*Math.sin(d)-Math.sin(l)*Math.cos(d)*Math.cos(ha));return [alt,az]}
+function xy(alt,az){const r=R*Math.tan((Math.PI/2-alt)/2);return [C-r*Math.sin(az),C-r*Math.cos(az)]}
+function proj(ra,dec,lst){const [a,z]=altaz(ra,dec,lst);const [x,y]=xy(a,z);return [x,y,a]}
+const isRTL=s=>{const m=s.match(/[\p{L}]/u);return !!(m&&/[֐-ࣿיִ-﷿ﹰ-﻿]/.test(m[0]))};
+function toks(s){if(window.Intl&&Intl.Segmenter){try{return [...new Intl.Segmenter(undefined,{granularity:'word'}).segment(s)].map(x=>x.segment)}catch(e){}}return s.split(/(\s+)/)}
+function wrapLines(ctx,txt,maxW){const L=[];let cur='';for(const w of toks(txt)){const tr=cur+w;if(ctx.measureText(tr.trim()).width>maxW&&cur.trim()){L.push(cur.trim());cur=w.trimStart()}else cur=tr}if(cur.trim())L.push(cur.trim());return L}
+const FONT='"SES Stam","Frank Ruhl Libre","Noto Serif","Noto Serif CJK SC","Noto Naskh Arabic",Georgia,serif';
+function drawMask(cxp,cyp,rot){
+ mx.clearRect(0,0,W,W);let txt=t.value.trim();if(!txt)return null;
+ txt=txt.replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();const LEN=txt.length;cv.style.touchAction=LEN>140?'none':'';if(LEN>140)$('vid').style.pointerEvents='none'; // with vowels and cantillation, as requested
+ if(LEN>140){let st=window.SCR==null?LEN-140:window.SCR;st=Math.max(0,Math.min(LEN-140,Math.round(st)));window.SCR=st;txt=(st>0?'…':'')+txt.slice(st,st+140)+(st+140<LEN?'…':'')} // long texts: a finger on the sky scrolls through them
+ let fs=W*0.16,L;
+ for(;fs>W*0.03;fs*=0.92){mx.font='800 '+fs+'px '+FONT;L=wrapLines(mx,txt,R*0.95);if(L.length*fs*1.15<R*0.8)break}
+ const rtl=isRTL(txt);mx.direction=rtl?'rtl':'ltr';mx.textAlign='center';mx.textBaseline='middle';mx.fillStyle='#000';
+ mx.save();mx.translate(cxp,cyp);mx.rotate(rot||0);const top=-(L.length-1)*fs*1.15/2;L.forEach((ln,i)=>mx.fillText(ln,0,top+i*fs*1.15));if(/[\u05D0-\u05EA]/.test(txt)){mx.lineWidth=Math.max(2,fs*0.045);mx.lineJoin='round';mx.strokeStyle='#000';L.forEach((ln,i)=>mx.strokeText(ln,0,top+i*fs*1.15))}
+ const k=pickLang(txt),Lx=k&&LEX[k],feel=[];
+ if(Lx){mx.save();mx.globalCompositeOperation='destination-out';
+  L.forEach((ln,i)=>{const y=top+i*fs*1.15,Wl=mx.measureText(ln).width;Lx.feelRe.lastIndex=0;let m;
+   while((m=Lx.feelRe.exec(ln))){const w=m[2],idx=m.index+m[1].length,pre=mx.measureText(ln.slice(0,idx)).width;
+    const x=rtl?Wl/2-pre:-Wl/2+pre;feel.push([w,x,y]);mx.textAlign=rtl?'right':'left';mx.fillText(w,x,y)}});
+  mx.restore()}
+ mx.restore();
+ return {L,fs,top,cx:cxp,cy:cyp,rot:rot||0,rtl,feel};
+}
+const SECRET=[["Abkhaz","Ажәақәа ҵәахны ипсуп"],["Aboriginal (Arrernte)","Angkentye arrpenhe-arenye"],["Adyghe","Гущыӏэхэр шъэфэу щыӏэх"],["Uzbek","Yashirin yashaydigan soʻzlar"],["Uyghur","يوشۇرۇن ياشايدىغان سۆزلەر"],["Ukrainian","Слова, що живуть таємно"],["Urdu","الفاظ جو چھپ کر جیتے ہیں"],["Oromo","Jechoota dhoksaan jiraatan"],["Odia","ଗୋପନରେ ବଞ୍ଚୁଥିବା ଶବ୍ଦ"],["Azerbaijani","Gizlində yaşayan sözlər"],["Igbo","Okwu ndị na-adị ndụ na nzuzo"],["Italian","Parole che vivono in segreto"],["Aymara","Imantat jakir arunaka"],["Indonesian","Kata-kata yang hidup dalam rahasia"],["Inuktitut","ᐅᖃᐅᓰᑦ ᐃᒡᔪᖅᑐᑦ ᐃᓅᓪᓗᑎᒃ"],["Icelandic","Orð sem lifa í leynum"],["Irish","Focail a mhaireann faoi rún"],["Albanian","Fjalë që jetojnë në fshehtësi"],["Amharic","በምስጢር የሚኖሩ ቃላት"],["English","Words that live in secret"],["Estonian","Salaja elavad sõnad"],["Esperanto","Vortoj vivantaj sekrete"],["Afar","Qellaytal yaabbe kitaaba"],["Afrikaans","Woorde wat in die geheim leef"],["Aragonese","Parolas que viven en secreto"],["Armenian","Գաղտնի ապրող բառեր"],["Balinese","Kruna sane idup ring rahasia"],["Bambara","Kumaw minnu bɛ ɲɛnamaya gundo la"],["Bengali","গোপনে বেঁচে থাকা শব্দ"],["Basque","Ezkutuan bizi diren hitzak"],["Breton","Gerioù a vev e kuzh"],["Bulgarian","Думи, които живеят тайно"],["Bosnian","Riječi koje žive u tajnosti"],["Burmese","လျှို့ဝှက်စွာ အသက်ရှင်သော စကားလုံးများ"],["Belarusian","Словы, што жывуць таемна"],["Balochi","چیر ءَ زندگ گالان"],["Bislama","Ol tok we i laef long sikret"],["Georgian","ფარულად მცხოვრები სიტყვები"],["Guarani","Ñe'ẽ oikovéva kañyhápe"],["Gujarati","ગુપ્ત રીતે જીવતા શબ્દો"],["Galician","Palabras que viven en segredo"],["Greenlandic","Oqaatsit isertuussamik inuusut"],["Danish","Ord der lever i det skjulte"],["Dhivehi","ސިއްރުން ދިރިހުރި ބަސްތައް"],["Dzongkha","གསང་བའི་ནང་ སྡོད་མི་ ཚིག"],["Hausa","Kalmomin da ke rayuwa a ɓoye"],["Hawaiian","Nā huaʻōlelo e ola huna ana"],["Dutch","Woorden die in het geheim leven"],["Hungarian","Titokban élő szavak"],["Hindi","गुप्त रूप से जीते शब्द"],["Wolof","Baat yu dund ci kumpa"],["Welsh","Geiriau sy'n byw yn y dirgel"],["Vietnamese","Những lời sống trong bí mật"],["Zulu","Amagama aphila ngasese"],["Khmer","ពាក្យដែលរស់នៅក្នុងភាពសម្ងាត់"],["Tagalog","Mga salitang nabubuhay nang lihim"],["Tajik","Калимаҳое, ки пинҳонӣ зиндаанд"],["Turkish","Gizlice yaşayan kelimeler"],["Turkmen","Gizlin ýaşaýan sözler"],["Tigrinya","ብምስጢር ዝነብራ ቃላት"],["Tibetan","གསང་བའི་ནང་འཚོ་བའི་ཚིག"],["Telugu","రహస్యంగా జీవించే మాటలు"],["Tamil","ரகசியமாக வாழும் சொற்கள்"],["Tatar","Яшерен яшәүче сүзләр"],["Javanese","Tembung kang urip ing wewadi"],["Yiddish","ווערטער וואָס לעבן בסוד"],["Greek","Λέξεις που ζουν κρυφά"],["Japanese","ひそかに生きる言葉"],["Yoruba","Àwọn ọ̀rọ̀ tí ń gbé ní ìkọ̀kọ̀"],["Kurdish (Kurmanji)","Peyvên ku bi dizî dijîn"],["Kurdish (Sorani)","وشەگەلێک کە بە نهێنی دەژین"],["Lao","ຖ້ອຍຄຳທີ່ມີຊີວິດຢູ່ໃນຄວາມລັບ"],["Latin","Verba quae in occulto vivunt"],["Latvian","Vārdi, kas dzīvo slepenībā"],["Lithuanian","Žodžiai, gyvenantys paslaptyje"],["Limburgish","Wäörd die in 't geheim leve"],["Lingala","Maloba oyo ezali na bomoi na kobombama"],["Luxembourgish","Wierder déi am Geheimen liewen"],["Luganda","Ebigambo ebiri obulamu mu kyama"],["Māori","Ngā kupu e ora huna ana"],["Malay","Kata-kata yang hidup secara rahsia"],["Malayalam","രഹസ്യമായി ജീവിക്കുന്ന വാക്കുകൾ"],["Malagasy","Teny miaina ao anaty tsiambaratelo"],["Maltese","Kliem li jgħix fis-sigriet"],["Mongolian","Нууцаар амьдардаг үгс"],["Macedonian","Зборови што живеат тајно"],["Marathi","गुप्तपणे जगणारे शब्द"],["Navajo","Saad bééhózinígíí doo yitʼį́įgóó hináa"],["Norwegian","Ord som lever i det skjulte"],["Nepali","गोप्य रूपमा बाँच्ने शब्दहरू"],["Samoan","O upu e ola faalilolilo"],["Cebuano","Mga pulong nga buhi sa tago"],["Swahili","Maneno yanayoishi kwa siri"],["Somali","Erayo si qarsoodi ah u nool"],["Sundanese","Kecap-kecap anu hirup dina rusiah"],["Sesotho","Mantsoe a phelang ka sekhukhu"],["Sindhi","ڳجهه ۾ جيئرا لفظ"],["Sinhala","රහසින් ජීවත් වන වචන"],["Chinese (Mandarin, Simplified)","在秘密中活着的话语"],["Chinese (Mandarin, Traditional)","在秘密中活著的話語"],["Chinese (Cantonese)","喺秘密入面生存嘅說話"],["Slovenian","Besede, ki živijo na skrivnem"],["Slovak","Slová, ktoré žijú v skrytosti"],["Sanskrit","गुप्तं जीवन्ति शब्दाः"],["Spanish","Palabras que viven en secreto"],["Scottish Gaelic","Faclan a tha beò ann an dìomhaireachd"],["Scots","Words that bide in secret"],["Serbian","Речи које живе у тајности"],["Hebrew","מילים חיות בסתר"],["Arabic","كلمات تحيا في السر"],["Pashto","هغه کلمې چې په پټه ژوند کوي"],["Polish","Słowa, które żyją w ukryciu"],["Portuguese","Palavras que vivem em segredo"],["Fijian","Na vosa e bula vuni"],["Finnish","Salassa elävät sanat"],["Punjabi","ਗੁਪਤ ਵਿੱਚ ਜਿਉਂਦੇ ਸ਼ਬਦ"],["Persian","واژه‌هایی که در نهان زنده‌اند"],["Tswana","Mafoko a a tshelang ka sephiri"],["Czech","Slova, která žijí v skrytu"],["Chechen","Къайлах дехаш долу дешнаш"],["French","Des mots qui vivent en secret"],["Kazakh","Жасырын өмір сүретін сөздер"],["Kannada","ರಹಸ್ಯವಾಗಿ ಬದುಕುವ ಪದಗಳು"],["Catalan","Paraules que viuen en secret"],["Kikuyu","Ciugo iria itũũraga na hitho"],["Kyrgyz","Жашыруун жашаган сөздөр"],["Quechua","Pakallapi kawsaq simikuna"],["Korean","비밀 속에 살아 있는 말들"],["Corsican","Parolle chì campanu in sicretu"],["Croatian","Riječi koje žive u tajnosti"],["Haitian Creole","Mo ki viv an sekrè"],["Romanian","Cuvinte care trăiesc în taină"],["Romansh","Pleds che vivan en secret"],["Russian","Слова, живущие втайне"],["Swedish","Ord som lever i det fördolda"],["Shona","Mazwi anorarama muchivande"],["Thai","ถ้อยคำที่มีชีวิตอยู่ในความลับ"],["Occitan","Mots que vivon en secret"],["Asturian","Pallabres que viven en secretu"],["Ilocano","Dagiti sao a sibibiag a nalimed"],["Assamese","গোপনে জীয়াই থকা শব্দ"],["Banjar","Kata-kata nang hidup basambunyi"],["Bashkir","Йәшерен йәшәгән һүҙҙәр"],["Bhojpuri","चुपके से जियत शब्द"],["Buginese","Ada-ada iya tuwoe ri rahasiae"],["Buryat","Нюуса ажаһуудаг үгэнүүд"],["Old Georgian","სიტყუანი ფარულად მცხოვრებნი"],["Dogri","गुप्त रूपै च जींदे शब्द"],["Hmong","Cov lus uas nyob zais cia"],["Waray","Mga pulong nga buhi ha tago"],["Zazaki","Çekuyê ke bi dizdî ciwiyenê"],["Tajik (variant)","Калимаҳое, ки дар пинҳон зиндагӣ мекунанд"],["Tetum","Liafuan sira ne'ebé moris iha segredu"],["Tiv","Ishember i i lu uma ken ashe a ashe ga"],["Tok Pisin","Ol tok i stap laip long hait"],["Yakut (Sakha)","Кистэлэҥинэн олорор тыллар"],["Kashubian","Słowa, co żëją w skriwnoce"],["Komi","Гусьӧн олысь кывъяс"],["Konkani","गुपीतपणान जियेवपी उतरां"],["Cree","ᐱᑯ ᑭᒪᐍ ᐱᒪᑎᓯᐏᓇ ᐃᔨᓂᒧᐏᓇ"],["Ladakhi","གསང་བའི་ནང་ཚེ་སྲོག་ཡོད་པའི་ཚིག"],["Latgalian","Vuordi, kuri dzeivoj slapinā"],["Lugbara","Ẹ́yọ́ ndi ri ozo ọ̀ vụ̀ ma alia"],["Lombard","Paroll che viven in segrett"],["Ligurian","Parolle che vivan in segretto"],["Maithili","गुप्त रूपसँ जीबैत शब्द"],["Mandinka","Kumoo meŋ ye baloo ti kumpaa to"],["Manipuri (Meitei)","ꯑꯔꯣꯏꯕꯗ ꯍꯤꯡꯂꯤꯕ ꯋꯥꯍꯩꯁꯤꯡ"],["Mizo","Thuruk taka nung thumalte"],["Minangkabau","Kato-kato nan iduik dalam rahasio"],["Mirandese","Palabras que bíben an segredo"],["Neapolitan","Parole ca campano 'e nascosto"],["Nyanja (Chichewa)","Mawu amene amakhala ndi moyo mwachinsinsi"],["Sardinian","Faeddos chi bivent in segretu"],["Sicilian","Paroli ca campanu ammucciati"],["Upper Sorbian","Słowa, kotrež potajnje žiwe su"],["Lower Sorbian","Słowa, kótarež pótajmnje žywe su"],["Santali","ᱩᱠᱩ ᱛᱮ ᱡᱤᱣᱤᱫ ᱟᱠᱟᱱ ᱟᱹᱲᱟᱹ"],["Papiamento","Palabranan ku ta biba na sekreto"],["Pedi (Northern Sotho)","Mantšu ao a phelago ka sephiring"],["Piedmontese","Paròle ch'a vivo an segret"],["West Frisian","Wurden dy't yn it geheim libje"],["North Frisian","Wurde, wat önj't hamelk leewe"],["Friulian","Peraulis che a vivin in segret"],["Provençal","Mot que vivon en secrèt"],["Kabyle","Awalen yeddren s tuffra"],["Kapampangan","Deng amanu a mabie king lihim"],["Kumyk","Яшырын яшайгъан сёзлер"],["Kongo","Bangogo yina ke zinga na nsweki"],["Rohingya","Gufone zinda tháka hotháin"],["Kirundi","Amajambo abaho mu bwihisho"],["Rusyn","Слова, што жыют потайно"],["Chuvash","Вӑрттӑн пурӑнакан сӑмахсем"],["Shan","ၶေႃႈၵႂၢမ်းဢၼ်ယူႇလပ်ႉလပ်ႉ"],["Shilluk","Wec ma bɛ̈t ki kaŋ"],["Tamazight","ⵜⵉⴳⵔⴰⵡⵉⵏ ⵉⴷⴷⵔⵏ ⵙ ⵓⴼⴼⵔ"],["Tsonga","Marito lama hanyaka exihundleni"]];
+let secI=Math.max(0,SECRET.findIndex(x=>x[0]===(LG==='he'?'Hebrew':'English')));
+function secShow(){const [n,p]=SECRET[secI];const a=$('sec'),b=$('secL');a.style.opacity=b.style.opacity=0;setTimeout(()=>{a.textContent=p;b.textContent=(secI+1)+'/197 · '+n;a.style.opacity=b.style.opacity=1},600);secI=(secI+1)%SECRET.length}
+if(matchMedia('(pointer:coarse)').matches)$('truthT').after($('sealO'));else document.querySelector('.skyW').before($('sealO'));{const sb=document.querySelector('.sub');if(sb){sb.removeAttribute('data-i');sb.textContent='Sentio Ergo Sum – Cogito Ergo Sum';sb.setAttribute('translate','no');sb.classList.add('notranslate')}} // the seal and "words living in secret" sit above the sky
+secShow();setInterval(secShow,3200);
+let sndOn=false,YP=null;
+// official YouTube player API: the most reliable way to unmute on phones
+// phones (and in-app browsers) only allow sound when the tap lands on the video itself
+const MOB=matchMedia('(pointer:coarse)').matches; // phones: the video waits for the 🔈 button, which starts it with sound
+if(MOB){const f=$('yt');f.src=f.src.replace('autoplay=1&mute=1&','');$('vid').style.pointerEvents='auto';const h=document.createElement('div');h.id='tapHand';h.textContent='👆';document.querySelector('.skyW').appendChild(h);setTimeout(()=>{h.style.opacity='0';setTimeout(()=>h.remove(),700)},3000)}
+window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('yt',{events:{
+ onReady:e=>{if(!MOB){e.target.mute();e.target.playVideo()}},
+ onStateChange:e=>{if(e.data===0){let id='';try{id=(e.target.getVideoData()||{}).video_id}catch(_){}if(!window.PRL_ON&&id==='1e9B31FLT-s'){e.target.loadVideoById({videoId:'Vj8ApLjK-Lo'})}else{e.target.seekTo(0);e.target.playVideo()}}if(e.data===1){e.target.setVolume(70);if(MOB&&!sndOn){e.target.unMute();sndOn=true;$('snd').textContent='🔈';$('vid').style.pointerEvents='none';const k=$('tapTip');k&&k.remove()}}}}})}catch(e){}};
+{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+{const bc=(f,a)=>{try{$('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}};$('balF').addEventListener('load',()=>{bc('mute');bc('setLoop',[true])});setInterval(()=>{bc('mute');bc('nextVideo')},7000)} // the ballet: silent, 7 seconds each, an endless loop
+const ytc=(f,a)=>{try{if(YP&&YP[f]){YP[f].apply(YP,a||[]);return}$('yt').contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}};
+// the pearl: a practice video over everything; X brings back the stars and the piano
+{const o=$('prO'),f=$('prF');document.body.appendChild(o);if(LG!=='he'){$('prH').textContent='Practice';$('prB').title='Practice'}
+ $('prB').addEventListener('click',e=>{e.stopPropagation();try{t.blur()}catch(_){}document.body.classList.remove('writing');ytc('pauseVideo');f.src='https://www.youtube.com/embed/iDzUG548n6M?autoplay=1&playsinline=1&rel=0';o.classList.add('on')});
+ $('prX').addEventListener('click',()=>{o.classList.remove('on');f.src='about:blank';ytc('playVideo')})}
+// Instagram / Facebook / TikTok in-app browsers block sound from embedded videos: the 🔈 button reopens the page in the phone's real browser
+const UA=navigator.userAgent||'',INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Twitter|Pinterest|Threads|Barcelona|Line\/|KAKAOTALK|WeChat|MicroMessenger|; wv\)/i.test(UA);
+$('snd').onclick=()=>{if(false){ // in-app browsers: a tap on the sky (the video itself) starts the music, no need to leave the app
+const u='https://carnian-app.github.io/ses/';
+ if(/Android/i.test(UA)){location.href='intent://carnian-app.github.io/ses/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end';return}
+ const k=document.createElement('div');k.textContent=LG==='he'?'לשמוע את המוזיקה: ⋯ למעלה ← פתיחה ב-Safari':'To hear the music: ⋯ at the top → Open in Safari';k.style.cssText='position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:5;background:#0d1019e6;color:#fff;padding:8px 14px;border-radius:12px;font:600 14px Heebo,sans-serif;white-space:nowrap';document.querySelector('.skyW').appendChild(k);setTimeout(()=>k.remove(),5000);return}
+ sndOn=!sndOn;if(sndOn){ytHello();ytc('playVideo');ytc('unMute');ytc('setVolume',[70]);setTimeout(()=>{ytc('unMute');ytc('setVolume',[70])},400)}else ytc('mute');$('snd').textContent=sndOn?'🔈':'🔇'};
+// soft sound starts with the first touch, click or key anywhere (browsers forbid sound before that)
+const firstTouch=()=>{if(!sndOn)$('snd').click();['click','keydown','touchend'].forEach(e=>removeEventListener(e,firstTouch,true))};
+if(!matchMedia('(pointer:coarse)').matches)['click','keydown','touchend'].forEach(e=>addEventListener(e,firstTouch,true));
+// handshake so the YouTube player accepts commands (needed on phones)
+const ytHello=()=>{try{$('yt').contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*')}catch(e){}};$('yt').addEventListener('load',()=>{ytHello();setTimeout(ytHello,1500)});ytHello();
+// 🦪 the pearl: every tap changes the music inside the sky. Each person gets a personal π, an order that is theirs alone,
+// and the words they are writing choose which pearl comes next. No song repeats until the whole string of pearls has been heard.
+const PEARLS=["5r3ubtKG2uY","_WBN8700qlE","Vj8ApLjK-Lo"].map(id=>[id,'','']); // only Meir's two ad-free links, then back to the piano // Meir's own list, in his order
+const PRL=(()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},p=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ let seed=+g('sesPi');if(!seed){seed=(crypto.getRandomValues(new Uint32Array(1))[0]>>>0)||7;p('sesPi',seed)}
+ let heard=[];try{heard=JSON.parse(g('sesPiHeard')||'[]')}catch(e){}
+ const h32=s=>{let x=2166136261^seed;for(const ch of s){x^=ch.codePointAt(0);x=Math.imul(x,16777619)>>>0}return x>>>0};
+ return {next(){let left=PEARLS.map((_,i)=>i).filter(i=>!heard.includes(i));if(!left.length){heard=[];left=PEARLS.map((_,i)=>i)}
+  const words=($('t').value||'').trim();const i=left[h32(words+'|'+heard.length)%left.length];heard.push(i);p('sesPiHeard',JSON.stringify(heard));return [i,heard.length]}}})();
+$('pearl').onclick=e=>{e.stopPropagation();let i=0;try{i=(+(localStorage.getItem('sesPrlSeq4')??-1)+1)%PEARLS.length;localStorage.setItem('sesPrlSeq4',i)}catch(e){i=(window.__prlI=((window.__prlI??-1)+1)%PEARLS.length)}const n=i+1,[id]=PEARLS[i];window.PRL_ON=true;
+ if(YP&&YP.loadVideoById){YP.loadVideoById({videoId:id})}else ytc('loadVideoById',[{videoId:id}]);
+ if(!sndOn){$('snd').click()}else setTimeout(()=>{ytc('unMute');ytc('setVolume',[70])},500);
+ const b=$('pearl');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+ const t=$('pearlT');t.textContent='🦪 '+n+'/'+PEARLS.length;t.style.opacity=1;clearTimeout(t._h);setTimeout(()=>{try{const d=YP&&YP.getVideoData&&YP.getVideoData();if(d&&d.title)t.textContent='🦪 '+n+'/'+PEARLS.length+' · '+d.title}catch(e){}},1800);t._h=setTimeout(()=>t.style.opacity=0,6000)};
+// 🧵 the choreography of life: threads of people walk beside your thread, meet, cross and part; at 50% so the words stay clear.
+// It breathes with the music that plays in the sky: Einaudi's "Experience" first, then the piano.
+const EIN='1e9B31FLT-s',PIANO='Vj8ApLjK-Lo',BPM={[EIN]:99,'1M0DNEWL7tg':99,[PIANO]:60};
+{const lc=document.createElement('canvas');lc.id='life';lc.setAttribute('aria-hidden','true');
+ lc.style.cssText='position:absolute;pointer-events:none;border-radius:50%;opacity:.5;z-index:2';
+ document.querySelector('.skyW').appendChild(lc);const lx=lc.getContext('2d'),sky=$('sky');
+ let beat=0,lastT=performance.now(),ytT=-1,ytAt=0;
+ const N=9,TH=[...Array(N)].map((_,k)=>({home:(k-(N-1)/2)/((N-1)/2),ph:k*1.7+.4,sp:.8+((k*37)%10)/18,cyc:7+((k*53)%9)}));
+ const gold=[255,215,106],rose=[255,120,170],pearl=[235,235,255];
+ function tick(now){requestAnimationFrame(tick);
+  if(lc.style.left!==sky.offsetLeft+'px'||lc.style.width!==sky.offsetWidth+'px'){lc.style.left=sky.offsetLeft+'px';lc.style.top=sky.offsetTop+'px';lc.style.width=lc.style.height=sky.offsetWidth+'px'}
+  const d=Math.min(2,devicePixelRatio||1),S=Math.round(sky.offsetWidth*d);if(!S)return;if(lc.width!==S){lc.width=lc.height=S}
+  // tempo: follow the player's own clock when the music plays, otherwise drift slowly
+  let bpm=50,playing=false;
+  try{if(YP&&YP.getPlayerState&&YP.getPlayerState()===1){playing=true;const id=(YP.getVideoData()||{}).video_id;bpm=BPM[id]||72;const ct=YP.getCurrentTime();if(ct!==ytT){ytT=ct;ytAt=now}}}catch(e){}
+  const dt=Math.min(.1,(now-lastT)/1000);lastT=now;beat+=dt*bpm/60*(playing?1:.4);
+  const b=beat%1,pulse=Math.exp(-b*5),bar=beat/8;
+  lx.clearRect(0,0,S,S);lx.save();lx.beginPath();lx.arc(S/2,S/2,S*.48,0,7);lx.clip();
+  const C=S/2,R=S*.48,yTop=C-R*1.45,yBot=C+R*1.45;
+  // the threads turn with the stars, exactly as the words do
+  let srot=0;try{const lst=lstDeg(simT);if(window.LST0!==undefined)srot=-(((lst-window.LST0)%360+360)%360)*Math.PI/180}catch(e){}
+  lx.translate(C,C);lx.rotate(srot);lx.translate(-C,-C);
+  for(let k=0;k<N;k++){const T=TH[k],me=k===(N-1)/2;
+   // life chapters: every few bars someone comes close, walks with you, then goes their way
+   const ch=Math.sin(bar*Math.PI*2/T.cyc+T.ph),near=me?1:Math.max(0,ch)**3;
+   const a=me?1:Math.min(1,.25+.75*(.5+.5*Math.sin(bar*.9/T.sp+T.ph*2)));
+   const col=me?gold:(k%3===0?rose:pearl);
+   lx.beginPath();
+   for(let s=0;s<=60;s++){const y=yTop+(yBot-yTop)*s/60,u=s/60;
+    const base=T.home*R*.62*(1-near*.82),wave=R*.05*Math.sin(u*6.3+beat*.5*T.sp+T.ph)+R*.02*Math.sin(u*17-beat*1.1);
+    const x=C+base+wave*(me?.5:1);s?lx.lineTo(x,y):lx.moveTo(x,y)}
+   lx.strokeStyle=`rgba(${col},${(me?.95:.6)*a})`;lx.lineWidth=d*(me?2.6:1.6)*(1+(me?.6:.3)*pulse);lx.shadowColor=`rgba(${col},.9)`;lx.shadowBlur=d*(6+10*pulse);lx.stroke();
+   // a bead of light travels down each thread on the beat
+   const u=((beat*.25+k*.137)%1),y=yTop+(yBot-yTop)*u,base=T.home*R*.62*(1-near*.82),x=C+base+R*.05*Math.sin(u*6.3+beat*.5*T.sp+T.ph)*(me?.5:1);
+   lx.beginPath();lx.arc(x,y,d*(me?4:2.6)*(1+pulse),0,7);lx.fillStyle=`rgba(${col},${a})`;lx.fill()}
+  lx.restore()}
+ requestAnimationFrame(tick)}
+// ✨ the message: shown once, a moment after a person first writes
+{const m=document.createElement('div');m.id='msgT';m.dir='auto';
+ m.style.cssText='position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:5;pointer-events:none;width:min(86%,560px);text-align:center;background:#0d1019d9;border:1px solid #ffd76a66;border-radius:16px;padding:12px 16px;opacity:0;transition:opacity 1.4s';
+ const he=LG==='he';m.innerHTML='<div style="font:800 clamp(17px,3.6vw,22px)/1.4 \'Frank Ruhl Libre\',serif;color:#ffd76a">'+(he?'המילים שלך לא נעלמות. הן רוקדות.':'Your words do not vanish. They dance.')+'</div><div style="font:600 clamp(14px,3vw,17px)/1.5 Heebo,sans-serif;color:#f3e7c9;margin-top:6px">'+(he?'כל היקום אותיות – אות נאמנות לאלוהים.':'The whole universe is letters – a sign of faithfulness to God.')+'</div>';
+ document.querySelector('.skyW').appendChild(m);let shown=false,h=null;
+ $('t').addEventListener('input',()=>{if(shown)return;clearTimeout(h);h=setTimeout(()=>{if(!($('t').value||'').trim())return;shown=true;m.style.opacity=1;setTimeout(()=>m.style.opacity=0,9000)},2500)})}
+// 👁️ remove the scenery: hold, and only a skeleton of letters is left, turning with the sky
+{const sky=$('sky'),wrap=document.querySelector('.skyW'),HB='אבגדהוזחטיכלמנסעפצקרשת';
+ const oc=document.createElement('canvas');oc.id='skel';oc.setAttribute('aria-hidden','true');
+ oc.style.cssText='position:absolute;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .6s;z-index:3';wrap.appendChild(oc);const ox=oc.getContext('2d');
+ const cap=document.createElement('div');cap.dir='auto';cap.style.cssText='position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;font:800 clamp(16px,3.6vw,22px)/1.4 "Frank Ruhl Libre",serif;color:#ffd76a;text-align:center;width:80%;text-shadow:0 0 12px #000';
+ cap.textContent=LG==='he'?'זה מה שיש. את המוכר התודעה מציירת מקידוד האותיות.':'This is what there is. The familiar, consciousness paints from the encoding of the letters.';wrap.appendChild(cap);
+ const b=document.createElement('button');b.type='button';b.id='skelB';b.textContent='👁️';b.title=LG==='he'?'הסר תפאורה':'Remove the scenery';b.setAttribute('aria-label',b.title);
+ b.style.cssText='position:absolute;bottom:6%;right:6%;z-index:5;width:42px;height:42px;border-radius:50%;background:#0d1019cc;border:1px solid #ffd76a88;font-size:19px;padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none';wrap.appendChild(b);
+ let on=false;
+ function draw(){if(!on&&+getComputedStyle(oc).opacity<.01)return;requestAnimationFrame(draw);
+  oc.style.left=sky.offsetLeft+'px';oc.style.top=sky.offsetTop+'px';oc.style.width=oc.style.height=sky.offsetWidth+'px';
+  const S=sky.width;if(oc.width!==S){oc.width=oc.height=S}const d=S/Math.max(1,sky.offsetWidth),Cx=S/2,Rr=S*.48;
+  ox.clearRect(0,0,S,S);ox.save();ox.beginPath();ox.arc(Cx,Cx,Rr,0,7);ox.clip();ox.fillStyle='#030306';ox.fillRect(0,0,S,S);
+  ox.textAlign='center';ox.textBaseline='middle';ox.direction='rtl';
+  for(const [s,x,y] of (window.__VIS||[])){const n=NAMES[s[3]];
+   if(n&&s[2]<=1.6){ox.font='800 '+(13*d)+'px Heebo,sans-serif';ox.fillStyle='#ffd76a';ox.shadowColor='rgba(255,200,90,.8)';ox.shadowBlur=8*d;ox.fillText(LG==='he'?n[0]:n[1],x,y)}
+   else{const k=Math.abs(Math.round(s[0]*97+s[1]*131))%22,fs=Math.max(7,15-s[2]*1.6)*d;ox.font='700 '+fs+'px "Frank Ruhl Libre",serif';ox.fillStyle='rgba(255,226,150,'+Math.max(.35,1-s[2]*.13)+')';ox.shadowBlur=0;ox.fillText(HB[k],x,y)}}
+  try{const lst=lstDeg(simT),[ra,de]=sunRaDec(simT),[al,az]=altaz(ra,de,lst);if(al>0){const [sx,sy]=xy(al,az);ox.font='800 '+(18*d)+'px "Frank Ruhl Libre",serif';ox.fillStyle='#ffe28a';ox.shadowColor='#ffb31a';ox.shadowBlur=14*d;ox.fillText(LG==='he'?'שמש':'Sun',sx,sy)}
+   const [ux,uy]=xy(Math.PI/2,0);ox.font='800 '+(16*d)+'px "Frank Ruhl Libre",serif';ox.fillStyle='#ff4f86';ox.shadowColor='rgba(255,60,120,.9)';ox.shadowBlur=12*d;ox.fillText(LG==='he'?'אני':'I',ux,uy)}catch(e){}
+  ox.restore()}
+ const show=v=>{on=v;oc.style.opacity=v?1:0;cap.style.opacity=v?1:0;if(v)requestAnimationFrame(draw)};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();show(true)});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>show(false)));
+ b.addEventListener('click',e=>e.stopPropagation());b.addEventListener('contextmenu',e=>e.preventDefault())}
+// after the words fly to the sky (sealed send), the reminder always comes back in their place
+$('sealB').addEventListener('click',()=>{const tt=$('t');if(!(tt.value||'').trim()||tt.value===T.def)return;setTimeout(()=>{tt.value=T.def;tt.dispatchEvent(new Event('input',{bubbles:true}))},1500)});
+let lastHz=-1;
+const mixc=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+// 🧬 every letter you type is first born as a curled gene in a real star above you, then lands on your screen
+const GENES=[];
+function pickStar(){const V=(window.__VIS||[]).filter(v=>v[0][2]<4.6&&v[3]!==0);if(!V.length)return null;const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0];for(let k=0;k<40;k++){const v=V[rnd()%V.length];if(GENES.every(g=>g.out||Math.hypot(g.x-v[1],g.y-v[2])>64*dpr))return v}return V[rnd()%V.length]}
+function addGene(ch){const v=pickStar();if(!v)return;const bc=document.createElement('canvas');bc.width=bc.height=64;const bx=bc.getContext('2d');bx.font='800 44px '+FONT;bx.textAlign='center';bx.textBaseline='middle';bx.fillText(ch,32,32);const dd=bx.getImageData(0,0,64,64).data,pts=[];for(let i=0;i<64*64;i+=7)if(dd[i*4+3]>128)pts.push([(i%64)/64-.5,Math.floor(i/64)/64-.5]);const beads=[];for(let k=0;k<7&&pts.length;k++){const p=pts[crypto.getRandomValues(new Uint32Array(1))[0]%pts.length];beads.push([p[0],p[1],Math.random()*6.28])}
+ GENES.push({ch,tg:caretOff(ch),side:Math.random()<.5?-1:1,s:v[0],x:v[1],y:v[2],t0:performance.now(),seed:crypto.getRandomValues(new Uint32Array(1))[0],out:0,beads});if(GENES.length>28)GENES.shift()}
+function genesOut(){const n=performance.now();GENES.forEach(g=>{if(!g.out)g.out=n})}
+const GOC=document.createElement('canvas'),GOX=GOC.getContext('2d'),GOC2=document.createElement('canvas'),GOX2=GOC2.getContext('2d');
+function geneGlyph(ch,S,spin,seed){const w=Math.ceil(S*1.9),h=Math.ceil(S*1.9);GOC.width=GOC2.width=w;GOC.height=GOC2.height=h;
+ GOX.clearRect(0,0,w,h);GOX.font='800 '+S+'px '+FONT;GOX.direction='rtl';GOX.textAlign='center';GOX.textBaseline='middle';GOX.fillStyle='#fff';GOX.fillText(ch,w/2,h/2);
+ const amp=S*0.09,lam=S*(0.42+(seed%5)*0.04),st=Math.max(1,Math.round(S/22));GOX2.clearRect(0,0,w,h);
+ for(let y=0;y<h;y+=st)GOX2.drawImage(GOC,0,y,w,st,Math.sin(y/lam*Math.PI*2+spin)*amp,y,w,st); // every stroke of the letter curls like a gene
+ const GOC3=GOC;GOX.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)GOX.drawImage(GOC2,x,0,st,h,x,Math.sin(x/lam*Math.PI*2-spin*1.3)*amp*0.7,st,h);
+ GOX.globalCompositeOperation='source-atop';const bands=['#ffd84a','#fff3b0','#ff2d6f','#ffb31a','#c8104e','#ffe680'],bh=Math.max(2,S/11);for(let y=0,i=seed%6;y<h;y+=bh,i++){GOX.fillStyle=bands[i%6];GOX.fillRect(0,y,w,bh)}GOX.globalCompositeOperation='source-over';return GOC3}
+// cached glow: the glyph is redrawn ~9 times a second, not every frame, so phones don't choke
+function geneImg(g,S,spin,now){if(!g.ic||g.iS!==S||now-g.iT>110){const src=geneGlyph(g.ch,S,spin,g.seed),pad=Math.ceil(S*.4),c=g.ic||(g.ic=document.createElement('canvas'));c.width=src.width+pad*2;c.height=src.height+pad*2;const x=c.getContext('2d');x.shadowColor='rgba(255,170,40,.95)';x.shadowBlur=S*.45;x.drawImage(src,pad,pad);x.shadowBlur=0;x.drawImage(src,pad,pad);g.iS=S;g.iT=now}return g.ic}
+let PEND='';
+function caretOff(ch){try{const cs=getComputedStyle(t),d=document.createElement('div');for(const p of ['boxSizing','width','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderStyle','fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','wordSpacing','direction','textAlign','unicodeBidi','textIndent'])d.style[p]=cs[p];d.style.position='absolute';d.style.visibility='hidden';d.style.top='0';d.style.left='-9999px';d.style.whiteSpace='pre-wrap';d.style.overflowWrap='break-word';d.textContent=t.value.slice(0,t.selectionStart)+PEND;const sp=document.createElement('span');sp.textContent=ch;d.appendChild(sp);document.body.appendChild(d);const r=[sp.offsetLeft+sp.offsetWidth/2+parseFloat(cs.borderLeftWidth),sp.offsetTop+sp.offsetHeight/2+parseFloat(cs.borderTopWidth)];d.remove();return r}catch(e){return null}}
+const FXC=document.createElement('canvas');FXC.id='fx';FXC.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:6';document.body.appendChild(FXC);const FXX=FXC.getContext('2d');
+(function fxl(n){try{drawFX(n)}catch(e){}requestAnimationFrame(fxl)})(performance.now()); // its own loop: the magic dust never freezes
+function bz(a,b,c,k){const u=1-k;return u*u*a+2*u*k*b+k*k*c}
+function drawFX(now){const w=innerWidth,h=innerHeight;if(FXC.width!==Math.round(w*dpr)||FXC.height!==Math.round(h*dpr)){FXC.width=Math.round(w*dpr);FXC.height=Math.round(h*dpr)}FXX.setTransform(dpr,0,0,dpr,0,0);FXX.clearRect(0,0,w,h);
+ const cr=cv.getBoundingClientRect(),tr=t.getBoundingClientRect();
+ for(const g of GENES){if(!g.tg||g.x==null)continue;const age=now-g.t0;if(age<330||age>1500)continue; // the light of infinity: from the curled letter, a magic-wand parabola into the exact place the letter will be written
+  const sx=cr.left+g.x*cr.width/W,sy=cr.top+g.y*cr.height/W,ex=tr.left+g.tg[0]-t.scrollLeft,ey=tr.top+g.tg[1]-t.scrollTop,mx=(sx+ex)/2+g.side*Math.min(170,w*.34),my=(sy+ey)/2-Math.abs(ey-sy)*.25;
+  const p=Math.min(1,(age-330)/640),fade=age>1000?Math.max(0,1-(age-1000)/500):1,p0=Math.max(0,p-.5),N=36;
+  FXX.save();FXX.globalAlpha=fade;FXX.lineCap='round';
+  for(let i=0;i<N;i++){const k1=p0+(p-p0)*i/N,k2=p0+(p-p0)*(i+1)/N,q=(i+1)/N;FXX.strokeStyle='rgba(255,'+Math.round(215+40*q)+','+Math.round(140+115*q)+','+(.15+.85*q)+')';FXX.lineWidth=1+3.2*q;FXX.shadowColor='rgba(255,215,106,.95)';FXX.shadowBlur=12*q;FXX.beginPath();FXX.moveTo(bz(sx,mx,ex,k1),bz(sy,my,ey,k1));FXX.lineTo(bz(sx,mx,ex,k2),bz(sy,my,ey,k2));FXX.stroke()}
+  const hx=bz(sx,mx,ex,p),hy=bz(sy,my,ey,p);FXX.shadowColor='#fff';FXX.shadowBlur=18;FXX.fillStyle='#fffbe8';FXX.beginPath();FXX.arc(hx,hy,3.2,0,7);FXX.fill();
+  for(let j=0;j<7;j++){const kk=Math.max(0,p-j*.035),jx=bz(sx,mx,ex,kk)+Math.sin(now/70+j*2.1+g.seed%9)*(3+j),jy=bz(sy,my,ey,kk)+Math.cos(now/60+j*1.7)*(3+j);FXX.fillStyle=(j%2?'rgba(255,90,140,':'rgba(255,225,120,')+(.85-j*.1)+')';FXX.shadowBlur=8;FXX.beginPath();FXX.arc(jx,jy,1.4,0,7);FXX.fill()} // sparkles of the wand
+  if(p>=1){const b=(age-970)/500;if(b>0&&b<1){FXX.strokeStyle='rgba(255,236,170,'+(1-b)+')';FXX.lineWidth=1.5;FXX.shadowBlur=14;FXX.beginPath();FXX.arc(ex,ey,4+18*b,0,7);FXX.stroke()}}
+  FXX.restore()}}
+function drawGenes(lst,now){for(const g of GENES){const [x,y,a]=proj(g.s[0],g.s[1],lst);if(a<0)continue;g.x=x;g.y=y;const age=now-g.t0,al=g.out?Math.max(0,1-(now-g.out)/900):1;if(al<=0)continue;
+ if(age<700){const k=age/700,rr=(8+70*k)*dpr,fg=cx.createRadialGradient(x,y,0,x,y,rr);fg.addColorStop(0,'rgba(255,240,200,'+(1-k)+')');fg.addColorStop(1,'rgba(220,20,80,0)');cx.fillStyle=fg;cx.fillRect(x-rr,y-rr,rr*2,rr*2)}
+ const S=Math.round(52*dpr*Math.min(1,age/300));if(S<4)continue;const spin=now/650+((g.seed>>3)%628)/100,img=geneImg(g,S,spin,now);
+ cx.save();cx.globalAlpha=al;cx.drawImage(img,x-img.width/2,y-img.height/2);cx.shadowColor='rgba(255,60,110,.9)';
+ for(const [px,py,pa] of (g.beads||[])){const bx=x+px*S*1.25,by=y+py*S*1.25,len=S*(.55+.25*Math.sin(pa*3)),ang=pa+Math.sin(now/900+pa)*.5;cx.strokeStyle='rgba(255,180,80,.8)';cx.lineWidth=1.1*dpr;cx.beginPath();cx.moveTo(bx,by);cx.quadraticCurveTo(bx+Math.cos(ang+.8)*len*.6,by+Math.sin(ang+.8)*len*.6,bx+Math.cos(ang)*len,by+Math.sin(ang)*len);cx.stroke();cx.fillStyle='#ff4d85';cx.shadowBlur=5*dpr;cx.beginPath();cx.arc(bx,by,2.6*dpr,0,7);cx.fill();cx.beginPath();cx.arc(bx+Math.cos(ang)*len,by+Math.sin(ang)*len,1.6*dpr,0,7);cx.fill()} // glowing beads and tendrils, like living genes
+ cx.restore()}
+ for(let i=GENES.length-1;i>=0;i--)if(GENES[i].out&&now-GENES[i].out>900)GENES.splice(i,1)}
+function frame(now){try{frameI(now)}catch(e){console.warn(e);requestAnimationFrame(frame)}}
+function frameI(now){
+ const dt=now-last;last=now;const mult=Math.round(Math.pow(10,+$('spd').value));simT+=dt*mult;
+ $('spdL').textContent=mult<=1?T.real:'×'+mult.toLocaleString(LG);
+ const lst=lstDeg(simT);if(window.LST0===undefined)window.LST0=lst;const srot=-(((lst-window.LST0)%360+360)%360)*rad; // the words turn with the sky
+ const [sra,sde]=sunRaDec(simT);const [sAlt,sAz]=altaz(sra,sde,lst);
+ const aAlt=-sAlt,aAz=sAz+Math.PI;           // anti-solar point
+ let [ax,ay]=xy(Math.max(aAlt,20*rad),aAz);{const dx=ax-C,dy=ay-C,dd=Math.hypot(dx,dy),mx0=R*0.5;if(dd>mx0){ax=C+dx*mx0/dd;ay=C+dy*mx0/dd}}   // whole text stays inside the dome, toward the anti-solar side                 // keep the whole shadow on the dome
+ const key=Math.round(ax/(4*dpr))+','+Math.round(ay/(4*dpr))+','+Math.round(srot/rad*2);if(key!==lastCenter){lastCenter=key;dirty=true}
+ if(dirty){MC=drawMask(ax,ay,srot);MD=MC?mx.getImageData(0,0,W,W).data:null;dirty=false}
+ const M=MC,md=MD;
+ const day=Math.max(0,Math.min(1,(sAlt/rad+10)/12));           // 0 night .. 1 day
+ cx.clearRect(0,0,W,W);cx.save();cx.beginPath();cx.arc(C,C,R,0,7);cx.clip();
+ const g=cx.createRadialGradient(C,C,0,C,C,R);
+ g.addColorStop(0,mixc([11,16,36],[58,110,180],day));g.addColorStop(.85,mixc([20,26,58],[110,160,215],day));g.addColorStop(1,mixc([40,32,70],[190,215,240],day));
+ cx.fillStyle=g;cx.fillRect(0,0,W,W);
+ // Earth's shadow + Belt of Venus, opposite the Sun, around twilight
+ const tw=Math.max(0,1-Math.abs(sAlt/rad+2)/8);
+ if(tw>0){const [hx,hy]=xy(0,aAz);const bg=cx.createRadialGradient(hx,hy,0,hx,hy,R*1.1);
+  bg.addColorStop(0,'rgba(40,50,110,'+(.55*tw)+')');bg.addColorStop(.25,'rgba(236,150,175,'+(.55*tw)+')');bg.addColorStop(.6,'rgba(236,150,175,0)');cx.fillStyle=bg;cx.fillRect(0,0,W,W)}
+ const starA=1-day*0.8;
+ cx.strokeStyle='rgba(140,160,220,'+(.16*starA)+')';cx.lineWidth=1*dpr;
+ for(const seg of LINES){cx.beginPath();let on=false;for(const [ra,de] of seg){const [x,y,a]=proj(ra,de,lst);if(a<0){on=false;continue}on?cx.lineTo(x,y):cx.moveTo(x,y);on=true}cx.stroke()}
+ const px=(x,y)=>{x|=0;y|=0;if(x<0||y<0||x>=W||y>=W)return 0;return md[(y*W+x)*4+3]>127?1:0};
+ const E=3*dpr;const shade=(x,y)=>{if(!md)return 0;let n=0;for(const [dx,dy] of [[0,0],[E,0],[-E,0],[0,E],[0,-E]])n+=px(x+dx,y+dy);return n/5};
+ let on=0,off=0,mid=0;const vis=[];
+ for(const s of STARS){const [x,y,a]=proj(s[0],s[1],lst);if(a<0)continue;const sh=shade(x,y);const st=sh>.82?0:sh<.18?1:.5;
+  if(st===1)on++;else if(st===0)off++;else mid++;vis.push([s,x,y,st]);if(st===0)continue;
+  const r=Math.max(.6,3.4-s[2]*.55)*dpr;cx.fillStyle=st===.5?'#ffd76a':'#fff';cx.globalAlpha=Math.min(1,1.15-s[2]*.15)*(st===.5?1:starA);
+  cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+ cx.globalAlpha=1;window.__VIS=vis;drawGenes(lst,now);
+ // the Sun
+ if(sAlt>-0.02){const [sx,sy]=xy(sAlt,sAz);const sg=cx.createRadialGradient(sx,sy,0,sx,sy,R*.25);sg.addColorStop(0,'rgba(255,245,210,1)');sg.addColorStop(.08,'rgba(255,225,140,.9)');sg.addColorStop(1,'rgba(255,215,106,0)');cx.fillStyle=sg;cx.fillRect(0,0,W,W)}
+ if(M){cx.save();cx.filter='blur('+(2*dpr)+'px)';cx.globalAlpha=.95;cx.drawImage(mask,0,0);cx.restore();
+  cx.font='800 '+M.fs+'px '+FONT;cx.direction=M.rtl?'rtl':'ltr';cx.textAlign='center';cx.textBaseline='middle';
+  cx.strokeStyle='rgba(255,215,106,.75)';cx.lineWidth=Math.max(1.5,M.fs*.022);cx.shadowColor='rgba(255,215,106,.7)';cx.shadowBlur=M.fs*.14;
+  cx.save();cx.translate(M.cx,M.cy);cx.rotate(M.rot);M.L.forEach((ln,i)=>cx.strokeText(ln,0,M.top+i*M.fs*1.15));cx.shadowBlur=0;
+  if(M.feel.length){cx.textAlign=M.rtl?'right':'left';cx.fillStyle='#ffe3ec';cx.shadowColor='rgba(255,150,190,.95)';cx.shadowBlur=M.fs*.25;M.feel.forEach(([w,x,y])=>cx.fillText(w,x,y));cx.shadowBlur=0}cx.restore()}
+ cx.font='600 '+(11*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.direction=LG==='he'?'rtl':'ltr';
+ for(const [s,x,y,st] of vis){const n=NAMES[s[3]];if(!n||s[2]>1.6)continue;cx.fillStyle=st===0?'rgba(150,150,170,.55)':'rgba(230,235,255,'+(.85*Math.max(.35,starA))+')';cx.fillText(LG==='he'?n[0]:n[1],x,y-8*dpr)}
+ // 📍 you: the zenith straight above your real coordinates, the point where you stand in the universe right now
+ {const [ux,uy]=xy(Math.PI/2,0),pl=.5+.5*Math.sin(now/520),ur=(5+2*pl)*dpr;
+  const ug=cx.createRadialGradient(ux,uy,0,ux,uy,ur*5);ug.addColorStop(0,'rgba(200,16,78,'+(.55+.3*pl)+')');ug.addColorStop(1,'rgba(200,16,78,0)');cx.fillStyle=ug;cx.beginPath();cx.arc(ux,uy,ur*5,0,7);cx.fill();
+  cx.fillStyle='#e0245e';cx.shadowColor='rgba(255,60,120,.95)';cx.shadowBlur=14*dpr;cx.beginPath();cx.arc(ux,uy,ur,0,7);cx.fill();cx.shadowBlur=0;cx.fillStyle='#fff';cx.beginPath();cx.arc(ux,uy,ur*.35,0,7);cx.fill();
+  cx.font='700 '+(11*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.fillStyle='rgba(255,170,200,.95)';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=4*dpr;
+  cx.fillText(LG==='he'?'מיקומך האמיתי כעת ביחס ליקום':'Your true position now, relative to the universe',ux,uy+ur*5+6*dpr);cx.shadowBlur=0}
+ cx.restore();
+ cx.strokeStyle='#2c3350';cx.lineWidth=2*dpr;cx.beginPath();cx.arc(C,C,R,0,7);cx.stroke();
+ cx.fillStyle='#9aa1b5';cx.font='700 '+(13*dpr)+'px Heebo,sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+ [[T.N,C,C-R-10*dpr],[T.S,C,C+R+10*dpr],[T.E,C-R+18*dpr,C],[T.W,C+R-18*dpr,C]].forEach(([n,x,y])=>cx.fillText(n,x,y));
+ $('nOn').textContent=on;$('nOff').textContent=off;$('nMid').textContent=mid;
+ if(mid!==lastHz){lastHz=mid;$('hz').textContent=mid;$('hrt').style.animationDuration=Math.max(.35,1.6-mid/120).toFixed(2)+'s'}
+ const dirName=T.dirs[Math.round((((aAz/rad)%360+360)%360)/45)%8];
+ $('sunV').textContent=T.shadowTo+' '+dirName;$('sunK').textContent=(sAlt>0?T.sunUp:T.sunDown)+' · '+T.sunAlt+' '+Math.round(sAlt/rad)+'°';
+ const top32=vis.slice().sort((a,b)=>a[0][2]-b[0][2]).slice(0,32);
+ $('bits').innerHTML=top32.map(v=>v[3]===.5?'<i>½</i>':v[3]).join('');
+ const fast=vis.filter(v=>v[3]!==1&&NAMES[v[0][3]]&&NAMES[v[0][3]][2]).sort((a,b)=>NAMES[a[0][3]][2]-NAMES[b[0][3]][2]).slice(0,8);
+ $('fast').innerHTML=fast.length?fast.map(v=>{const n=NAMES[v[0][3]];const k=Math.round(n[2]*2301*Math.cos(v[0][1]*rad)).toLocaleString(LG);
+   return '<span>'+(LG==='he'?n[0]:n[1])+' · '+n[2]+' '+T.ly+' · <b>'+(LG==='he'?'פי '+k:k+'×')+'</b> '+T.fromLight+'</span>'}).join(''):'<span class="note" style="border:0">'+T.none+'</span>';
+ requestAnimationFrame(frame)}
+setLoc(lat,lon,LG==='he'?'ירושלים':'Jerusalem');lenses();
+document.fonts&&document.fonts.ready.then(()=>{dirty=true});
+// Torah scribe letters (Stam Ashkenaz CLM, Culmus project, GPL-2): the crowns (tagin) are part of each letter, as a scribe writes them
+document.fonts&&document.fonts.load('40px "SES Stam"').then(()=>{dirty=true}).catch(()=>{});
+// 👆👆 two fingers on the sky: the words grow in Torah-scribe letters so the crowns (tagin) can be seen; lifting the fingers returns everything to its size
+{const sw=document.querySelector('.skyW'),z=document.createElement('div');z.id='zoomT';z.className='notranslate';z.setAttribute('translate','no');z.dir='auto';sw.appendChild(z);
+ let d0=0,on=false;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ sw.addEventListener('touchstart',e=>{if(e.touches.length===2){const w=(t.value||'').trim();if(!w)return;d0=dist(e);on=true;z.textContent=(w.length>140?w.slice(Math.max(0,Math.min(w.length-140,window.SCR==null?1e9:window.SCR))).slice(0,140):w).replace(/[\u0591-\u05C7]/g,'');z.style.fontSize=(sw.clientWidth*0.07)+'px';z.style.opacity=1;e.preventDefault()}},{passive:false});
+ sw.addEventListener('touchmove',e=>{if(on&&e.touches.length===2){const k=Math.max(1,Math.min(4,dist(e)/d0));z.style.fontSize=(sw.clientWidth*0.07*k)+'px';e.preventDefault()}},{passive:false});
+ const off=e=>{if(on&&e.touches.length<2){on=false;z.style.opacity=0}};sw.addEventListener('touchend',off);sw.addEventListener('touchcancel',off)}
+
+// 📖 prayers and Psalms in two steps: first a category, then the prayer (Aleph to Tav). The chosen text goes into the writing box, from there to the sky and to the sealed letter.
+// Texts come from Sefaria: Psalms "Miqra according to the Masorah" (CC-BY-SA), the siddur "Metsudah, 1981" (CC-BY). Nothing is written for the person: they choose.
+{const cs=$('prayCat'),is=$('prayItem'),he=LG==='he',S='https://www.sefaria.org/api/';
+ const note=document.createElement('div');note.id='prayNote';note.textContent=he?'הטקסטים: ספריא · תהילים: מקרא על פי המסורה (CC-BY-SA) · סידור: מצודה 1981 (CC-BY)':'Texts: Sefaria · Psalms: Miqra according to the Masorah (CC-BY-SA) · Siddur: Metsudah 1981 (CC-BY)';$('prayRow').appendChild(note);
+ const gm=n=>{if(n%100===15)return gm(n-15)+'טו';if(n%100===16)return gm(n-16)+'טז';let s='';for(const [v,l] of [[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(n>=v){s+=l;n-=v}return s};
+ const CATS=new Map();const add=(cat,label,ref)=>{if(!CATS.has(cat))CATS.set(cat,[]);CATS.get(cat).push([label,ref])};
+ const opt=(sel,v,txt)=>{const o=document.createElement('option');o.value=v;o.textContent=txt;sel.appendChild(o)};
+ const T1='תהילים · 150 פרקים',T2='תהילים ליום בשבוע';
+ for(let c=1;c<=150;c++)add(T1,'פרק '+gm(c),'Psalms '+c);
+ [['ראשון',1,29],['שני',30,50],['שלישי',51,72],['רביעי',73,89],['חמישי',90,106],['שישי',107,119],['שבת',120,150]].forEach(([d,a,b])=>add(T2,'יום '+d+' · פרקים '+gm(a)+'–'+gm(b),'Psalms '+a+'-'+b));
+ opt(cs,'',he?'📖 תפילות ותהילים: בחרו קטגוריה':'📖 Prayers & Psalms: choose a category');opt(cs,T1,T1);opt(cs,T2,T2);
+ let sid=false;async function siddur(){if(sid)return;sid=true;
+  try{const j=await (await fetch(S+'v2/raw/index/Siddur_Ashkenaz')).json();
+   const walk=(n,P,H)=>{const e=(n.titles||[]).find(x=>x.lang==='en'&&x.primary),h=(n.titles||[]).find(x=>x.lang==='he'&&x.primary);const p=e?P.concat(e.text):P,q=h?H.concat(h.text):H;
+    if(n.nodes)n.nodes.forEach(c=>walk(c,p,q));else if(q.length>1){const cat=q.length>3?q[1]+' · '+q[2]:q[1];add(cat,q.slice(q.length>3?3:2).join(' · ')||q[q.length-1],p.join(', '))}};
+   walk(j.schema,[],[]);[...CATS.keys()].filter(k=>k!==T1&&k!==T2).sort((a,b)=>a.localeCompare(b,'he')).forEach(k=>opt(cs,k,k))}catch(e){}}
+ cs.addEventListener('focus',siddur);cs.addEventListener('pointerdown',siddur);setTimeout(siddur,2500);
+ cs.addEventListener('change',()=>{is.textContent='';const L=CATS.get(cs.value);if(!L){is.style.display='none';return}
+  opt(is,'',he?'בחרו ('+L.length+')':'Choose ('+L.length+')');(cs.value===T1||cs.value===T2?L:[...L].sort((a,b)=>a[0].localeCompare(b[0],'he'))).forEach(([l,r])=>opt(is,r,l));is.style.display=''});
+ const clean=x=>(Array.isArray(x)?x.map(clean).join(' '):String(x||'')).replace(/<[^>]+>/g,'').replace(/&(nbsp|thinsp|ensp|emsp);/g,' ').replace(/&[a-z#0-9]+;/g,'').replace(/\{[פס]\}/g,'').replace(/\s+/g,' ').trim();
+ is.addEventListener('change',async()=>{const ref=is.value;if(!ref)return;const label=(cs.value===T1?'תהילים ':'')+is.options[is.selectedIndex].textContent;is.disabled=true;
+  try{const j=await (await fetch(S+'v3/texts/'+encodeURIComponent(ref)+'?version=hebrew')).json();const v=j.versions&&j.versions[0];
+   let txt;if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text)&&Array.isArray(v.text[0])){const a=+ref.split(' ')[1].split('-')[0];txt=v.text.map((ch,i)=>'פרק '+gm(a+i)+': '+ch.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ')).join('\n')}
+   else if(/^Psalms /.test(ref)&&v&&Array.isArray(v.text))txt=v.text.map((p,k)=>gm(k+1)+' '+clean(p)).join(' ');
+   else txt=v?clean(v.text):'';
+   if(txt){t.value=label+'\n'+txt;t.dispatchEvent(new Event('input',{bubbles:true}));window.SCR=0;dirty=true;if(t.value.length>140){const k=$('pearlT');k.textContent=he?'↕ גררו באצבע על הכדור כדי לקרוא':'↕ Drag your finger on the sky to read';k.style.opacity=1;clearTimeout(k._h);k._h=setTimeout(()=>k.style.opacity=0,5000)}}}catch(e){}
+  is.disabled=false})}
+
+const CDN='https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/';
+Promise.all([fetch(CDN+'stars.6.json').then(r=>r.json()),fetch(CDN+'constellations.lines.json').then(r=>r.json())]).then(([a,b])=>{
+ STARS=a.features.filter(f=>f.properties.mag<=5.2).map(f=>[f.geometry.coordinates[0],f.geometry.coordinates[1],f.properties.mag,f.id]);
+ LINES=b.features.flatMap(f=>f.geometry.coordinates);requestAnimationFrame(frame)}).catch(()=>{$('loc').textContent=T.err});
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
 <html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SES</title></head><body style="margin:0;background:#000"></body></html>

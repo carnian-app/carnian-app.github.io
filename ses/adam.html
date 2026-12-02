@@ -99,30 +99,72 @@ function buildBody(fem){const P=[],segs=skeleton(fem);let organN=0;ORG.forEach(o
 const BODY={m:buildBody(false),f:buildBody(true)};
 
 // ---------- what this person has lit, kept only on this phone ----------
-let ST={sex:null,lit:{},n:0};try{const s=JSON.parse(localStorage.getItem('ses_adam')||'null');if(s)ST=s}catch(e){}
-const save=()=>{try{localStorage.setItem('ses_adam',JSON.stringify(ST))}catch(e){}};
+let ST={m:{lit:{},n:0},f:{lit:{},n:0}};try{const s=JSON.parse(localStorage.getItem('ses_adam2')||'null');if(s&&s.m)ST=s;else{
+ const o=JSON.parse(localStorage.getItem('ses_adam')||'null');if(o&&o.sex)ST[o.sex]={lit:o.lit||{},n:o.n||0};
+ ['m','f'].forEach(k=>{const v=JSON.parse(localStorage.getItem('ses_adam_'+k)||'null');if(v&&v.n>ST[k].n)ST[k]={lit:v.lit,n:v.n}})}}catch(e){}
+const save=()=>{try{localStorage.setItem('ses_adam2',JSON.stringify(ST))}catch(e){}};
 // how bright a lit part is now: tissues that renew fade over their real renewal time; heart, nerves and brain stay
-const glow=(p,i)=>{const t=ST.lit[i];if(!t)return 0;const g=GENES[p.g];if(!g.renew)return 1;const days=(Date.now()-t)/864e5;return Math.max(.25,1-days/g.renew)};
+const glow=(s,p,i)=>{const t=ST[s].lit[i];if(!t)return 0;const g=GENES[p.g];if(!g.renew)return 1;const days=(Date.now()-t)/864e5;return Math.max(.25,1-days/g.renew)};
 // which part the next letter lights: the body's clock (the hour on this phone) chooses the tissue, the person's π chooses within it
-function nextPart(){const B=BODY[ST.sex],hr=new Date().getHours()+new Date().getMinutes()/60;
- const free=[];B.forEach((p,i)=>{const gl=glow(p,i);if(gl<.6)free.push(i)});if(!free.length)return -1;
- const dig=PD[OFF+ST.n]??((ST.n*7)%10);
+function nextPart(s){const B=BODY[s],A=ST[s],hr=new Date().getHours()+new Date().getMinutes()/60;
+ const free=[];B.forEach((p,i)=>{const gl=glow(s,p,i);if(gl<.6)free.push(i)});if(!free.length)return -1;
+ const dig=PD[OFF+A.n+(s==='f'?7:0)]??((A.n*7)%10);
  const w=free.map(i=>{const pk=GENES[B[i].g].peak;let d=Math.abs(hr-pk);d=Math.min(d,24-d);return 1+3*Math.max(0,1-d/6)});
- const sum=w.reduce((a,b)=>a+b,0);let x=((dig+.5)/10+ (ST.n*0.6180339887)%1)%1*sum;for(let j=0;j<free.length;j++){x-=w[j];if(x<=0)return free[j]}return free[free.length-1]}
+ const sum=w.reduce((a,b)=>a+b,0);let x=((dig+.5)/10+ (A.n*0.6180339887)%1)%1*sum;for(let j=0;j<free.length;j++){x-=w[j];if(x<=0)return free[j]}return free[free.length-1]}
 const PER=s=>Math.floor(GENOME/BODY[s].length);
 let RUN=null;// the gene now running on the helix
-function light(){if(!ST.sex)return;const i=nextPart();if(i<0)return;ST.lit[i]=Date.now();ST.n++;save();
- const p=BODY[ST.sex][i];RUN={i,g:p.g,t:performance.now()/1000,pos:(ST.n-1)*PER(ST.sex),d0:OFF+ST.n*60}}
+// every letter: one part lit in the man and one in the woman, together; the protein runs for each in turn
+function light(){const L={};['m','f'].forEach(s=>{const i=nextPart(s);if(i<0)return;ST[s].lit[i]=Date.now();ST[s].n++;L[s]=i});save();
+ const s=(ST.m.n%2)?'m':'f',k=L[s]!==undefined?s:(L.m!==undefined?'m':'f');if(L[k]===undefined)return;const p=BODY[k][L[k]];
+ RUN={s:k,i:L[k],g:p.g,t:performance.now()/1000,pos:(ST[k].n-1)*PER(k),d0:OFF+ST[k].n*60}}
 
+
+// ---------- each letter is born on the heads of both: two rings 360 and 360, 6 and 6 CH₃, G with A T C, the endless π ----------
+const ZOHAR={'ת':['ברא בי את העולם – אני חותם האמת.','את חותמת גם את המוות. לא בך.'],'ש':['ברא בי – בי נקרא שמך שד־י.','השקר לקח אותך אליו. לא בך.'],
+ 'ק':['ברא בי – בי נקראת קדוש.','את עומדת בשקר. לא בך.'],'ר':['ברא בי – בי נקראת רחום.','את עומדת בשקר. לא בך.'],
+ 'צ':['ברא בי – צדיקים נחתמים בי.','צדיק את, ולכן תהיי נסתרת.'],'פ':['ברא בי – בי פורקן ופדות.','בך נפתח הפשע, בסתר. לא בך.'],
+ 'ע':['ברא בי – בי ענוה.','בך נפתח העוון. לא בך.'],'ס':['ברא בי – אני סומכת נופלים.','הנופלים צריכים אותך במקומך.'],
+ 'נ':['ברא בי – בי נורא ונאה תהלה.','שובי למקומך; ס׳ סומכת את הנופלים.'],'מ':['ברא בי – בי מלך.','העולם צריך מלך; אל תיפרדי מ־ל׳ ו־כ׳.'],
+ 'ל':['ברא בי – בי מלך.','את מן המלך; אל תיפרדי.'],'כ':['ברא בי – אני כבודך, ירדתי מן הכיסא.','שובי אל הכיסא; בך נפתחת כליה.'],
+ 'י':['ברא בי – אני ראשית שמך הקדוש.','את חקוקה בשמי – די לך.'],'ט':['ברא בי – בי נקראת טוב.','טובך צפון בתוכך.'],
+ 'ח':['ברא בי.','את עומדת בחטא. לא בך.'],'ז':['ברא בי – בי זכור את יום השבת.','בך כלי המלחמה. לא בך.'],
+ 'ו':['ברא בי – אני מאותיות שמך.','די לך שאת בשמי.'],'ה':['ברא בי – אני מאותיות שמך.','די לך שאת בשמי.'],
+ 'ד':['ברא בי – יחד עם ג׳.','ג׳ גומלת דלים; אל תיפרדו זו מזו.'],'ג':['ברא בי – יחד עם ד׳.','גמלי חסד לדל; אל תיפרדו.'],
+ 'ב':['ברא בי – בי מברכים אותך למעלה ולמטה.','כן. בך אברא את העולם – בראשית.'],'א':['לא ביקשה. עמדה בענוה ושתקה.','את ראש כל האותיות; בך אתן את התורה – אנכי.']};
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+
+const BQ=[];let BB=null,PNX=800;
+function headBirth(s,cx,cy,r,now){if(s==='m'){if(!BB&&BQ.length){const ch=BQ.shift();const n=BQ.length;BB={ch,t:now,d:n>4?1:n>1?1.8:3.6,d0:OFF+PNX};PNX+=48}
+  if(BB&&now-BB.t>BB.d)BB=null}
+ const age=BB?now-BB.t:0,on=BB?Math.min(1,age/.25)*Math.min(1,(BB.d-age)/.4):0,rot=now*.9;
+ g.save();
+ // the two rings, always turning: matter (gold) and antimatter (blue)
+ for(let k=0;k<2;k++){const rr=r*(k?.93:1)*1.08,m=72;g.fillStyle=k?'#9cc8ff':'#ffd68c';
+  for(let j=0;j<m;j++){const t=j/m*6.283+(k?-rot:rot);g.globalAlpha=(.12+.5*on)*((j%6)===0?1:.55);const z=(j%6)?1:1.8;g.fillRect(cx+Math.cos(t)*rr-z/2,cy+Math.sin(t)*rr-z/2,z,z)}}
+ if(on>0){g.textAlign='center';g.textBaseline='middle';g.direction='ltr';
+  // π as 6 and 9, an ∞ that never closes
+  const a=r*2.05,N=Math.min(48,Math.floor(age*60));g.font='600 '+Math.max(6,r*.17)+'px Georgia,serif';
+  for(let j=0;j<N;j++){const q=j*.131+now*.55,c=Math.cos(q),sn=Math.sin(q),den=1+sn*sn,x=cx+a*c/den,y=cy+a*sn*c/den;if(Math.hypot(x-cx,y-cy)<r*1.15)continue;
+   const dg=PD[BB.d0+j];if(dg===undefined)continue;g.globalAlpha=on*(.3+.6*(1-j/N));g.fillStyle=x<cx?'#ffd68c':'#a8d0ff';g.fillText(dg,x,y)}
+  // 6 and 6 methyls
+  g.font='600 '+Math.max(6,r*.16)+'px Georgia,serif';for(let j=0;j<12;j++){const t=(j<6?-Math.PI*.82+j*.128*Math.PI:Math.PI*.18+(j-6)*.128*Math.PI)+Math.sin(now*.4)*.05,rr=r*1.32;
+   g.globalAlpha=on*.7;g.fillStyle=j<6?'#ffd68c':'#a8d0ff';g.fillText('CH₃',cx+Math.cos(t)*rr,cy+Math.sin(t)*rr)}
+  // G at the heart, A T C around it
+  g.globalAlpha=on*.13;g.font='700 '+(r*1.3)+'px Georgia,serif';g.fillStyle='#fff1cf';g.fillText('G',cx,cy+r*.05);
+  g.font='600 '+Math.max(7,r*.22)+'px Georgia,serif';g.globalAlpha=on*.75;['A','T','C'].forEach((c,j)=>{const t=now*.7+j*2.094;g.fillStyle='#e8e0ff';g.fillText(c,cx+Math.cos(t)*r*.72,cy+Math.sin(t)*r*.72)});
+  // the letter itself
+  g.globalAlpha=on;g.shadowColor='rgba(255,214,140,.9)';g.shadowBlur=14;g.fillStyle='#fff3dc';g.font='700 '+(r*1.05)+'px "Frank Ruhl Libre",David,serif';g.direction='rtl';g.fillText(BB.ch,cx,cy+r*.06);g.shadowBlur=0}
+ g.restore()}
+function zoharLine(now){if(!BB||BB.d<3)return;const z=ZOHAR[FIN[BB.ch]||BB.ch];if(!z)return;const age=now-BB.t,ta=Math.min(1,(age-.5)/.6)*Math.min(1,(BB.d-age)/.6);if(ta<=0)return;
+ g.save();g.direction='rtl';g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.globalAlpha=ta*.9;g.fillStyle='#f2dfb4';g.fillText(z[0],W/2,110);g.fillStyle='#bcd8ff';g.fillText(z[1],W/2,128);g.restore()}
 // ---------- drawing ----------
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
 function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
 const STARS=[];for(let i=0;i<220;i++)STARS.push([Math.random(),Math.random(),Math.random()*1.3+.3,Math.random()*6.28]);
 let pick=0,HINT=-99;// 0 none, else chosen-time
 function figBox(which){// returns [cx, top, scale]
- const top=150,bottom=H*.68,sc=Math.min((bottom-top)/460,W/(ST.sex?250:470));
- if(!ST.sex)return [W/2+(which==='m'?1:-1)*W*.24,top,sc*.98];
- return [W/2,top,sc]}
+ const top=178,bottom=H*.68,sc=Math.min((bottom-top)/460,W/470);
+ return [W/2+(which==='m'?1:-1)*W*.24,top,sc*.98]}
 function drawFigure(s,cx,top,sc,al,now){const B=BODY[s],X=x=>cx+x*sc,Y=y=>top+(y+16)*sc;
  g.save();g.globalAlpha=al;
  // the tree: 22 paths
@@ -130,7 +172,7 @@ function drawFigure(s,cx,top,sc,al,now){const B=BODY[s],X=x=>cx+x*sc,Y=y=>top+(y
  // the head, divided in two: חכמה (right) and בינה (left)
  g.strokeStyle='rgba(242,223,180,.35)';g.lineWidth=1.2;g.beginPath();g.arc(X(2.5),Y(36),30*sc,-Math.PI/2,Math.PI/2);g.stroke();g.beginPath();g.arc(X(-2.5),Y(36),30*sc,Math.PI/2,Math.PI*1.5);g.stroke();
  // parts
- B.forEach((p,i)=>{const gl=s===ST.sex?glow(p,i):0,x=X(p.x),y=Y(p.y),run=RUN&&RUN.i===i&&s===ST.sex;
+ B.forEach((p,i)=>{const gl=glow(s,p,i),x=X(p.x),y=Y(p.y),run=RUN&&RUN.i===i&&RUN.s===s;
   const base=p.k==='a'?'242,214,150':'150,195,255';const r=(p.k==='a'?1.5:1.1)*sc*1.2+(gl?1.2:0)+(run?2.5+Math.sin(now*8):0);
   g.fillStyle='rgba('+base+','+(.18+.82*gl)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();
   if(gl>.5||run){g.fillStyle='rgba('+base+','+(.12*gl+(run?.3:0))+')';g.beginPath();g.arc(x,y,r*3,0,7);g.fill()}});
@@ -144,20 +186,21 @@ function drawFigure(s,cx,top,sc,al,now){const B=BODY[s],X=x=>cx+x*sc,Y=y=>top+(y
 function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g.clearRect(0,0,W,H);
  for(const s of STARS){g.globalAlpha=.2+.4*(.5+.5*Math.sin(now*1.2+s[3]));g.fillStyle='#fff3dc';g.fillRect(s[0]*W,s[1]*H,s[2],s[2])}g.globalAlpha=1;
  // the genome bar: 22 pairs + X and X or Y, and where the letters have reached
- const bx=14,bw=W-28,by=62;let acc=0;const tot=ST.sex==='f'?GENOME-57227415+156040895:GENOME;const chrs=ST.sex==='f'?CHR.slice(0,23).concat([['X',156040895]]):CHR;
- const done=ST.sex?Math.min(tot,ST.n*PER(ST.sex)):0;
+ const bx=14,bw=W-28,by=62;let acc=0;const tot=GENOME,chrs=CHR;
+ const done=Math.min(tot,ST.m.n*PER('m')),totF=GENOME-57227415+156040895,doneF=Math.min(totF,ST.f.n*PER('f'));
  chrs.forEach(([n,L],k)=>{const x=bx+bw*(1-(acc+L)/tot),w=bw*L/tot-1.5;const f=Math.max(0,Math.min(1,(done-acc)/L));
   g.fillStyle='rgba(242,223,180,.13)';g.fillRect(x,by,w,8);g.fillStyle='rgba(242,200,120,.8)';g.fillRect(x+w*(1-f),by,w*f,8);
   if(w>9){g.font='8px Georgia,serif';g.textAlign='center';g.fillStyle='rgba(242,223,180,.5)';g.fillText(n,x+w/2,by+18)}acc+=L});
  g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.8)';g.direction='rtl';
- if(ST.sex){const B=BODY[ST.sex],a=ST.sex==='f'?252:248;let la=0,lg=0;B.forEach((p,i)=>{if(ST.lit[i]){p.k==='a'?la++:lg++}});
-  g.direction='ltr';g.fillText((ST.sex==='f'?'XX':'XY')+'  ·  '+done.toLocaleString('en-US')+' / '+tot.toLocaleString('en-US'),W/2,by-14);g.direction='rtl';
-  g.font='400 11px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.55)';g.fillText('איברים '+la+'/'+a+' · גידים '+lg+'/365',W/2,by+32)}
+ g.direction='ltr';g.font='600 12px "Frank Ruhl Libre",serif';g.fillText('XY · '+done.toLocaleString('en-US')+'   ·   XX · '+doneF.toLocaleString('en-US')+'   / 3,088,269,832',W/2,by-14);g.direction='rtl';
  // the figures
- if(!ST.sex){['m','f'].forEach(s=>{const [cx,top,sc]=figBox(s);drawFigure(s,cx,top,sc,.95,now);g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.textAlign='center';
-  g.fillText(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX',cx,top+470*sc)})}
- else{const [cx,top,sc]=figBox(ST.sex);drawFigure(ST.sex,cx,top,sc,1,now);const ha=now-HINT<8?Math.min(1,(8-(now-HINT))/2):0;
-  if(ha&&!RUN){g.direction='rtl';g.textAlign='center';g.font='400 12px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,'+(.7*ha)+')';g.fillText('כתוב מילים למטה · כל אות מדליקה איבר',W/2,H*.76);g.fillText('לחיצה ארוכה על הגוף · חזרה לאיש ולאישה',W/2,H*.76+20)}}
+ ['m','f'].forEach(s=>{const [cx,top,sc]=figBox(s);drawFigure(s,cx,top,sc,1,now);const B=BODY[s];let la=0,lg=0;B.forEach((p,i)=>{if(ST[s].lit[i]){p.k==='a'?la++:lg++}});
+  g.direction='rtl';g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.fillText(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX',cx,top+468*sc);
+  g.font='400 10px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.5)';g.fillText('איברים '+la+'/'+(s==='f'?252:248)+' · גידים '+lg+'/365',cx,top+468*sc+15);
+  headBirth(s,cx+0*sc,top+(36+16)*sc,30*sc,now)});
+ zoharLine(now);
+ const ha=now-HINT<8?Math.min(1,(8-(now-HINT))/2):0;
+ if(ha&&!RUN){g.direction='rtl';g.textAlign='center';g.font='400 12px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,'+(.7*ha)+')';g.fillText('כתוב מילים למטה · כל אות נולדת בראש של שניהם ומדליקה בכל אחד איבר',W/2,H*.78)}
  if(RUN)drawExpr(now)}
 // ---------- from DNA to protein: the gate, the polymerase, the ribosome (the real genetic code) ----------
 const CODE='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',BI={T:0,C:1,A:2,G:3};
@@ -166,13 +209,13 @@ const aaOf=(s,c)=>{const t=s.substr(c*3,3);return t.length<3?'*':CODE[BI[t[0]]*1
 const COL={A:'#ffd68c',T:'#ffb3c7',U:'#ff9ad0',C:'#a8d0ff',G:'#c8ffb0'};
 const T1=3,T2=6,CPS=.32,CAP=40;
 function drawExpr(now){const G=GENES[RUN.g],seq=G.seq,age=now-RUN.t,yv=H*.76,amp=13,step=13,N=Math.ceil(W/step)+2,sp=26;
- const p=BODY[ST.sex][RUN.i];
+ const p=BODY[RUN.s][RUN.i];
  if(RUN.K===undefined){let k=0;while(k<CAP&&aaOf(seq,k)!=='*')k++;RUN.K=k;RUN.stop=k<CAP}
  const K=RUN.K,T3=T2+K*CPS,T4=T3+1.8,T5=T4+3;
  if(age>T5){RUN=null;return}
  const cap=(t,y,a)=>{g.direction='rtl';g.textAlign='center';g.font='400 12px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,'+(a??.75)+')';g.fillText(t,W/2,y)};
  g.direction='rtl';g.font='600 14px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.9)';g.textAlign='center';
- g.fillText((p.k==='a'?'איבר':'גיד')+' · '+G.he+' · '+RUN.g+' · כרומוזום '+G.chr,W/2,age<T2?yv-amp-34:yv+amp+72);
+ g.fillText((RUN.s==='m'?'איש':'אישה')+' · '+(p.k==='a'?'איבר':'גיד')+' · '+G.he+' · '+RUN.g+' · כרומוזום '+G.chr,W/2,age<T2?yv-amp-34:yv+amp+72);
  if(age<T2){// 1: the DNA, CH3 on every CG, the π beneath  —  2: the polymerase copies it into RNA (T becomes U)
   const a=Math.min(age,T1),head=Math.min(seq.length,Math.floor(a*sp)),off=(a*sp)%1;
   const polX=age<T1?-1e9:((age-T1)/(T2-T1))*(W+40)-20;
@@ -186,7 +229,7 @@ function drawExpr(now){const G=GENES[RUN.g],seq=G.seq,age=now-RUN.t,yv=H*.76,amp
    const dg=PD[RUN.d0+idx];if(dg!==undefined&&!open){g.fillStyle='rgba(242,223,180,.55)';g.font='400 10px Georgia,serif';g.fillText(dg,x,yv+amp+20)}}
   if(age>=T1){g.fillStyle='rgba(120,190,255,.22)';g.strokeStyle='rgba(160,210,255,.7)';g.beginPath();g.ellipse(polX,yv,22,26,0,0,7);g.fill();g.stroke();
    cap('RNA פולימראז מעתיק את הגן ל-RNA · כל T נהיה U',yv+amp+52)}
-  else{const pos=RUN.pos+Math.floor(Math.min(1,age/T1)*PER(ST.sex));g.font='400 10px Georgia,serif';g.fillStyle='rgba(242,223,180,.45)';g.direction='ltr';g.textAlign='center';g.fillText(pos.toLocaleString('en-US'),W/2,yv+amp+36);
+  else{const pos=RUN.pos+Math.floor(Math.min(1,age/T1)*PER(RUN.s));g.font='400 10px Georgia,serif';g.fillStyle='rgba(242,223,180,.45)';g.direction='ltr';g.textAlign='center';g.fillText(pos.toLocaleString('en-US'),W/2,yv+amp+36);
    if(age>1.2)cap('תחילת הגן פתוחה ב'+G.he+' · השער פתוח · הגן מתבטא',yv+amp+52)}
   return}
  // 3: the ribosome reads three letters at a time and joins the amino acids; 4: the protein goes into its place in the body
@@ -201,7 +244,7 @@ function drawExpr(now){const G=GENES[RUN.g],seq=G.seq,age=now-RUN.t,yv=H*.76,amp
  g.beginPath();g.ellipse(xr,yv+12,32,11,0,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(xr,yv-14,38,17,0,0,7);g.fill();g.stroke();
  g.globalAlpha=1;
  // the chain of amino acids
- const n=Math.max(0,c+1),[fx,ft,fs]=figBox(ST.sex),ox=fx+p.x*fs,oy=ft+(p.y+16)*fs,fly=age<T3?0:Math.min(1,(age-T3)/1.6);
+ const n=Math.max(0,c+1),[fx,ft,fs]=figBox(RUN.s),ox=fx+p.x*fs,oy=ft+(p.y+16)*fs,fly=age<T3?0:Math.min(1,(age-T3)/1.6);
  for(let k=0;k<n;k++){const back=n-1-k;if(back>22&&!fly)continue;
   let x=xr-back*10,y=yv-34-back*4+Math.sin(back*.9+now*2)*5;
   if(fly){const e=fly*fly*(3-2*fly);x+=(ox-x)*e;y+=(oy-y)*e}
@@ -214,15 +257,9 @@ function drawExpr(now){const G=GENES[RUN.g],seq=G.seq,age=now-RUN.t,yv=H*.76,amp
 requestAnimationFrame(frame);
 
 // ---------- choosing: a touch on the figure that is you ----------
-let skipClick=0;
-cv.addEventListener('click',e=>{if(ST.sex||Date.now()<skipClick)return;const sx=e.clientX>W/2?'m':'f';let kept=null;try{kept=JSON.parse(localStorage.getItem('ses_adam_'+sx)||'null')}catch(x){}
- ST.sex=sx;ST.lit=kept?kept.lit:{};ST.n=kept?kept.n:0;save();HINT=performance.now()/1000;$('w').classList.add('on');setTimeout(()=>{try{$('t').focus({preventScroll:true})}catch(x){}},400)});
-// a long press on the body: back to the man and the woman (what each has lit is kept)
-{let lt=0;cv.addEventListener('pointerdown',()=>{if(!ST.sex)return;clearTimeout(lt);lt=setTimeout(()=>{try{localStorage.setItem('ses_adam_'+ST.sex,JSON.stringify({lit:ST.lit,n:ST.n}))}catch(x){}
-  ST.sex=null;ST.lit={};ST.n=0;RUN=null;save();skipClick=Date.now()+900;$('w').classList.remove('on');try{$('t').blur()}catch(x){}},700)});
- ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>clearTimeout(lt)));cv.addEventListener('contextmenu',e=>e.preventDefault())}
+cv.addEventListener('click',()=>{if(begun)try{$('t').focus({preventScroll:true})}catch(x){}});
 // every letter written lights one part
-let last='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>setTimeout(light,k*240))}last=v;if(v.length>80){e.target.value='';last=''}});
+let last='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
 
 // ---------- the Temple: short = leave, long = the manifesto ----------
 {const tp=$('tmpl');let tm=0,long=false;tp.addEventListener('pointerdown',e=>{e.preventDefault();long=false;tp.classList.add('hold');tm=setTimeout(()=>{long=true;tp.classList.remove('hold');location.href='/ses/?lang=he&manifest=1'},650)});
@@ -234,12 +271,12 @@ let begun=0;function fpd(){if(begun&&performance.now()/1000-begun>1.6)return;req
  const now=performance.now()/1000,sc=w/100,br=.55+.45*Math.sin(now*1.6),ag=begun?now-begun:0;
  for(const q of FP){fx.globalAlpha=(.4+.6*br)*(begun?Math.max(0,1-ag/1.4):1);fx.fillStyle='#f6e2b8';const x=w/2+q[0]*sc*(1+ag*ag*2),y=h/2+q[1]*sc*(1+ag*ag*2);fx.beginPath();fx.arc(x,y,(1+.7*br)*sc*.22,0,7);fx.fill()}}
 requestAnimationFrame(fpd);
-window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none';if(ST.sex){$('w').classList.add('on');HINT=performance.now()/1000}},1500)};
+window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none';$('w').classList.add('on');HINT=performance.now()/1000},1500)};
 function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.unMute();PNO.setVolume(80);PNO.playVideo()}}catch(e){}}
 $('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
-window.sesLight=light;window.sesST=ST;
+window.sesLight=light;window.sesST=ST;window.sesSay=c=>{BQ.push(c);light()};window.sesBB=()=>[BB&&BB.ch,BQ.length,PD.length,OFF];
 }
 </script>
 </body></html>

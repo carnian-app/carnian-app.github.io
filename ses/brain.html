@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SES · יקומוח</title>
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;position:relative;z-index:1}
+#bal{position:fixed;inset:0;opacity:.3;mix-blend-mode:screen;pointer-events:none;overflow:hidden;z-index:2}
+#bal iframe{position:absolute;top:50%;left:50%;width:177.8vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#keys{position:fixed;left:0;right:0;bottom:0;height:30vh;display:flex;gap:2px;padding:0 4px;z-index:3;pointer-events:none;opacity:.28;mix-blend-mode:screen}
+#keys .k{flex:1;border-radius:0 0 6px 6px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,240,210,.55));border:1px solid rgba(255,235,200,.4);transform-origin:top;animation:dance 3.7s ease-in-out infinite;transition:background .15s,box-shadow .15s}
+#keys .k.b{flex:.6;height:62%;background:linear-gradient(rgba(40,30,60,.2),rgba(120,90,200,.6));margin:0 -1.2%;z-index:1}
+#keys .k.on{background:linear-gradient(rgba(255,240,200,.3),#ffe3a0);box-shadow:0 0 22px #ffd27a}
+@keyframes dance{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-6px) scaleY(.97)}}
 #touch{position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:9;cursor:pointer;transition:opacity 1.2s,transform 1.2s}
 #touch i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,222,160,.75);animation:rip 2.6s ease-out infinite}
 #touch i:nth-child(2){animation-delay:.85s}#touch i:nth-child(3){animation-delay:1.7s}
@@ -9,13 +16,14 @@
 @keyframes rip{0%{transform:scale(.25);opacity:1}100%{transform:scale(1.5);opacity:0}}@keyframes br{50%{transform:scale(1.5)}}
 #touch.go{opacity:0;transform:scale(3);pointer-events:none}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-</head><body><div id="touch"><i></i><i></i><i></i><b></b></div>
+</head><body><div id="bal" aria-hidden="true"><iframe id="balF" src="https://www.youtube.com/embed/q5YG4LrOyDM?list=PL7bzwMRWRp2hmAMK8iNw-waP09RiC_DUY&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" title="ballet" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>
+<div id="keys" aria-hidden="true"></div><div id="touch"><i></i><i></i><i></i><b></b></div>
 <script type="module">
 import * as THREE from 'three';
 const R=(a,b)=>a+Math.random()*(b-a);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),600)});
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x02010a,.0035);
-const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,3000);
+const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,3000);cam.position.set(0,0,0);
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 function glowTex(c1,c2){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,c1);gr.addColorStop(.3,c2);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const GLOW=glowTex('#fff','rgba(255,255,255,.5)');
@@ -27,6 +35,13 @@ function placeNode(i,z){const a=R(0,6.283),r=Math.pow(Math.random(),.6)*R(20,260
 for(let i=0;i<NODES;i++)placeNode(i,R(-DEPTH,0));
 const nodeGeo=new THREE.BufferGeometry();nodeGeo.setAttribute('position',new THREE.BufferAttribute(nodePos,3));nodeGeo.setAttribute('color',new THREE.BufferAttribute(nodeCol,3));
 const nodeMat=new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});const nodePts=new THREE.Points(nodeGeo,nodeMat);nodePts.frustumCulled=false;scene.add(nodePts);
+// the brain: two hemispheres of neural light, folded like gyri; you see it whole, then fly into it
+const BR=MOB?7000:14000,bPos=new Float32Array(BR*3),bCol=new Float32Array(BR*3);
+for(let i=0;i<BR;i++){const side=i%2?1:-1,u=R(0,6.283),v=Math.acos(R(-1,1)),fold=1+.09*Math.sin(u*9)*Math.sin(v*11)+.05*Math.sin(u*17+v*5),inner=Math.random()<.25?R(.2,.95):1,r=fold*inner;
+ let x=Math.sin(v)*Math.cos(u)*.62*r,y=Math.cos(v)*.78*r,z=Math.sin(v)*Math.sin(u)*1.15*r;x=x+side*.66;if(y<-.45)y=-.45+(y+.45)*.4;
+ const S=MOB?48:70;bPos.set([x*S,y*S,z*S-300],i*3);const k=inner<1?[.45,.4,1]:PAL[(Math.random()*5)|0];bCol.set(k.map(c=>c*(inner<1?.6:1)),i*3)}
+const bGeo=new THREE.BufferGeometry();bGeo.setAttribute('position',new THREE.BufferAttribute(bPos,3));bGeo.setAttribute('color',new THREE.BufferAttribute(bCol,3));
+const brainPts=new THREE.Points(bGeo,new THREE.PointsMaterial({size:2.2,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));brainPts.frustumCulled=false;scene.add(brainPts);
 // fine dust (stars)
 const DUST=MOB?2500:6000,dPos=new Float32Array(DUST*3);for(let i=0;i<DUST;i++){dPos[i*3]=R(-500,500);dPos[i*3+1]=R(-350,350);dPos[i*3+2]=R(-DEPTH,0)}
 const dGeo=new THREE.BufferGeometry();dGeo.setAttribute('position',new THREE.BufferAttribute(dPos,3));
@@ -60,29 +75,38 @@ function audio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();m
 function tick(i){if(!AC)return;const f=440*Math.pow(2,[0,3,5,7,10,12,15][i%7]/12),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(.06,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4);o.connect(g).connect(master);o.start();o.stop(AC.currentTime+1.5)}
 // ---------- voice: what is said becomes tiny crowned letters flying in ----------
 let rec=null,lastLen=0;
-function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;rec=new SR();rec.lang='he-IL';rec.continuous=true;rec.interimResults=true;
- rec.onresult=e=>{let txt='';for(let i=e.resultIndex;i<e.results.length;i++)txt+=e.results[i][0].transcript;const letters=[...txt].filter(c=>c>='א'&&c<='ת');
-  if(letters.length<lastLen)lastLen=0;for(let i=lastLen;i<letters.length;i++){spawn(letters[i],true);tick(i)}lastLen=letters.length;
+function toHeb(t){t=t.toLowerCase();const D=[['sh','ש'],['ch','צ'],['th','ת'],['ph','פ'],['kh','ח'],['ee','י'],['oo','ו']];D.forEach(([a,b])=>t=t.split(a).join(b));
+ const M={a:'א',b:'ב',c:'ק',d:'ד',e:'ע',f:'פ',g:'ג',h:'ה',i:'י',j:'ג',k:'כ',l:'ל',m:'מ',n:'נ',o:'ו',p:'פ',q:'ק',r:'ר',s:'ס',t:'ט',u:'ו',v:'ו',w:'ו',x:'ק',y:'י',z:'ז',
+ 'а':'א','б':'ב','в':'ו','г':'ג','д':'ד','е':'ע','ж':'ז','з':'ז','и':'י','й':'י','к':'כ','л':'ל','м':'מ','н':'נ','о':'ו','п':'פ','р':'ר','с':'ס','т':'ט','у':'ו','ф':'פ','х':'ח','ц':'צ','ч':'צ','ш':'ש','щ':'ש','ы':'י','э':'א','ю':'י','я':'י'};
+ return [...t].map(c=>M[c]||c).join('')}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;rec=new SR();rec.lang=(navigator.language||'he-IL');rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let txt='';for(let i=e.resultIndex;i<e.results.length;i++)txt+=e.results[i][0].transcript;const letters=[...toHeb(txt)].filter(c=>c>='א'&&c<='ת');
+  if(letters.length<lastLen)lastLen=0;for(let i=lastLen;i<letters.length;i++){spawn(letters[i],true);noteOf(letters[i],(i-lastLen)*.18)}lastLen=letters.length;
   if(e.results[e.results.length-1].isFinal)lastLen=0};
  rec.onend=()=>{try{rec.start()}catch(e){}};try{rec.start()}catch(e){}}
 window.sesSay=t=>[...t].filter(c=>c>='א'&&c<='ת').forEach((c,i)=>setTimeout(()=>{spawn(c,true);tick(i)},i*120));
 // ---------- one touch: the consent, the birth ----------
-let started=false,speed=0;
+let started=false,speed=0,startT=0;
+const KEYS=[];{const box=document.getElementById('keys');for(let i=0;i<22;i++){const d=document.createElement('div');d.className='k'+([1,3,6,8,10].includes(i%12)?' b':'');d.style.animationDelay=(i*.17)+'s';box.appendChild(d);KEYS.push(d)}}
+function press(i,when){setTimeout(()=>{const k=KEYS[(i%22+22)%22];k.classList.add('on');setTimeout(()=>k.classList.remove('on'),420)},(when||0)*1000)}
+setInterval(()=>{try{document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'nextVideo',args:[]}),'*');document.getElementById('balF').contentWindow.postMessage(JSON.stringify({event:'command',func:'mute',args:[]}),'*')}catch(e){}},7000);
+let strikeFn=null;function noteOf(ch,when){if(strikeFn){const k=LET.indexOf(ch);strikeFn(60+[0,2,3,5,7,8,10,12,14,15,17,19,20,22,24,26,27,29,31,32,34,36][k<0?0:k],when||0,.7,3);press(k<0?0:k,when)}else tick(0)}
 function piano(){if(!AC)return;master.gain.linearRampToValueAtTime(.45,AC.currentTime+3);
  const keyHz=n=>440*Math.pow(2,(n-69)/12);
- function strike(n,when,vel,len){const t=AC.currentTime+when,f=keyHz(n),out=AC.createGain();out.gain.value=0;out.connect(master);
+ var strike=function(n,when,vel,len){const t=AC.currentTime+when,f=keyHz(n),out=AC.createGain();out.gain.value=0;out.connect(master);
   [[1,1],[2,.45],[3,.22],[4,.12],[5,.06]].forEach(([h,a],k)=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=f*h*(1+k*.0008);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*vel,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len/(1+k*.6));o.connect(g).connect(out);o.start(t);o.stop(t+len+.1)});
   out.gain.setValueAtTime(.22,t)}
+ strikeFn=strike;const _st=strike;strike=(n,w,v,l)=>{_st(n,w,v,l);press(n-48,w)};
  const prog=[[57,64,69,72],[53,60,65,69],[48,55,64,67],[55,62,67,71]];let bar=0;
- function play(){const ch=prog[bar%4];strike(ch[0]-12,0,.9,6);[0,1,2,3,2,1,2,3].forEach((x,i)=>strike(ch[x],.35+i*.42,.45+.2*Math.random(),3.5));if(bar%2)strike(ch[3]+12,1.6,.35,4);bar++;setTimeout(play,3700)}
+ function play(){const ch=prog[bar%4];strike(ch[0]-12,0,.9,6);[0,1,2,3,2,1,2,3].forEach((x,i)=>strike(ch[x],.35+i*.42,.28+.12*Math.random(),3.5));if(bar%2)strike(ch[3]+12,1.6,.35,4);bar++;setTimeout(play,3700)}
  play()}
-addEventListener('pointerdown',()=>{if(started)return;started=true;document.getElementById('touch').classList.add('go');audio();piano();listen();
+addEventListener('pointerdown',()=>{if(started)return;started=true;startT=clock.elapsedTime;document.getElementById('touch').classList.add('go');audio();piano();listen();
  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fromPlace(p.coords.latitude,p.coords.longitude),()=>{},{timeout:8000})});
 // ---------- the endless dive ----------
 const clock=new THREE.Clock();let ambientAt=0;
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),T=clock.elapsedTime;
- speed+= ((started?260:6)-speed)*dt*.5;
- cam.position.z-=speed*dt;cam.position.x=Math.sin(T*.07+heading)*30;cam.position.y=Math.cos(T*.05+seed*.001)*18;
+ speed+=((started?(T-startT<4?25:260):4)-speed)*dt*(started&&T-startT>4?.5:1.5);
+ cam.position.z-=speed*dt;brainPts.rotation.y=Math.sin(T*.15)*.25;cam.position.x=Math.sin(T*.07+heading)*30*Math.min(1,Math.max(0,cam.position.z<-260?1:0));cam.position.y=Math.cos(T*.05+seed*.001)*18*Math.min(1,cam.position.z<-260?1:0);
  cam.rotation.z=Math.sin(T*.05)*.15;cam.lookAt(cam.position.x*.5,cam.position.y*.5,cam.position.z-200);
  
  // recycle what passed behind you to the far deep ahead

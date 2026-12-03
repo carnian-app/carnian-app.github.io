@@ -34,11 +34,6 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 #pink.on{opacity:.3}
 #pink>div,#pink iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw;transform:translate(-50%,-50%);border:0;transition:opacity 1.5s}
 #pno.back.show{filter:none;opacity:.3;z-index:3;transition:opacity 2.5s}
-#pearl{position:fixed;top:max(12px,env(safe-area-inset-top));left:64px;transform:scale(.6);width:44px;height:44px;border-radius:50%;z-index:44;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.2s,transform .4s;
- background:radial-gradient(circle at 34% 30%,#ffffff 0%,#f7f1ea 22%,#e9dfe6 48%,#d4cbd8 72%,#bfb6c8 100%);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.45),inset -4px -6px 10px rgba(150,140,170,.35);
- display:flex;align-items:center;justify-content:center;color:#c9962c;font:700 22px Georgia,serif;text-shadow:0 1px 0 #fff3c4,0 0 6px rgba(201,150,44,.55)}
-#pearl.on{opacity:.92;pointer-events:auto;transform:scale(1)}
-#pearl:active{transform:scale(.92)}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="w"><input id="t" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתוב מילים…" class="notranslate" translate="no"></div>
@@ -250,14 +245,14 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <div id="exitV"></div>
 <div id="seal" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg></div>
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
-<button id="pearl" type="button" aria-label="פסנתר">♫</button><canvas id="intro"></canvas><div id="pink" aria-hidden="true"><div id="pk0"></div><div id="pk1"></div><div id="pk2"></div><div id="pk3"></div><div id="pk4"></div><div id="pk5"></div></div><div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
+<canvas id="intro"></canvas><div id="pink" aria-hidden="true"><div id="pk0"></div><div id="pk1"></div><div id="pk2"></div><div id="pk3"></div><div id="pk4"></div><div id="pk5"></div></div><div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
 <div id="foot"><div dir="rtl">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div><div dir="ltr">jalivald2@gmail.com · Jabothinsky 54 2 Givataym Israel 5331318</div></div>
 <script>
 var PNO=null,PK=[],PINK_ON=0,PINK_T0=0,PINK_DUR=350,PINKDONE=0,PNOGO=0;window.__pnoOK=0;
 // the entry: P!NK "What's Up" (PinkVEVO, live at Wembley), six layers 0.6 s apart, 70% transparent; the piano waits for the man and the woman
-function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'ppEmKO9jmAg',playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1},
- events:{onReady:e=>{try{e.target.setVolume(80);if(window.__pnoOK){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{if(!window.__pnoOK){e.target.pauseVideo();return}e.target.unMute();e.target.setVolume(80)}catch(x){}}if(e.data===0&&window.__pnoOK){try{const c=(e.target.getVideoData()||{}).video_id;e.target.loadVideoById(c==='ppEmKO9jmAg'?'Vj8ApLjK-Lo':'ppEmKO9jmAg')}catch(x){}}}}});
+function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{try{e.target.setVolume(80);if(window.__pnoOK){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{if(!window.__pnoOK){e.target.pauseVideo();return}e.target.unMute();e.target.setVolume(80)}catch(x){}}}}});
  for(let k=0;k<6;k++){PK[k]=new YT.Player('pk'+k,{videoId:'-BoTx70RRe0',playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},
   events:{onReady:e=>{try{e.target.mute();e.target.setVolume(60);const d=e.target.getDuration();if(k===5&&d>30)PINK_DUR=d}catch(x){}const f=document.getElementById('pk'+k);if(f)f.style.opacity=(1/(k+1)).toFixed(3)},
    onStateChange:e=>{if(e.data===0){const f=document.getElementById('pk'+k);if(f)f.style.opacity=0;if(k===5)pinkEnd()}}}})}}
@@ -628,7 +623,7 @@ let TD=null;function iTime(){const e=performance.now()/1000-IT0,H0=21,H1=23.4;if
  if(!PINKDONE){const D=Math.max(PINK_DUR-H0,1);return H0+Math.min(1,(e-H0)/D)*(H1-H0)}
  if(TD===null){const D=Math.max(PINK_DUR-H0,1),ed=PINKDONE-IT0;TD=[ed<H0?ed:H0+Math.min(1,(ed-H0)/D)*(H1-H0),PINKDONE]}const dt=performance.now()/1000-TD[1];return TD[0]+Math.max(0,dt-THR_T)}
 function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
- if(t>26.2&&!PNOGO){PNOGO=1;window.__pnoOK=1;$('pno').classList.add('show');piano();$('pearl').classList.add('on')}if(IW!==innerWidth||IH!==innerHeight)iSize();
+ if(t>26.2&&!PNOGO){PNOGO=1;window.__pnoOK=1;$('pno').classList.add('show');piano()}if(IW!==innerWidth||IH!==innerHeight)iSize();
  const W2=IW/2,H2=IH/2,M=Math.min(IW,IH);ix.globalAlpha=1;ix.fillStyle='#000';ix.fillRect(0,0,IW,IH);
  // A · 0–5s  a point in the middle, growing stronger, becoming endless light
  if(t<6.2){const p=seg(t,0,5),r=2+p*p*M*1.1,a=Math.min(1,.25+p);iGlow(W2,H2,r*1.6,a,'255,246,225');iGlow(W2,H2,r*.35,1,'255,255,250');
@@ -715,8 +710,7 @@ function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
 window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');IC.style.display='block';iSize();IT0=performance.now()/1000;requestAnimationFrame(intro);$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none'},1500)};
 function piano(){if(!window.__pnoOK)return;try{if(PNO&&PNO.unMute){PNO.unMute();PNO.setVolume(80);if(PNO.getPlayerState()!==1)PNO.playVideo()}}catch(e){}}
 $('pno').style.pointerEvents='none';
-// the pearl with the golden note: switches between the two pianos (Passacaglia ⟷ the SES piano)
-$('pearl').addEventListener('click',e=>{e.stopPropagation();try{const cur=(PNO.getVideoData()||{}).video_id,A='ppEmKO9jmAg',B='Vj8ApLjK-Lo';PNO.loadVideoById(cur===A?B:A);PNO.unMute();PNO.setVolume(80)}catch(x){}});$('start').addEventListener('click',()=>{pinkGo();aBegin()});
+$('start').addEventListener('click',()=>{pinkGo();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);addEventListener('pointerdown',()=>{window.__tapped=1},true);
 // one touch on the fingerprint starts the piano and the opening together (sound is allowed only after a touch)
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);

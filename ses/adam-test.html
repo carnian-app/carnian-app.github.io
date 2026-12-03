@@ -582,6 +582,11 @@ function iRose(x,y,R,p,rot,a){// the 360×360: circles turning around the centre
  const n=24,k=Math.floor(n*p);ix.save();ix.translate(x,y);ix.rotate(rot);ix.strokeStyle='rgba(242,220,170,'+(.55*a)+')';ix.lineWidth=Math.max(.6,R/160);
  for(let j=0;j<=k&&j<n;j++){const t=j/n*6.2832,f=j<k?1:(n*p-k);ix.globalAlpha=f;ix.beginPath();ix.arc(Math.cos(t)*R/2,Math.sin(t)*R/2,R/2,0,6.2832);ix.stroke()}
  ix.globalAlpha=a;ix.strokeStyle='rgba(255,236,190,.9)';ix.lineWidth=Math.max(1,R/90);ix.beginPath();ix.arc(0,0,R,0,6.2832*Math.min(1,p*1.2));ix.stroke();ix.restore()}
+// the wheel turns one sixth (60°) on every 0.6 s beat: six echoes of the song, six positions, one full turn every 3.6 s
+let ROT_END=null;function wheelRot(t){const now=performance.now()/1000;
+ if(PINK_ON&&!PINKDONE){const b=(now-PINK_T0)/.6,s=Math.floor(b),f=Math.min(1,(b-s)*5),e=f*f*(3-2*f);return (s+e)*Math.PI/3}
+ if(PINK_ON&&PINKDONE){if(ROT_END===null){const b=(PINKDONE-PINK_T0)/.6;ROT_END=[Math.ceil(b)*Math.PI/3,t]}return ROT_END[0]+(t-ROT_END[1])*.25}
+ return t*.25}
 let TD=null;function iTime(){const e=performance.now()/1000-IT0,H0=21,H1=23.4;if(!PINK_ON||e<H0)return e;
  if(!PINKDONE){const D=Math.max(PINK_DUR-H0,1);return H0+Math.min(1,(e-H0)/D)*(H1-H0)}
  if(TD===null){const D=Math.max(PINK_DUR-H0,1),ed=PINKDONE-IT0;TD=[ed<H0?ed:H0+Math.min(1,(ed-H0)/D)*(H1-H0),PINKDONE]}return TD[0]+(performance.now()/1000-TD[1])}
@@ -605,7 +610,7 @@ function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
   ix.globalAlpha=1;// the far point in the middle, calling
   const fp=seg(t,8,17.5);iGlow(W2,H2,6+fp*fp*M*.9,.35+.65*fp,'255,238,200');ix.fillStyle='#fff';ix.beginPath();ix.arc(W2,H2,1.4+fp*fp*20,0,7);ix.fill()}
  // D · 17–24s  inside the point: it fills you, grows, and you are it — 360×360, G in the middle, ה׳, ∞ around; the world that led you is now inside it
- if(t>16.8&&t<25.5){const a=seg(t,16.8,18.2)*(1-seg(t,24,25.5)),R=M*.36*(.6+.4*seg(t,17,21)),rot=t*.25;
+ if(t>16.8&&t<25.5){const a=seg(t,16.8,18.2)*(1-seg(t,24,25.5)),R=M*.36*(.6+.4*seg(t,17,21)),rot=wheelRot(t);
   iGlow(W2,H2,R*1.8,.28*a,'255,226,170');
   for(let i=0;i<IP.length;i+=2){const q=IP[i],rr=R*.92*Math.sqrt(q.d),an=q.a+t*(.5-q.d*.3);// the stars, now within
    ix.globalAlpha=a*(.35+.4*Math.sin(t*2+q.ph));ix.fillStyle=q.h?'#9cc8ff':'#ffd68c';ix.fillRect(W2+Math.cos(an)*rr-.8,H2+Math.sin(an)*rr-.8,1.6,1.6)}

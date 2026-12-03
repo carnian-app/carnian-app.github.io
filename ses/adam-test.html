@@ -589,9 +589,9 @@ function beatLetters(W2,H2,R,a,t){const now=performance.now()/1000;
  if(PINK_ON&&!PINKDONE&&t>17.4){const s=Math.floor((now-PINK_T0)/.6);if(s>LASTBEAT){LASTBEAT=s;const ang=s*Math.PI/3-Math.PI/2+(Math.random()-.5)*1.05,far=Math.hypot(W2,H2)*1.05,u=Math.random();
   FLY.push({ch:LET27[s%27],born:PINK_T0+s*.6,ang,d:R*.25+(far-R*.25)*Math.sqrt(u),z:.45+.55*(1-u),tw:Math.random()*6.28})}}
  const N=FLY.length,thr=PINKDONE?Math.min(1.2,(now-PINKDONE)/(THR_T-1.2)):-1;let hits=0;
- if(thr>=0&&N){for(let i=0;i<N;i++){const f=FLY[i],st=i/N,q=(thr-st)/.12;if(q<=0)break;const d=f.d,x=W2+Math.cos(f.ang)*d,y=H2+Math.sin(f.ang)*d,h=Math.min(1,q),tr=i%2?'200,16,46':'220,40,60';
-   ix.save();ix.globalAlpha=a*(q<2?.75:.35);ix.strokeStyle='rgba('+tr+',1)';ix.lineWidth=Math.max(.6,R*.004);ix.beginPath();ix.moveTo(x,y);ix.lineTo(x+(W2-x)*h,y+(H2-y)*h);ix.stroke();
-   if(q<1){ix.globalAlpha=a;ix.fillStyle='#ff3b55';ix.shadowColor='#ff2244';ix.shadowBlur=10;ix.beginPath();ix.arc(x+(W2-x)*h,y+(H2-y)*h,Math.max(1.6,R*.012),0,7);ix.fill()}else hits++;ix.restore()}
+ if(thr>=0&&N){for(let i=0;i<N;i++){const f=FLY[i],st=i/N,q=(thr-st)/.12;if(q<=0)break;const d=f.d,x=W2+Math.cos(f.ang)*d,y=H2+Math.sin(f.ang)*d,tr=i%2?'200,16,46':'220,40,60';// no travel: the thread is there at once, whole, a flash of endless light, then scarlet
+   ix.save();if(q<1.2){ix.globalAlpha=a*(1-q/1.2);ix.strokeStyle='#fffdf4';ix.shadowColor='#ffffff';ix.shadowBlur=16;ix.lineWidth=Math.max(1.4,R*.01);ix.beginPath();ix.moveTo(x,y);ix.lineTo(W2,H2);ix.stroke();ix.shadowBlur=0}
+   ix.globalAlpha=a*(q<3?.8:.4);ix.strokeStyle='rgba('+tr+',1)';ix.lineWidth=Math.max(.6,R*.004);ix.beginPath();ix.moveTo(x,y);ix.lineTo(W2,H2);ix.stroke();hits++;ix.restore()}
   if(hits){const pulse=.5+.5*Math.sin(now*12);ix.save();ix.globalAlpha=a*.35*pulse;iGlow(W2,H2,R*.45,.6,'220,30,60');ix.restore()}}
  for(const f of FLY){const age=now-f.born;
   const go=age<.6?0:Math.min(1,(age-.6)/2.4),e=go*go*(3-2*go),d=f.d*e,x=W2+Math.cos(f.ang)*d,y=H2+Math.sin(f.ang)*d,

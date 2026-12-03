@@ -598,6 +598,12 @@ function beatLetters(W2,H2,R,a,t){const now=performance.now()/1000;
   if(n&&age>=.6){const k=Math.min(1,(age-.6)/.15),top=y-sz*.42,h=sz*.2*k,gap=sz*.13;ix.strokeStyle='#f2c878';ix.fillStyle='#f2c878';ix.lineWidth=Math.max(.8,sz*.045);
    for(let j=0;j<n;j++){const tx=x-w*.12+(j-(n-1)/2)*gap;ix.beginPath();ix.moveTo(tx,top);ix.lineTo(tx,top-h);ix.stroke();ix.beginPath();ix.arc(tx,top-h,Math.max(.8,sz*.045),0,7);ix.fill()}}
   ix.restore()}}
+// the two infinity rings (matter, antimatter) step with the beat in opposite directions; four ∞ made of a 6 and a 9 turn with them
+function ringRot(t){return (PINK_ON&&!PINKDONE)?wheelRot(t):t*.9}
+function inf69(W2,H2,R,t,a){const B=(PINK_ON&&!PINKDONE)?wheelRot(t):t*.6,sz=Math.round(R*.13);
+ for(let j=0;j<4;j++){const an=B+j*Math.PI/2,x=W2+Math.cos(an)*R*1.3,y=H2+Math.sin(an)*R*1.3;ix.save();ix.globalAlpha=a;ix.translate(x,y);ix.font='600 '+sz+'px Georgia,serif';ix.textAlign='center';ix.textBaseline='middle';ix.direction='ltr';
+  ix.save();ix.translate(-sz*.27,0);ix.rotate(Math.PI/2);ix.fillStyle='#ffd68c';ix.fillText('6',0,0);ix.restore();
+  ix.save();ix.translate(sz*.27,0);ix.rotate(Math.PI/2);ix.fillStyle='#9cc8ff';ix.fillText('9',0,0);ix.restore();ix.restore()}}
 let ROT_END=null;function wheelRot(t){const now=performance.now()/1000;
  if(PINK_ON&&!PINKDONE){const b=(now-PINK_T0)/.6,s=Math.floor(b),f=Math.min(1,(b-s)*5),e=f*f*(3-2*f);return (s+e)*Math.PI/3}
  if(PINK_ON&&PINKDONE){if(ROT_END===null){const b=(PINKDONE-PINK_T0)/.6;ROT_END=[Math.ceil(b)*Math.PI/3,t]}return ROT_END[0]+(t-ROT_END[1])*.25}
@@ -631,10 +637,10 @@ function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
    ix.globalAlpha=a*(.35+.4*Math.sin(t*2+q.ph));ix.fillStyle=q.h?'#9cc8ff':'#ffd68c';ix.fillRect(W2+Math.cos(an)*rr-.8,H2+Math.sin(an)*rr-.8,1.6,1.6)}
   iRose(W2,H2,R,seg(t,17.4,21.5),rot,a);beatLetters(W2,H2,R,a,t);
   for(let k=0;k<2;k++){const rr=R*(k?1.08:1.16),m=90;ix.fillStyle=k?'#9cc8ff':'#ffd68c';// matter and antimatter rings
-   for(let j=0;j<m;j++){const an=j/m*6.283+(k?-t*.9:t*.9);ix.globalAlpha=a*((j%6)?.35:.8);ix.fillRect(W2+Math.cos(an)*rr-1,H2+Math.sin(an)*rr-1,2,2)}}
+   for(let j=0;j<m;j++){const an=j/m*6.283+(k?-ringRot(t):ringRot(t));ix.globalAlpha=a*((j%6)?.35:.8);ix.fillRect(W2+Math.cos(an)*rr-1,H2+Math.sin(an)*rr-1,2,2)}}
   ix.globalAlpha=a;ix.textAlign='center';ix.textBaseline='middle';ix.fillStyle='#fff1d2';ix.font='700 '+Math.round(R*.3)+'px "Frank Ruhl Libre",Georgia,serif';ix.fillText('G',W2,H2+R*.02);
   ix.globalAlpha=a*seg(t,19,20.5);ix.font='600 '+Math.round(R*.17)+'px "Frank Ruhl Libre",serif';ix.fillStyle='#f6dca0';ix.fillText('ה׳',W2,H2-R*.58);
-  ix.font='400 '+Math.round(R*.14)+'px Georgia,serif';ix.fillStyle='#cfe0ff';for(let j=0;j<3;j++){const an=t*.6+j*2.094;ix.fillText('∞',W2+Math.cos(an)*R*1.3,H2+Math.sin(an)*R*1.3)}
+  ix.font='400 '+Math.round(R*.14)+'px Georgia,serif';ix.fillStyle='#cfe0ff';inf69(W2,H2,R,t,a);
   ix.globalAlpha=a*seg(t,20,21)*(1-seg(t,23,24));ix.font='400 '+Math.round(R*.09)+'px Georgia,serif';ix.fillStyle='rgba(242,223,180,.8)';ix.direction='ltr';ix.fillText('360 × 360',W2,H2+R*.27);ix.globalAlpha=1;
   {// how π is born: circumference ÷ diameter, and the endless series that starts from 3 (Nilakantha)
    const fa=a*seg(t,19.2,19.8);if(fa){ix.direction='ltr';ix.textAlign='center';ix.textBaseline='middle';

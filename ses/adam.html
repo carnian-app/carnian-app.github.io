@@ -702,7 +702,7 @@ const SKY=[[101.29,-16.72,-1.4],[95.99,-52.7,-0.6],[-146.08,19.18,-0.1],[-140.1,
   x.font='600 26px '+F;x.fillStyle='rgba(242,223,180,.9)';
   x.direction=DIR();x.fillText(d.toLocaleDateString(LX()==='he'?'he-IL':(navigator.language||'en'),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString(LX()==='he'?'he-IL':(navigator.language||'en'),{hour:'2-digit',minute:'2-digit'}),Wd/2,1222);
   x.direction='ltr';x.font='400 24px '+F;x.fillStyle='rgba(242,223,180,.75)';const f=(v,p,n)=>Math.abs(v).toFixed(spot.exact?4:2)+'° '+(v>=0?p:n);
-  x.fillText(f(spot.lat,'N','S')+'  ·  '+f(spot.lon,'E','W')+(spot.exact?'':'  (≈)')+'  ·  '+sky.length+' '+Lt('stars'),Wd/2,1262);
+  x.fillText(f(spot.lat,'N','S')+'  ·  '+f(spot.lon,'E','W')+(spot.exact?'':'  (≈)')+'  ·  '+sky.length+' '+(LX()==='he'?'כוכבים מעליך':Lt('stars')),Wd/2,1262);
   // the wax seal
   const sx=Wd-90,sy=80,Rr=52,gr=x.createRadialGradient(sx-16,sy-18,2,sx,sy,Rr);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
   x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=Rr*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();

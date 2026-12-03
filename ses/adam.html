@@ -585,7 +585,7 @@ window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classLi
 function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.unMute();PNO.setVolume(80);PNO.playVideo()}}catch(e){}}
 $('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);
-setTimeout(()=>{aBegin();$('start').style.transition='opacity .4s'},300);// the opening starts at once, with the piano
+if(/; wv\)/.test(navigator.userAgent)){$('start').style.display='none';setTimeout(()=>{aBegin()},200)}// in the app: the opening starts at once, with the piano; in a browser: one touch on the fingerprint (browsers allow sound only after a touch)
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
 
 // ---------- the SES seal: the man and the woman as they are now, the words written, sealed, to WhatsApp ----------

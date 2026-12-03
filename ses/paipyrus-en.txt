@@ -1,0 +1,32 @@
+HybridWays · Global Trust Layer: Paipyrus
+Ofer Meir Vald · December 3, 2026
+
+SUMMARY
+Paipyrus is the second branch of HybridWays: a physical root of trust that ends passwords and remote impersonation. Each user holds a calibrated optical ring whose response pattern comes from its own material and cannot be cloned. Light returning from the ring and from the fiber proves who the owner is, and that nobody tapped the line on the way. The name joins π (a never-repeating personal sequence) and papyrus (the first writing medium, made from a water plant).
+
+HOW IT WORKS
+1. Fiber fingerprint. Every optical fiber reflects a faint, unique pattern of light back along its length (Rayleigh backscatter). Any tap or bend changes that pattern at a measurable point, so interception reveals itself and its location.
+2. The ring as a physical unclonable function (PUF). The ring scatters light in a pattern fixed by random structure in its material. It is calibrated once, face to face. Each authentication sends a fresh challenge, so a recorded answer is worthless.
+3. Root of trust with zero knowledge. All of the user's digital identities derive from the ring and can be revoked and reissued. The ring proves it holds the secret without ever revealing it. A behavioral signature (how the owner draws a letter) ties the ring to the person.
+4. Moving target and secret sharing. Identifiers rotate every second, and data is split into many fragments over different paths. A single fragment means nothing; only the final collector, the ring holder, can reassemble the whole.
+5. Network-wide alarm and deception. Calibration fixes in advance what the owner may approve. A request outside that pattern stops, and two independent signals raise an alarm across the network that marks the attacker permanently. Attackers who probe are shown a convincing decoy while the owner is alerted. A duress signature (6 vs 9: the same shape, inverted) lets a coerced owner appear to comply while nothing moves.
+
+THREAT COVERAGE (by design; not yet tested in a prototype)
+- Password theft and phishing: closed. No password exists; senders without a ring cannot reach the user.
+- Remote impersonation: closed. The secret exists only inside the physical ring.
+- Line tapping: closed. Returning light shows where the fiber was touched.
+- Replay of recorded answers: closed. A fresh challenge every time.
+- Interception in transit: closed. Each fragment is meaningless alone.
+- Coercion: closed. Duress signature: the attacker sees success, nothing moves, an alarm sounds silently.
+- Deception (social engineering): closed. Requests outside the calibrated pattern stop; impersonating a calibrated party fails without its ring. Residual: a real calibrated party that lies is marked permanently after one attempt.
+- Malware on the device: mostly closed. Not only detect but heal: on every connection the device is rebuilt from the clean backup held in the calibration, so malware has nothing to hold on to. Residual: malware inside the hardware itself.
+- Theft of the ring: closed. The calibration holds a point that cannot be touched, from which every letter derives. Before any action a verification question is asked that only the owner can answer from the calibration; anyone else exposes himself, and any change raises the alarm.
+- Recovery after a breach: closed. A sealed offline backup and a second calibrated ring; after a breach identities are reissued from the same calibration, and a blocked owner gets a second verification window without losing anything.
+
+STATUS AND NEXT STEP
+Status: a design, not yet a product. Each building block is established in research or industry: fiber backscatter fingerprinting and OTDR, optical PUFs, challenge-response, zero-knowledge proofs, secret sharing (Shamir), duress codes and deception technology. The novelty is combining them into one user-owned trust layer anchored in a physical ring.
+Next step: a minimal live prototype: one ring, one calibration, one fresh challenge answered correctly, and one tap on a test fiber that raises the alarm, as a public demonstration that outside engineers can try to break.
+Engineering question, direction to a solution: temperature, pressure and vibration shift the ring's pattern slightly. Water is the ruler: its refractive index (1.333), density and speed of sound change with temperature and pressure by known laws, with fixed reference points (maximum density at 4°C; the triple point at 0.01°C, which defined the kelvin until 2019). The ring measures temperature and pressure together with the light and predicts the expected drift; what the law explains is corrected, and a change the law does not explain raises the alarm. To be verified in the lab.
+
+Published openly on December 3, 2026 as proof of creation and as prior art, so that no one can lock this idea under a patent.
+© 2026 HybridWays · Ofer Meir Vald (Meir Ofer Vald) · Sentio Ergo Sum · jalivald2@gmail.com

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000">
+<meta name="theme-color" content="#000"><meta name="google" content="notranslate">
 <title>SES · אדם</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=block" rel="stylesheet">
@@ -10,6 +10,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 #cv{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 #w{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 44px);transform:translateX(-50%);width:min(520px,90vw);z-index:5;display:none}
 #w.on{display:block}
+#t.fade{color:transparent!important;transition:color .7s}
 #t{width:100%;box-sizing:border-box;background:rgba(5,6,12,.85);color:#fff3dc;border:1px solid rgba(242,200,120,.35);border-radius:999px;padding:12px 18px;font:400 18px 'Frank Ruhl Libre',David,serif;outline:none;text-align:center}
 #t::placeholder{color:rgba(242,223,180,.45)}
 #tmpl{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:45;opacity:.55;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -408,7 +409,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now()/1000;g
   g.direction=DIR();g.textAlign='center';g.font='600 13px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.7)';g.fillText(LX()==='he'?(s==='m'?'איש · רמ"ח · XY':'אישה · רנ"ב · XX'):(Lt(s==='m'?'man':'woman')+' · '+(s==='m'?'248 · XY':'252 · XX')),cx,top+468*sc);
   g.font='400 10px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,.5)';g.fillText((LX()==='he'?'איברים ':Lt('organs')+' ')+la+'/'+(s==='f'?252:248)+(LX()==='he'?' · גידים ':' · '+Lt('sinews')+' ')+lg+'/365',cx,top+468*sc+15);
   headBirth(s,cx+0*sc,top+(36+16)*sc,30*sc,now)});
- zoharLine(now);
+ zoharLine(now);drawRise(now);
  const ha=now-HINT<8?Math.min(1,(8-(now-HINT))/2):0;
  if(ha&&!RUN){g.direction=DIR();g.textAlign='center';g.font='400 12px "Frank Ruhl Libre",serif';g.fillStyle='rgba(242,223,180,'+(.7*ha)+')';g.fillText(LX()==='he'?'כתוב מילים למטה · כל אות נולדת בראש של שניהם ומדליקה בכל אחד איבר':Lt('hint'),W/2,H*.78)}
  if(RUN)drawExpr(now)}
@@ -477,7 +478,7 @@ let LG=(()=>{let l=((navigator.languages&&navigator.languages[0])||navigator.lan
 const LX=()=>LG==='he'?'he':(I18N.T[LG]?LG:'en'),DIR=()=>RTLL[LX()]?'rtl':'ltr';
 function Lt(k,o){const a=I18N.T[LX()]||I18N.T.en;let t=a[I18N.K.indexOf(k)];if(o!==undefined)t=t.split('{o}').join(o);return t}
 const ORGN=h=>LX()==='he'?h:Lt(HEORG[h]||'heart');
-function setLang(l){if(l==='iw')l='he';LG=l;const x=LX();document.documentElement.lang=x;
+function setLang(l){if(l==='iw')l='he';LG=l;const x=LX();
  try{document.querySelector('#start p').dir=DIR()}catch(e){}if(x!=='he'){try{document.querySelector('#start p').innerHTML=Lt('start');$('t').placeholder=Lt('ph')}catch(e){}}
  else{try{document.querySelector('#start p').innerHTML='אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.';$('t').placeholder='כתוב מילים…'}catch(e){}}}
 function langOf(c){const k=c.codePointAt(0);if(/[\u05D0-\u05EA]/.test(c))return 'he';if(/[\u0400-\u04FF]/.test(c))return /[іїєґ]/i.test(c)?'uk':'ru';
@@ -537,7 +538,11 @@ const HEB=(()=>{const M={},add=(s,h)=>[...s].forEach(c=>M[c]=h);
   if(/\p{L}/u.test(c)){const k=c.codePointAt(0);return A[k%22]}// a letter of a script with no sound table yet: its place among the 22, by its code
   return ''};// digits, signs and spaces create nothing
  return {one,str:s=>{let o='',a=[...s];for(let i=0;i<a.length;i++){const p=(a[i]+(a[i+1]||'')).toLowerCase();if(D[p]){o+=D[p];i++;continue}if(/\s/.test(a[i])){o+=' ';continue}o+=one(a[i])}return o.replace(/ +/g,' ').trim().replace(/[כמנפצ](?=\s|$)/g,c=>({'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'})[c])}}})();window.HEB=HEB;
-let last='',WR='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){WR+=[...v].slice(-add).join('');[...v].slice(-add).forEach(c=>{const l=langOf(c);if(!l)return;if(l==='latin'){if(LX()==='he'||RTLL[LX()]||!/^(en|fr|es|pt|it|de|nl|pl|ro|tr|vi|id|sw)$/.test(LX()))setLang('en')}else if(l!==LX())setLang(l)});const nw=[...v].slice(-add).flatMap(c=>[...HEB.one(c)]);nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
+let last='',WR='',RIDLE=0;const RISE=[];$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){WR+=[...v].slice(-add).join('');[...v].slice(-add).forEach(c=>{const l=langOf(c);if(!l)return;if(l==='latin'){if(LX()==='he'||RTLL[LX()]||!/^(en|fr|es|pt|it|de|nl|pl|ro|tr|vi|id|sw)$/.test(LX()))setLang('en')}else if(l!==LX())setLang(l)});const nw=[...v].slice(-add).flatMap(c=>[...HEB.one(c)]);nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}clearTimeout(RIDLE);if(/\s$/.test(v))riseFlush();else RIDLE=setTimeout(riseFlush,1400)});
+// ---------- what is written is seen for a moment in the writer's own tongue, then it fades, and the words rise to the sky in Hebrew ----------
+function riseFlush(){const i=$('t'),v=i.value.trim();if(!v)return;const hb=HEB.str(v);if(hb)RISE.push({hb,t:performance.now()/1000});i.classList.add('fade');setTimeout(()=>{if(i.value.trim()===v){i.value='';last=''}i.classList.remove('fade')},750)}
+function drawRise(now){for(let k=RISE.length-1;k>=0;k--){const r=RISE[k],a=(now-r.t)/3.6;if(a>1){RISE.splice(k,1);continue}const y=H-90-a*(H-230);
+ g.save();g.direction='rtl';g.textAlign='center';g.textBaseline='middle';g.globalAlpha=Math.min(1,a*5)*(1-a*a);g.shadowColor='rgba(255,214,140,.8)';g.shadowBlur=14;g.fillStyle='#ffe6b0';g.font='600 '+Math.round(24-8*a)+'px "Frank Ruhl Libre",serif';g.fillText(r.hb,W/2,y);g.restore()}}
 
 // ---------- the Temple: short = leave, long = the manifesto ----------
 {const tp=$('tmpl'),man=$('man'),ex=$('exitV');let tm=0,long=false;

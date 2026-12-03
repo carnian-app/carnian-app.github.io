@@ -482,9 +482,32 @@ const HEB=(()=>{const M={},add=(s,h)=>[...s].forEach(c=>M[c]=h);
  // Armenian, Georgian (by sound)
  Object.entries({ա:'א',բ:'ב',գ:'ג',դ:'ד',ե:'ה',զ:'ז',է:'א',ը:'א',թ:'ת',ժ:'ז',ի:'י',լ:'ל',խ:'ח',ծ:'צ',կ:'כ',հ:'ה',ձ:'צ',ղ:'ג',ճ:'צ',մ:'מ',յ:'י',ն:'נ',շ:'ש',ո:'ו',չ:'צ',պ:'פ',ջ:'ג',ռ:'ר',ս:'ס',վ:'ו',տ:'ט',ր:'ר',ց:'צ',ւ:'ו',փ:'פ',ք:'ק',օ:'ו',ֆ:'פ',
   ა:'א',ბ:'ב',გ:'ג',დ:'ד',ე:'ה',ვ:'ו',ზ:'ז',თ:'ת',ი:'י',კ:'כ',ლ:'ל',მ:'מ',ნ:'נ',ო:'ו',პ:'פ',ჟ:'ז',რ:'ר',ს:'ס',ტ:'ט',უ:'ו',ფ:'פ',ქ:'ק',ღ:'ג',ყ:'ק',შ:'ש',ჩ:'צ',ც:'צ',ძ:'ז',წ:'צ',ჭ:'צ',ხ:'ח',ჯ:'ג',ჰ:'ה'}).forEach(([k,v])=>M[k]=v);
+ // Korean: each syllable is built of its sounds (initial · vowel · final)
+ const KI='ג ק נ ד ט ר מ ב פ ס ס א ג צ צ כ ת פ ה'.split(' '),KV='א ה יא יה ו ה יו יה ו וא וה וה יו ו וו וה וי יו  וי י'.split(' '),KF=',ג,ק,קס,נ,נג,נ,ד,ל,לג,למ,לב,לס,לט,לפ,ל,מ,ב,פס,ס,ס,נג,ג,צ,כ,ת,פ,ה'.split(',');
+ // Japanese kana (hiragana; katakana is folded onto it)
+ const KN={};{const rows={'':'あいうえお',k:'かきくけこ',g:'がぎぐげご',s:'さしすせそ',z:'ざじずぜぞ',t:'たちつてと',d:'だぢづでど',n:'なにぬねの',h:'はひふへほ',b:'ばびぶべぼ',p:'ぱぴぷぺぽ',m:'まみむめも',r:'らりるれろ',y:'や_ゆ_よ',w:'わ___を'},
+  C={'':'',k:'כ',g:'ג',s:'ס',z:'ז',t:'ט',d:'ד',n:'נ',h:'ה',b:'ב',p:'פ',m:'מ',r:'ר',y:'י',w:'ו'},V=['א','י','ו','ה','ו'];
+  for(const [c,row] of Object.entries(rows))[...row].forEach((k,i)=>{if(k!=='_')KN[k]=(C[c]+V[i])});
+  Object.assign(KN,{'し':'שי','じ':'גי','ち':'צי','つ':'צו','ふ':'פו','を':'ו','ん':'נ','っ':'','ー':'','ゃ':'יא','ゅ':'יו','ょ':'יו','ぁ':'א','ぃ':'י','ぅ':'ו','ぇ':'ה','ぉ':'ו'})}
+ // Devanagari (Hindi, Marathi, Nepali, Sanskrit)
+ const DV={'क':'כ','ख':'ח','ग':'ג','घ':'ג','ङ':'נ','च':'צ','छ':'צ','ज':'ג','झ':'ג','ञ':'נ','ट':'ט','ठ':'ט','ड':'ד','ढ':'ד','ण':'נ','त':'ת','थ':'ת','द':'ד','ध':'ד','न':'נ','प':'פ','फ':'פ','ब':'ב','भ':'ב','म':'מ','य':'י','र':'ר','ल':'ל','व':'ו','श':'ש','ष':'ש','स':'ס','ह':'ה',
+  'अ':'א','आ':'א','इ':'י','ई':'י','उ':'ו','ऊ':'ו','ए':'ה','ऐ':'ה','ओ':'ו','औ':'ו','ऋ':'רי','ा':'א','ि':'י','ी':'י','ु':'ו','ू':'ו','े':'ה','ै':'ה','ो':'ו','ौ':'ו','ं':'נ','ः':'ה','्':'','़':''};
+ // Thai
+ const TH={'ก':'כ','ข':'ח','ฃ':'ח','ค':'ח','ฅ':'ח','ฆ':'ח','ง':'נ','จ':'צ','ฉ':'צ','ช':'צ','ฌ':'צ','ซ':'ס','ศ':'ס','ษ':'ס','ส':'ס','ญ':'י','ย':'י','ฎ':'ד','ด':'ד','ฏ':'ט','ต':'ט','ฐ':'ת','ฑ':'ת','ฒ':'ת','ถ':'ת','ท':'ת','ธ':'ת','ณ':'נ','น':'נ','บ':'ב','ป':'פ','ผ':'פ','พ':'פ','ภ':'פ','ฝ':'פ','ฟ':'פ','ม':'מ','ร':'ר','ล':'ל','ฬ':'ל','ว':'ו','ห':'ה','ฮ':'ה','อ':'א',
+  'ะ':'א','า':'א','ำ':'אמ','ิ':'י','ี':'י','ึ':'י','ื':'י','ุ':'ו','ู':'ו','เ':'ה','แ':'ה','โ':'ו','ใ':'אי','ไ':'אי','่':'','้':'','๊':'','๋':'','็':'','์':'','ั':'א'};
+ // Chinese characters: their pinyin, from pinyin-pro (loaded only when a Chinese character is written)
+ let PY=null,PYL=0;const pyLoad=()=>{if(PY||PYL)return;PYL=1;const s=document.createElement('script');s.src=window.PYURL||'https://cdn.jsdelivr.net/npm/pinyin-pro@3.29.5/dist/index.js';s.onload=()=>{try{PY=window.pinyinPro.pinyin}catch(e){}};document.head.appendChild(s)};
+ const PI={zh:'ג',ch:'צ',sh:'ש',x:'ש',q:'צ',j:'ג',z:'ז',c:'צ'};
+ const pyHeb=p=>{let h='',r=p;for(const k of ['zh','ch','sh','x','q','j','z','c'])if(r.startsWith(k)){h=PI[k];r=r.slice(k.length);break}return h+[...r].map(c=>({a:'א',e:'ה',i:'י',o:'ו',u:'ו','ü':'יו',v:'יו',n:'נ',g:'ג',r:'ר',b:'ב',p:'פ',m:'מ',f:'פ',d:'ד',t:'ט',l:'ל',k:'כ',h:'ח',y:'י',w:'ו',s:'ס'})[c]||'').join('')};
+ const far=c=>{const k=c.codePointAt(0);
+  if(k>=0xAC00&&k<=0xD7A3){const o=k-0xAC00;return KI[Math.floor(o/588)]+KV[Math.floor(o%588/28)]+KF[o%28]}
+  let q=c;if(k>=0x30A1&&k<=0x30F6)q=String.fromCodePoint(k-0x60);if(KN[q]!==undefined)return KN[q];
+  if(DV[c]!==undefined)return DV[c];if(TH[c]!==undefined)return TH[c];
+  if(/\p{Script=Han}/u.test(c)){pyLoad();if(PY){try{return pyHeb(PY(c,{toneType:'none'}).toLowerCase())}catch(e){}}}
+  return null};
  const D={sh:'ש',ch:'ח',th:'ת',ts:'צ',tz:'צ',ph:'פ',kh:'ח',zh:'ז'},A='אבגדהוזחטיכלמנסעפצקרשת';
  const one=c=>{if(/[א-ת]/.test(c))return c;const l=c.toLowerCase(),b=l.normalize('NFD').replace(/[̀-ͯ]/g,'');
-  if(M[l]!==undefined)return M[l];if(M[b]!==undefined)return M[b];
+  if(M[l]!==undefined)return M[l];if(M[b]!==undefined)return M[b];{const f=far(c);if(f!==null)return f}
   if(/\p{L}/u.test(c)){const k=c.codePointAt(0);return A[k%22]}// a letter of a script with no sound table yet: its place among the 22, by its code
   return ''};// digits, signs and spaces create nothing
  return {one,str:s=>{let o='',a=[...s];for(let i=0;i<a.length;i++){const p=(a[i]+(a[i+1]||'')).toLowerCase();if(D[p]){o+=D[p];i++;continue}if(/\s/.test(a[i])){o+=' ';continue}o+=one(a[i])}return o.replace(/ +/g,' ').trim().replace(/[כמנפצ](?=\s|$)/g,c=>({'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'})[c])}}})();window.HEB=HEB;

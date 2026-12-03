@@ -251,7 +251,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <script>
 var PNO=null,PK=[],PINK_ON=0,PINK_T0=0,PINK_DUR=350,PINKDONE=0,PNOGO=0;window.__pnoOK=0;
 // the entry: P!NK "What's Up" (PinkVEVO, live at Wembley), six layers 0.6 s apart, 70% transparent; the piano waits for the man and the woman
-function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
+function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'ppEmKO9jmAg',playerVars:{autoplay:0,loop:1,playlist:'ppEmKO9jmAg,Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
  events:{onReady:e=>{try{e.target.setVolume(80);if(window.__pnoOK){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{if(!window.__pnoOK){e.target.pauseVideo();return}e.target.unMute();e.target.setVolume(80)}catch(x){}}}}});
  for(let k=0;k<6;k++){PK[k]=new YT.Player('pk'+k,{videoId:'-BoTx70RRe0',playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},
   events:{onReady:e=>{try{e.target.mute();e.target.setVolume(60);const d=e.target.getDuration();if(k===5&&d>30)PINK_DUR=d}catch(x){}const f=document.getElementById('pk'+k);if(f)f.style.opacity=(1/(k+1)).toFixed(3)},

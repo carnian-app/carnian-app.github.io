@@ -40,6 +40,7 @@ textarea{width:100%;min-height:70px;border:1px solid #cfd6e6;border-radius:10px;
 .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
 .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .step .c{font-weight:700}
+.step .t{margin-top:2px;font-weight:600;color:#7a5a12;font-size:14.5px}
 .step .w{color:var(--mut);font-size:14px}
 .step .q{margin-top:4px;color:var(--b);font-size:15px}
 .note{color:var(--mut);font-size:13px}
@@ -172,7 +173,7 @@ footer{color:var(--mut);font-size:12px;margin-top:26px;text-align:center}
         </div>
       </div>
       <p id="dsum"></p>
-      <table class="dt"><thead><tr><th>#</th><th data-t="thC"></th><th data-t="thQ"></th><th data-t="thD"></th></tr></thead><tbody id="dbody"></tbody></table>
+      <table class="dt"><thead><tr><th>#</th><th data-t="thC"></th><th data-t="thT"></th><th data-t="thQ"></th><th data-t="thD"></th></tr></thead><tbody id="dbody"></tbody></table>
       <div class="sign">
         <div data-t="sgName"></div><div data-t="sgLic"></div>
         <div data-t="sgSig"></div><div data-t="sgDate"></div>
@@ -195,11 +196,11 @@ const API="https://tlvugvpvoenhzdheutxi.supabase.co/functions/v1/mgru";
 let L=(navigator.language||"he").toLowerCase().startsWith("he")?"he":"en";
 const T={
 he:{tag:"סולם הבדיקות שלך: מהחריף אל השולי",sosT:"מצב חירום?",sos:"אם יש כאב בחזה, קושי לנשום, סימני שבץ (פה עקום, חולשה ביד, קושי לדבר), דימום חזק או עילפון: התקשרו עכשיו למד\"א 101 (באירופה 112, בארה\"ב 911). אל תמלאו טופס.",
-intro:"MGRU Ladders עוזר לך להכין לרופא \"סולם\": רשימת המצבים המסוכנים שצריך לשלול, מסודרת מהחריף ביותר אל השולי. זה לא אבחון. הרופא מחליט.",
+intro:"MGRU Ladders עוזר לך להכין לרופא \"סולם\" של בדיקות: אילו מצבים מסוכנים צריך לשלול, ואיזו בדיקה שוללת כל אחד, לפי הסכנה ולא לפי המחיר, מהחריף ביותר אל השולי. זה לא אבחון. הרופא מחליט.",
 privacy:"שום דבר שאתה כותב לא נשמר אצלנו. בשיחה עם Claude הטקסט נשלח לעיבוד ואינו נשמר בשרת שלנו. המסמך נוצר במכשיר שלך בלבד.",
 tabQ:"שאלון מהיר",tabC:"שיחה עם Claude",qH:"איפה הבעיה?",qHelp:"בחר אזור אחד או יותר, וסמן אם יש סימן מדאיג.",build:"בנה את הסולם שלי",
 cH:"ספר במילים שלך מה אתה מרגיש",send:"שלח",lH:"הסולם שלך",nameL:"שם (לא חובה, יופיע רק במסמך שלך)",mkdoc:"צור מסמך עם חותמת",
-dTitle:"סולם בדיקות לחולה · להצגה לרופא",thC:"מה לשלול",thQ:"השאלה לרופא",thD:"הרופא: נשלל? איך ומתי",
+dTitle:"סולם בדיקות לחולה · להצגה לרופא",thC:"מה לשלול",thT:"הבדיקה",thQ:"השאלה לרופא",thD:"הרופא: נעשתה? תוצאה ותאריך",testL:"בדיקה: ",
 sgName:"שם הרופא",sgLic:"מספר רישיון",sgSig:"חתימה",sgDate:"תאריך",fpT:"טביעת אצבע (SHA-256)",fpHelp:"כל שינוי במסמך משנה את טביעת האצבע.",
 dNote:"מסמך זה אינו אבחון ואינו מחליף שיקול דעת רפואי. מטרתו לתעד אילו שאלות הוצגו לרופא.",print:"הדפס / שמור PDF",back:"חזרה",
 foot:"לא אבחון רפואי",alarm:"סימנת סימן מדאיג. אל תחכה לרופא: התקשר עכשיו למד\"א 101 או גש למיון.",
@@ -207,11 +208,11 @@ pick:"בחר קודם אזור אחד לפחות.",wait:"רגע…",err:"משה�
 hello:"שלום. אני לא רופא ולא מאבחן. ספר לי מה אתה מרגיש, ממתי, וכמה זה חזק. אם יש כאב בחזה, קושי לנשום או סימני שבץ: התקשר מיד ל-101.",
 meta:(n,d)=>(n?n+" · ":"")+d},
 en:{tag:"Your ladder of checks: from the most acute to the marginal",sosT:"Emergency?",sos:"Chest pain, trouble breathing, signs of stroke (face drooping, arm weakness, speech trouble), heavy bleeding or fainting: call emergency services now (112 in Europe, 911 in the US, 101 in Israel). Don't fill in a form.",
-intro:"MGRU Ladders helps you prepare a \"ladder\" for your doctor: the dangerous conditions to rule out, ordered from the most acute to the least. It is not a diagnosis. Your doctor decides.",
+intro:"MGRU Ladders helps you prepare a \"ladder\" of tests for your doctor: which dangerous conditions to rule out and which test rules out each one, ordered by danger rather than cost, from the most acute to the least. It is not a diagnosis. Your doctor decides.",
 privacy:"Nothing you write is stored by us. In the Claude conversation, text is sent for processing and not kept on our server. The document is created on your device only.",
 tabQ:"Quick checklist",tabC:"Talk with Claude",qH:"Where is the problem?",qHelp:"Pick one or more areas and tick any warning sign.",build:"Build my ladder",
 cH:"Tell me in your own words what you feel",send:"Send",lH:"Your ladder",nameL:"Name (optional, appears only on your document)",mkdoc:"Create sealed document",
-dTitle:"Patient ladder of checks · for the doctor",thC:"To rule out",thQ:"Question for the doctor",thD:"Doctor: ruled out? how and when",
+dTitle:"Patient ladder of checks · for the doctor",thC:"To rule out",thT:"Test",thQ:"Question for the doctor",thD:"Doctor: done? result and date",testL:"Test: ",
 sgName:"Doctor's name",sgLic:"License no.",sgSig:"Signature",sgDate:"Date",fpT:"Fingerprint (SHA-256)",fpHelp:"Any change to the document changes the fingerprint.",
 dNote:"This document is not a diagnosis and does not replace medical judgment. It records which questions were presented to the doctor.",print:"Print / save PDF",back:"Back",
 foot:"not a medical diagnosis",alarm:"You ticked a warning sign. Don't wait for an appointment: call emergency services now or go to the ER.",
@@ -223,36 +224,36 @@ meta:(n,d)=>(n?n+" · ":"")+d}};
 const A=[
 {id:"chest",he:"חזה",en:"Chest",
  f:{he:["לחץ או כאב בחזה שמקרין ליד, ללסת או לגב","כאב בחזה עם הזעה, בחילה או קוצר נשימה"],en:["Pressure or pain spreading to the arm, jaw or back","Chest pain with sweating, nausea or shortness of breath"]},
- s:{he:[["התקף לב","האם נשלל התקף לב (א.ק.ג ובדיקת טרופונין)?"],["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["בתירה של אבי העורקים","האם נשללה בתירה של אבי העורקים?"],["חזה אוויר","האם נשלל חזה אוויר?"],["דלקת בקרום הלב","האם נשללה דלקת בקרום הלב?"],["צרבת או כאב שרירי","רק אחרי כל אלה: האם זה ממקור בקיבה או בשרירים?"]],
-    en:[["Heart attack","Has a heart attack been ruled out (ECG and troponin)?"],["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Aortic dissection","Has an aortic dissection been ruled out?"],["Collapsed lung","Has a collapsed lung been ruled out?"],["Pericarditis","Has inflammation around the heart been ruled out?"],["Reflux or muscle pain","Only after all of these: is it from the stomach or muscles?"]]}},
+ s:{he:[["התקף לב","א.ק.ג + טרופונין","האם נשלל התקף לב?"],["תסחיף ריאתי","D-dimer, ואם חריג: CT של כלי הדם בריאות","האם נשלל תסחיף ריאתי?"],["בתירה של אבי העורקים","CT עם חומר ניגוד של אבי העורקים","האם נשללה בתירה של אבי העורקים?"],["חזה אוויר","צילום חזה","האם נשלל חזה אוויר?"],["דלקת בקרום הלב","א.ק.ג ואקו לב","האם נשללה דלקת בקרום הלב?"],["צרבת או כאב שרירי","בדיקה גופנית, רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Heart attack","ECG + troponin","Has a heart attack been ruled out?"],["Pulmonary embolism","D-dimer; if abnormal, CT pulmonary angiography","Has a pulmonary embolism been ruled out?"],["Aortic dissection","CT angiography of the aorta","Has an aortic dissection been ruled out?"],["Collapsed lung","Chest X-ray","Has a collapsed lung been ruled out?"],["Pericarditis","ECG and echocardiogram","Has pericarditis been ruled out?"],["Reflux or muscle pain","Physical exam, only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"head",he:"ראש",en:"Head",
  f:{he:["כאב ראש פתאומי, הכי חזק שהיה לי","כאב ראש עם חום וצוואר תפוס"],en:["Sudden headache, the worst I've ever had","Headache with fever and a stiff neck"]},
- s:{he:[["דימום מוחי","האם נשלל דימום במוח (CT)?"],["דלקת קרום המוח","האם נשללה דלקת קרום המוח?"],["שבץ","האם נשלל שבץ?"],["לחץ מוגבר בגולגולת או גידול","האם נשלל לחץ מוגבר או גידול?"],["דלקת בעורקי הרקה (מעל גיל 50)","האם נשללה דלקת בעורקי הרקה?"],["מיגרנה או כאב ראש ממתח","רק אחרי כל אלה: האם זו מיגרנה או מתח?"]],
-    en:[["Brain bleed","Has a brain bleed been ruled out (CT)?"],["Meningitis","Has meningitis been ruled out?"],["Stroke","Has a stroke been ruled out?"],["Raised pressure or tumor","Has raised pressure or a tumor been ruled out?"],["Temporal arteritis (over 50)","Has temporal arteritis been ruled out?"],["Migraine or tension headache","Only after all of these: is it migraine or tension?"]]}},
+ s:{he:[["דימום מוחי","CT ראש, ואם תקין ועדיין יש חשד: ניקור מותני","האם נשלל דימום במוח?"],["דלקת קרום המוח","ניקור מותני ובדיקות דם","האם נשללה דלקת קרום המוח?"],["שבץ","CT או MRI מוח דחוף","האם נשלל שבץ?"],["לחץ מוגבר בגולגולת או גידול","MRI מוח ובדיקת קרקעית העין","האם נשללו לחץ מוגבר או גידול?"],["דלקת בעורקי הרקה (מעל גיל 50)","שקיעת דם (ESR) ו-CRP","האם נשללה דלקת בעורקי הרקה?"],["מיגרנה או כאב ראש ממתח","אבחנה קלינית, רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Brain bleed","Head CT; if normal but still suspected, lumbar puncture","Has a brain bleed been ruled out?"],["Meningitis","Lumbar puncture and blood tests","Has meningitis been ruled out?"],["Stroke","Urgent brain CT or MRI","Has a stroke been ruled out?"],["Raised pressure or tumor","Brain MRI and eye fundus exam","Have raised pressure or a tumor been ruled out?"],["Temporal arteritis (over 50)","ESR and CRP","Has temporal arteritis been ruled out?"],["Migraine or tension headache","Clinical diagnosis, only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"neuro",he:"חולשה או דיבור",en:"Weakness or speech",
  f:{he:["פה עקום, חולשה ביד או ברגל, או קושי לדבר","בלבול פתאומי או אובדן ראייה"],en:["Face drooping, arm or leg weakness, or speech trouble","Sudden confusion or loss of vision"]},
- s:{he:[["שבץ או אירוע מוחי חולף","האם נשלל שבץ או אירוע מוחי חולף?"],["דימום מוחי","האם נשלל דימום במוח?"],["לחץ על חוט השדרה","האם נשלל לחץ על חוט השדרה?"],["סוכר נמוך","האם נבדק סוכר בדם?"],["עצב לחוץ או מתח","רק אחרי כל אלה: האם זה עצב לחוץ או מתח?"]],
-    en:[["Stroke or mini-stroke","Has a stroke or mini-stroke been ruled out?"],["Brain bleed","Has a brain bleed been ruled out?"],["Spinal cord compression","Has spinal cord compression been ruled out?"],["Low blood sugar","Has blood sugar been checked?"],["Pinched nerve or stress","Only after all of these: is it a pinched nerve or stress?"]]}},
+ s:{he:[["שבץ או אירוע מוחי חולף","CT או MRI מוח דחוף, והדמיה של כלי הדם בצוואר","האם נשלל שבץ או אירוע מוחי חולף?"],["דימום מוחי","CT ראש","האם נשלל דימום במוח?"],["לחץ על חוט השדרה","MRI דחוף של עמוד השדרה","האם נשלל לחץ על חוט השדרה?"],["סוכר נמוך","בדיקת סוכר מהאצבע","האם נבדק סוכר בדם?"],["עצב לחוץ או מתח","בדיקה נוירולוגית, רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Stroke or mini-stroke","Urgent brain CT or MRI, and neck vessel imaging","Has a stroke or mini-stroke been ruled out?"],["Brain bleed","Head CT","Has a brain bleed been ruled out?"],["Spinal cord compression","Urgent spine MRI","Has spinal cord compression been ruled out?"],["Low blood sugar","Finger-stick glucose","Has blood sugar been checked?"],["Pinched nerve or stress","Neurological exam, only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"breath",he:"נשימה",en:"Breathing",
  f:{he:["קוצר נשימה במנוחה","שפתיים כחלחלות או קושי לדבר משפט שלם"],en:["Short of breath at rest","Bluish lips or unable to finish a sentence"]},
- s:{he:[["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["אי ספיקת לב","האם נשללה אי ספיקת לב?"],["דלקת ריאות","האם נשללה דלקת ריאות?"],["התקף אסתמה","האם זה התקף אסתמה?"],["חרדה","רק אחרי כל אלה: האם זו חרדה?"]],
-    en:[["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Heart failure","Has heart failure been ruled out?"],["Pneumonia","Has pneumonia been ruled out?"],["Asthma attack","Is it an asthma attack?"],["Anxiety","Only after all of these: is it anxiety?"]]}},
+ s:{he:[["תסחיף ריאתי","D-dimer, ואם חריג: CT של כלי הדם בריאות","האם נשלל תסחיף ריאתי?"],["אי ספיקת לב","BNP, צילום חזה ואקו לב","האם נשללה אי ספיקת לב?"],["דלקת ריאות","צילום חזה וספירת דם","האם נשללה דלקת ריאות?"],["התקף אסתמה","מדידת חמצן (סטורציה) ותפקודי ריאה","האם זה התקף אסתמה?"],["חרדה","רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Pulmonary embolism","D-dimer; if abnormal, CT pulmonary angiography","Has a pulmonary embolism been ruled out?"],["Heart failure","BNP, chest X-ray and echocardiogram","Has heart failure been ruled out?"],["Pneumonia","Chest X-ray and blood count","Has pneumonia been ruled out?"],["Asthma attack","Oxygen saturation and lung function","Is it an asthma attack?"],["Anxiety","Only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"belly",he:"בטן",en:"Abdomen",
  f:{he:["כאב בטן חזק מאוד, בטן קשה","הקאה דמית או צואה שחורה"],en:["Very severe pain, hard belly","Vomiting blood or black stools"]},
- s:{he:[["קרע במפרצת אבי העורקים","האם נשללה מפרצת באבי העורקים?"],["הריון מחוץ לרחם (נשים)","האם נשלל הריון מחוץ לרחם?"],["ניקוב או חסימת מעיים","האם נשללו ניקוב או חסימה?"],["דלקת תוספתן","האם נשללה דלקת תוספתן?"],["דלקת לבלב או כיס מרה","האם נשללה דלקת לבלב או כיס מרה?"],["דלקת קיבה ומעיים","רק אחרי כל אלה: האם זו דלקת קיבה ומעיים?"]],
-    en:[["Ruptured aortic aneurysm","Has an aortic aneurysm been ruled out?"],["Ectopic pregnancy (women)","Has an ectopic pregnancy been ruled out?"],["Bowel perforation or obstruction","Have perforation or obstruction been ruled out?"],["Appendicitis","Has appendicitis been ruled out?"],["Pancreatitis or gallbladder","Has pancreatitis or gallbladder disease been ruled out?"],["Gastroenteritis","Only after all of these: is it a stomach bug?"]]}},
+ s:{he:[["קרע במפרצת אבי העורקים","אולטרסאונד או CT בטן דחוף","האם נשללה מפרצת באבי העורקים?"],["הריון מחוץ לרחם (נשים)","בדיקת הריון בדם (β-hCG) ואולטרסאונד","האם נשלל הריון מחוץ לרחם?"],["ניקוב או חסימת מעיים","CT בטן","האם נשללו ניקוב או חסימה?"],["דלקת תוספתן","ספירת דם, CRP ואולטרסאונד או CT","האם נשללה דלקת תוספתן?"],["דלקת לבלב או כיס מרה","ליפאז ואולטרסאונד","האם נשללה דלקת לבלב או כיס מרה?"],["דלקת קיבה ומעיים","רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Ruptured aortic aneurysm","Urgent abdominal ultrasound or CT","Has an aortic aneurysm been ruled out?"],["Ectopic pregnancy (women)","Blood pregnancy test (β-hCG) and ultrasound","Has an ectopic pregnancy been ruled out?"],["Bowel perforation or obstruction","Abdominal CT","Have perforation or obstruction been ruled out?"],["Appendicitis","Blood count, CRP, and ultrasound or CT","Has appendicitis been ruled out?"],["Pancreatitis or gallbladder","Lipase and ultrasound","Has pancreatitis or gallbladder disease been ruled out?"],["Gastroenteritis","Only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"fever",he:"חום",en:"Fever",
- f:{he:["חום עם פריחה שלא נעלמת בלחיצה","חום עם בלבול או חולשה קיצונית"],en:["Fever with a rash that doesn't fade when pressed","Fever with confusion or extreme weakness"]},
- s:{he:[["אלח דם (ספסיס)","האם נשלל אלח דם?"],["דלקת קרום המוח","האם נשללה דלקת קרום המוח?"],["דלקת ריאות","האם נשללה דלקת ריאות?"],["דלקת בכליות","האם נשללה דלקת בכליות?"],["זיהום ויראלי","רק אחרי כל אלה: האם זה וירוס?"]],
-    en:[["Sepsis","Has sepsis been ruled out?"],["Meningitis","Has meningitis been ruled out?"],["Pneumonia","Has pneumonia been ruled out?"],["Kidney infection","Has a kidney infection been ruled out?"],["Viral infection","Only after all of these: is it a virus?"]]}},
+ f:{he:["חום עם פריחה שלא נעלמת בלחיצה","חום עם בלבול, חולשה קיצונית, או תינוק מתחת לגיל 3 חודשים"],en:["Fever with a rash that doesn't fade when pressed","Fever with confusion, extreme weakness, or a baby under 3 months"]},
+ s:{he:[["אלח דם (ספסיס)","תרביות דם, ספירת דם ולקטט","האם נשלל אלח דם?"],["דלקת קרום המוח","ניקור מותני","האם נשללה דלקת קרום המוח?"],["דלקת ריאות","צילום חזה","האם נשללה דלקת ריאות?"],["דלקת בכליות","בדיקת שתן ותרבית שתן","האם נשללה דלקת בכליות?"],["מחלת דם או מח עצם (בחום ממושך)","ספירת דם ומשטח דם, ואם חריג: בדיקת מח עצם","האם נבדקה ספירת דם עם משטח?"],["זיהום ויראלי","רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Sepsis","Blood cultures, blood count and lactate","Has sepsis been ruled out?"],["Meningitis","Lumbar puncture","Has meningitis been ruled out?"],["Pneumonia","Chest X-ray","Has pneumonia been ruled out?"],["Kidney infection","Urine test and urine culture","Has a kidney infection been ruled out?"],["Blood or bone marrow disease (prolonged fever)","Blood count and blood smear; if abnormal, bone marrow test","Has a blood count with smear been done?"],["Viral infection","Only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"back",he:"גב",en:"Back",
  f:{he:["כאב גב עם חוסר שליטה בשתן או צואה","חוסר תחושה בין הרגליים"],en:["Back pain with loss of bladder or bowel control","Numbness between the legs"]},
- s:{he:[["מפרצת באבי העורקים","האם נשללה מפרצת באבי העורקים?"],["לחץ על שורשי העצבים (קאודה אקווינה)","האם נשלל לחץ על שורשי העצבים?"],["זיהום בעמוד השדרה","האם נשלל זיהום בעמוד השדרה?"],["אבן בכליה","האם נשללה אבן בכליה?"],["כאב שרירי","רק אחרי כל אלה: האם זה כאב שרירי?"]],
-    en:[["Aortic aneurysm","Has an aortic aneurysm been ruled out?"],["Cauda equina syndrome","Has nerve-root compression been ruled out?"],["Spinal infection","Has a spinal infection been ruled out?"],["Kidney stone","Has a kidney stone been ruled out?"],["Muscle pain","Only after all of these: is it muscular?"]]}},
+ s:{he:[["מפרצת באבי העורקים","אולטרסאונד או CT בטן","האם נשללה מפרצת באבי העורקים?"],["לחץ על שורשי העצבים (קאודה אקווינה)","MRI דחוף של עמוד השדרה","האם נשלל לחץ על שורשי העצבים?"],["זיהום בעמוד השדרה","MRI ו-CRP","האם נשלל זיהום בעמוד השדרה?"],["אבן בכליה","בדיקת שתן ו-CT ללא חומר ניגוד","האם נשללה אבן בכליה?"],["כאב שרירי","רק אחרי שכל השאר נשללו","האם כל המצבים שמעל נשללו?"]],
+    en:[["Aortic aneurysm","Abdominal ultrasound or CT","Has an aortic aneurysm been ruled out?"],["Cauda equina syndrome","Urgent spine MRI","Has nerve-root compression been ruled out?"],["Spinal infection","MRI and CRP","Has a spinal infection been ruled out?"],["Kidney stone","Urine test and non-contrast CT","Has a kidney stone been ruled out?"],["Muscle pain","Only after all the above are excluded","Have all the conditions above been ruled out?"]]}},
 {id:"faint",he:"עילפון",en:"Fainting",
  f:{he:["עילפון בזמן מאמץ","עילפון עם דפיקות לב או כאב בחזה"],en:["Fainting during exertion","Fainting with palpitations or chest pain"]},
- s:{he:[["הפרעת קצב מסוכנת","האם נשללה הפרעת קצב (א.ק.ג, הולטר)?"],["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["דימום פנימי","האם נשלל דימום פנימי?"],["היצרות מסתם","האם נשללה בעיה במסתמי הלב?"],["התייבשות או עילפון וגאלי","רק אחרי כל אלה: האם זו התייבשות או עילפון פשוט?"]],
-    en:[["Dangerous heart rhythm","Has a dangerous rhythm been ruled out (ECG, Holter)?"],["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Internal bleeding","Has internal bleeding been ruled out?"],["Heart valve narrowing","Has a heart valve problem been ruled out?"],["Dehydration or simple faint","Only after all of these: is it dehydration or a simple faint?"]]}}
+ s:{he:[["הפרעת קצב מסוכנת","א.ק.ג והולטר","האם נשללה הפרעת קצב?"],["תסחיף ריאתי","D-dimer, ואם חריג: CT של כלי הדם בריאות","האם נשלל תסחיף ריאתי?"],["דימום פנימי","ספירת דם (המוגלובין)","האם נשלל דימום פנימי?"],["בעיה במסתמי הלב","אקו לב","האם נשללה בעיה במסתמי הלב?"],["התייבשות או עילפון פשוט","לחץ דם בשכיבה ובעמידה","האם כל המצבים שמעל נשללו?"]],
+    en:[["Dangerous heart rhythm","ECG and Holter","Has a dangerous rhythm been ruled out?"],["Pulmonary embolism","D-dimer; if abnormal, CT pulmonary angiography","Has a pulmonary embolism been ruled out?"],["Internal bleeding","Blood count (hemoglobin)","Has internal bleeding been ruled out?"],["Heart valve problem","Echocardiogram","Has a heart valve problem been ruled out?"],["Dehydration or simple faint","Lying and standing blood pressure","Have all the conditions above been ruled out?"]]}}
 ];
 
 let sel=new Set(), chat=[], ladder=null;
@@ -268,7 +269,7 @@ function drawFlags(){const box=$("flags");box.innerHTML="";A.filter(a=>sel.has(a
   box.querySelectorAll("input").forEach(c=>c.onchange=checkAlarm);checkAlarm()}
 function checkAlarm(){const any=[...document.querySelectorAll("#flags input")].some(c=>c.checked);const al=$("alarm");al.style.display=any?"block":"none";al.textContent=T[L].alarm;return any}
 $("qbuild").onclick=()=>{if(!sel.size){alert(T[L].pick);return}
-  const em=checkAlarm();const steps=[];A.filter(a=>sel.has(a.id)).forEach(a=>a.s[L].forEach(([c,q])=>{if(!steps.some(s=>s.condition===c))steps.push({condition:c,why:a[L],ask:q})}));
+  const em=checkAlarm();const pool=[];A.filter(a=>sel.has(a.id)).forEach(a=>{const n=a.s[L].length;a.s[L].forEach(([c,t,q],i)=>pool.push({r:i===n-1?99:i,condition:c,test:t,why:a[L],ask:q}))});pool.sort((x,y)=>x.r-y.r);const steps=[];pool.forEach(p=>{if(!steps.some(s=>s.condition===p.condition))steps.push({condition:p.condition,test:p.test,why:p.why,ask:p.ask})});
   ladder={emergency:em,summary:(L==="he"?"אזורים שנבחרו: ":"Areas selected: ")+A.filter(a=>sel.has(a.id)).map(a=>a[L]).join(", "),steps,note:T[L].dNote,src:"q"};drawLadder()};
 function drawChat(){const c=$("chat");c.innerHTML="";const all=[{role:"assistant",content:T[L].hello},...chat];
   all.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.role==="user"?"u":"a");d.textContent=m.content;c.appendChild(d)});c.scrollTop=c.scrollHeight}
@@ -286,16 +287,17 @@ $("cbuild").onclick=async()=>{if(!chat.some(m=>m.role==="user")){$("cerr").textC
 function drawLadder(){$("lad").style.display="block";const la=$("lalarm");la.style.display=ladder.emergency?"block":"none";la.textContent=T[L].alarm;
   $("lsum").textContent=ladder.summary||"";const ol=$("lsteps");ol.innerHTML="";
   ladder.steps.forEach((s,i)=>{const li=document.createElement("li");li.className="step";
-    li.innerHTML="<div class='num'>"+(i+1)+"</div><div><div class='c'></div><div class='w'></div><div class='q'></div></div>";
-    li.querySelector(".c").textContent=s.condition;li.querySelector(".w").textContent=s.why||"";li.querySelector(".q").textContent=s.ask||"";ol.appendChild(li)});
+    li.innerHTML="<div class='num'>"+(i+1)+"</div><div><div class='c'></div><div class='t'></div><div class='w'></div><div class='q'></div></div>";
+    li.querySelector(".c").textContent=s.condition;li.querySelector(".t").textContent=s.test?T[L].testL+s.test:"";li.querySelector(".w").textContent=s.why||"";li.querySelector(".q").textContent=s.ask||"";ol.appendChild(li)});
   $("lnote").textContent=ladder.note||"";$("lad").scrollIntoView({behavior:"smooth"})}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 $("mkdoc").onclick=async()=>{const name=$("pname").value.trim();const when=new Date().toLocaleString(L==="he"?"he-IL":"en-GB");
   $("dmeta").textContent=T[L].meta(name,when);$("dsum").textContent=ladder.summary||"";const tb=$("dbody");tb.innerHTML="";
-  ladder.steps.forEach((s,i)=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td></td><td></td><td style='min-width:150px'></td>";
-    tr.children[1].textContent=s.condition;tr.children[2].textContent=s.ask||"";tb.appendChild(tr)});
-  const h=await sha(JSON.stringify({v:1,name,when,summary:ladder.summary,steps:ladder.steps.map(s=>[s.condition,s.ask])}));$("hash").textContent=h;
+  ladder.steps.forEach((s,i)=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td></td><td></td><td></td><td style='min-width:130px'></td>";
+    tr.children[1].textContent=s.condition;tr.children[2].textContent=s.test||"";tr.children[3].textContent=s.ask||"";tb.appendChild(tr)});
+  const h=await sha(JSON.stringify({v:1,name,when,summary:ladder.summary,steps:ladder.steps.map(s=>[s.condition,s.test||"",s.ask])}));$("hash").textContent=h;
   try{const q=qrcode(0,"M");q.addData("MGRU Ladders SHA-256 "+h);q.make();$("qr").innerHTML=q.createSvgTag(4,0)}catch(e){$("qr").textContent=""}
+  document.querySelectorAll(".wrap>.noprint:not(footer)").forEach(e=>e.dataset.hid=e.style.display,e=>0);
   document.querySelectorAll(".wrap>.card,.wrap>.tabs,.wrap>header").forEach(e=>e.classList.add("hideTmp"));
   $("doc").style.display="block";document.querySelectorAll(".hideTmp").forEach(e=>e.style.display="none");window.scrollTo(0,0)};
 $("back").onclick=()=>{$("doc").style.display="none";document.querySelectorAll(".hideTmp").forEach(e=>{e.style.display="";e.classList.remove("hideTmp")});

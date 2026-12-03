@@ -583,6 +583,19 @@ function iRose(x,y,R,p,rot,a){// the 360×360: circles turning around the centre
  for(let j=0;j<=k&&j<n;j++){const t=j/n*6.2832,f=j<k?1:(n*p-k);ix.globalAlpha=f;ix.beginPath();ix.arc(Math.cos(t)*R/2,Math.sin(t)*R/2,R/2,0,6.2832);ix.stroke()}
  ix.globalAlpha=a;ix.strokeStyle='rgba(255,236,190,.9)';ix.lineWidth=Math.max(1,R/90);ix.beginPath();ix.arc(0,0,R,0,6.2832*Math.min(1,p*1.2));ix.stroke();ix.restore()}
 // the wheel turns one sixth (60°) on every 0.6 s beat: six echoes of the song, six positions, one full turn every 3.6 s
+// the letters leave the turning wheel, one on every 0.6 s beat: each is built in 4 parts (0.15 s each), whole at 0.6 s with its crowns; all 27 with the finals, again and again until the song ends
+const LET27='אבגדהוזחטיכךלמםנןסעפףצץקרשת'.split(''),TAG3='שעטנזגצןץ',TAG1='בדקחיה',FLY=[];let LASTBEAT=-1;
+function beatLetters(W2,H2,R,a,t){const now=performance.now()/1000;
+ if(PINK_ON&&!PINKDONE&&t>17.4){const s=Math.floor((now-PINK_T0)/.6);if(s>LASTBEAT){LASTBEAT=s;FLY.push({ch:LET27[s%27],born:PINK_T0+s*.6,ang:s*Math.PI/3-Math.PI/2+(Math.random()-.5)*.35})}}
+ for(let i=FLY.length-1;i>=0;i--){const f=FLY[i],age=now-f.born;if(age>7){FLY.splice(i,1);continue}
+  const out=age<.6?0:(age-.6)/6.4,d=R*(1.06+out*1.4),x=W2+Math.cos(f.ang)*d,y=H2+Math.sin(f.ang)*d,sz=Math.max(18,R*.16)*(1+out*.8),al=a*(age<5?1:Math.max(0,1-(age-5)/2));
+  if(al<=0)continue;ix.save();ix.globalAlpha=al;ix.font='700 '+Math.round(sz)+'px "Frank Ruhl Libre",serif';ix.textAlign='center';ix.textBaseline='middle';ix.direction='rtl';
+  const w=ix.measureText(f.ch).width*1.15,parts=Math.min(4,Math.floor(age/.15)+1);
+  ix.save();ix.beginPath();ix.rect(x+w/2-w*parts/4,y-sz,w*parts/4,sz*2);ix.clip();ix.shadowColor='rgba(255,214,140,.9)';ix.shadowBlur=age<.6?14:6;ix.fillStyle='#fff0cf';ix.fillText(f.ch,x,y);ix.restore();
+  const n=TAG3.includes(f.ch)?3:TAG1.includes(f.ch)?1:0;
+  if(n&&age>=.6){const k=Math.min(1,(age-.6)/.15),top=y-sz*.42,h=sz*.2*k,gap=sz*.13;ix.strokeStyle='#f2c878';ix.fillStyle='#f2c878';ix.lineWidth=Math.max(1,sz*.045);
+   for(let j=0;j<n;j++){const tx=x-w*.12+(j-(n-1)/2)*gap;ix.beginPath();ix.moveTo(tx,top);ix.lineTo(tx,top-h);ix.stroke();ix.beginPath();ix.arc(tx,top-h,sz*.045,0,7);ix.fill()}}
+  ix.restore()}}
 let ROT_END=null;function wheelRot(t){const now=performance.now()/1000;
  if(PINK_ON&&!PINKDONE){const b=(now-PINK_T0)/.6,s=Math.floor(b),f=Math.min(1,(b-s)*5),e=f*f*(3-2*f);return (s+e)*Math.PI/3}
  if(PINK_ON&&PINKDONE){if(ROT_END===null){const b=(PINKDONE-PINK_T0)/.6;ROT_END=[Math.ceil(b)*Math.PI/3,t]}return ROT_END[0]+(t-ROT_END[1])*.25}
@@ -614,7 +627,7 @@ function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
   iGlow(W2,H2,R*1.8,.28*a,'255,226,170');
   for(let i=0;i<IP.length;i+=2){const q=IP[i],rr=R*.92*Math.sqrt(q.d),an=q.a+t*(.5-q.d*.3);// the stars, now within
    ix.globalAlpha=a*(.35+.4*Math.sin(t*2+q.ph));ix.fillStyle=q.h?'#9cc8ff':'#ffd68c';ix.fillRect(W2+Math.cos(an)*rr-.8,H2+Math.sin(an)*rr-.8,1.6,1.6)}
-  iRose(W2,H2,R,seg(t,17.4,21.5),rot,a);
+  iRose(W2,H2,R,seg(t,17.4,21.5),rot,a);beatLetters(W2,H2,R,a,t);
   for(let k=0;k<2;k++){const rr=R*(k?1.08:1.16),m=90;ix.fillStyle=k?'#9cc8ff':'#ffd68c';// matter and antimatter rings
    for(let j=0;j<m;j++){const an=j/m*6.283+(k?-t*.9:t*.9);ix.globalAlpha=a*((j%6)?.35:.8);ix.fillRect(W2+Math.cos(an)*rr-1,H2+Math.sin(an)*rr-1,2,2)}}
   ix.globalAlpha=a;ix.textAlign='center';ix.textBaseline='middle';ix.fillStyle='#fff1d2';ix.font='700 '+Math.round(R*.3)+'px "Frank Ruhl Libre",Georgia,serif';ix.fillText('G',W2,H2+R*.02);

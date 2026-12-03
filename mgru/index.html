@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGRU Ladders</title>
+<style>
+:root{--b:#0038b8;--g:#b8892b;--ink:#1c2233;--mut:#5b6478;--bg:#f6f4ee;--card:#fff;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.seal{width:92px;height:92px;flex:none}
+h1{font-size:26px;margin:0;color:var(--b);letter-spacing:.5px}
+.sub{color:var(--mut);margin:2px 0 0;font-size:15px}
+.lang{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.sos{border:2px solid var(--red);background:#fff5f4}
+.sos b{color:var(--red)}
+h2{font-size:19px;margin:0 0 10px;color:var(--b)}
+.tabs{display:flex;gap:8px;margin-top:16px}
+.tab{flex:1;padding:12px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-size:16px;cursor:pointer;font-weight:600}
+.tab.on{background:var(--b);color:#fff}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.area{padding:10px;border:1px solid #cfd6e6;border-radius:10px;background:#fff;cursor:pointer;font-size:15px;text-align:center}
+.area.on{border-color:var(--b);background:#eaf0ff;font-weight:600}
+.flags label{display:block;padding:7px 0;border-bottom:1px solid #eee;font-size:15px}
+.flags input{margin-inline-end:8px;transform:scale(1.2)}
+.alarm{display:none;margin-top:12px;padding:14px;border-radius:10px;background:var(--red);color:#fff;font-size:17px;font-weight:700}
+button.main{background:var(--b);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+button.alt{background:#fff;color:var(--b);border:2px solid var(--b);border-radius:12px;padding:10px 16px;font-size:15px;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5;cursor:default}
+.chat{max-height:420px;overflow:auto;padding:4px}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;font-size:15px}
+.msg.u{background:#eaf0ff;margin-inline-start:40px}
+.msg.a{background:#f3f1ea;margin-inline-end:40px}
+textarea{width:100%;min-height:70px;border:1px solid #cfd6e6;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ladder{list-style:none;padding:0;margin:0}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step .c{font-weight:700}
+.step .w{color:var(--mut);font-size:14px}
+.step .q{margin-top:4px;color:var(--b);font-size:15px}
+.note{color:var(--mut);font-size:13px}
+input.name{border:1px solid #cfd6e6;border-radius:10px;padding:9px;font-size:15px;width:100%}
+/* document */
+#doc{display:none}
+.docbox{border:2px solid var(--b);border-radius:6px;padding:22px;background:#fff}
+.dhead{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--b);padding-bottom:10px}
+.dhead .seal{width:84px;height:84px}
+table.dt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+table.dt th,table.dt td{border:1px solid #b9c2d6;padding:6px;vertical-align:top;text-align:start}
+table.dt th{background:#eef2fb}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;font-size:14px}
+.sign div{border-bottom:1px solid #333;padding-top:22px}
+.fp{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:12px;color:var(--mut);word-break:break-all}
+#qr svg,#qr img{width:110px;height:110px}
+footer{color:var(--mut);font-size:12px;margin-top:26px;text-align:center}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  #doc{display:block!important}
+  .wrap{max-width:none;padding:0}
+  .docbox{border:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="noprint">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="seal"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="0 0 600 600">
+<defs><clipPath id="c"><circle cx="300" cy="300" r="232"/></clipPath><path id="top" d="M 62,300 A 238,238 0 0 1 538,300"/><path id="bot" d="M 48,300 A 252,252 0 0 0 552,300"/></defs>
+<circle cx="300" cy="300" r="290" fill="#fbf8f0" stroke="#0038b8" stroke-width="6"/>
+<circle cx="300" cy="300" r="278" fill="none" stroke="#0038b8" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="232" fill="#ffffff" stroke="#0038b8" stroke-width="3"/>
+<g clip-path="url(#c)"><rect x="0" y="88" width="600" height="24" fill="#0038b8"/><rect x="0" y="488" width="600" height="24" fill="#0038b8"/></g>
+<text x="98.4" y="143.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-52.2 98.4 143.9)">M</text><text x="126.9" y="112.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-42.8 126.9 112.7)">G</text><text x="160.2" y="86.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-33.2 160.2 86.7)">R</text><text x="197.3" y="66.6" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-23.8 197.3 66.6)">U</text><text x="237.2" y="52.8" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-14.2 237.2 52.8)"> </text><text x="278.9" y="45.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-4.8 278.9 45.9)">L</text><text x="321.1" y="45.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(4.8 321.1 45.9)">A</text><text x="362.8" y="52.8" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(14.2 362.8 52.8)">D</text><text x="402.7" y="66.6" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(23.8 402.7 66.6)">D</text><text x="439.8" y="86.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(33.2 439.8 86.7)">E</text><text x="473.1" y="112.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(42.8 473.1 112.7)">R</text><text x="501.6" y="143.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(52.2 501.6 143.9)">S</text>
+<text x="50.4" y="352.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(438.2 50.4 352.1)">M</text><text x="55.4" y="372.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(433.6 55.4 372.0)">I</text><text x="61.9" y="391.4" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(429.0 61.9 391.4)">C</text><text x="70.0" y="410.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(424.4 70.0 410.2)">H</text><text x="79.6" y="428.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(419.8 79.6 428.3)">A</text><text x="90.6" y="445.5" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(415.2 90.6 445.5)">E</text><text x="103.0" y="461.9" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(410.6 103.0 461.9)">L</text><text x="116.6" y="477.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(406.0 116.6 477.1)"> </text><text x="131.4" y="491.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(401.4 131.4 491.3)">·</text><text x="147.2" y="504.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(396.8 147.2 504.2)"> </text><text x="164.1" y="515.8" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(392.2 164.1 515.8)">G</text><text x="181.9" y="526.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(387.6 181.9 526.0)">A</text><text x="200.4" y="534.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(383.0 200.4 534.7)">B</text><text x="219.5" y="542.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(378.4 219.5 542.0)">R</text><text x="239.2" y="547.6" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(373.8 239.2 547.6)">I</text><text x="259.2" y="551.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(369.2 259.2 551.7)">E</text><text x="279.5" y="554.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(364.6 279.5 554.2)">L</text><text x="300.0" y="555.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(360.0 300.0 555.0)"> </text><text x="320.5" y="554.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(355.4 320.5 554.2)">·</text><text x="340.8" y="551.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(350.8 340.8 551.7)"> </text><text x="360.8" y="547.6" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(346.2 360.8 547.6)">R</text><text x="380.5" y="542.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(341.6 380.5 542.0)">A</text><text x="399.6" y="534.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(337.0 399.6 534.7)">P</text><text x="418.1" y="526.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(332.4 418.1 526.0)">H</text><text x="435.9" y="515.8" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(327.8 435.9 515.8)">A</text><text x="452.8" y="504.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(323.2 452.8 504.2)">E</text><text x="468.6" y="491.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(318.6 468.6 491.3)">L</text><text x="483.4" y="477.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(314.0 483.4 477.1)"> </text><text x="497.0" y="461.9" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(309.4 497.0 461.9)">·</text><text x="509.4" y="445.5" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(304.8 509.4 445.5)"> </text><text x="520.4" y="428.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(300.2 520.4 428.3)">U</text><text x="530.0" y="410.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(295.6 530.0 410.2)">R</text><text x="538.1" y="391.4" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(291.0 538.1 391.4)">I</text><text x="544.6" y="372.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(286.4 544.6 372.0)">E</text><text x="549.6" y="352.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(281.8 549.6 352.1)">L</text>
+<polyline points="193.4,361.5 211.2,361.5 211.2,330.8 228.9,330.8 228.9,300.0 246.7,300.0 246.7,269.2 264.5,269.2 264.5,238.5 282.2,238.5 282.2,207.8 300.0,207.8 300.0,177.0" fill="none" stroke="#0038b8" stroke-width="5" stroke-linejoin="miter"/>
+<polyline points="300.0,177.0 406.6,361.5 193.4,361.5" fill="none" stroke="#0038b8" stroke-width="5"/>
+<polyline points="406.6,238.5 388.8,238.5 388.8,269.2 371.1,269.2 371.1,300.0 353.3,300.0 353.3,330.8 335.5,330.8 335.5,361.5 317.8,361.5 317.8,392.2 300.0,392.2 300.0,423.0" fill="none" stroke="#0038b8" stroke-width="5"/>
+<polyline points="300.0,423.0 193.4,238.5 406.6,238.5" fill="none" stroke="#0038b8" stroke-width="5"/>
+<g stroke="#b8892b" stroke-width="4" stroke-linecap="round"><line x1="288" y1="272" x2="288" y2="336"/><line x1="312" y1="272" x2="312" y2="336"/><line x1="288" y1="282" x2="312" y2="282"/><line x1="288" y1="294" x2="312" y2="294"/><line x1="288" y1="306" x2="312" y2="306"/><line x1="288" y1="318" x2="312" y2="318"/><line x1="288" y1="330" x2="312" y2="330"/></g>
+<circle cx="300" cy="258" r="7" fill="#b8892b"/>
+<text x="470" y="314" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">M</text>
+<text x="130" y="314" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">G</text>
+<text x="300" y="152" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">U</text>
+<text x="300" y="472" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">R</text>
+</svg></div>
+      <div><h1>MGRU Ladders</h1><p class="sub" data-t="tag"></p></div>
+    </div>
+    <button class="lang" id="lang">English</button>
+  </header>
+
+  <div class="card sos noprint"><b data-t="sosT"></b> <span data-t="sos"></span></div>
+
+  <div class="card noprint">
+    <p style="margin:0" data-t="intro"></p>
+    <p class="note" data-t="privacy"></p>
+  </div>
+
+  <div class="tabs noprint">
+    <button class="tab on" id="tq" data-t="tabQ"></button>
+    <button class="tab" id="tc" data-t="tabC"></button>
+  </div>
+
+  <!-- questionnaire -->
+  <div class="card noprint" id="pq">
+    <h2 data-t="qH"></h2>
+    <p class="note" data-t="qHelp"></p>
+    <div class="areas" id="areas"></div>
+    <div id="flags"></div>
+    <div class="alarm" id="alarm"></div>
+    <button class="main" id="qbuild" data-t="build"></button>
+  </div>
+
+  <!-- conversation -->
+  <div class="card noprint" id="pc" style="display:none">
+    <h2 data-t="cH"></h2>
+    <div class="chat" id="chat"></div>
+    <textarea id="inp"></textarea>
+    <div class="row">
+      <button class="main" id="send" data-t="send"></button>
+      <button class="alt" id="cbuild" data-t="build"></button>
+    </div>
+    <p class="note" id="cerr"></p>
+  </div>
+
+  <!-- ladder -->
+  <div class="card noprint" id="lad" style="display:none">
+    <h2 data-t="lH"></h2>
+    <div class="alarm" id="lalarm"></div>
+    <p id="lsum"></p>
+    <ol class="ladder" id="lsteps"></ol>
+    <p class="note" id="lnote"></p>
+    <label class="note" data-t="nameL"></label>
+    <input class="name" id="pname">
+    <div class="row">
+      <button class="main" id="mkdoc" data-t="mkdoc"></button>
+    </div>
+  </div>
+
+  <!-- sealed document -->
+  <div id="doc">
+    <div class="docbox">
+      <div class="dhead">
+        <div class="seal"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="0 0 600 600">
+<defs><clipPath id="c"><circle cx="300" cy="300" r="232"/></clipPath><path id="top" d="M 62,300 A 238,238 0 0 1 538,300"/><path id="bot" d="M 48,300 A 252,252 0 0 0 552,300"/></defs>
+<circle cx="300" cy="300" r="290" fill="#fbf8f0" stroke="#0038b8" stroke-width="6"/>
+<circle cx="300" cy="300" r="278" fill="none" stroke="#0038b8" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="232" fill="#ffffff" stroke="#0038b8" stroke-width="3"/>
+<g clip-path="url(#c)"><rect x="0" y="88" width="600" height="24" fill="#0038b8"/><rect x="0" y="488" width="600" height="24" fill="#0038b8"/></g>
+<text x="98.4" y="143.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-52.2 98.4 143.9)">M</text><text x="126.9" y="112.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-42.8 126.9 112.7)">G</text><text x="160.2" y="86.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-33.2 160.2 86.7)">R</text><text x="197.3" y="66.6" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-23.8 197.3 66.6)">U</text><text x="237.2" y="52.8" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-14.2 237.2 52.8)"> </text><text x="278.9" y="45.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(-4.8 278.9 45.9)">L</text><text x="321.1" y="45.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(4.8 321.1 45.9)">A</text><text x="362.8" y="52.8" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(14.2 362.8 52.8)">D</text><text x="402.7" y="66.6" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(23.8 402.7 66.6)">D</text><text x="439.8" y="86.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(33.2 439.8 86.7)">E</text><text x="473.1" y="112.7" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(42.8 473.1 112.7)">R</text><text x="501.6" y="143.9" font-family="DejaVu Serif" font-size="30" font-weight="bold" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(52.2 501.6 143.9)">S</text>
+<text x="50.4" y="352.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(438.2 50.4 352.1)">M</text><text x="55.4" y="372.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(433.6 55.4 372.0)">I</text><text x="61.9" y="391.4" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(429.0 61.9 391.4)">C</text><text x="70.0" y="410.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(424.4 70.0 410.2)">H</text><text x="79.6" y="428.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(419.8 79.6 428.3)">A</text><text x="90.6" y="445.5" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(415.2 90.6 445.5)">E</text><text x="103.0" y="461.9" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(410.6 103.0 461.9)">L</text><text x="116.6" y="477.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(406.0 116.6 477.1)"> </text><text x="131.4" y="491.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(401.4 131.4 491.3)">·</text><text x="147.2" y="504.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(396.8 147.2 504.2)"> </text><text x="164.1" y="515.8" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(392.2 164.1 515.8)">G</text><text x="181.9" y="526.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(387.6 181.9 526.0)">A</text><text x="200.4" y="534.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(383.0 200.4 534.7)">B</text><text x="219.5" y="542.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(378.4 219.5 542.0)">R</text><text x="239.2" y="547.6" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(373.8 239.2 547.6)">I</text><text x="259.2" y="551.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(369.2 259.2 551.7)">E</text><text x="279.5" y="554.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(364.6 279.5 554.2)">L</text><text x="300.0" y="555.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(360.0 300.0 555.0)"> </text><text x="320.5" y="554.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(355.4 320.5 554.2)">·</text><text x="340.8" y="551.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(350.8 340.8 551.7)"> </text><text x="360.8" y="547.6" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(346.2 360.8 547.6)">R</text><text x="380.5" y="542.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(341.6 380.5 542.0)">A</text><text x="399.6" y="534.7" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(337.0 399.6 534.7)">P</text><text x="418.1" y="526.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(332.4 418.1 526.0)">H</text><text x="435.9" y="515.8" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(327.8 435.9 515.8)">A</text><text x="452.8" y="504.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(323.2 452.8 504.2)">E</text><text x="468.6" y="491.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(318.6 468.6 491.3)">L</text><text x="483.4" y="477.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(314.0 483.4 477.1)"> </text><text x="497.0" y="461.9" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(309.4 497.0 461.9)">·</text><text x="509.4" y="445.5" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(304.8 509.4 445.5)"> </text><text x="520.4" y="428.3" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(300.2 520.4 428.3)">U</text><text x="530.0" y="410.2" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(295.6 530.0 410.2)">R</text><text x="538.1" y="391.4" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(291.0 538.1 391.4)">I</text><text x="544.6" y="372.0" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(286.4 544.6 372.0)">E</text><text x="549.6" y="352.1" font-family="DejaVu Serif" font-size="17" fill="#0038b8" text-anchor="middle" dominant-baseline="central" transform="rotate(281.8 549.6 352.1)">L</text>
+<polyline points="193.4,361.5 211.2,361.5 211.2,330.8 228.9,330.8 228.9,300.0 246.7,300.0 246.7,269.2 264.5,269.2 264.5,238.5 282.2,238.5 282.2,207.8 300.0,207.8 300.0,177.0" fill="none" stroke="#0038b8" stroke-width="5" stroke-linejoin="miter"/>
+<polyline points="300.0,177.0 406.6,361.5 193.4,361.5" fill="none" stroke="#0038b8" stroke-width="5"/>
+<polyline points="406.6,238.5 388.8,238.5 388.8,269.2 371.1,269.2 371.1,300.0 353.3,300.0 353.3,330.8 335.5,330.8 335.5,361.5 317.8,361.5 317.8,392.2 300.0,392.2 300.0,423.0" fill="none" stroke="#0038b8" stroke-width="5"/>
+<polyline points="300.0,423.0 193.4,238.5 406.6,238.5" fill="none" stroke="#0038b8" stroke-width="5"/>
+<g stroke="#b8892b" stroke-width="4" stroke-linecap="round"><line x1="288" y1="272" x2="288" y2="336"/><line x1="312" y1="272" x2="312" y2="336"/><line x1="288" y1="282" x2="312" y2="282"/><line x1="288" y1="294" x2="312" y2="294"/><line x1="288" y1="306" x2="312" y2="306"/><line x1="288" y1="318" x2="312" y2="318"/><line x1="288" y1="330" x2="312" y2="330"/></g>
+<circle cx="300" cy="258" r="7" fill="#b8892b"/>
+<text x="470" y="314" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">M</text>
+<text x="130" y="314" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">G</text>
+<text x="300" y="152" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">U</text>
+<text x="300" y="472" font-family="DejaVu Serif" font-size="38" font-weight="bold" fill="#0038b8" text-anchor="middle">R</text>
+</svg></div>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--b)">MGRU Ladders</div>
+          <div data-t="dTitle"></div>
+          <div class="note" id="dmeta"></div>
+        </div>
+      </div>
+      <p id="dsum"></p>
+      <table class="dt"><thead><tr><th>#</th><th data-t="thC"></th><th data-t="thQ"></th><th data-t="thD"></th></tr></thead><tbody id="dbody"></tbody></table>
+      <div class="sign">
+        <div data-t="sgName"></div><div data-t="sgLic"></div>
+        <div data-t="sgSig"></div><div data-t="sgDate"></div>
+      </div>
+      <div class="fp"><div id="qr"></div><div><b data-t="fpT"></b><br><span id="hash"></span><br><span data-t="fpHelp"></span></div></div>
+      <p class="note" data-t="dNote"></p>
+    </div>
+    <div class="row noprint">
+      <button class="main" onclick="window.print()" data-t="print"></button>
+      <button class="alt" id="back" data-t="back"></button>
+    </div>
+  </div>
+
+  <footer class="noprint">© 2026 Meir Ofer Vald · MGRU Ladders · <span data-t="foot"></span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+const API="https://tlvugvpvoenhzdheutxi.supabase.co/functions/v1/mgru";
+let L=(navigator.language||"he").toLowerCase().startsWith("he")?"he":"en";
+const T={
+he:{tag:"סולם הבדיקות שלך: מהחריף אל השולי",sosT:"מצב חירום?",sos:"אם יש כאב בחזה, קושי לנשום, סימני שבץ (פה עקום, חולשה ביד, קושי לדבר), דימום חזק או עילפון: התקשרו עכשיו למד\"א 101 (באירופה 112, בארה\"ב 911). אל תמלאו טופס.",
+intro:"MGRU Ladders עוזר לך להכין לרופא \"סולם\": רשימת המצבים המסוכנים שצריך לשלול, מסודרת מהחריף ביותר אל השולי. זה לא אבחון. הרופא מחליט.",
+privacy:"שום דבר שאתה כותב לא נשמר אצלנו. בשיחה עם Claude הטקסט נשלח לעיבוד ואינו נשמר בשרת שלנו. המסמך נוצר במכשיר שלך בלבד.",
+tabQ:"שאלון מהיר",tabC:"שיחה עם Claude",qH:"איפה הבעיה?",qHelp:"בחר אזור אחד או יותר, וסמן אם יש סימן מדאיג.",build:"בנה את הסולם שלי",
+cH:"ספר במילים שלך מה אתה מרגיש",send:"שלח",lH:"הסולם שלך",nameL:"שם (לא חובה, יופיע רק במסמך שלך)",mkdoc:"צור מסמך עם חותמת",
+dTitle:"סולם בדיקות לחולה · להצגה לרופא",thC:"מה לשלול",thQ:"השאלה לרופא",thD:"הרופא: נשלל? איך ומתי",
+sgName:"שם הרופא",sgLic:"מספר רישיון",sgSig:"חתימה",sgDate:"תאריך",fpT:"טביעת אצבע (SHA-256)",fpHelp:"כל שינוי במסמך משנה את טביעת האצבע.",
+dNote:"מסמך זה אינו אבחון ואינו מחליף שיקול דעת רפואי. מטרתו לתעד אילו שאלות הוצגו לרופא.",print:"הדפס / שמור PDF",back:"חזרה",
+foot:"לא אבחון רפואי",alarm:"סימנת סימן מדאיג. אל תחכה לרופא: התקשר עכשיו למד\"א 101 או גש למיון.",
+pick:"בחר קודם אזור אחד לפחות.",wait:"רגע…",err:"משהו השתבש. נסה שוב בעוד רגע.",cap:"השירות עמוס היום. השתמש בשאלון המהיר.",needChat:"כתוב קודם כמה משפטים.",
+hello:"שלום. אני לא רופא ולא מאבחן. ספר לי מה אתה מרגיש, ממתי, וכמה זה חזק. אם יש כאב בחזה, קושי לנשום או סימני שבץ: התקשר מיד ל-101.",
+meta:(n,d)=>(n?n+" · ":"")+d},
+en:{tag:"Your ladder of checks: from the most acute to the marginal",sosT:"Emergency?",sos:"Chest pain, trouble breathing, signs of stroke (face drooping, arm weakness, speech trouble), heavy bleeding or fainting: call emergency services now (112 in Europe, 911 in the US, 101 in Israel). Don't fill in a form.",
+intro:"MGRU Ladders helps you prepare a \"ladder\" for your doctor: the dangerous conditions to rule out, ordered from the most acute to the least. It is not a diagnosis. Your doctor decides.",
+privacy:"Nothing you write is stored by us. In the Claude conversation, text is sent for processing and not kept on our server. The document is created on your device only.",
+tabQ:"Quick checklist",tabC:"Talk with Claude",qH:"Where is the problem?",qHelp:"Pick one or more areas and tick any warning sign.",build:"Build my ladder",
+cH:"Tell me in your own words what you feel",send:"Send",lH:"Your ladder",nameL:"Name (optional, appears only on your document)",mkdoc:"Create sealed document",
+dTitle:"Patient ladder of checks · for the doctor",thC:"To rule out",thQ:"Question for the doctor",thD:"Doctor: ruled out? how and when",
+sgName:"Doctor's name",sgLic:"License no.",sgSig:"Signature",sgDate:"Date",fpT:"Fingerprint (SHA-256)",fpHelp:"Any change to the document changes the fingerprint.",
+dNote:"This document is not a diagnosis and does not replace medical judgment. It records which questions were presented to the doctor.",print:"Print / save PDF",back:"Back",
+foot:"not a medical diagnosis",alarm:"You ticked a warning sign. Don't wait for an appointment: call emergency services now or go to the ER.",
+pick:"Pick at least one area first.",wait:"One moment…",err:"Something went wrong. Try again in a moment.",cap:"The service is busy today. Please use the quick checklist.",needChat:"Write a few sentences first.",
+hello:"Hello. I'm not a doctor and I don't diagnose. Tell me what you feel, since when, and how strong it is. If you have chest pain, trouble breathing or signs of stroke, call emergency services now.",
+meta:(n,d)=>(n?n+" · ":"")+d}};
+
+/* areas: flags = emergency signs; steps = [condition, question] from most acute to marginal */
+const A=[
+{id:"chest",he:"חזה",en:"Chest",
+ f:{he:["לחץ או כאב בחזה שמקרין ליד, ללסת או לגב","כאב בחזה עם הזעה, בחילה או קוצר נשימה"],en:["Pressure or pain spreading to the arm, jaw or back","Chest pain with sweating, nausea or shortness of breath"]},
+ s:{he:[["התקף לב","האם נשלל התקף לב (א.ק.ג ובדיקת טרופונין)?"],["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["בתירה של אבי העורקים","האם נשללה בתירה של אבי העורקים?"],["חזה אוויר","האם נשלל חזה אוויר?"],["דלקת בקרום הלב","האם נשללה דלקת בקרום הלב?"],["צרבת או כאב שרירי","רק אחרי כל אלה: האם זה ממקור בקיבה או בשרירים?"]],
+    en:[["Heart attack","Has a heart attack been ruled out (ECG and troponin)?"],["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Aortic dissection","Has an aortic dissection been ruled out?"],["Collapsed lung","Has a collapsed lung been ruled out?"],["Pericarditis","Has inflammation around the heart been ruled out?"],["Reflux or muscle pain","Only after all of these: is it from the stomach or muscles?"]]}},
+{id:"head",he:"ראש",en:"Head",
+ f:{he:["כאב ראש פתאומי, הכי חזק שהיה לי","כאב ראש עם חום וצוואר תפוס"],en:["Sudden headache, the worst I've ever had","Headache with fever and a stiff neck"]},
+ s:{he:[["דימום מוחי","האם נשלל דימום במוח (CT)?"],["דלקת קרום המוח","האם נשללה דלקת קרום המוח?"],["שבץ","האם נשלל שבץ?"],["לחץ מוגבר בגולגולת או גידול","האם נשלל לחץ מוגבר או גידול?"],["דלקת בעורקי הרקה (מעל גיל 50)","האם נשללה דלקת בעורקי הרקה?"],["מיגרנה או כאב ראש ממתח","רק אחרי כל אלה: האם זו מיגרנה או מתח?"]],
+    en:[["Brain bleed","Has a brain bleed been ruled out (CT)?"],["Meningitis","Has meningitis been ruled out?"],["Stroke","Has a stroke been ruled out?"],["Raised pressure or tumor","Has raised pressure or a tumor been ruled out?"],["Temporal arteritis (over 50)","Has temporal arteritis been ruled out?"],["Migraine or tension headache","Only after all of these: is it migraine or tension?"]]}},
+{id:"neuro",he:"חולשה או דיבור",en:"Weakness or speech",
+ f:{he:["פה עקום, חולשה ביד או ברגל, או קושי לדבר","בלבול פתאומי או אובדן ראייה"],en:["Face drooping, arm or leg weakness, or speech trouble","Sudden confusion or loss of vision"]},
+ s:{he:[["שבץ או אירוע מוחי חולף","האם נשלל שבץ או אירוע מוחי חולף?"],["דימום מוחי","האם נשלל דימום במוח?"],["לחץ על חוט השדרה","האם נשלל לחץ על חוט השדרה?"],["סוכר נמוך","האם נבדק סוכר בדם?"],["עצב לחוץ או מתח","רק אחרי כל אלה: האם זה עצב לחוץ או מתח?"]],
+    en:[["Stroke or mini-stroke","Has a stroke or mini-stroke been ruled out?"],["Brain bleed","Has a brain bleed been ruled out?"],["Spinal cord compression","Has spinal cord compression been ruled out?"],["Low blood sugar","Has blood sugar been checked?"],["Pinched nerve or stress","Only after all of these: is it a pinched nerve or stress?"]]}},
+{id:"breath",he:"נשימה",en:"Breathing",
+ f:{he:["קוצר נשימה במנוחה","שפתיים כחלחלות או קושי לדבר משפט שלם"],en:["Short of breath at rest","Bluish lips or unable to finish a sentence"]},
+ s:{he:[["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["אי ספיקת לב","האם נשללה אי ספיקת לב?"],["דלקת ריאות","האם נשללה דלקת ריאות?"],["התקף אסתמה","האם זה התקף אסתמה?"],["חרדה","רק אחרי כל אלה: האם זו חרדה?"]],
+    en:[["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Heart failure","Has heart failure been ruled out?"],["Pneumonia","Has pneumonia been ruled out?"],["Asthma attack","Is it an asthma attack?"],["Anxiety","Only after all of these: is it anxiety?"]]}},
+{id:"belly",he:"בטן",en:"Abdomen",
+ f:{he:["כאב בטן חזק מאוד, בטן קשה","הקאה דמית או צואה שחורה"],en:["Very severe pain, hard belly","Vomiting blood or black stools"]},
+ s:{he:[["קרע במפרצת אבי העורקים","האם נשללה מפרצת באבי העורקים?"],["הריון מחוץ לרחם (נשים)","האם נשלל הריון מחוץ לרחם?"],["ניקוב או חסימת מעיים","האם נשללו ניקוב או חסימה?"],["דלקת תוספתן","האם נשללה דלקת תוספתן?"],["דלקת לבלב או כיס מרה","האם נשללה דלקת לבלב או כיס מרה?"],["דלקת קיבה ומעיים","רק אחרי כל אלה: האם זו דלקת קיבה ומעיים?"]],
+    en:[["Ruptured aortic aneurysm","Has an aortic aneurysm been ruled out?"],["Ectopic pregnancy (women)","Has an ectopic pregnancy been ruled out?"],["Bowel perforation or obstruction","Have perforation or obstruction been ruled out?"],["Appendicitis","Has appendicitis been ruled out?"],["Pancreatitis or gallbladder","Has pancreatitis or gallbladder disease been ruled out?"],["Gastroenteritis","Only after all of these: is it a stomach bug?"]]}},
+{id:"fever",he:"חום",en:"Fever",
+ f:{he:["חום עם פריחה שלא נעלמת בלחיצה","חום עם בלבול או חולשה קיצונית"],en:["Fever with a rash that doesn't fade when pressed","Fever with confusion or extreme weakness"]},
+ s:{he:[["אלח דם (ספסיס)","האם נשלל אלח דם?"],["דלקת קרום המוח","האם נשללה דלקת קרום המוח?"],["דלקת ריאות","האם נשללה דלקת ריאות?"],["דלקת בכליות","האם נשללה דלקת בכליות?"],["זיהום ויראלי","רק אחרי כל אלה: האם זה וירוס?"]],
+    en:[["Sepsis","Has sepsis been ruled out?"],["Meningitis","Has meningitis been ruled out?"],["Pneumonia","Has pneumonia been ruled out?"],["Kidney infection","Has a kidney infection been ruled out?"],["Viral infection","Only after all of these: is it a virus?"]]}},
+{id:"back",he:"גב",en:"Back",
+ f:{he:["כאב גב עם חוסר שליטה בשתן או צואה","חוסר תחושה בין הרגליים"],en:["Back pain with loss of bladder or bowel control","Numbness between the legs"]},
+ s:{he:[["מפרצת באבי העורקים","האם נשללה מפרצת באבי העורקים?"],["לחץ על שורשי העצבים (קאודה אקווינה)","האם נשלל לחץ על שורשי העצבים?"],["זיהום בעמוד השדרה","האם נשלל זיהום בעמוד השדרה?"],["אבן בכליה","האם נשללה אבן בכליה?"],["כאב שרירי","רק אחרי כל אלה: האם זה כאב שרירי?"]],
+    en:[["Aortic aneurysm","Has an aortic aneurysm been ruled out?"],["Cauda equina syndrome","Has nerve-root compression been ruled out?"],["Spinal infection","Has a spinal infection been ruled out?"],["Kidney stone","Has a kidney stone been ruled out?"],["Muscle pain","Only after all of these: is it muscular?"]]}},
+{id:"faint",he:"עילפון",en:"Fainting",
+ f:{he:["עילפון בזמן מאמץ","עילפון עם דפיקות לב או כאב בחזה"],en:["Fainting during exertion","Fainting with palpitations or chest pain"]},
+ s:{he:[["הפרעת קצב מסוכנת","האם נשללה הפרעת קצב (א.ק.ג, הולטר)?"],["תסחיף ריאתי","האם נשלל תסחיף ריאתי?"],["דימום פנימי","האם נשלל דימום פנימי?"],["היצרות מסתם","האם נשללה בעיה במסתמי הלב?"],["התייבשות או עילפון וגאלי","רק אחרי כל אלה: האם זו התייבשות או עילפון פשוט?"]],
+    en:[["Dangerous heart rhythm","Has a dangerous rhythm been ruled out (ECG, Holter)?"],["Pulmonary embolism","Has a pulmonary embolism been ruled out?"],["Internal bleeding","Has internal bleeding been ruled out?"],["Heart valve narrowing","Has a heart valve problem been ruled out?"],["Dehydration or simple faint","Only after all of these: is it dehydration or a simple faint?"]]}}
+];
+
+let sel=new Set(), chat=[], ladder=null;
+const $=id=>document.getElementById(id);
+function tr(){document.documentElement.lang=L;document.documentElement.dir=L==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==="string")e.textContent=v});
+  $("lang").textContent=L==="he"?"English":"עברית";drawAreas();drawFlags();drawChat();if(ladder)drawLadder()}
+function drawAreas(){$("areas").innerHTML="";A.forEach(a=>{const b=document.createElement("button");b.className="area"+(sel.has(a.id)?" on":"");b.textContent=a[L];
+  b.onclick=()=>{sel.has(a.id)?sel.delete(a.id):sel.add(a.id);drawAreas();drawFlags()};$("areas").appendChild(b)})}
+function drawFlags(){const box=$("flags");box.innerHTML="";A.filter(a=>sel.has(a.id)).forEach(a=>{const d=document.createElement("div");d.className="flags";
+  d.innerHTML="<p style='margin:12px 0 2px;font-weight:600'>"+a[L]+"</p>";a.f[L].forEach((t,i)=>{const l=document.createElement("label");
+  l.innerHTML="<input type='checkbox' data-a='"+a.id+"' data-i='"+i+"'>"+t;d.appendChild(l)});box.appendChild(d)});
+  box.querySelectorAll("input").forEach(c=>c.onchange=checkAlarm);checkAlarm()}
+function checkAlarm(){const any=[...document.querySelectorAll("#flags input")].some(c=>c.checked);const al=$("alarm");al.style.display=any?"block":"none";al.textContent=T[L].alarm;return any}
+$("qbuild").onclick=()=>{if(!sel.size){alert(T[L].pick);return}
+  const em=checkAlarm();const steps=[];A.filter(a=>sel.has(a.id)).forEach(a=>a.s[L].forEach(([c,q])=>{if(!steps.some(s=>s.condition===c))steps.push({condition:c,why:a[L],ask:q})}));
+  ladder={emergency:em,summary:(L==="he"?"אזורים שנבחרו: ":"Areas selected: ")+A.filter(a=>sel.has(a.id)).map(a=>a[L]).join(", "),steps,note:T[L].dNote,src:"q"};drawLadder()};
+function drawChat(){const c=$("chat");c.innerHTML="";const all=[{role:"assistant",content:T[L].hello},...chat];
+  all.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.role==="user"?"u":"a");d.textContent=m.content;c.appendChild(d)});c.scrollTop=c.scrollHeight}
+async function call(body){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+  if(r.status===429)throw new Error(T[L].cap);if(!r.ok)throw new Error(T[L].err);return d}
+$("send").onclick=async()=>{const t=$("inp").value.trim();if(!t)return;chat.push({role:"user",content:t});$("inp").value="";drawChat();
+  $("send").disabled=$("cbuild").disabled=true;$("cerr").textContent=T[L].wait;
+  try{const d=await call({messages:chat});chat.push({role:"assistant",content:d.text||""});$("cerr").textContent=""}catch(e){chat.pop();$("cerr").textContent=e.message}
+  $("send").disabled=$("cbuild").disabled=false;drawChat()};
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("send").click()}});
+$("cbuild").onclick=async()=>{if(!chat.some(m=>m.role==="user")){$("cerr").textContent=T[L].needChat;return}
+  $("send").disabled=$("cbuild").disabled=true;$("cerr").textContent=T[L].wait;
+  try{const d=await call({action:"ladder",messages:chat});ladder={...d.ladder,src:"c"};$("cerr").textContent="";drawLadder()}catch(e){$("cerr").textContent=e.message}
+  $("send").disabled=$("cbuild").disabled=false};
+function drawLadder(){$("lad").style.display="block";const la=$("lalarm");la.style.display=ladder.emergency?"block":"none";la.textContent=T[L].alarm;
+  $("lsum").textContent=ladder.summary||"";const ol=$("lsteps");ol.innerHTML="";
+  ladder.steps.forEach((s,i)=>{const li=document.createElement("li");li.className="step";
+    li.innerHTML="<div class='num'>"+(i+1)+"</div><div><div class='c'></div><div class='w'></div><div class='q'></div></div>";
+    li.querySelector(".c").textContent=s.condition;li.querySelector(".w").textContent=s.why||"";li.querySelector(".q").textContent=s.ask||"";ol.appendChild(li)});
+  $("lnote").textContent=ladder.note||"";$("lad").scrollIntoView({behavior:"smooth"})}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("mkdoc").onclick=async()=>{const name=$("pname").value.trim();const when=new Date().toLocaleString(L==="he"?"he-IL":"en-GB");
+  $("dmeta").textContent=T[L].meta(name,when);$("dsum").textContent=ladder.summary||"";const tb=$("dbody");tb.innerHTML="";
+  ladder.steps.forEach((s,i)=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td></td><td></td><td style='min-width:150px'></td>";
+    tr.children[1].textContent=s.condition;tr.children[2].textContent=s.ask||"";tb.appendChild(tr)});
+  const h=await sha(JSON.stringify({v:1,name,when,summary:ladder.summary,steps:ladder.steps.map(s=>[s.condition,s.ask])}));$("hash").textContent=h;
+  try{const q=qrcode(0,"M");q.addData("MGRU Ladders SHA-256 "+h);q.make();$("qr").innerHTML=q.createSvgTag(4,0)}catch(e){$("qr").textContent=""}
+  document.querySelectorAll(".wrap>.card,.wrap>.tabs,.wrap>header").forEach(e=>e.classList.add("hideTmp"));
+  $("doc").style.display="block";document.querySelectorAll(".hideTmp").forEach(e=>e.style.display="none");window.scrollTo(0,0)};
+$("back").onclick=()=>{$("doc").style.display="none";document.querySelectorAll(".hideTmp").forEach(e=>{e.style.display="";e.classList.remove("hideTmp")});
+  $("pq").style.display=$("tq").classList.contains("on")?"block":"none";$("pc").style.display=$("tc").classList.contains("on")?"block":"none";if(ladder)$("lad").style.display="block"};
+$("tq").onclick=()=>{$("tq").classList.add("on");$("tc").classList.remove("on");$("pq").style.display="block";$("pc").style.display="none"};
+$("tc").onclick=()=>{$("tc").classList.add("on");$("tq").classList.remove("on");$("pc").style.display="block";$("pq").style.display="none"};
+$("lang").onclick=()=>{L=L==="he"?"en":"he";tr()};
+tr();
+</script>
+</body>
+</html>

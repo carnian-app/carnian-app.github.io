@@ -604,6 +604,12 @@ function beatLetters(W2,H2,R,a,t){const now=performance.now()/1000;
    for(let j=0;j<n;j++){const tx=x-w*.12+(j-(n-1)/2)*gap;ix.beginPath();ix.moveTo(tx,top);ix.lineTo(tx,top-h);ix.stroke();ix.beginPath();ix.arc(tx,top-h,Math.max(.8,sz*.045),0,7);ix.fill()}}
   ix.restore()}}
 // the two infinity rings (matter, antimatter) step with the beat in opposite directions; four ∞ made of a 6 and a 9 turn with them
+// π = C ÷ d  ⟷  G = 1 : 10^10^123 (Penrose: the odds of the ordered beginning of the universe)
+function piG(cx,y,R){const f1=Math.round(R*.095),f2=Math.round(f1*.62),f3=Math.round(f1*.46),A='π = C ÷ d  ⟷  G = 1 : 10';
+ ix.save();ix.direction='ltr';ix.textAlign='left';ix.textBaseline='middle';ix.font='600 '+f1+'px Georgia,serif';const wA=ix.measureText(A).width;
+ ix.font='600 '+f2+'px Georgia,serif';const wB=ix.measureText('10').width;ix.font='600 '+f3+'px Georgia,serif';const wC=ix.measureText('123').width;
+ let x=cx-(wA+wB+wC)/2;ix.font='600 '+f1+'px Georgia,serif';ix.fillText(A,x,y);x+=wA;
+ ix.fillStyle='#f2c878';ix.font='600 '+f2+'px Georgia,serif';ix.fillText('10',x,y-f1*.42);x+=wB;ix.font='600 '+f3+'px Georgia,serif';ix.fillText('123',x,y-f1*.42-f2*.45);ix.restore()}
 function ringRot(t){return (PINK_ON&&!PINKDONE)?wheelRot(t):t*.9}
 function inf69(W2,H2,R,t,a){const B=(PINK_ON&&!PINKDONE)?wheelRot(t):t*.6,sz=Math.round(R*.13);
  for(let j=0;j<4;j++){const an=B+j*Math.PI/2,x=W2+Math.cos(an)*R*1.3,y=H2+Math.sin(an)*R*1.3;ix.save();ix.globalAlpha=a;ix.translate(x,y);ix.font='600 '+sz+'px Georgia,serif';ix.textAlign='center';ix.textBaseline='middle';ix.direction='ltr';
@@ -649,7 +655,7 @@ function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=iTime();
   ix.globalAlpha=a*seg(t,20,21)*(1-seg(t,23,24));ix.font='400 '+Math.round(R*.09)+'px Georgia,serif';ix.fillStyle='rgba(242,223,180,.8)';ix.direction='ltr';ix.fillText('360 × 360',W2,H2+R*.27);ix.globalAlpha=1;
   {// how π is born: circumference ÷ diameter, and the endless series that starts from 3 (Nilakantha)
    const fa=a*seg(t,19.2,19.8);if(fa){ix.direction='ltr';ix.textAlign='center';ix.textBaseline='middle';
-    ix.globalAlpha=fa;ix.fillStyle='#fff1d2';ix.font='600 '+Math.round(R*.1)+'px Georgia,serif';ix.fillText('π = C ÷ d',W2,H2+R*.42);
+    ix.globalAlpha=fa;ix.fillStyle='#fff1d2';ix.font='600 '+Math.round(R*.1)+'px Georgia,serif';piG(W2,H2+R*.42,R);
     const n=Math.max(0,Math.min(7,Math.floor((t-19.6)/.42)));let v=3,str='3';
     for(let k=1;k<=n;k++){const a2=2*k;const term=4/(a2*(a2+1)*(a2+2));v+=k%2?term:-term;str+=(k%2?' + ':' − ')+'4/('+a2+'·'+(a2+1)+'·'+(a2+2)+')'}
     ix.font='400 '+Math.round(R*.064)+'px Georgia,serif';ix.fillStyle='rgba(242,223,180,.92)';

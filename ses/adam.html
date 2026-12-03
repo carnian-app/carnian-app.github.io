@@ -18,6 +18,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 #tmpl.hold .ring{transition:stroke-dashoffset .65s linear;stroke-dashoffset:0}
 #start{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.6s}
 #start.gone{opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;width:100%;height:100%;z-index:29;display:none;pointer-events:none}
 #start h1{font-weight:700;color:#f2dfb4;letter-spacing:.3em;font-size:28px;margin:0 0 6px}
 #start p{margin:0 22px 70px;opacity:.75;text-align:center;font-size:17px;line-height:1.6;max-width:420px}
 #fpw{position:relative;width:52vmin;height:52vmin;max-width:260px;max-height:260px}
@@ -239,12 +240,12 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <div id="exitV"></div>
 <div id="seal" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><path d="M23 3.5c3 0 4.5 2.2 7.3 3s5.3.1 6.9 2.4 .9 4.7 2.1 7.3 3.2 4 3.2 6.8-2 4.2-3.2 6.8-.5 5-2.1 7.3-4.1 1.6-6.9 2.4-4.3 3-7.3 3-4.5-2.2-7.3-3-5.3-.1-6.9-2.4-.9-4.7-2.1-7.3-3.2-4-3.2-6.8 2-4.2 3.2-6.8.5-5 2.1-7.3 4.1-1.6 6.9-2.4 4.3-3 7.3-3z" fill="#9b1428"/><circle cx="23" cy="23" r="13" fill="none" stroke="rgba(255,210,190,.4)" stroke-width="1"/><text x="23" y="27.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.5" fill="#ffe2cf">SES</text></svg></div>
 <div id="tmpl" role="button" aria-label="SES"><svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="21.5"/><g fill="none" stroke="#f2c878" stroke-width="1.6" stroke-linejoin="round"><path d="M10 19 L23 10 L36 19 Z"/><path d="M12 19h22"/><path d="M14.5 21v10M19.5 21v10M26.5 21v10M31.5 21v10"/><path d="M11 32.5h24M9 35.5h28"/></g><circle cx="23" cy="15.6" r="1.4" fill="#f2c878"/></svg></div>
-<div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
+<canvas id="intro"></canvas><div id="start"><h1>SES</h1><p>אדם.<br>כל אות שתכתוב מאירה איבר או גיד, מתוך 3 מיליארד אותיות החיים.</p>
  <div id="fpw"><div id="pno"><div id="pnoF"></div></div><canvas id="fpc"></canvas></div></div>
 <div id="foot"><div dir="rtl">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div><div dir="ltr">jalivald2@gmail.com · Jabothinsky 54 2 Givataym Israel 5331318</div></div>
 <script>
 var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
- events:{onReady:e=>{try{e.target.setVolume(80)}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
+ events:{onReady:e=>{try{e.target.setVolume(80);e.target.unMute();e.target.playVideo()}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -484,10 +485,107 @@ let begun=0;function fpd(){if(begun&&performance.now()/1000-begun>1.6)return;req
  const now=performance.now()/1000,sc=w/100,br=.55+.45*Math.sin(now*1.6),ag=begun?now-begun:0;
  for(const q of FP){fx.globalAlpha=(.4+.6*br)*(begun?Math.max(0,1-ag/1.4):1);fx.fillStyle='#f6e2b8';const x=w/2+q[0]*sc*(1+ag*ag*2),y=h/2+q[1]*sc*(1+ag*ag*2);fx.beginPath();fx.arc(x,y,(1+.7*br)*sc*.22,0,7);fx.fill()}}
 requestAnimationFrame(fpd);
-window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none';$('w').classList.add('on');HINT=performance.now()/1000},1500)};
+// ---------- the opening: a point → endless light → creation of points → the eye flies into the vortex → into the far point → 360×360, G, ה׳, ∞ → waking → two points → the man and the woman ----------
+const IC=$('intro'),ix=IC.getContext('2d');let IT0=0,IW=0,IH=0,IDONE=0;const IP=[];
+{let s=777;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<1500;i++){const arm=i%3,d=Math.pow(r(),.6)*1,a=arm*2.094+d*5.2+(r()-.5)*.55;// a spiral galaxy of points
+  IP.push({a,d,z:r(),h:r()<.12?1:0,ph:r()*6.28,bx:r()*2-1,by:r()*2-1,bs:.4+r()*1.6,L:r()<.16?'אבגדהוזחטיכלמנסעפצקרשת'[Math.floor(r()*22)]:''})}}
+function iSize(){const d=Math.min(2,devicePixelRatio||1);IW=innerWidth;IH=innerHeight;IC.width=IW*d;IC.height=IH*d;ix.setTransform(d,0,0,d,0,0)}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),seg=(t,a,b)=>ease((t-a)/(b-a));
+function iGlow(x,y,r,a,c){const gr=ix.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba('+c+','+a+')');gr.addColorStop(.25,'rgba('+c+','+a*.5+')');gr.addColorStop(1,'rgba('+c+',0)');ix.fillStyle=gr;ix.fillRect(x-r,y-r,r*2,r*2)}
+function iRose(x,y,R,p,rot,a){// the 360×360: circles turning around the centre, drawn one by one
+ const n=24,k=Math.floor(n*p);ix.save();ix.translate(x,y);ix.rotate(rot);ix.strokeStyle='rgba(242,220,170,'+(.55*a)+')';ix.lineWidth=Math.max(.6,R/160);
+ for(let j=0;j<=k&&j<n;j++){const t=j/n*6.2832,f=j<k?1:(n*p-k);ix.globalAlpha=f;ix.beginPath();ix.arc(Math.cos(t)*R/2,Math.sin(t)*R/2,R/2,0,6.2832);ix.stroke()}
+ ix.globalAlpha=a;ix.strokeStyle='rgba(255,236,190,.9)';ix.lineWidth=Math.max(1,R/90);ix.beginPath();ix.arc(0,0,R,0,6.2832*Math.min(1,p*1.2));ix.stroke();ix.restore()}
+function intro(){if(IDONE)return;requestAnimationFrame(intro);const t=performance.now()/1000-IT0;if(IW!==innerWidth||IH!==innerHeight)iSize();
+ const W2=IW/2,H2=IH/2,M=Math.min(IW,IH);ix.globalAlpha=1;ix.fillStyle='#000';ix.fillRect(0,0,IW,IH);
+ // A · 0–5s  a point in the middle, growing stronger, becoming endless light
+ if(t<6.2){const p=seg(t,0,5),r=2+p*p*M*1.1,a=Math.min(1,.25+p);iGlow(W2,H2,r*1.6,a,'255,246,225');iGlow(W2,H2,r*.35,1,'255,255,250');
+  ix.fillStyle='#fff';ix.beginPath();ix.arc(W2,H2,1.5+p*4,0,7);ix.fill();
+  if(t>4.6){ix.globalAlpha=seg(t,4.6,5.2)*(1-seg(t,5.4,6.2));ix.fillStyle='#fffaf0';ix.fillRect(0,0,IW,IH);ix.globalAlpha=1}}
+ // B+C · 5.2–17s  creation of points, then the eye is drawn into the vortex, toward a far point in the middle
+ if(t>5.2&&t<19){const b=seg(t,5.2,8.6),fly=seg(t,7.6,17),spin=t*.22+fly*fly*3.2,fov=M*.9;
+  const fade=1-seg(t,16.4,18.4);
+  for(const q of IP){// burst from the centre, then each point settles into the spiral and streams past the eye
+   let zz=((q.z-fly*2.2)%1+1)%1+.04;const R=q.d*1.6,ang=q.a+spin*(1.2-q.d*.6);
+   const X=Math.cos(ang)*R,Y=Math.sin(ang)*R*.82;
+   let sx=W2+X/zz*fov*.35,sy=H2+Y/zz*fov*.35;
+   if(b<1){const e=b;sx=W2+(sx-W2)*e+q.bx*(1-e)*2;sy=H2+(sy-H2)*e+q.by*(1-e)*2}
+   const sz=Math.min(4,q.bs/zz*.9)*(q.h?1.6:1),tw=.55+.45*Math.sin(t*3+q.ph);
+   ix.globalAlpha=Math.min(1,(1.1-zz)*1.3)*tw*fade*Math.min(1,b*1.5);ix.fillStyle=q.h?'#bcd6ff':'#ffe6b4';if(q.L){ix.font='600 '+Math.round(Math.min(34,5+sz*4.5))+'px "Frank Ruhl Libre",serif';ix.textAlign='center';ix.textBaseline='middle';ix.fillText(q.L,sx,sy)}else ix.fillRect(sx-sz/2,sy-sz/2,sz,sz)}
+  ix.globalAlpha=1;// the far point in the middle, calling
+  const fp=seg(t,8,17.5);iGlow(W2,H2,6+fp*fp*M*.9,.35+.65*fp,'255,238,200');ix.fillStyle='#fff';ix.beginPath();ix.arc(W2,H2,1.4+fp*fp*20,0,7);ix.fill()}
+ // D · 17–24s  inside the point: it fills you, grows, and you are it — 360×360, G in the middle, ה׳, ∞ around; the world that led you is now inside it
+ if(t>16.8&&t<25.5){const a=seg(t,16.8,18.2)*(1-seg(t,24,25.5)),R=M*.36*(.6+.4*seg(t,17,21)),rot=t*.25;
+  iGlow(W2,H2,R*1.8,.28*a,'255,226,170');
+  for(let i=0;i<IP.length;i+=2){const q=IP[i],rr=R*.92*Math.sqrt(q.d),an=q.a+t*(.5-q.d*.3);// the stars, now within
+   ix.globalAlpha=a*(.35+.4*Math.sin(t*2+q.ph));ix.fillStyle=q.h?'#9cc8ff':'#ffd68c';ix.fillRect(W2+Math.cos(an)*rr-.8,H2+Math.sin(an)*rr-.8,1.6,1.6)}
+  iRose(W2,H2,R,seg(t,17.4,21.5),rot,a);
+  for(let k=0;k<2;k++){const rr=R*(k?1.08:1.16),m=90;ix.fillStyle=k?'#9cc8ff':'#ffd68c';// matter and antimatter rings
+   for(let j=0;j<m;j++){const an=j/m*6.283+(k?-t*.9:t*.9);ix.globalAlpha=a*((j%6)?.35:.8);ix.fillRect(W2+Math.cos(an)*rr-1,H2+Math.sin(an)*rr-1,2,2)}}
+  ix.globalAlpha=a;ix.textAlign='center';ix.textBaseline='middle';ix.fillStyle='#fff1d2';ix.font='700 '+Math.round(R*.3)+'px "Frank Ruhl Libre",Georgia,serif';ix.fillText('G',W2,H2+R*.02);
+  ix.globalAlpha=a*seg(t,19,20.5);ix.font='600 '+Math.round(R*.17)+'px "Frank Ruhl Libre",serif';ix.fillStyle='#f6dca0';ix.fillText('ה׳',W2,H2-R*.58);
+  ix.font='400 '+Math.round(R*.14)+'px Georgia,serif';ix.fillStyle='#cfe0ff';for(let j=0;j<3;j++){const an=t*.6+j*2.094;ix.fillText('∞',W2+Math.cos(an)*R*1.3,H2+Math.sin(an)*R*1.3)}
+  ix.globalAlpha=a*seg(t,20,21)*(1-seg(t,23,24));ix.font='400 '+Math.round(R*.09)+'px Georgia,serif';ix.fillStyle='rgba(242,223,180,.8)';ix.direction='ltr';ix.fillText('360 × 360',W2,H2+R*.27);ix.globalAlpha=1;
+  {// how π is born: circumference ÷ diameter, and the endless series that starts from 3 (Nilakantha)
+   const fa=a*seg(t,19.2,19.8);if(fa){ix.direction='ltr';ix.textAlign='center';ix.textBaseline='middle';
+    ix.globalAlpha=fa;ix.fillStyle='#fff1d2';ix.font='600 '+Math.round(R*.1)+'px Georgia,serif';ix.fillText('π = C ÷ d',W2,H2+R*.42);
+    const n=Math.max(0,Math.min(7,Math.floor((t-19.6)/.42)));let v=3,str='3';
+    for(let k=1;k<=n;k++){const a2=2*k;const term=4/(a2*(a2+1)*(a2+2));v+=k%2?term:-term;str+=(k%2?' + ':' − ')+'4/('+a2+'·'+(a2+1)+'·'+(a2+2)+')'}
+    ix.font='400 '+Math.round(R*.064)+'px Georgia,serif';ix.fillStyle='rgba(242,223,180,.92)';
+    const parts=str.split(/(?= [+−] )/);let line='',ly=H2+R*.55;const lines=[];for(const q of parts){if(ix.measureText(line+q).width>R*1.5){lines.push(line);line=q.trim()}else line+=q}lines.push(line);
+    lines.slice(-3).forEach((L,i)=>ix.fillText((i===0&&lines.length<=3?'π = ':'')+L+(i===Math.min(2,lines.length-1)?' …':''),W2,ly+i*R*.075));
+    ix.fillStyle='#cfe0ff';ix.font='600 '+Math.round(R*.07)+'px Georgia,serif';ix.fillText('= '+v.toFixed(Math.min(9,2+n))+' … ∞',W2,ly+Math.min(3,lines.length)*R*.075+R*.03);
+    // e and i: the circle itself, and the identity that joins e, i, π, 1 and 0
+    const ea=fa*seg(t,21.3,21.9),eb=fa*seg(t,22.2,22.8);ix.font='italic 600 '+Math.round(R*.085)+'px Georgia,serif';
+    if(ea){ix.globalAlpha=ea;ix.fillStyle='#cfe0ff';ix.fillText('e',W2-R*.33,H2-R*.33);ix.font='italic 600 '+Math.round(R*.05)+'px Georgia,serif';ix.fillText('iθ',W2-R*.26,H2-R*.40);
+     ix.font='italic 400 '+Math.round(R*.07)+'px Georgia,serif';ix.fillText('= cos θ + i·sin θ',W2+R*.07,H2-R*.33)}
+    if(eb){ix.globalAlpha=eb;ix.fillStyle='#fff1d2';ix.font='italic 700 '+Math.round(R*.1)+'px Georgia,serif';ix.fillText('e',W2-R*.2,H2-R*.2);ix.font='italic 700 '+Math.round(R*.06)+'px Georgia,serif';ix.fillText('iπ',W2-R*.11,H2-R*.28);
+     ix.font='italic 700 '+Math.round(R*.1)+'px Georgia,serif';ix.fillText('+ 1 = 0',W2+R*.12,H2-R*.2)}
+    ix.globalAlpha=1}}
+  {// the division never ends: the digits of π run around the circle, endless
+   const D='31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679',m=72,sh=Math.floor(t*6);
+   ix.font='600 '+Math.round(R*.075)+'px Georgia,serif';ix.textAlign='center';ix.textBaseline='middle';const pr=seg(t,18.6,21.5);
+   for(let j=0;j<m*pr;j++){const an=-1.5708+j/m*6.2832+t*.12;ix.save();ix.translate(W2+Math.cos(an)*R*.9,H2+Math.sin(an)*R*.9);ix.rotate(an+1.5708);
+    ix.globalAlpha=a*(.45+.45*((j+sh)%9===0));ix.fillStyle=j%3?'#ffd68c':'#cfe0ff';ix.fillText(D[(j+sh)%D.length],0,0);ix.restore()}
+   ix.globalAlpha=a*seg(t,21.4,22.2)*(1-seg(t,23.4,24));ix.font='600 '+Math.round(R*.11)+'px Georgia,serif';ix.globalAlpha=1}}
+ // E · 24–27s  everything gathers into one point; a soft white, like waking from a dream
+ if(t>23.6&&t<27.4){const c=seg(t,23.6,25.4),w=seg(t,25,25.9)*(1-seg(t,26,27.4));iGlow(W2,H2,6+(1-c)*M*.4+w*M,.5+.5*c,'255,248,232');
+  ix.fillStyle='#fff';ix.beginPath();ix.arc(W2,H2,2+c*3,0,7);ix.fill();if(w){ix.globalAlpha=w*.9;ix.fillStyle='#fffaf2';ix.fillRect(0,0,IW,IH);ix.globalAlpha=1}}
+ // F · 26.5–31s  the curtain opens onto the man and the woman; the point becomes two and each enters a head
+ if(t>26.2){// the point becomes two; each goes to a head and becomes π — and from that π the whole figure is born, head to feet
+  let F=[];try{for(const s of ['m','f']){const a=figBox(s);F.push({x:a[0],y:a[1]+52*a[2],b:a[1]+470*a[2],w:120*a[2],r:30*a[2]})}}catch(e){F=[{x:W2-80,y:H2-200,b:H2+250,w:110,r:28},{x:W2+80,y:H2-200,b:H2+250,w:110,r:28}]}
+  const sp=seg(t,26.4,28.2),rv=seg(t,28.4,31.4),o=seg(t,31.2,32.4);
+  ix.clearRect(0,0,IW,IH);ix.globalAlpha=1-o;ix.fillStyle='#000';ix.fillRect(0,0,IW,IH);
+  if(rv>0){ix.save();ix.globalCompositeOperation='destination-out';// the figure appears, born from its π downward
+   for(const f of F){const h=(f.b-f.y+60)*rv,gr=ix.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.75,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    ix.setTransform(ix.getTransform().a*Math.max(1,f.w*Math.min(1,rv*1.6)),0,0,ix.getTransform().a*Math.max(1,h/2+f.r*1.5),ix.getTransform().a*f.x,ix.getTransform().a*(f.y-f.r*1.2+h/2));
+    ix.fillStyle=gr;ix.beginPath();ix.arc(0,0,1,0,7);ix.fill();const d=Math.min(2,devicePixelRatio||1);ix.setTransform(d,0,0,d,0,0)}
+   ix.restore()}
+  ix.globalAlpha=1;ix.textAlign='center';ix.textBaseline='middle';
+  for(const f of F){const x=W2+(f.x-W2)*sp,y=H2+(f.y-H2)*sp,pa=seg(t,27.6,28.4)*(1-seg(t,31.6,33));
+   iGlow(x,y,30*(1-sp)+f.r*1.4,.9*(1-seg(t,31,32.5)),'255,240,205');
+   if(sp<1){ix.fillStyle='#fff';ix.beginPath();ix.arc(x,y,2.6,0,7);ix.fill()}
+   if(pa){ix.globalAlpha=pa;ix.fillStyle='#fff6e0';ix.font='700 '+Math.round(f.r*1.25)+'px Georgia,serif';ix.fillText('π',x,y+f.r*.05);
+    ix.strokeStyle='rgba(255,230,180,'+pa*.8+')';ix.lineWidth=1.2;ix.beginPath();ix.arc(x,y,f.r*.95,-1.5708,-1.5708+6.2832*seg(t,27.8,28.8));ix.stroke();
+    // the endless digits of π pour down and become the body
+    const D='3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651';
+    ix.font='600 '+Math.round(f.r*.36)+'px Georgia,serif';const n=Math.floor(rv*40);for(let k=0;k<n;k++){const yy=f.y+f.r*1.3+k*(f.b-f.y)/40,xx=f.x+Math.sin(k*1.7+t*2)*f.w*.35*Math.min(1,k/6);
+     ix.globalAlpha=pa*(1-k/n*.5)*.85;ix.fillStyle=k%7===3?'#9cc8ff':'#ffd68c';ix.fillText(D[k%D.length],xx,yy)}
+    ix.globalAlpha=1}}
+  // the verse, then the writing opens
+  const va=seg(t,31.4,32.4)*(1-seg(t,37,38.5));if(va){ix.globalAlpha=va;ix.textAlign='center';ix.textBaseline='middle';ix.direction='rtl';
+   ix.fillStyle='rgba(0,0,0,.55)';ix.fillRect(0,IH*.71-30,IW,64);
+   ix.fillStyle='#f6e2b8';ix.font='600 '+Math.round(Math.min(24,IW/17))+'px "Frank Ruhl Libre",serif';ix.fillText('וְתִגְזַר אֹמֶר וְיָקָם לָךְ',W2,IH*.71-8);
+   ix.font='400 '+Math.round(Math.min(14,IW/30))+'px "Frank Ruhl Libre",serif';ix.fillStyle='rgba(242,223,180,.8)';ix.fillText('איוב כב, כח · תכתוב, תחתום, וזה יהיה',W2,IH*.71+18);ix.globalAlpha=1}
+  if(t>32&&!$('w').classList.contains('on')){$('w').classList.add('on');HINT=performance.now()/1000+6}
+  if(t>38.6){IDONE=1;IC.style.display='none'}}
+}
+window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classList.add('back');IC.style.display='block';iSize();IT0=performance.now()/1000;requestAnimationFrame(intro);$('start').classList.add('gone');setTimeout(()=>{$('start').style.display='none'},1500)};
 function piano(){try{if(PNO&&PNO.getPlayerState&&PNO.getPlayerState()!==1){PNO.unMute();PNO.setVolume(80);PNO.playVideo()}}catch(e){}}
 $('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);
+setTimeout(()=>{aBegin();$('start').style.transition='opacity .4s'},300);// the opening starts at once, with the piano
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
 
 // ---------- the SES seal: the man and the woman as they are now, the words written, sealed, to WhatsApp ----------

@@ -257,7 +257,7 @@ function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-L
   events:{onReady:e=>{try{e.target.mute();e.target.setVolume(60);const d=e.target.getDuration();if(k===5&&d>30)PINK_DUR=d}catch(x){}const f=document.getElementById('pk'+k);if(f)f.style.opacity=(1/(k+1)).toFixed(3)},
    onStateChange:e=>{if(e.data===0){const f=document.getElementById('pk'+k);if(f)f.style.opacity=0;if(k===5)pinkEnd()}}}})}}
 function pinkGo(){if(PINK_ON)return;let ok=0;for(let k=0;k<6;k++){const p=PK[k];try{if(p&&p.playVideo){p.seekTo((5-k)*.6,true);p.unMute();p.setVolume(60);p.playVideo();ok++}}catch(x){}}
- if(!ok)return;PINK_ON=1;PINK_T0=performance.now()/1000;document.getElementById('pink').classList.add('on');setTimeout(()=>{if(!PINKDONE)pinkEnd()},(PINK_DUR+8)*1000)}
+ if(!ok)return;PINK_ON=1;PINK_T0=performance.now()/1000;document.getElementById('pink').classList.add('on');const SY=setInterval(()=>{if(PINKDONE){clearInterval(SY);return}try{const r=PK[5].getCurrentTime();if(PK[5].getPlayerState()!==1)return;for(let k=0;k<5;k++){const p=PK[k];if(p.getPlayerState()===0)continue;const want=r+(5-k)*.6,c=p.getCurrentTime();if(Math.abs(c-want)>.12)p.seekTo(want+.05,true)}}catch(x){}},1500);setTimeout(()=>{if(!PINKDONE)pinkEnd()},(PINK_DUR+8)*1000)}
 function pinkEnd(){if(PINKDONE)return;PINKDONE=performance.now()/1000;document.getElementById('pink').classList.remove('on');setTimeout(()=>{PK.forEach(p=>{try{p.stopVideo()}catch(x){}});document.getElementById('pink').style.display='none'},2600)}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>

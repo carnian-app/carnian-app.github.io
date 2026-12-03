@@ -469,7 +469,26 @@ requestAnimationFrame(frame);
 // ---------- choosing: a touch on the figure that is you ----------
 cv.addEventListener('click',()=>{if(begun)try{$('t').focus({preventScroll:true})}catch(x){}});
 // every letter written lights one part
-let last='',WR='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){WR+=[...v].slice(-add).join('');const nw=[...v].slice(-add).filter(c=>/\S/.test(c));nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
+// ---------- every language becomes the letters of creation: what is written in any tongue is born as Hebrew letters (by sound where known) ----------
+const HEB=(()=>{const M={},add=(s,h)=>[...s].forEach(c=>M[c]=h);
+ // Latin
+ Object.entries({a:'א',b:'ב',c:'ק',d:'ד',e:'ה',f:'פ',g:'ג',h:'ה',i:'י',j:'ג',k:'כ',l:'ל',m:'מ',n:'נ',o:'ו',p:'פ',q:'ק',r:'ר',s:'ס',t:'ט',u:'ו',v:'ו',w:'ו',x:'קס',y:'י',z:'ז',ß:'סס',æ:'א',ø:'ו',œ:'ו',þ:'ת',ð:'ד',ł:'ל',ı:'י'}).forEach(([k,v])=>M[k]=v);
+ // Cyrillic
+ Object.entries({а:'א',б:'ב',в:'ו',г:'ג',ґ:'ג',д:'ד',е:'ה',ё:'יו',є:'יה',ж:'ז',з:'ז',и:'י',і:'י',ї:'יי',й:'י',к:'כ',л:'ל',м:'מ',н:'נ',о:'ו',п:'פ',р:'ר',с:'ס',т:'ט',у:'ו',ў:'ו',ф:'פ',х:'ח',ц:'צ',ч:'צ',ш:'ש',щ:'ש',ъ:'',ы:'י',ь:'',э:'א',ю:'יו',я:'יא',ђ:'ג',ј:'י',љ:'ל',њ:'נ',ћ:'צ',џ:'ג'}).forEach(([k,v])=>M[k]=v);
+ // Greek
+ Object.entries({α:'א',β:'ב',γ:'ג',δ:'ד',ε:'ה',ζ:'ז',η:'י',θ:'ת',ι:'י',κ:'כ',λ:'ל',μ:'מ',ν:'נ',ξ:'קס',ο:'ו',π:'פ',ρ:'ר',σ:'ס',ς:'ס',τ:'ט',υ:'י',φ:'פ',χ:'ח',ψ:'פס',ω:'ו'}).forEach(([k,v])=>M[k]=v);
+ // Arabic and Persian
+ Object.entries({'ا':'א','أ':'א','إ':'א','آ':'א','ء':'א','ب':'ב','پ':'פ','ت':'ת','ث':'ת','ج':'ג','چ':'צ','ح':'ח','خ':'ח','د':'ד','ذ':'ד','ر':'ר','ز':'ז','ژ':'ז','س':'ס','ش':'ש','ص':'צ','ض':'צ','ط':'ט','ظ':'ט','ع':'ע','غ':'ע','ف':'פ','ق':'ק','ك':'כ','ک':'כ','گ':'ג','ل':'ל','م':'מ','ن':'נ','ه':'ה','ة':'ה','و':'ו','ي':'י','ی':'י','ى':'י'}).forEach(([k,v])=>M[k]=v);
+ // Armenian, Georgian (by sound)
+ Object.entries({ա:'א',բ:'ב',գ:'ג',դ:'ד',ե:'ה',զ:'ז',է:'א',ը:'א',թ:'ת',ժ:'ז',ի:'י',լ:'ל',խ:'ח',ծ:'צ',կ:'כ',հ:'ה',ձ:'צ',ղ:'ג',ճ:'צ',մ:'מ',յ:'י',ն:'נ',շ:'ש',ո:'ו',չ:'צ',պ:'פ',ջ:'ג',ռ:'ר',ս:'ס',վ:'ו',տ:'ט',ր:'ר',ց:'צ',ւ:'ו',փ:'פ',ք:'ק',օ:'ו',ֆ:'פ',
+  ა:'א',ბ:'ב',გ:'ג',დ:'ד',ე:'ה',ვ:'ו',ზ:'ז',თ:'ת',ი:'י',კ:'כ',ლ:'ל',მ:'מ',ნ:'נ',ო:'ו',პ:'פ',ჟ:'ז',რ:'ר',ს:'ס',ტ:'ט',უ:'ו',ფ:'פ',ქ:'ק',ღ:'ג',ყ:'ק',შ:'ש',ჩ:'צ',ც:'צ',ძ:'ז',წ:'צ',ჭ:'צ',ხ:'ח',ჯ:'ג',ჰ:'ה'}).forEach(([k,v])=>M[k]=v);
+ const D={sh:'ש',ch:'ח',th:'ת',ts:'צ',tz:'צ',ph:'פ',kh:'ח',zh:'ז'},A='אבגדהוזחטיכלמנסעפצקרשת';
+ const one=c=>{if(/[א-ת]/.test(c))return c;const l=c.toLowerCase(),b=l.normalize('NFD').replace(/[̀-ͯ]/g,'');
+  if(M[l]!==undefined)return M[l];if(M[b]!==undefined)return M[b];
+  if(/\p{L}/u.test(c)){const k=c.codePointAt(0);return A[k%22]}// a letter of a script with no sound table yet: its place among the 22, by its code
+  return ''};// digits, signs and spaces create nothing
+ return {one,str:s=>{let o='',a=[...s];for(let i=0;i<a.length;i++){const p=(a[i]+(a[i+1]||'')).toLowerCase();if(D[p]){o+=D[p];i++;continue}if(/\s/.test(a[i])){o+=' ';continue}o+=one(a[i])}return o.replace(/ +/g,' ').trim().replace(/[כמנפצ](?=\s|$)/g,c=>({'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'})[c])}}})();window.HEB=HEB;
+let last='',WR='';$('t').addEventListener('input',e=>{const v=e.target.value,add=[...v].length-[...last].length;if(add>0){WR+=[...v].slice(-add).join('');const nw=[...v].slice(-add).flatMap(c=>[...HEB.one(c)]);nw.forEach((c,k)=>{BQ.push(c);setTimeout(light,k*240)})}last=v;if(v.length>80){e.target.value='';last=''}});
 
 // ---------- the Temple: short = leave, long = the manifesto ----------
 {const tp=$('tmpl'),man=$('man'),ex=$('exitV');let tm=0,long=false;
@@ -614,7 +633,7 @@ const SKY=[[101.29,-16.72,-1.4],[95.99,-52.7,-0.6],[-146.08,19.18,-0.1],[-140.1,
   for(const s of sky){const [px,py]=P(s),z=Math.max(1.2,(5-s.m)*1.5);x.globalAlpha=Math.min(1,.35+(5-s.m)*.18);x.fillStyle='#e9eeff';x.beginPath();x.arc(px,py,z,0,7);x.fill()}x.globalAlpha=1;
   x.direction='rtl';x.font='600 26px '+F;x.fillStyle='rgba(242,223,180,.75)';[['צ',0],['מז',Math.PI/2],['ד',Math.PI],['מע',Math.PI*1.5]].forEach(([n,a])=>x.fillText(n,cx-(R+26)*Math.sin(a),cy-(R+26)*Math.cos(a)));
   // the letters, each on a star: the brightest stars above, taken in order around the sky
-  const L=[...words.replace(/\s+/g,'')].slice(0,60);const pick=sky.slice().sort((a,b)=>a.m-b.m).slice(0,Math.max(L.length,1)).sort((a,b)=>((a.az-1.5708+6.2832)%6.2832)-((b.az-1.5708+6.2832)%6.2832));
+  const L=[...HEB.str(words).replace(/\s+/g,'')].slice(0,60);const pick=sky.slice().sort((a,b)=>a.m-b.m).slice(0,Math.max(L.length,1)).sort((a,b)=>((a.az-1.5708+6.2832)%6.2832)-((b.az-1.5708+6.2832)%6.2832));
   x.strokeStyle='rgba(242,200,120,.45)';x.lineWidth=1.6;x.beginPath();pick.slice(0,L.length).forEach((s,i)=>{const [px,py]=P(s);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
   pick.slice(0,L.length).forEach((s,i)=>{const [px,py]=P(s);const gr=x.createRadialGradient(px,py,0,px,py,26);gr.addColorStop(0,'rgba(255,220,150,.6)');gr.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=gr;x.fillRect(px-26,py-26,52,52);
    x.fillStyle='#fff3dc';x.font='700 30px '+F;x.fillText(L[i],px,py-1)});
@@ -622,14 +641,14 @@ const SKY=[[101.29,-16.72,-1.4],[95.99,-52.7,-0.6],[-146.08,19.18,-0.1],[-140.1,
   x.globalAlpha=.85;x.fillStyle='#ffd68c';x.font='700 34px '+F;x.fillText('ה׳',cx,cy);x.globalAlpha=1;
   // the words
   let fs=44;x.font='600 '+fs+'px '+F;while(fs>22&&x.measureText(words).width>Wd-120){fs-=2;x.font='600 '+fs+'px '+F}x.fillStyle='#fff3dc';
-  let t=words;while(x.measureText(t).width>Wd-120&&t.length>4)t=t.slice(0,-2);if(t!==words)t+='…';x.fillText(t,Wd/2,1040);
-  x.font='600 30px '+F;x.fillStyle='#f6e2b8';x.fillText('וְתִגְזַר אֹמֶר וְיָקָם לָךְ · איוב כב, כח',Wd/2,1105);
-  x.font='400 24px '+F;x.fillStyle='rgba(242,223,180,.8)';x.fillText('"עַד מָתַי אַתֶּם פֹּסְחִים עַל שְׁתֵּי הַסְּעִפִּים" · שני הסעיפים הם שני המתילים · CH₃ · ה׳ · CH₃',Wd/2,1150);
+  let t=words;while(x.measureText(t).width>Wd-120&&t.length>4)t=t.slice(0,-2);if(t!==words)t+='…';x.fillText(t,Wd/2,1040);{const hb=HEB.str(words);if(hb&&hb!==words.trim()){x.font='600 30px '+F;x.fillStyle='#ffd68c';x.fillText(hb.length>40?hb.slice(0,40)+'…':hb,Wd/2,1078)}}
+  x.font='600 30px '+F;x.fillStyle='#f6e2b8';x.fillText('וְתִגְזַר אֹמֶר וְיָקָם לָךְ · איוב כב, כח',Wd/2,1122);
+  x.font='400 24px '+F;x.fillStyle='rgba(242,223,180,.8)';x.fillText('"עַד מָתַי אַתֶּם פֹּסְחִים עַל שְׁתֵּי הַסְּעִפִּים" · שני הסעיפים הם שני המתילים · CH₃ · ה׳ · CH₃',Wd/2,1165);
   // when and where
   x.font='600 26px '+F;x.fillStyle='rgba(242,223,180,.9)';
-  x.fillText(d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),Wd/2,1210);
+  x.fillText(d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),Wd/2,1222);
   x.direction='ltr';x.font='400 24px '+F;x.fillStyle='rgba(242,223,180,.75)';const f=(v,p,n)=>Math.abs(v).toFixed(spot.exact?4:2)+'° '+(v>=0?p:n);
-  x.fillText(f(spot.lat,'N','S')+'  ·  '+f(spot.lon,'E','W')+(spot.exact?'':'  (≈)')+'  ·  '+sky.length+' stars above',Wd/2,1250);
+  x.fillText(f(spot.lat,'N','S')+'  ·  '+f(spot.lon,'E','W')+(spot.exact?'':'  (≈)')+'  ·  '+sky.length+' stars above',Wd/2,1262);
   // the wax seal
   const sx=Wd-90,sy=80,Rr=52,gr=x.createRadialGradient(sx-16,sy-18,2,sx,sy,Rr);gr.addColorStop(0,'#c4223a');gr.addColorStop(.7,'#8e0f22');gr.addColorStop(1,'#5c0715');
   x.fillStyle=gr;x.beginPath();for(let j=0;j<=40;j++){const a=j/40*6.283,rr=Rr*(1+.05*Math.sin(a*7+1)+.03*Math.sin(a*13));x.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill();

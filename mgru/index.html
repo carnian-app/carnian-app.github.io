@@ -66,6 +66,12 @@ footer{color:var(--mut);font-size:12px;margin-top:26px;text-align:center}
   .docbox{border:0}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0038b8">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MGRU">
+<style>#instB{position:fixed;bottom:14px;left:14px;z-index:50;display:none;background:#0038b8;color:#fff;border:0;border-radius:22px;padding:10px 16px;font:600 15px "Segoe UI",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}</style>
 </head>
 <body>
 <div class="wrap">
@@ -306,6 +312,15 @@ $("tq").onclick=()=>{$("tq").classList.add("on");$("tc").classList.remove("on");
 $("tc").onclick=()=>{$("tc").classList.add("on");$("tq").classList.remove("on");$("pc").style.display="block";$("pq").style.display="none"};
 $("lang").onclick=()=>{L=L==="he"?"en":"he";tr()};
 tr();
+</script>
+<button id="instB" type="button">📲 התקנה כאפליקציה</button>
+<script>
+// installable app: works offline for the questionnaire; the install button appears only where the browser offers it
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+{let dp=null;const b=document.getElementById('instB');const en=(document.documentElement.lang||'').startsWith('en');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(en)b.textContent='📲 Install as an app';b.style.display='block'});
+ b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;b.style.display='none'});
+ addEventListener('appinstalled',()=>{b.style.display='none'})}
 </script>
 </body>
 </html>

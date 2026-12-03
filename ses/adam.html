@@ -245,7 +245,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <div id="foot"><div dir="rtl">© 2026 SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · רצפי הגנים: Ensembl, GRCh38</div><div dir="ltr">jalivald2@gmail.com · Jabothinsky 54 2 Givataym Israel 5331318</div></div>
 <script>
 var PNO=null;function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'Vj8ApLjK-Lo',playerVars:{autoplay:0,loop:1,playlist:'Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
- events:{onReady:e=>{try{e.target.setVolume(80);if(/; wv\)/.test(navigator.userAgent)||window.__tapped){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
+ events:{onReady:e=>{try{e.target.setVolume(80);if(window.__tapped){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{e.target.unMute();e.target.setVolume(80)}catch(x){}if(window.aBegin)aBegin()}}}})}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -585,7 +585,7 @@ window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classLi
 function piano(){try{if(PNO&&PNO.unMute){PNO.unMute();PNO.setVolume(80);if(PNO.getPlayerState()!==1)PNO.playVideo()}}catch(e){}}
 $('start').addEventListener('click',e=>{if(e.target.closest('#pno'))return;piano();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);addEventListener('pointerdown',()=>{window.__tapped=1},true);
-if(/; wv\)/.test(navigator.userAgent)){$('start').style.display='none';setTimeout(()=>{aBegin()},200)}// in the app: the opening starts at once, with the piano; in a browser: one touch on the fingerprint (browsers allow sound only after a touch)
+// one touch on the fingerprint starts the piano and the opening together (sound is allowed only after a touch)
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);
 
 // ---------- the SES seal: the man and the woman as they are now, the words written, sealed, to WhatsApp ----------

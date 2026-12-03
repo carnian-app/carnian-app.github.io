@@ -256,8 +256,8 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d6;overflow:hidden;fon
 <script>
 var PNO=null,PK=[],PINK_ON=0,PINK_T0=0,PINK_DUR=350,PINKDONE=0,PNOGO=0;window.__pnoOK=0;
 // the entry: P!NK "What's Up" (PinkVEVO, live at Wembley), six layers 0.6 s apart, 70% transparent; the piano waits for the man and the woman
-function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'ppEmKO9jmAg',playerVars:{autoplay:0,loop:1,playlist:'ppEmKO9jmAg,Vj8ApLjK-Lo',controls:0,playsinline:1,rel:0,modestbranding:1},
- events:{onReady:e=>{try{e.target.setVolume(80);if(window.__pnoOK){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{if(!window.__pnoOK){e.target.pauseVideo();return}e.target.unMute();e.target.setVolume(80)}catch(x){}}}}});
+function onYouTubeIframeAPIReady(){PNO=new YT.Player('pnoF',{videoId:'ppEmKO9jmAg',playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:e=>{try{e.target.setVolume(80);if(window.__pnoOK){e.target.unMute();e.target.playVideo()}}catch(x){}},onStateChange:e=>{if(e.data===1){try{if(!window.__pnoOK){e.target.pauseVideo();return}e.target.unMute();e.target.setVolume(80)}catch(x){}}if(e.data===0&&window.__pnoOK){try{const c=(e.target.getVideoData()||{}).video_id;e.target.loadVideoById(c==='ppEmKO9jmAg'?'Vj8ApLjK-Lo':'ppEmKO9jmAg')}catch(x){}}}}});
  for(let k=0;k<6;k++){PK[k]=new YT.Player('pk'+k,{videoId:'-BoTx70RRe0',playerVars:{autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},
   events:{onReady:e=>{try{e.target.mute();e.target.setVolume(60);const d=e.target.getDuration();if(k===5&&d>30)PINK_DUR=d}catch(x){}const f=document.getElementById('pk'+k);if(f)f.style.opacity=(1/(k+1)).toFixed(3)},
    onStateChange:e=>{if(e.data===0){const f=document.getElementById('pk'+k);if(f)f.style.opacity=0;if(k===5)pinkEnd()}}}})}}
@@ -716,7 +716,7 @@ window.aBegin=()=>{if(begun)return;begun=performance.now()/1000;$('pno').classLi
 function piano(){if(!window.__pnoOK)return;try{if(PNO&&PNO.unMute){PNO.unMute();PNO.setVolume(80);if(PNO.getPlayerState()!==1)PNO.playVideo()}}catch(e){}}
 $('pno').style.pointerEvents='none';
 // the pearl with the golden note: switches between the two pianos (Passacaglia ⟷ the SES piano)
-$('pearl').addEventListener('click',e=>{e.stopPropagation();try{const cur=(PNO.getVideoData()||{}).video_id,A='ppEmKO9jmAg',B='Vj8ApLjK-Lo',nx=cur===A?B:A;PNO.loadPlaylist([nx,nx===A?B:A],0);PNO.setLoop(true);PNO.unMute();PNO.setVolume(80)}catch(x){}});$('start').addEventListener('click',()=>{pinkGo();aBegin()});
+$('pearl').addEventListener('click',e=>{e.stopPropagation();try{const cur=(PNO.getVideoData()||{}).video_id,A='ppEmKO9jmAg',B='Vj8ApLjK-Lo';PNO.loadVideoById(cur===A?B:A);PNO.unMute();PNO.setVolume(80)}catch(x){}});$('start').addEventListener('click',()=>{pinkGo();aBegin()});
 addEventListener('click',piano,true);addEventListener('touchend',piano,true);addEventListener('pointerdown',()=>{window.__tapped=1},true);
 // one touch on the fingerprint starts the piano and the opening together (sound is allowed only after a touch)
 setTimeout(()=>{if(!PNO){$('pno').style.pointerEvents='none'}},5000);

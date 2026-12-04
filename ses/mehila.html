@@ -48,12 +48,16 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 .cal svg{width:180px;height:90px}
 .cal .q{font-size:26px;min-height:40px;margin:8px 0;transition:opacity .6s}
 .cal .t{color:var(--dim);font-size:13px}
+.phase{width:min(660px,100%);text-align:center;font-size:17px;padding:10px;border-radius:10px;margin-bottom:14px;background:#1b1a14;border:1px solid var(--gold);color:var(--gold)}
+.phase.warn{border-color:var(--bad);color:#e9a493;background:#1f1412}
+.eyev{text-align:center;font-size:18px;min-height:26px;margin:-6px 0 12px}
 .note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:16px}
 </style>
 </head>
 <body>
 <h1>פרטיטורת המחילה</h1>
 <div class="en">The Partitura of Forgiveness · JTR</div>
+<div class="phase" id="ph">שלב 1 · לחץ "חבר עין וכייל" ואשר את המצלמה</div>
 <div class="wrap">
 
 <div class="bg">
@@ -69,6 +73,7 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 
 <div class="pi" id="pi">3.14159265358979…</div>
 <div class="rem" id="rem">פאי זורם · שארית האות מעל התו</div>
+<div class="eyev" id="ev"></div>
 <div class="cal" id="cal">
   <div class="t">שקילת הלב</div>
   <svg viewBox="0 0 180 90" fill="none" stroke="#c9a24a" stroke-width="2"><line x1="90" y1="10" x2="90" y2="80"/><line x1="60" y1="80" x2="120" y2="80"/><line x1="30" y1="22" x2="150" y2="22"/><path d="M15 50 Q30 62 45 50 L30 22 Z"/><path d="M135 50 Q150 62 165 50 L150 22 Z"/><path d="M150 46 C146 36,150 30,156 28 C154 34,155 40,150 46 Z" fill="#efe9dc" stroke="none"/></svg>
@@ -87,6 +92,7 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
   <button id="go">התחל</button>
   <button class="sec" id="ce">חבר עין וכייל</button>
   <label>קצב <input type="range" id="sp" min="250" max="1200" value="600"></label>
+  <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
 </div>
 <div class="stats">תווים: <b id="cn">0</b> · מפגשים 13|13: <b id="mt">0</b> · תוקנו: <b id="fx">0</b> · מתוך 360³ = 46,656,000</div>
 
@@ -171,7 +177,7 @@ function onRes(r){
   if(!r.multiFaceLandmarks||!r.multiFaceLandmarks.length){lastV=null;return}
   const v=pupil(r.multiFaceLandmarks[0],cv.width,cv.height);lastV=v;if(v==null)return;
   if(cal===null)calBuf.push(v);else win.push(v);
-  if(cal){const z=(v-cal.mu)/cal.sd;$('em').style.width=Math.max(5,Math.min(100,50+z*20))+'%';$('em').style.background=Math.abs(z)>2?'var(--bad)':'var(--good)'}
+  if(cal){const z=(v-cal.mu)/cal.sd;$('em').style.width=Math.max(5,Math.min(100,50+z*20))+'%';$('em').style.background=Math.abs(z)>THR()?'var(--bad)':'var(--good)'}
 }
 async function loop(){
   const v=$('cam');
@@ -179,15 +185,16 @@ async function loop(){
   if(camRun)requestAnimationFrame(loop);
 }
 $('ce').onclick=async()=>{
-  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין. אפשר להמשיך בלי עין.';return}
+  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין. אפשר להמשיך בלי עין.';$('ph').className='phase warn';$('ph').textContent='קורא העין לא נטען · אין תיקון';return}
   try{
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});
     $('cam').srcObject=st;await $('cam').play();
-  }catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';return}
+  }catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';$('ph').className='phase warn';$('ph').textContent='המצלמה לא אושרה · בלי עין אין תיקון';return}
   fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});
   fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
   fm.onResults(onRes);camRun=true;loop();
-  cal=null;calBuf=[];let t=21;
+  cal=null;calBuf=[];let t=21;eyeOn=false;
+  $('ph').className='phase';$('ph').textContent='שלב 1 · שקילת הלב (כיול): הסתכל על המסך והאזן לשידור לבד';
   const Q=['אַיֶּכָּה?','אֵיפֹה הָיִיתָ בְּיָסְדִי אָרֶץ?','הֲיֵשׁ לַמָּטָר אָב?'];
   $('cal').style.display='block';$('cq').textContent=Q[0];
   if(!ac)audio();ac.resume();
@@ -196,18 +203,23 @@ $('ce').onclick=async()=>{
   const iv=setInterval(()=>{t--;
     if(t>0){$('es').textContent='שקילת הלב: הסתכל על המסך והאזן לשידור לבד. '+t;$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
     clearInterval(iv);
-    if(calBuf.length<30){$('cal').style.display='none';$('es').textContent='לא ראיתי את העין מספיק. נסה שוב באור טוב, קרוב למסך.';return}
+    if(calBuf.length<30){$('cal').style.display='none';$('ph').className='phase warn';$('ph').textContent='הכיול לא הצליח: העין לא נראתה מספיק. נסה שוב באור טוב, קרוב למסך';$('es').textContent='לא ראיתי את העין מספיק. נסה שוב באור טוב, קרוב למסך.';return}
     const mu=calBuf.reduce((a,b)=>a+b)/calBuf.length,sd=Math.max(.01,Math.sqrt(calBuf.reduce((a,b)=>a+(b-mu)**2,0)/calBuf.length));
-    cal={mu,sd};eyeOn=true;$('es').textContent='המאזניים מאוזנים. זה המתיל השמאלי שלך.';
+    cal={mu,sd};eyeOn=true;$('ph').className='phase';$('ph').textContent='שלב 2 · לחץ "התחל": העין תבדוק כל תו';$('es').textContent='המאזניים מאוזנים. זה המתיל השמאלי שלך.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
     setTimeout(()=>{$('cal').style.display='none'},6000);
   },1000);
 };
 // decision for the last note: true = 6 (keep), false = 9
+const THR=()=>(11-+$('sens').value)*.3; // sensitivity 1..10 -> threshold 3.0..0.3
 function eyeSays6(){
-  if(!eyeOn||win.length<3){win=[];return true}
+  const ev=$('ev');
+  if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין תיקון';return true}
+  if(win.length<3){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא נראית בתו הזה · נשאר כמו שהוא';return true}
   const m=win.reduce((a,b)=>a+b)/win.length;win=[];
-  return Math.abs((m-cal.mu)/cal.sd)<=2;
+  const ok=Math.abs((m-cal.mu)/cal.sd)<=THR();
+  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל שמאל ✓ · הצליל נשאר':'העין: מתיל ימין ← תיקון למשלים';
+  return ok;
 }
 
 // ---- play ----
@@ -247,6 +259,7 @@ $('go').onclick=()=>{
   if(timer){clearTimeout(timer);timer=null;$('go').textContent='המשך';return}
   ac.resume();$('go').textContent='עצור';
   ytOn();
+  if(eyeOn){$('ph').className='phase';$('ph').textContent='שלב 2 · נגינה: העין בודקת כל תו'}else{$('ph').className='phase warn';$('ph').textContent='בלי עין: הקלידים מנגנים, אבל אין תיקון. לחץ "חבר עין וכייל"'}
   step();
 };
 $('loc').onchange=()=>{if(!ac)audio();ac.resume();locG.gain.value=$('loc').checked?.06:0};

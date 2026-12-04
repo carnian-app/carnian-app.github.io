@@ -51,6 +51,10 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 .phase{width:min(660px,100%);text-align:center;font-size:17px;padding:10px;border-radius:10px;margin-bottom:14px;background:#1b1a14;border:1px solid var(--gold);color:var(--gold)}
 .phase.warn{border-color:var(--bad);color:#e9a493;background:#1f1412}
 .eyev{text-align:center;font-size:18px;min-height:26px;margin:-6px 0 12px}
+.hshem{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at 50% 45%,rgba(232,180,90,.38),rgba(232,150,60,.12) 35%,transparent 65%);z-index:20}
+.hshem.on{opacity:1}
+.hshem b{font-size:120px;color:#f3d58f;text-shadow:0 0 40px rgba(240,190,100,.8);line-height:1}
+.hshem span{font-size:22px;color:#f3e6c4;margin-top:8px}
 .note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:16px}
 </style>
 </head>
@@ -74,6 +78,7 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 <div class="pi" id="pi">3.14159265358979…</div>
 <div class="rem" id="rem">פאי זורם · שארית האות מעל התו</div>
 <div class="eyev" id="ev"></div>
+<div class="hshem" id="hs"><b>ה׳</b><span>אני איתך</span></div>
 <div class="cal" id="cal">
   <div class="t">שקילת הלב</div>
   <svg viewBox="0 0 180 90" fill="none" stroke="#c9a24a" stroke-width="2"><line x1="90" y1="10" x2="90" y2="80"/><line x1="60" y1="80" x2="120" y2="80"/><line x1="30" y1="22" x2="150" y2="22"/><path d="M15 50 Q30 62 45 50 L30 22 Z"/><path d="M135 50 Q150 62 165 50 L150 22 Z"/><path d="M150 46 C146 36,150 30,156 28 C154 34,155 40,150 46 Z" fill="#efe9dc" stroke="none"/></svg>
@@ -154,6 +159,7 @@ function tone(f,amp,dur,type){
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+dur+.05);
 }
+function hashem(){const h=$('hs');h.classList.add('on');tone(C0,.6,1.8,'sine');setTimeout(()=>h.classList.remove('on'),1000)}
 const nf=i=>C0*Math.pow(2,NOTES[i].s/12);
 const lf=l=>C0+GEM[l];
 
@@ -247,6 +253,8 @@ function step(){
   const [ni,letter]=CYC[k%CYC.length];
   show(ni,letter,null,'on');
   prev={n:ni,l:letter};win=[];
+  // end of a triad: G appears, and with it ה׳
+  const nx=CYC[(k+1)%CYC.length];if((nx[0]<3)!==(ni<3))setTimeout(hashem,+$('sp').value*.55);
   if(k%CYC.length===CYC.length-1){ // meeting 11|11
     meets++;$('mt').textContent=meets;
     setTimeout(()=>{$('fq').textContent='מפגש · 13 | 13 · מ׳ פתוחה, ם׳ סתומה'},+$('sp').value*.6);

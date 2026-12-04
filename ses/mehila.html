@@ -228,7 +228,7 @@ function step(){
   if(letter==='כ'){ // meeting
     meets++;$('mt').textContent=meets;ti=0;bi=0;
     setTimeout(()=>{$('bl').textContent='א';$('fq').textContent='מפגש · 0'},+$('sp').value*.6);
-    k=2; // next is דו
+    k=-1; // the cycle starts again at לה (ת)
   }
   k++;cnt++;$('cn').textContent=cnt.toLocaleString();
   timer=setTimeout(step,+$('sp').value);

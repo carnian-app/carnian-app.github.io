@@ -57,8 +57,8 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 <div class="wrap">
 
 <div class="bg">
-  <div class="ifr"><iframe id="yt" allow="autoplay; encrypted-media" title="שידור המתילים · 528"></iframe><iframe id="yt2" allow="autoplay; encrypted-media" title="999"></iframe></div>
-  <div><b>ברקע, תמיד, זה מאחורי זה: שני המתילים, CH3 CH3</b><br>528 הרץ · 90% · 5+2+8=15 · 1+5=6<br>999 הרץ · 60% · 9+9+9=27 · 2+7=9<br>פאי מעל הגנום, הקלידים והאותיות · 30%<br>
+  <div class="ifr"><iframe id="yt" allow="autoplay; encrypted-media" title="שידור המתילים · 528"></iframe></div>
+  <div><b>ברקע, תמיד: שני המתילים, CH3 CH3</b><br>528 הרץ · 90% · 5+2+8=15 · 1+5=6<br>פאי מעל הגנום, הקלידים והאותיות · 30%<br>
   <label><input type="checkbox" id="loc"> גם צליל 528 מקומי (אם השידור לא עולה)</label></div>
 </div>
 
@@ -132,9 +132,9 @@ const BCOMP={A:'T',T:'A',C:'G',G:'G'};
 const K=[];NOTES.forEach((o,i)=>{const d=document.createElement('div');d.className='k';d.style.order=[0,1,2,5,4,3][i];d.innerHTML='<div class="lt"></div><div class="nm">'+o.n+'</div>';$('kb').appendChild(d);K.push(d)});
 const YT1='wbo1RlZ4cG0',YT2='xDZglyqYzlg';
 const ytsrc=(id,ap,loop)=>'https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay='+ap+(loop?'&loop=1&playlist='+id:'');
-$('yt').src=ytsrc(YT1,0);$('yt2').src=ytsrc(YT2,0,1);
-function ytVol(){[['yt',90],['yt2',60]].forEach(([i,v])=>{const w=$(i).contentWindow;if(!w)return;w.postMessage(JSON.stringify({event:'listening',id:i}),'*');w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*');w.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')})}
-function ytOn(){if($('yt').dataset.on)return;$('yt').dataset.on=1;$('yt').src=ytsrc(YT1,1);$('yt2').src=ytsrc(YT2,1,1);[1500,3500,7000,12000].forEach(t=>setTimeout(ytVol,t))}
+$('yt').src=ytsrc(YT1,0);
+function ytVol(){[['yt',90]].forEach(([i,v])=>{const w=$(i).contentWindow;if(!w)return;w.postMessage(JSON.stringify({event:'listening',id:i}),'*');w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*');w.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')})}
+function ytOn(){if($('yt').dataset.on)return;$('yt').dataset.on=1;$('yt').src=ytsrc(YT1,1);[1500,3500,7000,12000].forEach(t=>setTimeout(ytVol,t))}
 
 let ac,locG,KG,timer=null,k=0,ti=0,bi=0,cnt=0,meets=0,fixes=0,dpos=0;
 function audio(){

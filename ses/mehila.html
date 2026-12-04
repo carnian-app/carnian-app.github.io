@@ -124,7 +124,7 @@ const atbash=l=>AB[21-AB.indexOf(l)];
 const BCOMP={A:'T',T:'A',C:'G',G:'G'};
 
 // keyboard
-const K=[];NOTES.forEach(o=>{const d=document.createElement('div');d.className='k';d.innerHTML='<div class="lt"></div><div class="nm">'+o.n+'</div>';$('kb').appendChild(d);K.push(d)});
+const K=[];NOTES.forEach((o,i)=>{const d=document.createElement('div');d.className='k';d.style.order=[0,1,2,5,4,3][i];d.innerHTML='<div class="lt"></div><div class="nm">'+o.n+'</div>';$('kb').appendChild(d);K.push(d)});
 $('yt').src='https://www.youtube.com/embed/wbo1RlZ4cG0?autoplay=0&playsinline=1';
 
 let ac,locG,timer=null,k=0,ti=0,bi=0,cnt=0,meets=0,fixes=0,dpos=0;

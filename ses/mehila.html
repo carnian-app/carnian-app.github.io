@@ -97,7 +97,7 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 <tr><td>2</td><td>ק</td><td>צ</td><td>פ</td><td>ה</td><td>ו</td><td>ז</td></tr>
 <tr><td>3</td><td>ע</td><td>ס</td><td>נ</td><td>ח</td><td>ט</td><td>י</td></tr>
 <tr><td>4</td><td>מ</td><td>ל</td><td>כ</td><td colspan="3">מפגש ← א׳</td></tr></table>
-<p><b>תדר האות:</b> 528 ועוד ערך הגימטריה (ת׳ = 928, ב׳ = 530). ההפרש מהתו הוא שארית הפאי שזורמת.</p>
+<p><b>הצליל של האות:</b> הבסיס של כל שלישייה הוא 3, השלם של פאי. מעליו א׳ נושאת את השארית: כל אות מקבלת את הספרה הבאה של פאי, 1, 4, 1, 5, 9… וזה גובה הצליל שלה מעל התו (0 = התו עצמו, 9 = הכי גבוה). כך פאי משתזר בכל שלישייה.</p>
 <p><b>שקילת הלב.</b> בכיול, העין מאזינה לשידור לבד, ושאלות שקטות עוברות על המסך, בלי ציון ובלי פסק דין. כמו שאלות ה׳ לאדם: לא כדי לגלות, אלא כדי לפתוח פתח. זה המתיל השמאלי שלה. אחרי כל תו: אם העין כמו בכיול, זה מאלוהים, ונשאר. אם היא חורגת, זה מתיל ימין, לא טוב, והצליל עובר למשלים שלו:</p>
 <p>תו: לה↔דו · סול↔רה · פה↔מי (הימין חוזר לשמאל)<br>
 אות: את״ב״ש: א↔ת · ב↔ש · ג↔ר · ד↔ק · ה↔צ · ו↔פ · ז↔ע · ח↔ס · ט↔נ · י↔מ · כ↔ל</p>
@@ -205,10 +205,11 @@ let prev=null;
 function show(n,l,b,cls){
   K.forEach(x=>{x.className='k';x.querySelector('.lt').textContent=''});
   K[n].className='k '+cls;K[n].querySelector('.lt').textContent=l;
-  $('bn').textContent=NOTES[n].n;$('bl').textContent=l;$('fq').textContent=lf(l)+' הרץ';
-  tone(nf(n),.32,1.3,'triangle');tone(lf(l),.10,1.0,'sine');
-  pp++;let h='';for(let i=pp-14;i<=pp+14;i++){const c=i<0?' ':PID[i%PID.length];h+=i===pp?'<b>'+c+'</b>':c;if(i===0)h+='.'}
-  $('pi').innerHTML=h;$('rem').textContent='פאי זורם · ספרה '+pp.toLocaleString()+' · שארית האות מעל התו: '+(lf(l)-nf(n)).toFixed(1)+' הרץ';
+  pp++;const dg=+PID[pp%PID.length],lfq=nf(n)*Math.pow(2,dg/12);
+  $('bn').textContent=NOTES[n].n;$('bl').textContent=l;$('fq').textContent='א׳ = '+dg+' · '+lfq.toFixed(1)+' הרץ';
+  tone(nf(n),.32,1.3,'triangle');tone(lfq,.12,1.0,'sine');
+  let h='';for(let i=pp-14;i<=pp+14;i++){const c=i<0?' ':PID[i%PID.length];h+=i===pp?'<b>'+c+'</b>':c;if(i===0)h+='.'}
+  $('pi').innerHTML=h;$('rem').textContent='פאי זורם · ספרה '+pp.toLocaleString()+' · השארית (א׳) מעל '+l+': '+dg;
   
 }
 function step(){

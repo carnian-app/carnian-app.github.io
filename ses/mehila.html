@@ -52,7 +52,9 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 .phase.warn{border-color:var(--bad);color:#e9a493;background:#1f1412}
 .eyev{text-align:center;font-size:18px;min-height:26px;margin:-6px 0 12px}
 .hshem{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at 50% 45%,rgba(232,180,90,.38),rgba(232,150,60,.12) 35%,transparent 65%);z-index:20}
-.hshem.on{opacity:1}
+.hshem.on,.hshem.stay{opacity:1}
+.hshem.stay{transition:opacity 2.5s ease}
+button.whirl{background:linear-gradient(90deg,#c9a24a,#f3d58f);}
 .hshem b{font-size:120px;color:#f3d58f;text-shadow:0 0 40px rgba(240,190,100,.8);line-height:1}
 .hshem span{font-size:22px;color:#f3e6c4;margin-top:8px}
 .note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:16px}
@@ -99,6 +101,10 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
   <label>קצב <input type="range" id="sp" min="250" max="1200" value="600"></label>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
 </div>
+<div class="ctl">
+  <button class="whirl" id="wh">סחרור · אור אינסוף</button>
+  <label>כל 360³ ב- <select id="wr" style="background:#15151a;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px"><option value="12960">שעה אחת</option><option value="1000">13 שעות</option></select></label>
+</div>
 <div class="stats">תווים: <b id="cn">0</b> · מפגשים 13|13: <b id="mt">0</b> · תוקנו: <b id="fx">0</b> · מתוך 360³ = 46,656,000</div>
 
 <details><summary>איך זה עובד</summary>
@@ -118,7 +124,7 @@ td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
 <p>המצלמה פועלת רק בטלפון שלך. שום תמונה לא נשמרת ולא נשלחת.</p>
 </details>
 
-<div class="note" style="color:var(--ink);font-size:15px">אנחנו רק מתקנים. מי שקובע הוא ה׳.<br>אם הפה לא שווה ללב, הפרטיטורה כבר לא יכולה לעזור. מכאן זה בינך לבינו.</div>
+<div class="note" style="color:var(--ink);font-size:15px">הפרטיטורה רק ממחישה שה׳ איתכם, ויש רחמים ומחילה. משם זה שלכם.<br>מי שמחליט הוא הטוב, המתיל השמאלי.</div>
 <div class="note">פרטיטורת המחילה · רעיון של מאיר ולד · JTR<br>ביקשנו מחילה. זה ניסיון ורעיון, לא טיפול רפואי.</div>
 </div>
 
@@ -159,6 +165,32 @@ function tone(f,amp,dur,type){
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+dur+.05);
 }
+// whirl: all 360^3 at dizzying speed; the flashes of ה׳ merge into endless light
+const TOTAL=46656000;let whirl=null,hum=null;
+function whirlStop(){if(whirl)cancelAnimationFrame(whirl);whirl=null;if(hum){hum.g.gain.setTargetAtTime(0,ac.currentTime,.4);const h=hum;setTimeout(()=>h.o.forEach(o=>o.stop()),2000);hum=null}$('hs').classList.remove('stay');$('wh').textContent='סחרור · אור אינסוף'}
+$('wh').onclick=()=>{
+  if(whirl){whirlStop();return}
+  if(!ac)audio();ac.resume();ytOn();
+  if(timer){clearTimeout(timer);timer=null;$('go').textContent='התחל'}
+  const rate=+$('wr').value;
+  const g=ac.createGain();g.gain.value=0;g.connect(KG);g.gain.setTargetAtTime(.5,ac.currentTime,.8);
+  const lfo=ac.createOscillator(),ld=ac.createGain();lfo.frequency.value=22;ld.gain.value=.25;lfo.connect(ld);ld.connect(g.gain);
+  const o=NOTES.map((x,i)=>{const os=ac.createOscillator(),og=ac.createGain();os.type='triangle';os.frequency.value=nf(i);og.gain.value=.12;os.connect(og);og.connect(g);os.start();return os});
+  lfo.start();o.push(lfo);hum={g,o};
+  $('hs').classList.add('stay');$('wh').textContent='עצור את הסחרור';
+  $('ph').className='phase';$('ph').textContent='סחרור · הצלילים והאור הופכים לאור אינסוף';
+  let last=performance.now();
+  const f=t=>{
+    const n=Math.max(1,Math.round(rate*(t-last)/1000));last=t;
+    cnt+=n;k+=n;pp+=n;meets=Math.floor(k/CYC.length);
+    const [ni,l]=CYC[k%CYC.length];
+    K.forEach((x,i)=>{x.className='k'+(i===ni?' on':'');x.querySelector('.lt').textContent=i===ni?l:''});
+    $('bn').textContent=NOTES[ni].n;$('bl').textContent=l;$('fq').textContent='א׳ = '+PID[pp%PID.length];
+    $('cn').textContent=Math.min(cnt,TOTAL).toLocaleString();$('mt').textContent=meets.toLocaleString();
+    if(cnt>=TOTAL){whirlStop();$('hs').classList.add('stay');$('ph').textContent='360 × 360 × 360 · אור אינסוף';return}
+    whirl=requestAnimationFrame(f)};
+  whirl=requestAnimationFrame(f);
+};
 function hashem(){const h=$('hs');h.classList.add('on');tone(C0,.6,1.8,'sine');setTimeout(()=>h.classList.remove('on'),1000)}
 const nf=i=>C0*Math.pow(2,NOTES[i].s/12);
 const lf=l=>C0+GEM[l];
@@ -264,6 +296,7 @@ function step(){
 }
 $('go').onclick=()=>{
   if(!ac)audio();
+  if(whirl)whirlStop();
   if(timer){clearTimeout(timer);timer=null;$('go').textContent='המשך';return}
   ac.resume();$('go').textContent='עצור';
   ytOn();

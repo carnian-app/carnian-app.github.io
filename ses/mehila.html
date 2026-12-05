@@ -64,6 +64,15 @@ summary{cursor:pointer;color:var(--ink)}
 table{border-collapse:collapse;margin:8px auto;font-size:15px}
 td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 .note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:14px}
+.orb{position:relative;direction:ltr;width:min(88vw,540px);height:150px;margin:12px auto 2px;border-radius:75px;border:1px solid #6b5a33;display:flex;justify-content:space-between;align-items:center;padding:0 22px;box-sizing:border-box;perspective:420px;box-shadow:inset 0 0 22px rgba(217,173,69,.22)}
+.orb span{font-size:66px;line-height:1;color:#f2d79a;display:inline-block;width:92px;text-align:center;transform-style:preserve-3d;animation:spin3 .9s linear infinite}
+.orb .or{animation-direction:reverse}
+.orb .oc{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#d8b26a}
+.orb.L .ol,.orb.R .or{color:#9be0b2;text-shadow:0 0 14px #9be0b2}
+.orb.C span{color:#fff;text-shadow:0 0 16px #d8b26a}
+.orb.N span{opacity:.3}
+.orbl{text-align:center;font-size:12px;color:#9b8d70;margin-bottom:8px}
+@keyframes spin3{0%{transform:rotateX(0) rotateY(0) rotateZ(0)}100%{transform:rotateX(360deg) rotateY(360deg) rotateZ(360deg)}}
 </style>
 </head>
 <body>
@@ -84,9 +93,13 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <div class="q" id="cq"></div>
   <div class="t">אין צורך לענות בקול. העין רק נלמדת, לא נשפטת.</div>
   <div class="cc" id="cc"></div>
+  <div id="cdot" style="position:fixed;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#9be0b2;box-shadow:0 0 18px #9be0b2;display:none"></div>
 </div>
 
 <div class="tx" id="tx"><span class="int">המילים שתאמר ייכתבו כאן…</span></div>
+
+<div class="orb" id="orb"><span class="ol" id="ol">א</span><i class="oc"></i><span class="or" id="or">א</span></div>
+<div class="orbl">העיניים בוחרות: שמאל · ימין · שתיהן · אף צד</div>
 
 <div class="now">
   <div><span class="x" id="xn"></span><div class="big" id="bn">·</div><div class="lbl">תו</div></div>
@@ -123,6 +136,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <details><summary>איך זה עובד</summary>
 <p><b>ברקע, תמיד:</b> שידור 528 הרץ, שני המתילים. כשלא מדברים, נשמע רק הוא.</p>
 <p><b>מדברים:</b> המילים נכתבות לפי הקול, בעברית, וכל אות נכנסת למתילים. הפסנתר מנגן אותן מעל השידור, בקצב מסחרר.</p>
+<p><b>העיניים בוחרות:</b> במרכז מסתובבת כל אות 360×360×360, פעמיים: אחת משמאל ואחת מימין, מול שתי העיניים. בכיול העיניים לומדות שמאל, אמצע וימין. שתיהן יחד, אמון בשני החצאים: ממתל, ו-G מתקן. אף צד, אין אמון: לא ממתל, והקודון נשאר. צד אחד: ספרת π של הרגע מכריעה, זוגית ממתלת ואי־זוגית לא.</p>
 <p><b>תהילים:</b> בוחרים מזמור, והפסנתר מנגן את אותיותיו. הטעמים קובעים את הנשימות: סילוק בסוף פסוק, עולה ויורד, אתנחתא ורביע. זו לא נגינת הטעמים המסורתית, אלא קריאת הפרטיטורה.</p>
 <p><b>ששה קלידים, שני משולשים:</b> לה סול פה · דו רה מי, הדו = 528. מעל לה, סול, פה רצות האותיות מ-ת׳ כלפי מטה, ומעל דו, רה, מי מ-ב׳ כלפי מעלה. הסופיות אחרי האות הרגילה. 13 מכל צד, והם נפגשים באמצע, מ׳ פתוחה ו-ם׳ סתומה.</p>
 <table><tr><th>לה</th><th>סול</th><th>פה</th><th>דו</th><th>רה</th><th>מי</th></tr>
@@ -184,7 +198,7 @@ async function piDigits(start,n){
 const posNow=t=>{const d=new Date(t);const ms=((d.getHours()*60+d.getMinutes())*60+d.getSeconds())*1000+d.getMilliseconds();return Math.floor(ms*TOTAL/86400000)};
 
 // ---- eye ----
-let eyeOn=false,cal=null,calBuf=[],win=[],fm=null,camRun=false;
+let eyeOn=false,cal=null,calBuf=[],win=[],fm=null,camRun=false,calPh=null;
 const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
 const THR=()=>(11-+$('sens').value)*.3;
 function pupil(lm,W,H){
@@ -200,11 +214,14 @@ function pupil(lm,W,H){
   }
   return n?tot/n:null;
 }
+function gaze(lm){const e=(c,a,b)=>(lm[c].x-lm[a].x)/((lm[b].x-lm[a].x)||1e-6);return (e(468,33,133)+e(473,362,263))/2}
+function gstate(g){if(g==null||!cal)return 'N';const span=Math.abs(cal.r-cal.l)/2||.01,m=span*(.2+.07*+$('sens').value);const d={C:Math.abs(g-cal.c),L:Math.abs(g-cal.l),R:Math.abs(g-cal.r)};let k='C';for(const x of ['L','R'])if(d[x]<d[k])k=x;return d[k]>m?'N':k}
 function onRes(r){
-  if(!r.multiFaceLandmarks||!r.multiFaceLandmarks.length)return;
-  const v=pupil(r.multiFaceLandmarks[0],cv.width,cv.height);if(v==null)return;
-  if(cal===null)calBuf.push(v);else win.push(v);
-  if(cal){const z=(v-cal.mu)/cal.sd;$('em').style.width=Math.max(5,Math.min(100,50+z*20))+'%';$('em').style.background=Math.abs(z)>THR()?'var(--bad)':'var(--good)'}
+  const lm=r.multiFaceLandmarks&&r.multiFaceLandmarks[0];const g=lm?gaze(lm):null;
+  if(calPh){if(g!=null)calBuf[calPh].push(g);return}
+  if(!cal)return;
+  const st=gstate(g);win.push(st);$('orb').className='orb '+st;
+  $('em').style.width={L:'20%',C:'50%',R:'80%',N:'5%'}[st];$('em').style.background=st==='N'?'var(--bad)':'var(--good)';
 }
 async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
@@ -218,21 +235,27 @@ async function startCam(){
 }
 function savedCal(){try{return JSON.parse(localStorage.getItem('jtr_cal')||'null')}catch(e){return null}}
 function calibrate(){
-  cal=null;calBuf=[];eyeOn=false;let t=21;
+  cal=null;eyeOn=false;calBuf={C:[],L:[],R:[]};calPh='C';let t=21;
   const Q=['אַיֶּכָּה?','אֵיפֹה הָיִיתָ בְּיָסְדִי אָרֶץ?','הֲיֵשׁ לַמָּטָר אָב?'];
+  const dot=$('cdot');dot.style.display='none';
   $('cal').style.display='block';$('cq').textContent=Q[0];$('cc').textContent=t;
-  phase('שלב 1 · שקילת הלב (כיול): הסתכל על המאזניים והאזן לשידור לבד');
+  phase('שלב 1 · שקילת הלב (כיול): הסתכל על המאזניים, ואחר כך על הנקודה הירוקה משמאל ומימין');
   const iv=setInterval(()=>{t--;$('cc').textContent=t>0?t:'';
-    if(t>0){$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
-    clearInterval(iv);
-    if(calBuf.length<30){$('cal').style.display='none';$('es').textContent='לא ראיתי את העין מספיק.';phase('הכיול לא הצליח: העין לא נראתה מספיק. נסה שוב באור טוב, קרוב למסך',1);return}
-    const mu=calBuf.reduce((a,b)=>a+b)/calBuf.length,sd=Math.max(.01,Math.sqrt(calBuf.reduce((a,b)=>a+(b-mu)**2,0)/calBuf.length));
-    cal={mu,sd};eyeOn=true;
-    try{localStorage.setItem('jtr_cal',JSON.stringify({mu,sd,at:Date.now()}))}catch(e){}
-    $('es').textContent='המאזניים מאוזנים. זה המתיל המזרחי שלך. הכיול נשמר.';
+    if(t>0){const p=t>14?'C':t>7?'L':'R';
+      if(p!==calPh){calPh=p;if(p==='C')dot.style.display='none';else{dot.style.display='block';if(p==='L'){dot.style.left='6%';dot.style.right='auto'}else{dot.style.right='6%';dot.style.left='auto'}}}
+      $('cq').textContent=Q[p==='C'?0:p==='L'?1:2];return}
+    clearInterval(iv);calPh=null;dot.style.display='none';
+    const B=calBuf;
+    if(B.C.length<8||B.L.length<8||B.R.length<8){$('cal').style.display='none';$('es').textContent='לא ראיתי את העיניים מספיק.';phase('הכיול לא הצליח: העיניים לא נראו מספיק. נסה שוב באור טוב, קרוב למסך',1);return}
+    const av=a=>{const x=a.slice(Math.floor(a.length/4));return x.reduce((p,q)=>p+q)/x.length};
+    const c={c:av(B.C),l:av(B.L),r:av(B.R)};
+    if(Math.abs(c.r-c.l)<.02){$('cal').style.display='none';$('es').textContent='לא הצלחתי להבחין בין שמאל לימין.';phase('הכיול לא הצליח: לא הבחנתי בין שמאל לימין. נסה שוב, קרוב יותר למסך',1);return}
+    cal=c;eyeOn=true;
+    try{localStorage.setItem('jtr_cal',JSON.stringify({v:2,c:c.c,l:c.l,r:c.r,at:Date.now()}))}catch(e){}
+    $('es').textContent='המאזניים מאוזנים. העיניים נלמדו: שמאל, אמצע, ימין. הכיול נשמר.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
     $('rc').style.display='';
-    phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים');
+    phase('שלב 2 · לחץ "🎤 דבר" ודבר, והעיניים יבחרו צד');
     setTimeout(()=>{$('cal').style.display='none'},5000);
   },1000);
 }
@@ -240,18 +263,21 @@ $('ce').onclick=async()=>{
   audio();ac.resume();ytOn();
   if(!await startCam())return;
   const sc=savedCal();
-  if(sc){cal={mu:sc.mu,sd:sc.sd};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
+  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
   else calibrate();
 };
 $('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
-function eyeSays6(){
+function eyeDecide(d){
   const ev=$('ev');
-  if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין תיקון';return true}
-  if(win.length<2){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא נראתה בקודון הזה · נשאר כמו שהוא';return true}
-  const m=win.reduce((a,b)=>a+b)/win.length;win=[];
-  const ok=Math.abs((m-cal.mu)/cal.sd)<=THR();
-  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל מזרחי ✓ · הקודון נשאר':'העין סטתה מהמזרח ← G מתקן';
-  return ok;
+  if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין מתילציה · הקודון נשאר';return false}
+  if(!win.length){ev.style.color='var(--dim)';ev.textContent='העיניים לא נראו בקודון הזה · הקודון נשאר';return false}
+  const c={C:0,L:0,R:0,N:0};win.forEach(x=>c[x]++);win=[];
+  let k='C';for(const x of ['L','R','N'])if(c[x]>c[k])k=x;
+  let m,w;
+  if(k==='C'){m=true;w='שתי העיניים יחד: אמון בשני החצאים · ממתל ← G מתקן'}
+  else if(k==='N'){m=false;w='העיניים לא בחרו אף צד: אין אמון · לא ממתל · הקודון נשאר'}
+  else{m=(+d)%2===0;w='העיניים בחרו '+(k==='L'?'שמאל':'ימין')+' · ספרת π '+d+(m?' זוגית ← ממתל · G מתקן':' אי־זוגית ← לא ממתל · הקודון נשאר')}
+  ev.style.color=m?'var(--good)':'var(--dim)';ev.textContent=w;return m;
 }
 
 // ---- the partitura ----
@@ -260,7 +286,7 @@ function show(ni,l,cls){K.forEach(x=>{x.className='k';x.querySelector('.lt').tex
 function renderTx(){let h='';txt.forEach((c,i)=>{h+=i<txi?'<span class="done">'+c+'</span>':i===txi?'<span class="cur">'+c+'</span>':c});$('tx').innerHTML=h||'<span class="int">המילים שתאמר ייכתבו כאן…</span>'}
 function piRibbon(item){const s=item.ctx,i=item.ci;let h='';for(let j=Math.max(0,i-14);j<Math.min(s.length,i+15);j++)h+=j===i?'<b>'+s[j]+'</b>':s[j];$('pi').innerHTML=h;$('pos').textContent=item.pos.toLocaleString()}
 function codonEnd(){
-  const ok=eyeSays6();
+  const ok=!eyeDecide(tri[tri.length-1].d);
   const b=tri.map(x=>BASE[x.d%4]).join('');
   const sp=document.createElement('span');codons++;$('cd').textContent=codons;
   if(ok){sp.innerHTML=b+'<i>'+HB(b)+'</i>';$('bc').textContent=b+' · '+HB(b)}
@@ -279,6 +305,7 @@ function step(){
   if(!Q.length){playing=false;show(-1);return}
   playing=true;const it=Q.shift();
   if(it.pause){show(-1);setTimeout(step,it.pause);return}
+  $('ol').textContent=$('or').textContent=it.l;
   $('xn').textContent='';$('xl').textContent='';
   const d=+it.d;
   if(it.l==='א'){show(-1);$('bn').textContent='π';$('bl').textContent='א';$('fq').textContent='א׳ = פאי · '+d;tone(C0*Math.pow(2,d/12),.7,.9,'sine')}

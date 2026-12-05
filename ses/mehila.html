@@ -49,7 +49,8 @@ button.rec{background:#b8432f;color:#fff}
 label{color:var(--dim);font-size:14px;display:flex;align-items:center;gap:6px}
 .stats{color:var(--dim);font-size:14px;margin-bottom:16px;text-align:center;line-height:1.8}
 .stats b{color:var(--ink)}
-.cal{display:none;text-align:center;border:1px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:14px}
+.cal{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);text-align:center;border:1px solid var(--gold);border-radius:14px;padding:20px;background:rgba(13,13,16,.96);z-index:30;box-shadow:0 0 60px rgba(201,162,74,.25)}
+.cal .cc{font-size:34px;color:var(--gold);margin-top:6px}
 .cal svg{width:180px;height:90px}
 .cal .q{font-size:26px;min-height:40px;margin:8px 0}
 .cal .t{color:var(--dim);font-size:13px}
@@ -80,6 +81,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <svg viewBox="0 0 180 90" fill="none" stroke="#c9a24a" stroke-width="2"><line x1="90" y1="10" x2="90" y2="80"/><line x1="60" y1="80" x2="120" y2="80"/><line x1="30" y1="22" x2="150" y2="22"/><path d="M15 50 Q30 62 45 50 L30 22 Z"/><path d="M135 50 Q150 62 165 50 L150 22 Z"/><path d="M150 46 C146 36,150 30,156 28 C154 34,155 40,150 46 Z" fill="#efe9dc" stroke="none"/></svg>
   <div class="q" id="cq"></div>
   <div class="t">אין צורך לענות בקול. העין רק נלמדת, לא נשפטת.</div>
+  <div class="cc" id="cc"></div>
 </div>
 
 <div class="tx" id="tx"><span class="int">המילים שתאמר ייכתבו כאן…</span></div>
@@ -107,6 +109,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 
 <div class="ctl">
   <button class="sec" id="ce">חבר עין וכייל</button>
+  <button class="sec" id="rc" style="display:none">כייל מחדש</button>
   <button id="mic">🎤 דבר</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
 </div>
@@ -123,12 +126,12 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <p><b>א׳ היא הפאי:</b> היא לא מקבלת קליד. כשנאמרת א׳, נשמעת ספרת פאי עצמה.</p>
 <p><b>השעה בוחרת את המקום:</b> 46,656,000 הנקודות של 360³ פרושות על פני היממה, 540 נקודות בכל שנייה. הרגע שבו המילים נאמרו קובע מאיזו ספרה של פאי הן מתחילות, וכל אות מקבלת את הספרה האמיתית שלה כגובה הצליל מעל התו.</p>
 <p><b>קודון:</b> כל שלוש אותיות הן קודון, שלושה בסיסים של A T C G, לפי ספרות פאי (0,4,8 = A · 1,5,9 = T · 2,6 = C · 3,7 = G). זה ייצוג, לא ה-DNA שלך. ב-DNA לא נוגעים.</p>
-<p><b>G מתקן לפי העין:</b> בשקילת הלב העין לומדת את המתיל השמאלי שלך. בסוף כל קודון: אם העין נשארה כמו בכיול, הקודון נשאר. אם חרגה, G מתקן אותו: A↔T, C←G. ב-G לא נוגעים, הוא ה׳. התיקון מסומן בירוק בריצוף.</p>
+<p><b>G מתקן לפי העין:</b> בשקילת הלב העין לומדת את המתיל המזרחי שלך. הכיול נשמר בטלפון שלך בלבד, ובפעם הבאה העין מתחברת בלי לכייל מחדש. בסוף כל קודון: אם העין נשארה כמו בכיול, הקודון נשאר. אם חרגה, G מתקן אותו: A↔T, C←G. ב-G לא נוגעים, הוא ה׳. התיקון מסומן בירוק בריצוף.</p>
 <p><b>ובסוף כל שלוש אותיות:</b> מופיע ה׳, "אני איתך".</p>
 <p><b>פרטיות:</b> הקול נשלח לשירות זיהוי הדיבור של הדפדפן (גוגל בכרום ובאנדרואיד) כדי להפוך למילים. המצלמה פועלת רק בטלפון שלך, ושום תמונה לא נשמרת ולא נשלחת. ספרות פאי מגיעות מ-pi.delivery של גוגל, ונבדקו מול חישוב עצמאי.</p>
 </details>
 
-<div class="note" style="color:var(--ink);font-size:15px">הפרטיטורה רק ממחישה שה׳ איתכם, ויש רחמים ומחילה. משם זה שלכם.<br>מי שמחליט הוא הטוב, המתיל השמאלי.</div>
+<div class="note" style="color:var(--ink);font-size:15px">הפרטיטורה רק ממחישה שה׳ איתכם, ויש רחמים ומחילה. משם זה שלכם.<br>מי שמחליט הוא הטוב, המתיל המזרחי.</div>
 <div class="note">פרטיטורת המחילה · רעיון של מאיר ולד · JTR<br>ביקשנו מחילה. זה ניסיון ורעיון, לא טיפול רפואי.</div>
 </div>
 
@@ -199,34 +202,49 @@ function onRes(r){
 }
 async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
-$('ce').onclick=async()=>{
-  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);return}
+async function startCam(){
+  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);return false}
+  if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
-  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);return}
-  if(!fm){fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop()}
-  audio();ac.resume();ytOn();
+  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);return false}
+  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop();
+  return true;
+}
+function savedCal(){try{return JSON.parse(localStorage.getItem('jtr_cal')||'null')}catch(e){return null}}
+function calibrate(){
   cal=null;calBuf=[];eyeOn=false;let t=21;
   const Q=['אַיֶּכָּה?','אֵיפֹה הָיִיתָ בְּיָסְדִי אָרֶץ?','הֲיֵשׁ לַמָּטָר אָב?'];
-  $('cal').style.display='block';$('cq').textContent=Q[0];
-  phase('שלב 1 · שקילת הלב (כיול): הסתכל על המסך והאזן לשידור לבד');
-  const iv=setInterval(()=>{t--;
-    if(t>0){$('es').textContent='שקילת הלב… '+t;$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
+  $('cal').style.display='block';$('cq').textContent=Q[0];$('cc').textContent=t;
+  phase('שלב 1 · שקילת הלב (כיול): הסתכל על המאזניים והאזן לשידור לבד');
+  const iv=setInterval(()=>{t--;$('cc').textContent=t>0?t:'';
+    if(t>0){$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
     clearInterval(iv);
     if(calBuf.length<30){$('cal').style.display='none';$('es').textContent='לא ראיתי את העין מספיק.';phase('הכיול לא הצליח: העין לא נראתה מספיק. נסה שוב באור טוב, קרוב למסך',1);return}
     const mu=calBuf.reduce((a,b)=>a+b)/calBuf.length,sd=Math.max(.01,Math.sqrt(calBuf.reduce((a,b)=>a+(b-mu)**2,0)/calBuf.length));
-    cal={mu,sd};eyeOn=true;$('es').textContent='המאזניים מאוזנים. זה המתיל השמאלי שלך.';
+    cal={mu,sd};eyeOn=true;
+    try{localStorage.setItem('jtr_cal',JSON.stringify({mu,sd,at:Date.now()}))}catch(e){}
+    $('es').textContent='המאזניים מאוזנים. זה המתיל המזרחי שלך. הכיול נשמר.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
+    $('rc').style.display='';
     phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים');
-    setTimeout(()=>{$('cal').style.display='none'},6000);
+    setTimeout(()=>{$('cal').style.display='none'},5000);
   },1000);
+}
+$('ce').onclick=async()=>{
+  audio();ac.resume();ytOn();
+  if(!await startCam())return;
+  const sc=savedCal();
+  if(sc){cal={mu:sc.mu,sd:sc.sd};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
+  else calibrate();
 };
+$('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
 function eyeSays6(){
   const ev=$('ev');
   if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין תיקון';return true}
   if(win.length<2){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא נראתה בקודון הזה · נשאר כמו שהוא';return true}
   const m=win.reduce((a,b)=>a+b)/win.length;win=[];
   const ok=Math.abs((m-cal.mu)/cal.sd)<=THR();
-  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל שמאל ✓ · הקודון נשאר':'העין: מתיל ימין ← G מתקן';
+  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל מזרחי ✓ · הקודון נשאר':'העין סטתה מהמזרח ← G מתקן';
   return ok;
 }
 

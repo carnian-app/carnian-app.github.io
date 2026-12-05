@@ -7,86 +7,95 @@
 <style>
 :root{--bg:#0d0d10;--ink:#efe9dc;--dim:#8f8a80;--gold:#c9a24a;--bad:#c9553f;--good:#5fa777;--line:#2a2a30}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Frank Ruhl Libre","David",Georgia,serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:26px 14px 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Frank Ruhl Libre","David",Georgia,serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:24px 14px 40px}
 h1{font-size:30px;margin:0}
-.en{direction:ltr;font-family:Georgia,serif;color:var(--dim);font-size:14px;margin:4px 0 16px;text-align:center}
-.wrap{width:min(660px,100%)}
-.bg{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:16px}
+.en{direction:ltr;font-family:Georgia,serif;color:var(--dim);font-size:14px;margin:4px 0 14px;text-align:center}
+.wrap{width:min(680px,100%)}
+.phase{text-align:center;font-size:17px;padding:10px;border-radius:10px;margin-bottom:14px;background:#1b1a14;border:1px solid var(--gold);color:var(--gold)}
+.phase.warn{border-color:var(--bad);color:#e9a493;background:#1f1412}
+.bg{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px}
 .bg iframe{width:120px;height:68px;border:0;border-radius:6px;flex:none}
-.bg .ifr{display:flex;flex-direction:column;gap:4px;flex:none}
 .bg div{font-size:14px;color:var(--dim);line-height:1.6}
 .bg b{color:var(--ink)}
-.now{display:flex;justify-content:space-around;align-items:center;text-align:center;margin:6px 0 14px}
-.now .big{font-size:54px;line-height:1.1}
+.tx{min-height:58px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:22px;line-height:1.5;word-break:break-word}
+.tx .done{color:var(--dim)}.tx .cur{color:var(--gold);text-decoration:underline}.tx .int{color:#555}
+.now{display:flex;justify-content:space-around;align-items:center;text-align:center;margin:4px 0 10px}
+.now .big{font-size:50px;line-height:1.1}
 .now .lbl{font-size:13px;color:var(--dim)}
-.now .x{color:var(--bad);text-decoration:line-through;font-size:26px;display:block;min-height:30px}
-.kb{direction:ltr;display:flex;gap:4px;height:170px;margin-bottom:16px}
-.k{flex:1;background:#f4efe4;border-radius:0 0 8px 8px;position:relative;transition:background .08s;color:#333}
-.k .lt{position:absolute;top:10px;width:100%;text-align:center;font-size:26px;color:#999}
+.now .x{color:var(--bad);text-decoration:line-through;font-size:24px;display:block;min-height:28px}
+.pi{direction:ltr;font-family:"Courier New",monospace;font-size:19px;letter-spacing:3px;white-space:nowrap;overflow:hidden;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);line-height:36px;color:var(--dim)}
+.pi b{color:var(--gold)}
+.rem{text-align:center;color:var(--dim);font-size:13px;margin:6px 0 12px}
+.gs{direction:ltr;font-family:"Courier New",monospace;font-size:17px;white-space:nowrap;overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;min-height:40px;color:#9fb6c9}
+.gs span{padding:1px 3px;margin-right:4px;border-radius:3px}
+.gs .fix{background:#1f3a29;color:#9be0b2}
+.gs .fix s{color:var(--bad);margin-right:3px}
+.gsl{text-align:center;color:var(--dim);font-size:12px;margin-bottom:14px}
+.kb{direction:ltr;display:flex;gap:4px;height:150px;margin-bottom:14px}
+.k{flex:1;background:#f4efe4;border-radius:0 0 8px 8px;position:relative;transition:background .06s;color:#333}
+.k .lt{position:absolute;top:10px;width:100%;text-align:center;font-size:26px;color:#111}
 .k .nm{position:absolute;bottom:10px;width:100%;text-align:center;font:13px Arial,sans-serif;color:#555}
-.k.on{background:var(--gold)} .k.bad{background:var(--bad)} .k.good{background:var(--good)}
-.k.on .lt,.k.good .lt,.k.bad .lt{color:#111}
-.eye{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:16px}
-.eye video{width:120px;height:90px;object-fit:cover;border-radius:6px;transform:scaleX(-1);background:#000;flex:none}
+.k.on{background:var(--gold)} .k.good{background:var(--good)}
+.eye{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.eye video{width:110px;height:82px;object-fit:cover;border-radius:6px;transform:scaleX(-1);background:#000;flex:none}
 .eye .st{font-size:14px;color:var(--dim);line-height:1.6;flex:1}
 .meter{height:8px;background:#222;border-radius:4px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;width:50%;background:var(--good);transition:width .1s}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:14px}
-button{background:var(--gold);color:#111;border:0;border-radius:24px;padding:11px 26px;font-size:17px;font-family:inherit;cursor:pointer}
+.eyev{text-align:center;font-size:17px;min-height:26px;margin-bottom:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:12px}
+button{background:var(--gold);color:#111;border:0;border-radius:24px;padding:12px 26px;font-size:18px;font-family:inherit;cursor:pointer}
 button.sec{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+button.rec{background:#b8432f;color:#fff}
 label{color:var(--dim);font-size:14px;display:flex;align-items:center;gap:6px}
-.stats{color:var(--dim);font-size:15px;margin-bottom:18px;text-align:center}
+.stats{color:var(--dim);font-size:14px;margin-bottom:16px;text-align:center;line-height:1.8}
 .stats b{color:var(--ink)}
+.cal{display:none;text-align:center;border:1px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:14px}
+.cal svg{width:180px;height:90px}
+.cal .q{font-size:26px;min-height:40px;margin:8px 0}
+.cal .t{color:var(--dim);font-size:13px}
+.hshem{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(circle at 50% 45%,rgba(232,180,90,.38),rgba(232,150,60,.12) 35%,transparent 65%);z-index:20}
+.hshem.on{opacity:1}
+.hshem b{font-size:120px;color:#f3d58f;text-shadow:0 0 40px rgba(240,190,100,.8);line-height:1}
+.hshem span{font-size:22px;color:#f3e6c4;margin-top:8px}
 details{border-top:1px solid var(--line);padding-top:12px;color:var(--dim);font-size:14px;line-height:1.8}
 summary{cursor:pointer;color:var(--ink)}
 table{border-collapse:collapse;margin:8px auto;font-size:15px}
-td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}
-.pi{direction:ltr;font-family:"Courier New",monospace;font-size:20px;letter-spacing:3px;white-space:nowrap;overflow:hidden;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);line-height:38px;margin:0 0 6px;color:var(--dim)}
-.pi b{color:var(--gold)}
-.rem{text-align:center;color:var(--dim);font-size:13px;margin-bottom:14px}
-.cal{display:none;text-align:center;border:1px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:16px}
-.cal svg{width:180px;height:90px}
-.cal .q{font-size:26px;min-height:40px;margin:8px 0;transition:opacity .6s}
-.cal .t{color:var(--dim);font-size:13px}
-.phase{width:min(660px,100%);text-align:center;font-size:17px;padding:10px;border-radius:10px;margin-bottom:14px;background:#1b1a14;border:1px solid var(--gold);color:var(--gold)}
-.phase.warn{border-color:var(--bad);color:#e9a493;background:#1f1412}
-.eyev{text-align:center;font-size:18px;min-height:26px;margin:-6px 0 12px}
-.hshem{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at 50% 45%,rgba(232,180,90,.38),rgba(232,150,60,.12) 35%,transparent 65%);z-index:20}
-.hshem.on,.hshem.stay{opacity:1}
-.hshem.stay{transition:opacity 2.5s ease}
-button.whirl{background:linear-gradient(90deg,#c9a24a,#f3d58f);}
-.hshem b{font-size:120px;color:#f3d58f;text-shadow:0 0 40px rgba(240,190,100,.8);line-height:1}
-.hshem span{font-size:22px;color:#f3e6c4;margin-top:8px}
-.note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:16px}
+td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
+.note{color:var(--dim);font-size:13px;text-align:center;line-height:1.7;margin-top:14px}
 </style>
 </head>
 <body>
 <h1>פרטיטורת המחילה</h1>
 <div class="en">The Partitura of Forgiveness · JTR</div>
-<div class="phase" id="ph">שלב 1 · לחץ "חבר עין וכייל" ואשר את המצלמה</div>
 <div class="wrap">
+<div class="phase" id="ph">שלב 1 · לחץ "חבר עין וכייל" ואשר את המצלמה</div>
 
 <div class="bg">
-  <div class="ifr"><iframe id="yt" allow="autoplay; encrypted-media" title="שידור המתילים · 528"></iframe></div>
-  <div><b>ברקע, תמיד: שני המתילים, CH3 CH3</b><br>528 הרץ · 90% · 5+2+8=15 · 1+5=6<br>פאי מעל הגנום, הקלידים והאותיות · 30%<br>
-  <label><input type="checkbox" id="loc"> גם צליל 528 מקומי (אם השידור לא עולה)</label></div>
+  <iframe id="yt" allow="autoplay; encrypted-media" title="שידור המתילים · 528"></iframe>
+  <div><b>ברקע, תמיד, בלופ: שני המתילים, CH3 CH3</b><br>528 הרץ · 5+2+8=15 · 1+5=6<br>כשלא מדברים, נשמע רק הרקע.</div>
 </div>
 
-<div class="now">
-  <div><span class="x" id="xn"></span><div class="big" id="bn">·</div><div class="lbl">תו</div></div>
-  <div><span class="x" id="xl"></span><div class="big" id="bl">א</div><div class="lbl">אות · תדר</div><div class="lbl" id="fq">&nbsp;</div></div>
-</div>
-
-<div class="pi" id="pi">3.14159265358979…</div>
-<div class="rem" id="rem">פאי זורם · שארית האות מעל התו</div>
-<div class="eyev" id="ev"></div>
-<div class="hshem" id="hs"><b>ה׳</b><span>אני איתך</span></div>
 <div class="cal" id="cal">
   <div class="t">שקילת הלב</div>
   <svg viewBox="0 0 180 90" fill="none" stroke="#c9a24a" stroke-width="2"><line x1="90" y1="10" x2="90" y2="80"/><line x1="60" y1="80" x2="120" y2="80"/><line x1="30" y1="22" x2="150" y2="22"/><path d="M15 50 Q30 62 45 50 L30 22 Z"/><path d="M135 50 Q150 62 165 50 L150 22 Z"/><path d="M150 46 C146 36,150 30,156 28 C154 34,155 40,150 46 Z" fill="#efe9dc" stroke="none"/></svg>
   <div class="q" id="cq"></div>
   <div class="t">אין צורך לענות בקול. העין רק נלמדת, לא נשפטת.</div>
 </div>
+
+<div class="tx" id="tx"><span class="int">המילים שתאמר ייכתבו כאן…</span></div>
+
+<div class="now">
+  <div><span class="x" id="xn"></span><div class="big" id="bn">·</div><div class="lbl">תו</div></div>
+  <div><span class="x" id="xl"></span><div class="big" id="bl">א</div><div class="lbl" id="fq">אות · תדר</div></div>
+  <div><div class="big" id="bc" style="font-size:30px;direction:ltr;font-family:'Courier New',monospace">···</div><div class="lbl">קודון</div></div>
+</div>
+
+<div class="pi" id="pi">3.14159265358979…</div>
+<div class="rem" id="rem">א׳ היא הפאי · השעה בוחרת את המקום בפאי</div>
+
+<div class="gs" id="gs"></div>
+<div class="gsl">ריצוף · כל שלוש אותיות הן קודון · <span style="color:#9be0b2">ירוק</span> = תיקון של G</div>
+
 <div class="kb" id="kb"></div>
 
 <div class="eye">
@@ -94,34 +103,29 @@ button.whirl{background:linear-gradient(90deg,#c9a24a,#f3d58f);}
   <div class="st"><span id="es">העין לא מחוברת. בלי עין אין תיקון: הכול נשאר כמו שהוא.</span>
   <div class="meter"><i id="em"></i></div></div>
 </div>
+<div class="eyev" id="ev"></div>
 
 <div class="ctl">
-  <button id="go">התחל</button>
   <button class="sec" id="ce">חבר עין וכייל</button>
-  <label>קצב <input type="range" id="sp" min="250" max="1200" value="600"></label>
+  <button id="mic">🎤 דבר</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
 </div>
-<div class="ctl">
-  <button class="whirl" id="wh">סחרור · אור אינסוף</button>
-  <label>כל 360³ ב- <select id="wr" style="background:#15151a;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px"><option value="12960">שעה אחת</option><option value="1000">13 שעות</option></select></label>
-</div>
-<div class="stats">תווים: <b id="cn">0</b> · מפגשים 13|13: <b id="mt">0</b> · תוקנו: <b id="fx">0</b> · מתוך 360³ = 46,656,000</div>
+<div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>
+
+<div class="hshem" id="hs"><b>ה׳</b><span>אני איתך</span></div>
 
 <details><summary>איך זה עובד</summary>
-<p><b>ששה תווים, שני משולשים.</b> לה סול פה · דו רה מי = מתיל שמאל, טוב. הפסנתר מכוון כך שהדו = 528.</p>
-<p><b>מעל כל תו רצה אות.</b> מעל לה, סול, פה: מ-ת׳ כלפי מטה. מעל דו, רה, מי: מ-ב׳ כלפי מעלה. הסופיות באות אחרי האות הרגילה. 13 מכל צד, 26 יחד, והם נפגשים באמצע, 13 | 13: מ׳ פתוחה מלמטה, ם׳ סתומה מלמעלה. ושם המחזור מתחיל מחדש, שוב ושוב, בתוך 360×360×360. א׳ לא במחזור: א׳ היא הפאי.</p>
-<table><tr><th></th><th>לה</th><th>סול</th><th>פה</th><th>דו</th><th>רה</th><th>מי</th></tr>
-<tr><td>1</td><td>ת</td><td>ש</td><td>ר</td><td>ב</td><td>ג</td><td>ד</td></tr>
-<tr><td>2</td><td>ק</td><td>ץ</td><td>צ</td><td>ה</td><td>ו</td><td>ז</td></tr>
-<tr><td>3</td><td>ף</td><td>פ</td><td>ע</td><td>ח</td><td>ט</td><td>י</td></tr>
-<tr><td>4</td><td>ס</td><td>ן</td><td>נ</td><td>כ</td><td>ך</td><td>ל</td></tr>
-<tr><td>5</td><td>ם</td><td colspan="2">מפגש 13 | 13</td><td>מ</td><td colspan="2"></td></tr></table>
-<p><b>הצליל של האות:</b> הבסיס של כל שלישייה הוא 3, השלם של פאי. מעליו א׳, שהיא הפאי, נושאת את השארית: כל אות מקבלת את הספרה הבאה של פאי, 1, 4, 1, 5, 9… וזה גובה הצליל שלה מעל התו (0 = התו עצמו, 9 = הכי גבוה). כך פאי משתזר בכל שלישייה.</p>
-<p><b>שקילת הלב.</b> בכיול, העין מאזינה לשידור לבד, ושאלות שקטות עוברות על המסך, בלי ציון ובלי פסק דין. כמו שאלות ה׳ לאדם: לא כדי לגלות, אלא כדי לפתוח פתח. זה המתיל השמאלי שלה. אחרי כל תו: אם העין כמו בכיול, זה מאלוהים, ונשאר. אם היא חורגת, זה מתיל ימין, לא טוב, והצליל עובר למשלים שלו:</p>
-<p>תו: לה↔דו · סול↔רה · פה↔מי (הימין חוזר לשמאל)<br>
-אות: את״ב״ש: א↔ת · ב↔ש · ג↔ר · ד↔ק · ה↔צ · ו↔פ · ז↔ע · ח↔ס · ט↔נ · י↔מ · כ↔ל</p>
-<p><b>ב-DNA לא נוגעים.</b> אסור להתערב בפרדס של אלוהים. התיקון הוא רק בצליל ובאות. מה שקורה אחר כך, בתאים, לא בידינו.</p>
-<p>המצלמה פועלת רק בטלפון שלך. שום תמונה לא נשמרת ולא נשלחת.</p>
+<p><b>ברקע, תמיד:</b> שידור 528 הרץ, שני המתילים. כשלא מדברים, נשמע רק הוא.</p>
+<p><b>מדברים:</b> המילים נכתבות לפי הקול, בעברית, וכל אות נכנסת למתילים. הפסנתר מנגן אותן מעל השידור, בקצב מסחרר.</p>
+<p><b>ששה קלידים, שני משולשים:</b> לה סול פה · דו רה מי, הדו = 528. מעל לה, סול, פה רצות האותיות מ-ת׳ כלפי מטה, ומעל דו, רה, מי מ-ב׳ כלפי מעלה. הסופיות אחרי האות הרגילה. 13 מכל צד, והם נפגשים באמצע, מ׳ פתוחה ו-ם׳ סתומה.</p>
+<table><tr><th>לה</th><th>סול</th><th>פה</th><th>דו</th><th>רה</th><th>מי</th></tr>
+<tr><td>ת ק ף ס ם</td><td>ש ץ פ ן</td><td>ר צ ע נ</td><td>ב ה ח כ מ</td><td>ג ו ט ך</td><td>ד ז י ל</td></tr></table>
+<p><b>א׳ היא הפאי:</b> היא לא מקבלת קליד. כשנאמרת א׳, נשמעת ספרת פאי עצמה.</p>
+<p><b>השעה בוחרת את המקום:</b> 46,656,000 הנקודות של 360³ פרושות על פני היממה, 540 נקודות בכל שנייה. הרגע שבו המילים נאמרו קובע מאיזו ספרה של פאי הן מתחילות, וכל אות מקבלת את הספרה האמיתית שלה כגובה הצליל מעל התו.</p>
+<p><b>קודון:</b> כל שלוש אותיות הן קודון, שלושה בסיסים של A T C G, לפי ספרות פאי (0,4,8 = A · 1,5,9 = T · 2,6 = C · 3,7 = G). זה ייצוג, לא ה-DNA שלך. ב-DNA לא נוגעים.</p>
+<p><b>G מתקן לפי העין:</b> בשקילת הלב העין לומדת את המתיל השמאלי שלך. בסוף כל קודון: אם העין נשארה כמו בכיול, הקודון נשאר. אם חרגה, G מתקן אותו: A↔T, C←G. ב-G לא נוגעים, הוא ה׳. התיקון מסומן בירוק בריצוף.</p>
+<p><b>ובסוף כל שלוש אותיות:</b> מופיע ה׳, "אני איתך".</p>
+<p><b>פרטיות:</b> הקול נשלח לשירות זיהוי הדיבור של הדפדפן (גוגל בכרום ובאנדרואיד) כדי להפוך למילים. המצלמה פועלת רק בטלפון שלך, ושום תמונה לא נשמרת ולא נשלחת. ספרות פאי מגיעות מ-pi.delivery של גוגל, ונבדקו מול חישוב עצמאי.</p>
 </details>
 
 <div class="note" style="color:var(--ink);font-size:15px">הפרטיטורה רק ממחישה שה׳ איתכם, ויש רחמים ומחילה. משם זה שלכם.<br>מי שמחליט הוא הטוב, המתיל השמאלי.</div>
@@ -131,79 +135,55 @@ button.whirl{background:linear-gradient(90deg,#c9a24a,#f3d58f);}
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
 <script>
 const $=id=>document.getElementById(id);
-const C0=528;
-const PID="31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284756482337867831652712019091456485669234603486104543266482133936072602491412737245870066063155881748815209209628292540917153643678925903600113305305488204665213841469519415116094330572703657595919530921861173819326117931051185480744623799627495673518857527248912279381830119491298336733624406566430860213949463952247371907021798609437027705392171762931767523846748184676694051320005681271452635608277857713427577896091736371787214684409012249534301465495853710507922796892589235420199561121290219608640344181598136297747713099605187072113499999983729780499510597317328160963185950244594553469083026425223082533446850352619311881710100031378387528865875332083814206171776691473035982534904287554687311595628638823537875937519577818577805321712268066130019278766111959092164201989";let pp=0;
-const NOTES=[{n:'לה',s:9},{n:'סול',s:7},{n:'פה',s:5},{n:'דו',s:0},{n:'רה',s:2},{n:'מי',s:4}]; // good order = 6
+const C0=528, TOTAL=46656000, SPEED=110;
+const NOTES=[{n:'לה',s:9},{n:'סול',s:7},{n:'פה',s:5},{n:'דו',s:0},{n:'רה',s:2},{n:'מי',s:4}];
 const NCOMP={0:3,1:4,2:5,3:0,4:1,5:2};
 const TOP=['ת','ש','ר','ק','ץ','צ','ף','פ','ע','ס','ן','נ','ם'];
 const BOT=['ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ך','ל','מ'];
-// one cycle = 26 steps, without א (א is π): from ת down and from ב up, meeting 13|13 at ם|מ
-const CYC=[];{let t=0,b=0;while(t<13||b<13){for(let j=0;j<3;j++)if(t<13)CYC.push([j,TOP[t++]]);for(let j=0;j<3;j++)if(b<13)CYC.push([3+j,BOT[b++]]);}}
-const GEM={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30,מ:40,נ:50,ס:60,ע:70,פ:80,צ:90,ק:100,ר:200,ש:300,ת:400};
-const AB='אבגדהוזחטיכלמנסעפצקרשת';
-const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'};
+const AB='אבגדהוזחטיכלמנסעפצקרשת',FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'};
 const atbash=l=>AB[21-AB.indexOf(FIN[l]||l)];
-const BCOMP={A:'T',T:'A',C:'G',G:'G'};
+const BASE='ATCG',BCOMP={A:'T',T:'A',C:'G',G:'G'};
+const keyOf=l=>{let i=TOP.indexOf(l);if(i>=0)return i%3;i=BOT.indexOf(l);if(i>=0)return 3+i%3;return -1};
 
-// keyboard
 const K=[];NOTES.forEach((o,i)=>{const d=document.createElement('div');d.className='k';d.style.order=[0,1,2,5,4,3][i];d.innerHTML='<div class="lt"></div><div class="nm">'+o.n+'</div>';$('kb').appendChild(d);K.push(d)});
-const YT1='wbo1RlZ4cG0',YT2='xDZglyqYzlg';
-const ytsrc=(id,ap,loop)=>'https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&autoplay='+ap+(loop?'&loop=1&playlist='+id:'');
-$('yt').src=ytsrc(YT1,0);
-function ytVol(){[['yt',90]].forEach(([i,v])=>{const w=$(i).contentWindow;if(!w)return;w.postMessage(JSON.stringify({event:'listening',id:i}),'*');w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*');w.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')})}
-function ytOn(){if($('yt').dataset.on)return;$('yt').dataset.on=1;$('yt').src=ytsrc(YT1,1);[1500,3500,7000,12000].forEach(t=>setTimeout(ytVol,t))}
 
-let ac,locG,KG,timer=null,k=0,ti=0,bi=0,cnt=0,meets=0,fixes=0,dpos=0;
-function audio(){
-  ac=new (window.AudioContext||window.webkitAudioContext)();
-  locG=ac.createGain();locG.gain.value=0;locG.connect(ac.destination);
-  KG=ac.createGain();KG.gain.value=.3;KG.connect(ac.destination); // pi over the genome: 30%
-  [[C0,1],[C0/2,.6]].forEach(([f,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=a;o.connect(g);g.connect(locG);o.start()});
-}
-function tone(f,amp,dur,type){
-  const t=ac.currentTime,g=ac.createGain();g.connect(KG);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+dur+.05);
-}
-// whirl: all 360^3 at dizzying speed; the flashes of ה׳ merge into endless light
-const TOTAL=46656000;let whirl=null,hum=null;
-function whirlStop(){if(whirl)cancelAnimationFrame(whirl);whirl=null;if(hum){hum.g.gain.setTargetAtTime(0,ac.currentTime,.4);const h=hum;setTimeout(()=>h.o.forEach(o=>o.stop()),2000);hum=null}$('hs').classList.remove('stay');$('wh').textContent='סחרור · אור אינסוף'}
-$('wh').onclick=()=>{
-  if(whirl){whirlStop();return}
-  if(!ac)audio();ac.resume();ytOn();
-  if(timer){clearTimeout(timer);timer=null;$('go').textContent='התחל'}
-  const rate=+$('wr').value;
-  const g=ac.createGain();g.gain.value=0;g.connect(KG);g.gain.setTargetAtTime(.5,ac.currentTime,.8);
-  const lfo=ac.createOscillator(),ld=ac.createGain();lfo.frequency.value=22;ld.gain.value=.25;lfo.connect(ld);ld.connect(g.gain);
-  const o=NOTES.map((x,i)=>{const os=ac.createOscillator(),og=ac.createGain();os.type='triangle';os.frequency.value=nf(i);og.gain.value=.12;os.connect(og);og.connect(g);os.start();return os});
-  lfo.start();o.push(lfo);hum={g,o};
-  $('hs').classList.add('stay');$('wh').textContent='עצור את הסחרור';
-  $('ph').className='phase';$('ph').textContent='סחרור · הצלילים והאור הופכים לאור אינסוף';
-  let last=performance.now();
-  const f=t=>{
-    const n=Math.max(1,Math.round(rate*(t-last)/1000));last=t;
-    cnt+=n;k+=n;pp+=n;meets=Math.floor(k/CYC.length);
-    const [ni,l]=CYC[k%CYC.length];
-    K.forEach((x,i)=>{x.className='k'+(i===ni?' on':'');x.querySelector('.lt').textContent=i===ni?l:''});
-    $('bn').textContent=NOTES[ni].n;$('bl').textContent=l;$('fq').textContent='א׳ = '+PID[pp%PID.length];
-    $('cn').textContent=Math.min(cnt,TOTAL).toLocaleString();$('mt').textContent=meets.toLocaleString();
-    if(cnt>=TOTAL){whirlStop();$('hs').classList.add('stay');$('ph').textContent='360 × 360 × 360 · אור אינסוף';return}
-    whirl=requestAnimationFrame(f)};
-  whirl=requestAnimationFrame(f);
-};
-function hashem(){const h=$('hs');h.classList.add('on');tone(C0,.6,1.8,'sine');setTimeout(()=>h.classList.remove('on'),1000)}
+// ---- background ----
+const YT1='wbo1RlZ4cG0';
+const ytsrc=ap=>'https://www.youtube.com/embed/'+YT1+'?enablejsapi=1&playsinline=1&autoplay='+ap;
+$('yt').src=ytsrc(0);
+function ytVol(){const w=$('yt').contentWindow;if(!w)return;w.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*');w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[90]}),'*');w.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}
+function ytOn(){if($('yt').dataset.on)return;$('yt').dataset.on=1;$('yt').src=ytsrc(1);[1500,3500,7000,12000].forEach(t=>setTimeout(ytVol,t))}
+
+// ---- audio ----
+let ac,KG;
+function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();KG=ac.createGain();KG.gain.value=.3;KG.connect(ac.destination)}
+function tone(f,amp,dur,type){const t=ac.currentTime,g=ac.createGain();g.connect(KG);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+dur+.05)}
 const nf=i=>C0*Math.pow(2,NOTES[i].s/12);
-const lf=l=>C0+GEM[l];
+function hashem(){const h=$('hs');h.classList.add('on');tone(C0,.6,1.6,'sine');setTimeout(()=>h.classList.remove('on'),900)}
+
+// ---- real pi digits from pi.delivery ----
+async function piDigits(start,n){
+  let out='';
+  while(out.length<n){
+    const k=Math.min(1000,n-out.length);
+    const r=await fetch('https://api.pi.delivery/v1/pi?start='+(start+out.length)+'&numberOfDigits='+k);
+    if(!r.ok)throw new Error('pi '+r.status);
+    out+=(await r.json()).content;
+  }
+  return out;
+}
+const posNow=t=>{const d=new Date(t);const ms=((d.getHours()*60+d.getMinutes())*60+d.getSeconds())*1000+d.getMilliseconds();return Math.floor(ms*TOTAL/86400000)};
 
 // ---- eye ----
-let eyeOn=false,cal=null,calBuf=[],win=[],lastV=null,fm=null,camRun=false;
+let eyeOn=false,cal=null,calBuf=[],win=[],fm=null,camRun=false;
 const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const THR=()=>(11-+$('sens').value)*.3;
 function pupil(lm,W,H){
   let tot=0,n=0;
   for(const [c,a,b,u,d] of [[468,469,471,159,145],[473,474,476,386,374]]){
     const px=lm[c].x*W,py=lm[c].y*H,r=Math.hypot((lm[a].x-lm[b].x)*W,(lm[a].y-lm[b].y)*H)/2;
     const open=Math.hypot((lm[u].x-lm[d].x)*W,(lm[u].y-lm[d].y)*H);
-    if(r<3||open<r*.6)continue; // blink
+    if(r<3||open<r*.6)continue;
     const s=Math.ceil(r),im=cx.getImageData(Math.round(px-s),Math.round(py-s),2*s,2*s).data;
     const L=[];for(let y=0;y<2*s;y++)for(let x=0;x<2*s;x++){if((x-s)**2+(y-s)**2>(r*.9)**2)continue;const i=(y*2*s+x)*4;L.push(.299*im[i]+.587*im[i+1]+.114*im[i+2])}
     if(L.length<10)continue;let mn=255,mean=0;L.forEach(v=>{mn=Math.min(mn,v);mean+=v});mean/=L.length;
@@ -212,98 +192,101 @@ function pupil(lm,W,H){
   return n?tot/n:null;
 }
 function onRes(r){
-  if(!r.multiFaceLandmarks||!r.multiFaceLandmarks.length){lastV=null;return}
-  const v=pupil(r.multiFaceLandmarks[0],cv.width,cv.height);lastV=v;if(v==null)return;
+  if(!r.multiFaceLandmarks||!r.multiFaceLandmarks.length)return;
+  const v=pupil(r.multiFaceLandmarks[0],cv.width,cv.height);if(v==null)return;
   if(cal===null)calBuf.push(v);else win.push(v);
   if(cal){const z=(v-cal.mu)/cal.sd;$('em').style.width=Math.max(5,Math.min(100,50+z*20))+'%';$('em').style.background=Math.abs(z)>THR()?'var(--bad)':'var(--good)'}
 }
-async function loop(){
-  const v=$('cam');
-  if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}
-  if(camRun)requestAnimationFrame(loop);
-}
+async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
+function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
 $('ce').onclick=async()=>{
-  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין. אפשר להמשיך בלי עין.';$('ph').className='phase warn';$('ph').textContent='קורא העין לא נטען · אין תיקון';return}
-  try{
-    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});
-    $('cam').srcObject=st;await $('cam').play();
-  }catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';$('ph').className='phase warn';$('ph').textContent='המצלמה לא אושרה · בלי עין אין תיקון';return}
-  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});
-  fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
-  fm.onResults(onRes);camRun=true;loop();
-  cal=null;calBuf=[];let t=21;eyeOn=false;
-  $('ph').className='phase';$('ph').textContent='שלב 1 · שקילת הלב (כיול): הסתכל על המסך והאזן לשידור לבד';
+  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);return}
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
+  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);return}
+  if(!fm){fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop()}
+  audio();ac.resume();ytOn();
+  cal=null;calBuf=[];eyeOn=false;let t=21;
   const Q=['אַיֶּכָּה?','אֵיפֹה הָיִיתָ בְּיָסְדִי אָרֶץ?','הֲיֵשׁ לַמָּטָר אָב?'];
   $('cal').style.display='block';$('cq').textContent=Q[0];
-  if(!ac)audio();ac.resume();
-  ytOn();
-  $('es').textContent='שקילת הלב: הסתכל על המסך והאזן לשידור לבד. '+t;
+  phase('שלב 1 · שקילת הלב (כיול): הסתכל על המסך והאזן לשידור לבד');
   const iv=setInterval(()=>{t--;
-    if(t>0){$('es').textContent='שקילת הלב: הסתכל על המסך והאזן לשידור לבד. '+t;$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
+    if(t>0){$('es').textContent='שקילת הלב… '+t;$('cq').textContent=Q[Math.min(2,Math.floor((21-t)/7))];return}
     clearInterval(iv);
-    if(calBuf.length<30){$('cal').style.display='none';$('ph').className='phase warn';$('ph').textContent='הכיול לא הצליח: העין לא נראתה מספיק. נסה שוב באור טוב, קרוב למסך';$('es').textContent='לא ראיתי את העין מספיק. נסה שוב באור טוב, קרוב למסך.';return}
+    if(calBuf.length<30){$('cal').style.display='none';$('es').textContent='לא ראיתי את העין מספיק.';phase('הכיול לא הצליח: העין לא נראתה מספיק. נסה שוב באור טוב, קרוב למסך',1);return}
     const mu=calBuf.reduce((a,b)=>a+b)/calBuf.length,sd=Math.max(.01,Math.sqrt(calBuf.reduce((a,b)=>a+(b-mu)**2,0)/calBuf.length));
-    cal={mu,sd};eyeOn=true;$('ph').className='phase';$('ph').textContent='שלב 2 · לחץ "התחל": העין תבדוק כל תו';$('es').textContent='המאזניים מאוזנים. זה המתיל השמאלי שלך.';
+    cal={mu,sd};eyeOn=true;$('es').textContent='המאזניים מאוזנים. זה המתיל השמאלי שלך.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
+    phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים');
     setTimeout(()=>{$('cal').style.display='none'},6000);
   },1000);
 };
-// decision for the last note: true = 6 (keep), false = 9
-const THR=()=>(11-+$('sens').value)*.3; // sensitivity 1..10 -> threshold 3.0..0.3
 function eyeSays6(){
   const ev=$('ev');
   if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין תיקון';return true}
-  if(win.length<3){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא נראית בתו הזה · נשאר כמו שהוא';return true}
+  if(win.length<2){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא נראתה בקודון הזה · נשאר כמו שהוא';return true}
   const m=win.reduce((a,b)=>a+b)/win.length;win=[];
   const ok=Math.abs((m-cal.mu)/cal.sd)<=THR();
-  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל שמאל ✓ · הצליל נשאר':'העין: מתיל ימין ← תיקון למשלים';
+  ev.style.color=ok?'var(--good)':'var(--bad)';ev.textContent=ok?'העין: מתיל שמאל ✓ · הקודון נשאר':'העין: מתיל ימין ← G מתקן';
   return ok;
 }
 
-// ---- play ----
-let prev=null;
-function show(n,l,b,cls){
-  K.forEach(x=>{x.className='k';x.querySelector('.lt').textContent=''});
-  K[n].className='k '+cls;K[n].querySelector('.lt').textContent=l;
-  pp++;const dg=+PID[pp%PID.length],lfq=nf(n)*Math.pow(2,dg/12);
-  $('bn').textContent=NOTES[n].n;$('bl').textContent=l;$('fq').textContent='א׳ = '+dg+' · '+lfq.toFixed(1)+' הרץ';
-  tone(nf(n),.95,1.3,'triangle');tone(lfq,.35,1.0,'sine');
-  let h='';for(let i=pp-14;i<=pp+14;i++){const c=i<0?' ':PID[i%PID.length];h+=i===pp?'<b>'+c+'</b>':c;if(i===0)h+='.'}
-  $('pi').innerHTML=h;$('rem').textContent='פאי זורם · ספרה '+pp.toLocaleString()+' · השארית (א׳) מעל '+l+': '+dg;
-  
+// ---- the partitura ----
+let Q=[],playing=false,cnt=0,codons=0,fixes=0,tri=[],txt=[],txi=0;
+function show(ni,l,cls){K.forEach(x=>{x.className='k';x.querySelector('.lt').textContent=''});if(ni>=0){K[ni].className='k '+cls;K[ni].querySelector('.lt').textContent=l}}
+function renderTx(){let h='';txt.forEach((c,i)=>{h+=i<txi?'<span class="done">'+c+'</span>':i===txi?'<span class="cur">'+c+'</span>':c});$('tx').innerHTML=h||'<span class="int">המילים שתאמר ייכתבו כאן…</span>'}
+function piRibbon(item){const s=item.ctx,i=item.ci;let h='';for(let j=Math.max(0,i-14);j<Math.min(s.length,i+15);j++)h+=j===i?'<b>'+s[j]+'</b>':s[j];$('pi').innerHTML=h;$('pos').textContent=item.pos.toLocaleString()}
+function codonEnd(){
+  const ok=eyeSays6();
+  const b=tri.map(x=>BASE[x.d%4]).join('');
+  const sp=document.createElement('span');codons++;$('cd').textContent=codons;
+  if(ok){sp.textContent=b;$('bc').textContent=b}
+  else{
+    const fixed=[...b].map(c=>BCOMP[c]).join('');
+    sp.className='fix';sp.innerHTML='<s>'+b+'</s>'+fixed;$('bc').textContent=fixed;
+    const last=tri[tri.length-1];
+    if(last.ni>=0){const cn=NCOMP[last.ni],cl=atbash(last.l);$('xn').textContent=NOTES[last.ni].n;$('xl').textContent=last.l;show(cn,cl,'good');$('bn').textContent=NOTES[cn].n;$('bl').textContent=cl;tone(nf(cn),.8,1.1,'triangle')}
+    fixes++;$('fx').textContent=fixes;
+  }
+  $('gs').appendChild(sp);$('gs').scrollLeft=$('gs').scrollWidth;
+  setTimeout(hashem,SPEED*.5);
+  tri=[];
 }
 function step(){
-  // the eye judged the note that just sounded: 9 -> play its complement now
-  if(prev&&!eyeSays6()){
-    const p=prev;prev=null;
-    $('xn').textContent=NOTES[p.n].n;$('xl').textContent=p.l;
-    show(NCOMP[p.n],atbash(p.l),null,'good');
-    fixes++;$('fx').textContent=fixes;
-    timer=setTimeout(step,+$('sp').value);return;
-  }
-  ['xn','xl'].forEach(i=>$(i).textContent='');
-  const [ni,letter]=CYC[k%CYC.length];
-  show(ni,letter,null,'on');
-  prev={n:ni,l:letter};win=[];
-  // end of a triad: G appears, and with it ה׳
-  const nx=CYC[(k+1)%CYC.length];if((nx[0]<3)!==(ni<3))setTimeout(hashem,+$('sp').value*.55);
-  if(k%CYC.length===CYC.length-1){ // meeting 11|11
-    meets++;$('mt').textContent=meets;
-    setTimeout(()=>{$('fq').textContent='מפגש · 13 | 13 · מ׳ פתוחה, ם׳ סתומה'},+$('sp').value*.6);
-  }
-  k++;cnt++;$('cn').textContent=cnt.toLocaleString();
-  timer=setTimeout(step,+$('sp').value);
+  if(!Q.length){playing=false;show(-1);return}
+  playing=true;const it=Q.shift();
+  $('xn').textContent='';$('xl').textContent='';
+  const d=+it.d;
+  if(it.l==='א'){show(-1);$('bn').textContent='π';$('bl').textContent='א';$('fq').textContent='א׳ = פאי · '+d;tone(C0*Math.pow(2,d/12),.7,.9,'sine')}
+  else{const ni=keyOf(it.l);show(ni,it.l,'on');$('bn').textContent=NOTES[ni].n;$('bl').textContent=it.l;const f=nf(ni)*Math.pow(2,d/12);$('fq').textContent='א׳ = '+d+' · '+f.toFixed(1)+' הרץ';tone(nf(ni),.9,1.0,'triangle');tone(f,.35,.8,'sine');it.ni=ni}
+  piRibbon(it);txi=it.ti;renderTx();
+  cnt++;$('cn').textContent=cnt.toLocaleString();
+  tri.push(it);if(tri.length===3)codonEnd();
+  setTimeout(step,SPEED);
 }
-$('go').onclick=()=>{
-  if(!ac)audio();
-  if(whirl)whirlStop();
-  if(timer){clearTimeout(timer);timer=null;$('go').textContent='המשך';return}
-  ac.resume();$('go').textContent='עצור';
-  ytOn();
-  if(eyeOn){$('ph').className='phase';$('ph').textContent='שלב 2 · נגינה: העין בודקת כל תו'}else{$('ph').className='phase warn';$('ph').textContent='בלי עין: הקלידים מנגנים, אבל אין תיקון. לחץ "חבר עין וכייל"'}
-  step();
+async function speak(text,t){
+  const letters=[...text].filter(c=>/[א-ת]/.test(c));if(!letters.length)return;
+  const base=txt.length;txt.push(...[...text],' ');
+  const pos=posNow(t);
+  let ctx;try{ctx=await piDigits(pos,letters.length+30)}catch(e){phase('לא הצלחתי להביא את ספרות פאי האמיתיות כרגע. נסה שוב.',1);return}
+  let ti=base;
+  letters.forEach((l,i)=>{while(txt[ti]!==l)ti++;Q.push({l,d:ctx[i],pos:pos+i,ctx,ci:i,ti});ti++});
+  if(!playing)step();
+}
+
+// ---- voice ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+$('mic').onclick=()=>{
+  audio();ac.resume();ytOn();
+  if(!SR){phase('הדפדפן הזה לא תומך בזיהוי דיבור. נסה בכרום או באפליקציית SES.',1);return}
+  if(listening){listening=false;rec&&rec.stop();$('mic').className='';$('mic').textContent='🎤 דבר';return}
+  rec=new SR();rec.lang='he-IL';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)speak(r[0].transcript.trim(),Date.now());else interim+=r[0].transcript}
+    if(interim&&!playing)$('tx').innerHTML=(txt.join('')||'')+'<span class="int">'+interim+'</span>'};
+  rec.onerror=e=>{if(e.error==='not-allowed'){listening=false;phase('המיקרופון לא אושר.',1);$('mic').className='';$('mic').textContent='🎤 דבר'}};
+  rec.onend=()=>{if(listening)try{rec.start()}catch(e){}};
+  listening=true;rec.start();$('mic').className='rec';$('mic').textContent='■ עצור';
+  phase(eyeOn?'מקשיב · דבר, והמילים יהפכו למתילים':'מקשיב · בלי עין אין תיקון. לכיול לחץ "חבר עין וכייל"',!eyeOn);
 };
-$('loc').onchange=()=>{if(!ac)audio();ac.resume();locG.gain.value=$('loc').checked?.06:0};
 </script>
 </body>
 </html>

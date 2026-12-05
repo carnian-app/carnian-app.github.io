@@ -113,6 +113,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button class="sec" id="ce">חבר עין וכייל</button>
   <button class="sec" id="rc" style="display:none">כייל מחדש</button>
   <button id="mic">🎤 דבר</button>
+  <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
 </div>
 <div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>
@@ -122,6 +123,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <details><summary>איך זה עובד</summary>
 <p><b>ברקע, תמיד:</b> שידור 528 הרץ, שני המתילים. כשלא מדברים, נשמע רק הוא.</p>
 <p><b>מדברים:</b> המילים נכתבות לפי הקול, בעברית, וכל אות נכנסת למתילים. הפסנתר מנגן אותן מעל השידור, בקצב מסחרר.</p>
+<p><b>תהילים:</b> בוחרים מזמור, והפסנתר מנגן את אותיותיו. הטעמים קובעים את הנשימות: סילוק בסוף פסוק, עולה ויורד, אתנחתא ורביע. זו לא נגינת הטעמים המסורתית, אלא קריאת הפרטיטורה.</p>
 <p><b>ששה קלידים, שני משולשים:</b> לה סול פה · דו רה מי, הדו = 528. מעל לה, סול, פה רצות האותיות מ-ת׳ כלפי מטה, ומעל דו, רה, מי מ-ב׳ כלפי מעלה. הסופיות אחרי האות הרגילה. 13 מכל צד, והם נפגשים באמצע, מ׳ פתוחה ו-ם׳ סתומה.</p>
 <table><tr><th>לה</th><th>סול</th><th>פה</th><th>דו</th><th>רה</th><th>מי</th></tr>
 <tr><td>ת ק ף ס ם</td><td>ש ץ פ ן</td><td>ר צ ע נ</td><td>ב ה ח כ מ</td><td>ג ו ט ך</td><td>ד ז י ל</td></tr></table>
@@ -276,6 +278,7 @@ function codonEnd(){
 function step(){
   if(!Q.length){playing=false;show(-1);return}
   playing=true;const it=Q.shift();
+  if(it.pause){show(-1);setTimeout(step,it.pause);return}
   $('xn').textContent='';$('xl').textContent='';
   const d=+it.d;
   if(it.l==='א'){show(-1);$('bn').textContent='π';$('bl').textContent='א';$('fq').textContent='א׳ = פאי · '+d;tone(C0*Math.pow(2,d/12),.7,.9,'sine')}
@@ -294,6 +297,34 @@ async function speak(text,t){
   letters.forEach((l,i)=>{while(txt[ti]!==l)ti++;Q.push({l,d:ctx[i],pos:pos+i,ctx,ci:i,ti});ti++});
   if(!playing)step();
 }
+
+// ---- tehillim ----
+const TAAM={'֫':600,'֑':450,'֗':220,'֭':220};
+function heb(n){let s=n>=100?'ק':'';let m=n%100;if(m===15)return s+'טו';if(m===16)return s+'טז';for(const [v,c] of [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(m>=v){s+=c;m-=v}return s}
+for(let n=1;n<=150;n++){const o=document.createElement('option');o.value=n;o.textContent='תהילים '+heb(n);$('ps').appendChild(o)}
+let psRun=0;
+$('psb').onclick=async()=>{
+  audio();ac.resume();ytOn();const n=+$('ps').value;const my=++psRun;Q.length=0;txt.length=0;txi=0;
+  phase('מביא את תהילים '+heb(n)+'…');
+  let vs;try{const j=await fetch('https://www.sefaria.org/api/texts/Psalms.'+n+'?context=0&pad=0').then(r=>r.json());vs=Array.isArray(j.he)?j.he:[j.he]}catch(e){phase('לא הצלחתי להביא את המזמור כרגע. נסה שוב.',1);return}
+  phase('תהילים '+heb(n)+' · האותיות מתנגנות, והטעמים נושמים');
+  for(const v of vs){
+    if(my!==psRun)return;
+    const words=v.replace(/<[^>]*>/g,' ').replace(/\{[^}]*\}/g,' ').replace(/&[a-z]+;/g,' ').split(/[\s־]+/).filter(w=>/[א-ת]/.test(w));
+    const clean=words.map(w=>[...w].filter(c=>/[א-ת]/.test(c)).join(''));
+    const pos=posNow(Date.now());let ctx;
+    try{ctx=await piDigits(pos,clean.join('').length+30)}catch(e){phase('לא הצלחתי להביא את ספרות פאי האמיתיות כרגע. נסה שוב.',1);return}
+    if(my!==psRun)return;
+    let ci=0;
+    words.forEach((w,wi)=>{const cw=clean[wi],base=txt.length;txt.push(...cw,' ');
+      [...cw].forEach((l,k)=>{Q.push({l,d:ctx[ci],pos:pos+ci,ctx,ci,ti:base+k});ci++});
+      let p=0;for(const c of w)if(TAAM[c])p=Math.max(p,TAAM[c]);
+      if(wi===words.length-1)p=900;
+      if(p)Q.push({pause:p})});
+    if(!playing)step();
+    while(Q.length>200&&my===psRun)await new Promise(r=>setTimeout(r,500));
+  }
+};
 
 // ---- voice ----
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;

@@ -158,10 +158,12 @@ $('yt').src=ytsrc(0);
 function ytVol(){const w=$('yt').contentWindow;if(!w)return;w.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*');w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[90]}),'*');w.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}
 function ytOn(){if($('yt').dataset.on)return;$('yt').dataset.on=1;$('yt').src=ytsrc(1);[1500,3500,7000,12000].forEach(t=>setTimeout(ytVol,t))}
 
+// while the piano plays, the background steps back; when it is quiet, it returns to 90%
+let duckT=null;function duck(){const w=$('yt').contentWindow;if(!w||!$('yt').dataset.on)return;if(!duckT)w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[35]}),'*');clearTimeout(duckT);duckT=setTimeout(()=>{w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[90]}),'*');duckT=null},1800)}
 // ---- audio ----
 let ac,KG;
-function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();KG=ac.createGain();KG.gain.value=.3;KG.connect(ac.destination)}
-function tone(f,amp,dur,type){const t=ac.currentTime,g=ac.createGain();g.connect(KG);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+dur+.05)}
+function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();const cp=ac.createDynamicsCompressor();cp.connect(ac.destination);KG=ac.createGain();KG.gain.value=1;KG.connect(cp)}
+function tone(f,amp,dur,type){const t=ac.currentTime,g=ac.createGain(),D=dur*1.6;g.connect(KG);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(amp*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+D);[[1,1],[2,.45],[3,.22],[4,.12]].forEach(([m,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=m===1?type:'sine';o.frequency.value=f*m;og.gain.value=a*.5;o.connect(og);og.connect(g);o.start(t);o.stop(t+D+.05)});duck()}
 const nf=i=>C0*Math.pow(2,NOTES[i].s/12);
 function hashem(){const h=$('hs');h.classList.add('on');tone(C0,.6,1.6,'sine');setTimeout(()=>h.classList.remove('on'),900)}
 

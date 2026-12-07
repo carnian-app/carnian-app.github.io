@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סימפוניה · SES</title>
+<meta name="description" content="סימפוניה: הגוף כאצטדיון, כל איבר קבוצת כלים, והאותיות נכנסות מבחירה חופשית. הדמיה של מאיר ולד ב-SES · Sentio Ergo Sum.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#05060b;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:2px 0 0;font-size:22px;color:#f2c878;font-weight:700}
+#cnt{color:#e8dcc0;font-size:14px;margin-top:2px}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0d16cc;border:1px solid #c9a85a44;border-radius:14px;padding:10px 14px;font-size:16.5px;line-height:1.55;backdrop-filter:blur(6px)}
+.cap b{color:#f2c878}
+.ctl{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.ctl button{font-family:inherit;background:#11131d;color:#e8dcc0;border:1px solid #c9a85a66;border-radius:18px;padding:6px 16px;font-size:16px;cursor:pointer}
+.ctl button.l{width:46px;padding:6px 0;font-weight:700;font-size:18px}
+.ctl button:disabled{opacity:.35}
+.foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5}
+.foot a{color:#c9a85a}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>סימפוניה</h1><div id="cnt"></div></div>
+<a class="home" href="adam.html">SES ›</a>
+<div class="cap" id="cap"></div>
+<div class="ctl" id="ctl"><button id="go">🎼 הרם את המקל</button></div>
+<div class="foot">הדמיה של מאיר ולד · לחן: בטהובן, הסימפוניה ה-9 (נחלת הכלל), מסונתז בדפדפן · <a href="cell.html">🧬 תא</a> · <a href="masach.html">מסך</a></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,DPR,U,CX,CY;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);U=Math.min(W,H*0.7)*0.47;CX=W/2;CY=H*0.42}
+addEventListener('resize',rs);rs();
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SX=v=>CX+v*U,SY=v=>CY+v*U,SS=v=>v*U,GOLD='#f2c878';
+function glow(px,py,r,c,a){if(r<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+function dot(wx,wy,r,c,a=1){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(SX(wx),SY(wy),Math.max(.6,SS(r)),0,6.283);x.fill();x.globalAlpha=1}
+function txt(s,wx,wy,px,c){x.direction=/[֐-׿]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
+// ---- sections: organ = instrument group ----
+const SEC=[
+ {o:'מוח',i:'כינורות',c:'#9fb8ff',a:-2.55,r:.62,v:'vln'},
+ {o:'ריאות',i:'חלילים',c:'#9ff0b8',a:-2.05,r:.78,v:'fl'},
+ {o:'לב',i:'טימפני',c:'#ff7a7a',a:-1.5708,r:.86,v:'timp'},
+ {o:'שרירים',i:'טרומבונים',c:'#ffb36a',a:-1.09,r:.78,v:'tbn'},
+ {o:'כבד',i:'צ׳לו',c:'#c9a0ff',a:-.59,r:.62,v:'vc'},
+ {o:'כליות',i:'קונטרבס',c:'#7fd0d0',a:-1.5708,r:.42,v:'cb'}
+];
+const POS={vln:[-.66,.2],fl:[-.44,-.1],timp:[0,-.27],tbn:[.44,-.1],vc:[.66,.2],cb:[0,.16]};
+SEC.forEach(s=>{s.x=POS[s.v][0];s.y=POS[s.v][1];s.on=0;s.t0=0;s.pl=[...Array(9)].map((_,j)=>[(j%3-1)*.085+(Math.floor(j/3)%2?.04:0),(Math.floor(j/3)-1)*.06])});
+const COLS={A:'#e9c46a',T:'#ff7a7a',C:'#9fb8ff',G:'#9ff0b8'};
+let stage=0,st=0,beat=0,joined=0,flies=[],started=false,lastIn=0,cells=1;
+const capEl=document.getElementById('cap'),ctl=document.getElementById('ctl'),cnt=document.getElementById('cnt');
+const CAP0='אצטדיון אחד, כ-<b>37 טריליון</b> נגנים, ובכל אחד פרטיטורה של <b>3 מיליארד אותיות</b>. המאסטרו עומד בגבו אלינו: <b>"וְרָאִיתָ אֶת אֲחֹרָי, וּפָנַי לֹא יֵרָאוּ"</b> (שמות לג, כג).';
+capEl.innerHTML=CAP0;
+// ---- audio ----
+let AC=null,MG=null,nextT=0,noteI=0;
+const NT={D3:146.83,E3:164.81,'F#3':185,G3:196,A3:220,D4:293.66,E4:329.63,'F#4':369.99,G4:392,A4:440,C$:277.18};
+const MEL=['F#4','F#4','G4','A4','A4','G4','F#4','E4','D4','D4','E4','F#4','F#4','E4','E4','-','F#4','F#4','G4','A4','A4','G4','F#4','E4','D4','D4','E4','F#4','E4','D4','D4','-'];
+const DUR=[1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2,0,1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2,0];
+const ROOT=['D','A','D','A','D','A','D','D'];
+const RF={D:73.42,A:110};
+const BPM=96,BT=60/BPM;
+function env(g,t,a,d,s,len,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+d);g.gain.setTargetAtTime(s,t+d,.1);g.gain.setTargetAtTime(0,t+len,rel)}
+function voice(type,f,t,len,amp,opt={}){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ let node=o;if(opt.lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=opt.lp;o.connect(fl);node=fl}
+ if(opt.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.value=f*.006;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+len+1)}
+ node.connect(g);g.connect(MG);env(g,t,amp,opt.att||.04,amp*.8,len,opt.rel||.12);o.start(t);o.stop(t+len+1)}
+function timp(t,amp){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(98,t);o.frequency.exponentialRampToValueAtTime(55,t+.25);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.7)}
+function on(v){const s=SEC.find(q=>q.v===v);return s&&s.on}
+function sched(){if(!AC)return;while(nextT<AC.currentTime+.25){const i=noteI%MEL.length,bar=Math.floor((noteI%MEL.length)/4),n=MEL[i],d=DUR[i];
+  if(d>0){const len=d*BT*.95;
+   if(n!=='-'){const f=NT[n];
+    if(on('vln'))voice('sawtooth',f*2,nextT,len,.09,{lp:2600,vib:1});
+    if(on('fl'))voice('triangle',f*4,nextT,len,.06,{vib:1,att:.06});
+    if(!on('vln')&&!on('fl')&&joined===0){} }
+   if(i%4===0){const r=ROOT[Math.min(7,bar%8)];const rf=RF[r];
+    if(on('vc'))voice('sawtooth',rf*2,nextT,BT*4*.95,.07,{lp:900,att:.1,rel:.3});
+    if(on('cb'))voice('sine',rf,nextT,BT*4*.95,.16,{att:.08,rel:.3});
+    if(on('tbn')){const ch=r==='D'?[146.83,185,220]:[110,138.59,164.81];ch.forEach(f=>voice('sawtooth',f,nextT,BT*4*.9,.035,{lp:1100,att:.15,rel:.3}))}
+    if(on('timp')){timp(nextT,.5);timp(nextT+BT*.35,.25)}}
+   if(i===noteI%MEL.length)beatQ.push([nextT,i]);
+   nextT+=d*BT}
+  noteI++}}
+let beatQ=[];
+function startAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.8;
+ const comp=AC.createDynamicsCompressor();MG.connect(comp);comp.connect(AC.destination);nextT=AC.currentTime+.3;noteI=0;setInterval(sched,60)}catch(e){}}
+// ---- interaction ----
+document.getElementById('go').onclick=()=>{started=true;stage=1;st=0;startAudio();
+ ctl.innerHTML='';['A','T','C','G'].forEach(L=>{const b=document.createElement('button');b.className='l';b.textContent=L;b.style.color=COLS[L];b.onclick=()=>enter(L);ctl.appendChild(b)});
+ capEl.innerHTML='המקל מורם, ושקט. עכשיו <b>אתה בוחר</b>: לחץ על אות, והיא נכנסת. כל אות יוצאת כ<b>שליח mRNA</b> אל קבוצה אחת.'};
+function enter(L){if(joined>=SEC.length)return;lastIn=st;const s=SEC[joined];joined++;flies.push({L,t0:st,s});}
+// ---- draw ----
+function seats(){for(let row=0;row<9;row++){const ry=.95+row*.07,n=40+row*6;for(let j=0;j<n;j++){const a=Math.PI+(j/(n-1))*Math.PI;const px=Math.cos(a)*ry*1.25,py=Math.sin(a)*ry*.55-.05;if(Math.abs(px)>1.6)continue;const tw=.25+.25*Math.sin(st*1.3+j*1.7+row);dot(px,py,.006,'#c9a85a',tw)}}}
+function maestro(){const bx=0,by=.78;
+ const b=beatPhase();const arm=-.35-.25*Math.sin(b*Math.PI*2);
+ x.fillStyle='#0e0f16';x.strokeStyle='#2b2f45';x.lineWidth=1.5;
+ x.beginPath();x.moveTo(SX(bx-.16),SY(by+.35));x.quadraticCurveTo(SX(bx-.17),SY(by+.02),SX(bx-.08),SY(by-.04));x.lineTo(SX(bx+.08),SY(by-.04));x.quadraticCurveTo(SX(bx+.17),SY(by+.02),SX(bx+.16),SY(by+.35));x.closePath();x.fill();x.stroke();
+ x.beginPath();x.arc(SX(bx),SY(by-.11),SS(.065),0,6.283);x.fill();x.stroke();
+ // right arm + baton
+ const sx=bx+.09,sy=by;const ex=sx+.12,ey=sy+arm*.4;x.strokeStyle='#0e0f16';x.lineWidth=SS(.035);x.lineCap='round';x.beginPath();x.moveTo(SX(sx),SY(sy));x.lineTo(SX(ex),SY(ey));x.stroke();
+ x.strokeStyle='#fff6d8';x.lineWidth=2;x.beginPath();x.moveTo(SX(ex),SY(ey));x.lineTo(SX(ex+.08),SY(ey-.12));x.stroke();if(started)glow(SX(ex+.08),SY(ey-.12),SS(.05),'#fff1b8',.8);
+ x.strokeStyle='#0e0f16';x.lineWidth=SS(.035);x.beginPath();x.moveTo(SX(bx-.09),SY(by));x.lineTo(SX(bx-.18),SY(by+.06+.03*Math.sin(st*2)));x.stroke()}
+function beatPhase(){if(!AC||!started)return 0;return ((AC.currentTime-(nextT-0))/BT%1+1)%1}
+let pulse=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(now-(frame.l||now))/1000));frame.l=now;st+=dt;
+ x.fillStyle='#05060b';x.fillRect(0,0,W,H);
+ seats();
+ // stage floor
+ const lit=joined/SEC.length;const g=x.createRadialGradient(SX(0),SY(.25),0,SX(0),SY(.25),SS(1.1));g.addColorStop(0,'rgba(242,200,120,'+(.05+.12*lit)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(SX(0),SY(.25),SS(1.05),SS(.6),0,0,6.283);x.fill();
+ x.strokeStyle='#c9a85a33';x.lineWidth=1;x.beginPath();x.ellipse(SX(0),SY(.25),SS(1.05),SS(.6),0,0,6.283);x.stroke();
+ if(AC&&started){const bp=((AC.currentTime/BT)%1);pulse=Math.pow(1-bp,3)}
+ SEC.forEach(s=>{const a=s.on?ease((st-s.t0)/1):0;
+  if(a>0)glow(SX(s.x),SY(s.y),SS(.2+.05*pulse),s.c,.35*a+.15*a*pulse);
+  s.pl.forEach((p,j)=>{const wob=s.on?.004*Math.sin(st*6+j):0;dot(s.x+p[0],s.y+p[1]+wob,.021,a>0?s.c:'#3a3d52',.4+.6*a)});
+  x.globalAlpha=.55+.45*a;txt(s.o,s.x,s.y-.15,Math.max(13,SS(.05)),a>0?s.c:'#8a8fa5');txt(s.i,s.x,s.y+.15,Math.max(11,SS(.038)),a>0?'#e8dcc0':'#6a6f85');x.globalAlpha=1});
+ // flying letters -> mRNA ribbons
+ flies=flies.filter(f=>{const u=st-f.t0;const c0=[0,.55];
+  if(u<1){const p=ease(u);const yy=lerp(1.25,c0[1],p);glow(SX(0),SY(yy),SS(.08),COLS[f.L],.8);txt(f.L,0,yy,Math.max(20,SS(.09)),COLS[f.L]);return true}
+  const p=cl((u-1)/1.6,0,1);const cx1=(f.s.x)*.3,cy1=c0[1]-.35;
+  x.strokeStyle=COLS[f.L];x.lineWidth=3;x.setLineDash([6,6]);x.lineDashOffset=-st*40;x.beginPath();const N=30;for(let i=0;i<=N*p;i++){const q=i/N;const px=(1-q)*(1-q)*0+2*(1-q)*q*cx1+q*q*f.s.x,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*f.s.y;i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();x.setLineDash([]);
+  if(p<1){const q=p,px=2*(1-q)*q*cx1+q*q*f.s.x,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*f.s.y;glow(SX(px),SY(py),SS(.06),COLS[f.L],.9);txt('mRNA',px,py-.06,Math.max(10,SS(.035)),'#e8dcc0')}
+  if(p>=1&&!f.s.on){f.s.on=1;f.s.t0=st;onJoin(f.s)}
+  return u<3.2});
+ maestro();
+ // cell counter
+ const target=joined>=SEC.length?37e12:Math.pow(10,joined*2);cells=cells+(target-cells)*Math.min(1,dt*1.5);
+ if(started)cnt.textContent=(joined>=SEC.length&&cells>36.9e12)?'תאים: כ-37 טריליון':'תאים: '+Math.round(cells).toLocaleString('he-IL');
+ if(started&&joined<SEC.length&&st-lastIn>9&&st>6){enter(['A','T','C','G'][joined%4])}
+ if(joined>=SEC.length&&SEC.every(s=>s.on)&&!frame.done&&st-SEC[SEC.length-1].t0>4){frame.done=1;capEl.innerHTML='<b>כל הגוף מנגן.</b> כ-37 טריליון תאים, פרטיטורה אחת, ומאסטרו שרואים רק את גבו. אירוע של <b>פעם אחת בחיים</b>.'}
+ if(frame.done){const f=ease((st-SEC[SEC.length-1].t0-4)/2);x.globalAlpha=f;txt('פעם אחת בחיים',0,-.62,Math.max(20,SS(.09)),GOLD);x.globalAlpha=1}
+}
+function onJoin(s){capEl.innerHTML='<b>'+s.o+'</b> נכנס: '+s.i+'. '+(joined<SEC.length?'עוד אות, ועוד קבוצה מצטרפת.':'')}
+requestAnimationFrame(frame);
+</script>
+</body></html>

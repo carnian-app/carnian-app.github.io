@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מתא אחד · הסימפוניה של המאסטרו ה׳ · SES</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+#bg{position:fixed;inset:0;overflow:hidden;opacity:.18;z-index:0;pointer-events:none}
+#bg iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78vh);height:max(100vh,56.25vw);border:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.top{position:fixed;top:max(8px,env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:3;pointer-events:none;text-shadow:0 0 8px #000}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:1px 0 0;font-size:20px;color:#f2c878}
+#cnt{color:#e8dcc0;font-size:13px}
+#ph{position:fixed;left:0;right:0;top:calc(70px + env(safe-area-inset-top));text-align:center;z-index:3;pointer-events:none;text-shadow:0 0 8px #000}
+#pt{font-size:20px;color:#f2c878;font-weight:700}#pn{font-size:14px;color:#c9d3ea;direction:rtl}
+.cap{position:fixed;left:10px;right:10px;bottom:calc(52px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#05060bdd;border:1px solid #c9a85a55;border-radius:14px;padding:9px 13px;font-size:15.5px;line-height:1.55;z-index:3;max-height:24vh;overflow:auto}
+.cap b{color:#f2c878}.cap .ref{color:#8a8fa5;font-size:13px}
+#ctl{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;z-index:4}
+#ctl button{font-family:inherit;background:#c9a85a;color:#111;border:0;border-radius:20px;padding:6px 16px;font-size:15px;font-weight:700;cursor:pointer}
+#ctl button.s{background:#0b0c14cc;color:#e8dcc0;border:1px solid #c9a85a77;font-weight:400}
+a.pearl{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;width:44px;height:44px;z-index:6;border-radius:50%;box-shadow:0 0 14px rgba(217,173,69,.55)}
+a.pearl img{display:block;width:44px;height:44px}
+.foot{position:fixed;left:0;right:0;bottom:max(2px,env(safe-area-inset-bottom));text-align:center;font-size:10px;color:#7e8296;z-index:3}
+</style></head><body>
+<div id="bg"><div id="bgp"></div></div>
+<canvas id="c"></canvas>
+<a class="pearl" href="mehila.html" title="חזרה לפנינה"><img src="pearl.svg" alt="" width="44" height="44"></a>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>הסימפוניה של המאסטרו ה׳</h1><div id="cnt">מתא אחד לגוף של איש ואישה</div></div>
+<div id="ph"><div id="pt">&nbsp;</div><div id="pn">&nbsp;</div></div>
+<div class="cap" id="cap">מבט במיקרוסקופ: כל אותיות <b>ספר בראשית</b> נכנסות מהפתח השמאלי, ובכל קבוצה של אותיות התאים מתחלקים. מביצית אחת, דרך כ-46 הכפלות, ארבע רקמות ואיברים, עד גוף של <b>איש ואישה</b>.</div>
+<div id="ctl"><button id="go" disabled>טוען…</button><button class="s" id="ff">⏩ ×20</button><a href="berliner.html" style="font-family:inherit;background:#0b0c14cc;color:#e8dcc0;border:1px solid #c9a85a77;border-radius:20px;padding:6px 14px;font-size:15px;text-decoration:none">🎬 האנימציות האמיתיות</a></div>
+<div class="foot">הדמיה של מאיר ולד · ציור במחשב בסגנון מיקרוסקופ פלואורסצנטי, לא צילום · המוסיקה: Jacob's Piano · הטקסט: ספריא</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR,S,CX,CY;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);S=Math.min(W,H*.62)*.46;CX=W/2;CY=H*.47}addEventListener('resize',rs);rs();
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// ---------- Genesis ----------
+const PAR=[['בראשית',1,1],['נח',6,9],['לך לך',12,1],['וירא',18,1],['חיי שרה',23,1],['תולדות',25,19],['ויצא',28,10],['וישלח',32,4],['וישב',37,1],['מקץ',41,1],['ויגש',44,18],['ויחי',47,28]];
+const HN=n=>{if(n===15)return'ט״ו';if(n===16)return'ט״ז';const o=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],t=['','י','כ','ל','מ','נ'];const q=t[Math.floor(n/10)]+o[n%10];return q.length>1?q.slice(0,-1)+'״'+q.slice(-1):q+'׳'};
+let ALL='',V=[],VS=[];
+(async()=>{try{const strip=s=>s.replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,'').replace(/\*\([^)]*\)/g,'').replace(/\{[^}]*\}/g,'').replace(/\([^)]*\)\s*\[([^\]]*)\]/g,'$1').replace(/[֑-ֽ֯׀]/g,'').replace(/\s+/g,' ').trim();
+ const j=await fetch('https://www.sefaria.org/api/v3/texts/Genesis?version=hebrew').then(r=>r.json());const B=j.versions[0].text;let n=0;const parts=[];
+ B.forEach((ch,ci)=>ch.forEach((v0,vi)=>{const c=ci+1,vn=vi+1,t=strip(v0),L=t.replace(/[^א-ת]/g,'');let p=0;PAR.forEach((q,qi)=>{if(c>q[1]||(c===q[1]&&vn>=q[2]))p=qi});VS.push(n);V.push({t,p,r:HN(c)+' '+HN(vn)});parts.push(L);n+=L.length}));
+ ALL=parts.join('')}catch(e){ALL='בראשיתבראאלהיםאתהשמיםואתהארץ'.repeat(2600)}const b=document.getElementById('go');b.disabled=false;b.textContent='▶ התחל'})();
+function verseAt(K){let lo=0,hi=VS.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(VS[m]<=K)lo=m;else hi=m-1}return lo}
+// ---------- music ----------
+let BG=null,bgReady=false,DUR=3800;
+window.onYouTubeIframeAPIReady=function(){BG=new YT.Player('bgp',{videoId:'E7EOjkGVmyo',playerVars:{rel:0,controls:0,playsinline:1,loop:1,playlist:'E7EOjkGVmyo'},events:{onReady:()=>{bgReady=true;try{DUR=BG.getDuration()||DUR}catch(e){}}}})};
+{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
+// ---------- time: the music drives everything; a local clock if the music is not there ----------
+let started=false,clock=0,speed=1,last=performance.now();
+function T(){if(BG&&bgReady&&speed===1){try{const t=BG.getCurrentTime();if(t>0)return t}catch(e){}}return clock}
+document.getElementById('go').onclick=()=>{started=true;document.getElementById('go').style.display='none';try{if(BG&&bgReady){BG.unMute();BG.setVolume(85);BG.playVideo()}}catch(e){}};
+document.getElementById('ff').onclick=e=>{speed=speed===1?20:1;e.target.textContent=speed===1?'⏩ ×20':'▶ ×1';if(speed===1)try{BG.seekTo(clock,true)}catch(e){}};
+// ---------- the score: phases over the hour ----------
+// 0 fertilization · 1 divisions (46 doublings) · 2 four tissues · 3 organs · 4 man and woman
+const PH=[[0,.06],[.06,.46],[.46,.62],[.62,.86],[.86,1]];
+const TIS=[['עצב','#7fa8ff'],['שריר','#ff8a5c'],['אפיתל','#7dffa8'],['חיבור','#ffd36a']];
+// ---------- the body: two figures seen in the microscope, sampled as cells ----------
+const NMAX=1400,P=[];
+function inBody(px,py,f){ // px,py in [-1,1]; f=0 man (left), 1 woman (right)
+ const e=(cx,cy,rx,ry)=>((px-cx)/rx)**2+((py-cy)/ry)**2<=1;
+ const hip=f?.30:.24,sh=f?.26:.31;
+ if(e(0,-.80,.13,.15))return'brain';
+ if(e(0,-.62,.05,.05))return'neck';
+ if(py>-.58&&py<.08&&Math.abs(px)<lerp(sh,hip,(py+.58)/.66))return(e(.05,-.36,.09,.09)?'heart':e(0,-.38,.22,.16)?'lung':py>-.18?'gut':'chest');
+ if(py>=.08&&py<.88&&Math.abs(Math.abs(px)-.12)<lerp(.11,.05,(py-.08)/.8))return'leg';
+ const ax=lerp(sh+.03,sh+.12,cl((py+.55)/.6,0,1));if(py>-.56&&py<.12&&Math.abs(Math.abs(px)-ax)<.05)return'arm';
+ if(f&&py<-.62&&py>-.92&&Math.abs(px)<.17&&!e(0,-.78,.11,.13))return'hair';
+ return null}
+const ORG={brain:0,neck:0,heart:1,lung:2,gut:2,chest:3,leg:1,arm:1,hair:2};
+for(let i=0;i<NMAX;i++){let f=i%2,px,py,k,tries=0;do{px=R()*2-1;py=R()*2-1;k=inBody(px*.52,py,f);tries++}while(!k&&tries<200);
+ const bx=(f?.58:-.58)+px*.5,by=py*1.02;
+ const a=R()*6.283,r=Math.sqrt(R());
+ P.push({bx,by,org:k,tis:ORG[k]??3,ball:[Math.cos(a)*r*.55,Math.sin(a)*r*.55],emb:[(R()-.5)*.5,(R()-.5)*1.4],ph:R()*6.28,gen:Math.floor(Math.log2(i+1))})}
+// ---------- drawing helpers ----------
+function glow(px,py,r,c,a){if(r<=0||a<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=Math.min(1,a);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+const SX=v=>CX+v*S,SY=v=>CY+v*S;
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+// one cell in mitosis: phase q in [0,1): interphase -> prophase -> metaphase -> anaphase -> telophase
+function cellMitosis(cx,cy,r,q,a){
+ x.globalCompositeOperation='lighter';
+ const tel=ease((q-.78)/.22),pinch=1-.55*tel,sep=r*.9*tel;
+ // membrane (actin red)
+ x.strokeStyle='rgba(255,70,95,'+(.55*a)+')';x.lineWidth=Math.max(1,r*.06);x.beginPath();
+ for(let i=0;i<=64;i++){const t=i/64*6.283,ex=Math.cos(t),ey=Math.sin(t);const pz=1-(1-pinch)*Math.exp(-((ex/.3)**2));x.lineTo(cx+ex*(r+sep*.5*Math.abs(ex)),cy+ey*r*pz)}x.closePath();x.stroke();
+ glow(cx,cy,r*1.1,'rgba(255,60,90,.10)',a);
+ if(q<.25){glow(cx,cy,r*.5,'rgba(70,120,255,.32)',a);return} // interphase nucleus (blue)
+ // spindle (green) + chromosomes (blue)
+ const ana=ease((q-.55)/.25),sp=r*.62;
+ for(let i=0;i<14;i++){const yy=(i/13-.5)*r*.9;x.strokeStyle='rgba(90,255,150,'+(.18*a)+')';x.lineWidth=.8;x.beginPath();x.moveTo(cx-sp,cy);x.quadraticCurveTo(cx-sp*.3,cy+yy,cx-sp*.5*ana,cy+yy*.8);x.moveTo(cx+sp,cy);x.quadraticCurveTo(cx+sp*.3,cy+yy,cx+sp*.5*ana,cy+yy*.8);x.stroke()}
+ glow(cx-sp,cy,r*.16,'rgba(170,255,200,.9)',a);glow(cx+sp,cy,r*.16,'rgba(170,255,200,.9)',a);
+ const cond=ease((q-.25)/.15),align=ease((q-.4)/.15);
+ for(let i=0;i<9;i++){const yy=(i/8-.5)*r*.95;const scatter=(1-align)*r*.3*Math.sin(i*2.1);
+  for(const s of[-1,1]){const xx=cx+s*(ana*sp*.85)+scatter*.6,y2=cy+yy*(1-ana*.3)+scatter*.3;x.strokeStyle='rgba(80,130,255,'+(.75*a*cond)+')';x.lineWidth=Math.max(1.2,r*.07);x.lineCap='round';x.beginPath();x.moveTo(xx,y2-r*.07);x.lineTo(xx+s*r*.05*ana,y2+r*.07);x.stroke()}}
+ x.globalCompositeOperation='source-over'}
+// ---------- the frame loop ----------
+let flies=[],lastK=0,cph=0,curV=-1,fin=false;
+function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(started)clock+=dt*speed;
+ x.fillStyle='rgba(0,0,0,.92)';x.fillRect(0,0,W,H);
+ const t=started?T():0,u=cl(t/DUR,0,1);const K=ALL.length?Math.floor(u*ALL.length):0;
+ if(K<lastK-200){lastK=K;fin=false}
+ if(K>lastK){cph+=Math.min(K-lastK,40)*.05;for(let k=Math.max(lastK,K-5);k<K;k++)flies.push({c:ALL[k],t0:now,y:CY+(R()-.5)*S*.8});lastK=K}
+ let ph=0;while(ph<4&&u>=PH[ph][1])ph++;const q=cl((u-PH[ph][0])/(PH[ph][1]-PH[ph][0]),0,1);
+ // field of view: faint background cells
+ for(let i=0;i<10;i++){const bx=((i*0.37+t*.002)%1)*W,by=((i*0.61)%1)*H;glow(bx,by,S*.35,'rgba(255,50,80,.05)',1)}
+ let title='',note='';
+ if(ph===0){ // fertilization: sperm with rotating flagellum reaches the egg
+  title='הפריה';note='השוטון מסתובב בזרם של יוני מימן · ביצית אחת · 46 כרומוזומים';
+  const er=S*.42;x.globalCompositeOperation='lighter';glow(CX,CY,er*1.5,'rgba(255,190,120,.10)',1);x.strokeStyle='rgba(255,120,140,.6)';x.lineWidth=3;x.beginPath();x.arc(CX,CY,er,0,6.283);x.stroke();
+  x.strokeStyle='rgba(255,200,140,.25)';x.lineWidth=10;x.beginPath();x.arc(CX,CY,er*1.12,0,6.283);x.stroke();
+  glow(CX+er*.15,CY,er*.25,'rgba(80,130,255,.55)',1);
+  for(let s=0;s<14;s++){const a0=s/14*6.283+.3,d=lerp(2.4,s===3?1.0:1.25,ease(q*1.6))*er+Math.sin(t*2+s)*6;const hx=CX+Math.cos(a0)*d,hy=CY+Math.sin(a0)*d;
+   glow(hx,hy,8,'rgba(120,170,255,.9)',1);x.strokeStyle='rgba(150,255,190,.55)';x.lineWidth=1.6;x.beginPath();x.moveTo(hx,hy);for(let k=1;k<=20;k++){const L=k*4.2,w=Math.sin(k*.7-t*14+s)*5*(k/20);x.lineTo(hx+Math.cos(a0)*L-Math.sin(a0)*w,hy+Math.sin(a0)*L+Math.cos(a0)*w)}x.stroke()}
+  if(q>.7){const f=ease((q-.7)/.3);glow(CX-er*.18,CY,er*.18*f,'rgba(120,170,255,.8)',f);glow(CX+er*.18-er*.18*f,CY,er*.2,'rgba(80,130,255,.7)',1)}
+  x.globalCompositeOperation='source-over'}
+ else if(ph===1){ // 46 doublings: each one a full mitosis
+  const G=46,gf=q*G,g=Math.floor(gf),mq=gf-g;const shown=Math.min(2**g,512),r=Math.max(4,S*.36/Math.sqrt(shown)*1.05);
+  title='חלוקה '+(g+1)+' מתוך 46';note=(2**g).toLocaleString('en-US')+' ← '+(2**(g+1)).toLocaleString('en-US')+' תאים'+(g>=45?' · כ-37 טריליון':'');
+  if(g>=45)note='כ-37 טריליון תאים';
+  if(shown<=8){const n=shown;for(let i=0;i<n;i++){const a=i/n*6.283+.4,d=n===1?0:S*.2*Math.sqrt(n/8)+r*.3;cellMitosis(CX+Math.cos(a)*d,CY+Math.sin(a)*d,r*1.3/Math.max(1,n/2.2),mq,1)}}
+  else{x.globalCompositeOperation='lighter';for(let i=0;i<shown;i++){const a=i*2.39996,d=Math.sqrt(i/shown)*S*.55;const px=CX+Math.cos(a)*d,py=CY+Math.sin(a)*d*.95;const dv=((i*7919)%shown)/shown<.12;
+    if(dv&&r>6)cellMitosis(px,py,r*.9,mq,.9);else{x.strokeStyle='rgba(255,80,105,.45)';x.lineWidth=1;x.beginPath();x.arc(px,py,r*.85,0,6.283);x.stroke();glow(px,py,r*.45,'rgba(80,130,255,.55)',1)}}x.globalCompositeOperation='source-over'}}
+ else{ // tissues -> organs -> man and woman: the cells move from the ball into the two bodies
+  const m=ph===2?0:ph===3?ease(q):1,f2=ph===2?ease(q):1;
+  title=ph===2?'ארבע רקמות':ph===3?'איברים':'איש ואישה';
+  note=ph===2?TIS.map(z=>z[0]).join(' · '):ph===3?'מוח · לב · ריאות · מעיים · שרירים · עצמות':'248 איברים · 365 גידים · גוף אחד שלם';
+  x.globalCompositeOperation='lighter';const r=Math.max(2.2,S*.022);
+  for(const p of P){const ex=ph===2?p.ball[0]:lerp(p.ball[0],p.bx,m),ey=ph===2?p.ball[1]:lerp(p.ball[1],p.by,m);const px=SX(ex)+Math.sin(t*.7+p.ph)*1.5,py=SY(ey)+Math.cos(t*.6+p.ph)*1.5;
+   const col=f2<1&&((p.ph*1000)%1)>f2?'#8aa0ff':TIS[p.tis][1];let rr=r;
+   if(ph>=3&&p.org==='heart')rr=r*(1+.35*Math.pow(Math.max(0,Math.sin(t*6.283*1.1)),6));
+   if(ph>=3&&p.org==='lung')rr=r*(1+.12*Math.sin(t*1.6));
+   glow(px,py,rr*2.2,rgba(col,.35),1);x.fillStyle=rgba(col,.85);x.beginPath();x.arc(px,py,rr*.55,0,6.283);x.fill()}
+  x.globalCompositeOperation='source-over';
+  if(ph===2){x.font='700 13px "Frank Ruhl Libre",serif';x.textAlign='center';TIS.forEach((z,i)=>{x.fillStyle=z[1];x.fillText(z[0],CX+(i-1.5)*S*.42,CY+S*.75)})}
+  if(ph===4){const f=ease(q*3);x.globalAlpha=f;x.fillStyle='#e8eefc';x.font='700 16px "Frank Ruhl Libre",serif';x.textAlign='center';x.fillText('איש',SX(-.58),SY(1.12));x.fillText('אישה',SX(.58),SY(1.12));x.globalAlpha=1}}
+ document.getElementById('pt').textContent=title;document.getElementById('pn').textContent=note;
+ // letters enter from the left opening and conduct
+ x.textAlign='center';x.textBaseline='middle';
+ flies=flies.filter(o=>{const v=(now-o.t0)/1500;if(v>1)return false;const px=lerp(-10,CX-S*.3,v),py=lerp(o.y,CY,v*v*.6);x.globalAlpha=Math.min(1,v*5)*(1-Math.max(0,(v-.75)/.25));x.fillStyle='#fff1c8';x.shadowColor='#f2c878';x.shadowBlur=8;x.font='700 '+(13+5*v)+'px "Frank Ruhl Libre",serif';x.fillText(o.c,px,py);x.shadowBlur=0;return true});x.globalAlpha=1;
+ // the maestro ה and the baton י
+ const mx=W-34,my=CY-S*.95;x.fillStyle='#f2c878';x.font='700 30px "Frank Ruhl Libre",serif';x.fillText('ה',mx,my);const a=-.9-.5*Math.sin(cph*Math.PI*2);x.fillStyle='#fff6d8';x.font='700 22px "Frank Ruhl Libre",serif';x.fillText('י',mx-24+15*Math.cos(a),my-2+11*Math.sin(a));
+ // scale bar
+ x.fillStyle='rgba(255,255,255,.6)';x.fillRect(W-74,CY+S*.86,44,2);x.font='11px Arial';x.fillText(ph<=1?'10 µm':ph===2?'100 µm':'10 cm',W-52,CY+S*.86+12);
+ if(started&&K>0&&V.length){const vi=verseAt(K-1);if(vi!==curV&&!fin){curV=vi;const v=V[vi];document.getElementById('cap').innerHTML='<b>פרשת '+PAR[v.p][0]+'</b> <span class="ref">(בראשית '+v.r+')</span> · '+v.t}
+  document.getElementById('cnt').textContent='אותיות: '+K.toLocaleString('en-US')+' / '+ALL.length.toLocaleString('en-US');
+  if(u>.995&&!fin){fin=true;document.getElementById('cap').innerHTML='<b>חֲזַק.</b> כל אותיות ספר בראשית נכנסו, ומתא אחד נבנה גוף שלם של <b>איש ואישה</b>. המאסטרו <b>ה</b> מוריד את השרביט <b>י</b>.'}}
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

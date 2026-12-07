@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בריאת העולם · ברוך ברלינר · SES</title>
+<meta name="description" content="אופרה של הגוף: רמ״ח נגנים, שס״ה מיתרים, והאותיות נכנסות מבחירה חופשית. הדמיה של מאיר ולד ב-SES · Sentio Ergo Sum.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#070509;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:max(8px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:2px 0 0;font-size:20px;color:#f2c878;font-weight:700;text-shadow:0 0 12px #000}
+#cnt{color:#e8dcc0;font-size:13.5px;margin-top:2px;text-shadow:0 0 8px #000}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0810d9;border:1px solid #c9a85a55;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.55;backdrop-filter:blur(6px)}
+.cap b{color:#f2c878}
+.ctl{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.ctl button{font-family:inherit;background:#140f18;color:#e8dcc0;border:1px solid #c9a85a77;border-radius:18px;padding:6px 16px;font-size:16px;cursor:pointer}
+.ctl button.l{width:46px;padding:6px 0;font-weight:700;font-size:18px}
+.foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5}
+.foot a{color:#c9a85a}
+a.out{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;color:#05060b;background:#c9a85a;text-decoration:none;font-size:14px;border-radius:14px;padding:3px 12px;font-weight:700;z-index:2}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px;z-index:2}
+#yt{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,520px);aspect-ratio:16/9;border:1px solid #c9a85a66;border-radius:10px;overflow:hidden;background:#000;z-index:1}
+#yt iframe{width:100%;height:100%}
+#day{color:#f2c878}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>בריאת העולם · ברוך ברלינר</h1><div id="cnt"></div></div>
+<a class="home" href="adam.html">SES ›</a>
+<a class="out" href="symphony.html">↩ יציאה</a>
+<div id="yt"><div id="ytp"></div></div>
+<div class="cap" id="cap"></div>
+<div class="ctl" id="ctl"><button id="go">▶ עם ברלינר · 59 דק׳</button><button id="fast">⚡ מהיר · כ-דקה</button></div>
+<div class="foot">"Genesis", פואמה סימפונית לקריין ותזמורת · מלחין: ברוך ברלינר · התזמורת הסימפונית הישראלית ראשון לציון, 2024 · מנוגן מיוטיוב · ההדמיה של מאיר ולד · <a href="symphony.html">🎼 סימפוניה</a></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,DPR,U,CX,CY;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);const vh=Math.min(W*.94,520)*9/16+80;U=Math.min(W*.5,(H-vh-150)*.62);CX=W/2;CY=vh+(H-vh-150)*.2}
+addEventListener('resize',rs);rs();
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SX=v=>CX+v*U,SY=v=>CY+v*U,SS=v=>v*U,GOLD='#f2c878';
+function glow(px,py,r,c,a){if(r<=0||a<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=Math.min(1,a);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+function txt(s,wx,wy,px,c){x.direction=/[\u0590-\u05FF]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
+// ---------- families ----------
+const FAM={
+ vln:{o:'מוח',i:'כינורות',c:'#9fb8ff'},
+ fl:{o:'ריאות',i:'חלילים וקלרינטים',c:'#9ff0b8'},
+ timp:{o:'לב',i:'טימפני ותופים',c:'#ff7a7a'},
+ tbn:{o:'שרירים',i:'טרומבונים וקרנות',c:'#ffb36a'},
+ vc:{o:'כבד',i:'צ׳לו וויולות',c:'#c9a0ff'},
+ cb:{o:'כליות',i:'קונטרבסים',c:'#7fd0d0'}};
+const ORDER=['vln','fl','timp','tbn','vc','cb'];
+// ---------- 248 players in 7 rows ----------
+const ROWS=[24,30,34,38,40,42,40];const P=[];const PODY=.62;
+ROWS.forEach((n,ri)=>{const r=.3+ri*.105,a0=Math.PI*(1.08+ri*.005),a1=Math.PI*(1.92-ri*.005);
+ for(let j=0;j<n;j++){const a=lerp(a0,a1,n>1?j/(n-1):.5);const px=Math.cos(a)*r*1.05,py=PODY+Math.sin(a)*r*.62;const side=j/(n-1);
+  let f;if(ri<=1)f=side<.5?'vln':'vc';else if(ri===2)f=side<.55?'vln':'cb';else if(ri===3)f='fl';else if(ri===4)f='tbn';else if(ri===5)f=side<.33?'vln':side>.67?'cb':'vc';else f='timp';
+  P.push({x:px,y:py,f,ri,on:0,t0:0,ph:Math.random()*6.28})}});
+const FCNT={};P.forEach(p=>FCNT[p.f]=(FCNT[p.f]||0)+1);
+// ---------- 365 strings (gidim) ----------
+const E=[];let idx=0;const rowStart=[];ROWS.forEach(n=>{rowStart.push(idx);idx+=n});
+ROWS.forEach((n,ri)=>{for(let j=0;j<n-1;j++)E.push([rowStart[ri]+j,rowStart[ri]+j+1])});
+let need=365-E.length;for(let ri=0;ri<ROWS.length-1&&need>0;ri++){const n=ROWS[ri],per=Math.ceil(need/(ROWS.length-1-ri));const step=Math.max(1,n/per);
+ for(let k=0;k<per&&need>0;k++){const j=Math.min(n-1,Math.floor(k*step));const a=P[rowStart[ri]+j];let best=-1,bd=9;for(let q=0;q<ROWS[ri+1];q++){const b=P[rowStart[ri+1]+q];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<bd){bd=d;best=rowStart[ri+1]+q}}E.push([rowStart[ri]+j,best]);need--}}
+// ---------- state ----------
+let st=0,started=false,joined=0,lastIn=0,curtain=0,curT=-1,flies=[],litN=0,strN=0,finale=-1;
+const COLS={A:'#e9c46a',T:'#ff7a7a',C:'#9fb8ff',G:'#9ff0b8'};
+const capEl=document.getElementById('cap'),ctl=document.getElementById('ctl'),cnt=document.getElementById('cnt');
+capEl.innerHTML0=' של הגוף: <b>רמ״ח נגנים</b>, <b>שס״ה מיתרים</b>, ובכל נגן פרטיטורה של 3 מיליארד אותיות. המאסטרו עומד בגבו אלינו: <b>"וְרָאִיתָ אֶת אֲחֹרָי, וּפָנַי לֹא יֵרָאוּ"</b> (שמות לג, כג).';
+
+let AC=null,BT=60/72,FAMON={vln:0,fl:0,timp:0,tbn:0,vc:0,cb:0};
+const GV=["בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃", "וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃", "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃", "וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃", "וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃", "וַיֹּאמֶר אֱלֹהִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם׃", "וַיַּעַשׂ אֱלֹהִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן׃", "וַיִּקְרָא אֱלֹהִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי׃", "וַיֹּאמֶר אֱלֹהִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן׃", "וַיִּקְרָא אֱלֹהִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹהִים כִּי־טוֹב׃", "וַיֹּאמֶר אֱלֹהִים תַּדְשֵׁא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע עֵץ פְּרִי עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ עַל־הָאָרֶץ וַיְהִי־כֵן׃", "וַתּוֹצֵא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע לְמִינֵהוּ וְעֵץ עֹשֶׂה־פְּרִי אֲשֶׁר זַרְעוֹ־בוֹ לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃", "וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי׃", "וַיֹּאמֶר אֱלֹהִים יְהִי מְאֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהַבְדִּיל בֵּין הַיּוֹם וּבֵין הַלָּיְלָה וְהָיוּ לְאֹתֹת וּלְמוֹעֲדִים וּלְיָמִים וְשָׁנִים׃", "וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהָאִיר עַל־הָאָרֶץ וַיְהִי־כֵן׃", "וַיַּעַשׂ אֱלֹהִים אֶת־שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים אֶת־הַמָּאוֹר הַגָּדֹל לְמֶמְשֶׁלֶת הַיּוֹם וְאֶת־הַמָּאוֹר הַקָּטֹן לְמֶמְשֶׁלֶת הַלַּיְלָה וְאֵת הַכּוֹכָבִים׃", "וַיִּתֵּן אֹתָם אֱלֹהִים בִּרְקִיעַ הַשָּׁמָיִם לְהָאִיר עַל־הָאָרֶץ׃", "וְלִמְשֹׁל בַּיּוֹם וּבַלַּיְלָה וּלְהַבְדִּיל בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃", "וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם רְבִיעִי׃", "וַיֹּאמֶר אֱלֹהִים יִשְׁרְצוּ הַמַּיִם שֶׁרֶץ נֶפֶשׁ חַיָּה וְעוֹף יְעוֹפֵף עַל־הָאָרֶץ עַל־פְּנֵי רְקִיעַ הַשָּׁמָיִם׃", "וַיִּבְרָא אֱלֹהִים אֶת־הַתַּנִּינִם הַגְּדֹלִים וְאֵת כׇּל־נֶפֶשׁ הַחַיָּה הָרֹמֶשֶׂת אֲשֶׁר שָׁרְצוּ הַמַּיִם לְמִינֵהֶם וְאֵת כׇּל־עוֹף כָּנָף לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃", "וַיְבָרֶךְ אֹתָם אֱלֹהִים לֵאמֹר פְּרוּ וּרְבוּ וּמִלְאוּ אֶת־הַמַּיִם בַּיַּמִּים וְהָעוֹף יִרֶב בָּאָרֶץ׃", "וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם חֲמִישִׁי׃", "וַיֹּאמֶר אֱלֹהִים תּוֹצֵא הָאָרֶץ נֶפֶשׁ חַיָּה לְמִינָהּ בְּהֵמָה וָרֶמֶשׂ וְחַיְתוֹ־אֶרֶץ לְמִינָהּ וַיְהִי־כֵן׃", "וַיַּעַשׂ אֱלֹהִים אֶת־חַיַּת הָאָרֶץ לְמִינָהּ וְאֶת־הַבְּהֵמָה לְמִינָהּ וְאֵת כׇּל־רֶמֶשׂ הָאֲדָמָה לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃", "וַיֹּאמֶר אֱלֹהִים נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ כִּדְמוּתֵנוּ וְיִרְדּוּ בִדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבַבְּהֵמָה וּבְכׇל־הָאָרֶץ וּבְכׇל־הָרֶמֶשׂ הָרֹמֵשׂ עַל־הָאָרֶץ׃", "וַיִּבְרָא אֱלֹהִים אֶת־הָאָדָם בְּצַלְמוֹ בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ זָכָר וּנְקֵבָה בָּרָא אֹתָם׃", "וַיְבָרֶךְ אֹתָם אֱלֹהִים וַיֹּאמֶר לָהֶם אֱלֹהִים פְּרוּ וּרְבוּ וּמִלְאוּ אֶת־הָאָרֶץ וְכִבְשֻׁהָ וּרְדוּ בִּדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבְכׇל־חַיָּה הָרֹמֶשֶׂת עַל־הָאָרֶץ׃", "וַיֹּאמֶר אֱלֹהִים הִנֵּה נָתַתִּי לָכֶם אֶת־כׇּל־עֵשֶׂב זֹרֵעַ זֶרַע אֲשֶׁר עַל־פְּנֵי כׇל־הָאָרֶץ וְאֶת־כׇּל־הָעֵץ אֲשֶׁר־בּוֹ פְרִי־עֵץ זֹרֵעַ זָרַע לָכֶם יִהְיֶה לְאׇכְלָה׃", "וּלְכׇל־חַיַּת הָאָרֶץ וּלְכׇל־עוֹף הַשָּׁמַיִם וּלְכֹל רוֹמֵשׂ עַל־הָאָרֶץ אֲשֶׁר־בּוֹ נֶפֶשׁ חַיָּה אֶת־כׇּל־יֶרֶק עֵשֶׂב לְאׇכְלָה וַיְהִי־כֵן׃", "וַיַּרְא אֱלֹהִים אֶת־כׇּל־אֲשֶׁר עָשָׂה וְהִנֵּה־טוֹב מְאֹד וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם הַשִּׁשִּׁי׃", "וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ וְכׇל־צְבָאָם׃", "וַיְכַל אֱלֹהִים בַּיּוֹם הַשְּׁבִיעִי מְלַאכְתּוֹ אֲשֶׁר עָשָׂה וַיִּשְׁבֹּת בַּיּוֹם הַשְּׁבִיעִי מִכׇּל־מְלַאכְתּוֹ אֲשֶׁר עָשָׂה׃", "וַיְבָרֶךְ אֱלֹהִים אֶת־יוֹם הַשְּׁבִיעִי וַיְקַדֵּשׁ אֹתוֹ כִּי בוֹ שָׁבַת מִכׇּל־מְלַאכְתּוֹ אֲשֶׁר־בָּרָא אֱלֹהִים לַעֲשׂוֹת׃"];
+const GL="בראשיתבראאלהיםאתהשמיםואתהארץוהארץהיתהתהוובהווחשךעלפניתהוםורוחאלהיםמרחפתעלפניהמיםויאמראלהיםיהיאורויהיאורויראאלהיםאתהאורכיטובויבדלאלהיםביןהאורוביןהחשךויקראאלהיםלאוריוםולחשךקראלילהויהיערבויהיבקריוםאחדויאמראלהיםיהירקיעבתוךהמיםויהימבדילביןמיםלמיםויעשאלהיםאתהרקיעויבדלביןהמיםאשרמתחתלרקיעוביןהמיםאשרמעללרקיעויהיכןויקראאלהיםלרקיעשמיםויהיערבויהיבקריוםשניויאמראלהיםיקווהמיםמתחתהשמיםאלמקוםאחדותראההיבשהויהיכןויקראאלהיםליבשהארץולמקוההמיםקראימיםויראאלהיםכיטובויאמראלהיםתדשאהארץדשאעשבמזריעזרעעץפריעשהפרילמינואשרזרעובועלהארץויהיכןותוצאהארץדשאעשבמזריעזרעלמינהוועץעשהפריאשרזרעובולמינהוויראאלהיםכיטובויהיערבויהיבקריוםשלישיויאמראלהיםיהימארתברקיעהשמיםלהבדילביןהיוםוביןהלילהוהיולאתתולמועדיםולימיםושניםוהיולמאורתברקיעהשמיםלהאירעלהארץויהיכןויעשאלהיםאתשניהמארתהגדליםאתהמאורהגדללממשלתהיוםואתהמאורהקטןלממשלתהלילהואתהכוכביםויתןאתםאלהיםברקיעהשמיםלהאירעלהארץולמשלביוםובלילהולהבדילביןהאורוביןהחשךויראאלהיםכיטובויהיערבויהיבקריוםרביעיויאמראלהיםישרצוהמיםשרץנפשחיהועוףיעופףעלהארץעלפנירקיעהשמיםויבראאלהיםאתהתנינםהגדליםואתכלנפשהחיההרמשתאשרשרצוהמיםלמינהםואתכלעוףכנףלמינהוויראאלהיםכיטובויברךאתםאלהיםלאמרפרוורבוומלאואתהמיםבימיםוהעוףירבבארץויהיערבויהיבקריוםחמישיויאמראלהיםתוצאהארץנפשחיהלמינהבהמהורמשוחיתוארץלמינהויהיכןויעשאלהיםאתחיתהארץלמינהואתהבהמהלמינהואתכלרמשהאדמהלמינהוויראאלהיםכיטובויאמראלהיםנעשהאדםבצלמנוכדמותנווירדובדגתהיםובעוףהשמיםובבהמהובכלהארץובכלהרמשהרמשעלהארץויבראאלהיםאתהאדםבצלמובצלםאלהיםבראאתוזכרונקבהבראאתםויברךאתםאלהיםויאמרלהםאלהיםפרוורבוומלאואתהארץוכבשהורדובדגתהיםובעוףהשמיםובכלחיההרמשתעלהארץויאמראלהיםהנהנתתילכםאתכלעשבזרעזרעאשרעלפניכלהארץואתכלהעץאשרבופריעץזרעזרעלכםיהיהלאכלהולכלחיתהארץולכלעוףהשמיםולכלרומשעלהארץאשרבונפשחיהאתכלירקעשבלאכלהויהיכןויראאלהיםאתכלאשרעשהוהנהטובמאדויהיערבויהיבקריוםהששיויכלוהשמיםוהארץוכלצבאםויכלאלהיםביוםהשביעימלאכתואשרעשהוישבתביוםהשביעימכלמלאכתואשרעשהויברךאלהיםאתיוםהשביעיויקדשאתוכיבושבתמכלמלאכתואשרבראאלהיםלעשות";
+const GVI=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33];
+const DAYEND=[196, 344, 603, 901, 1121, 1670, 1814];
+const DAYS=[
+ ['יוֹם אֶחָד','"וַיְהִי אוֹר"','vln'],
+ ['יוֹם שֵׁנִי','רָקִיעַ בְּתוֹךְ הַמָּיִם','fl'],
+ ['יוֹם שְׁלִישִׁי','יַבָּשָׁה וְדֶשֶׁא','vc'],
+ ['יוֹם רְבִיעִי','מְאֹרֹת לְמוֹעֲדִים','timp'],
+ ['יוֹם חֲמִישִׁי','דָּגִים וְעוֹף','tbn'],
+ ['יוֹם הַשִּׁשִּׁי','"נַעֲשֶׂה אָדָם"','cb'],
+ ['שַׁבָּת','"וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ"',null]];
+capEl.innerHTML='המאסטרו הוא <b>ה</b>, והשרביט שלו הוא <b>י</b>. ספר בראשית הוא הפרטיטורה: <b>'+GL.length+' אותיות</b> של מעשה בראשית נכנסות אחת-אחת מ<b>הפתח השמאלי של הפרוכת</b>, יוצאות מימין, ובונות את הגוף, יום אחרי יום, עד <b>שבת</b>. בחר: עם ההקלטה של ברלינר, או מהיר.';
+// order players inside each family
+const BYF={};P.forEach(p=>{(BYF[p.f]=BYF[p.f]||[]).push(p)});Object.values(BYF).forEach(a=>a.sort((u,v)=>u.ri-v.ri||u.x-v.x));
+let YP=null,ready=false,dur=3539,curDay=-1,playing=false;
+window.onYouTubeIframeAPIReady=function(){YP=new YT.Player('ytp',{videoId:'RFL4Zgi6dKc',playerVars:{rel:0,modestbranding:1,playsinline:1},events:{onReady:()=>{ready=true;try{dur=YP.getDuration()||dur}catch(e){}},onStateChange:e=>{playing=e.data===1;if(playing&&curT<0)curT=st}}})};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+let fast=false,fastT0=0;
+document.getElementById('go').onclick=()=>{if(YP&&ready){YP.playVideo();started=true;if(curT<0)curT=st;document.getElementById('ctl').innerHTML=''}};
+document.getElementById('fast').onclick=()=>{fast=true;fastT0=st;started=true;if(curT<0)curT=st;try{YP&&ready&&YP.mute()}catch(e){}document.getElementById('ctl').innerHTML=''};
+function vt(){try{return YP&&ready?YP.getCurrentTime():0}catch(e){return 0}}
+function house(){ // balconies + chandelier
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a0d12');g.addColorStop(.5,'#0b070b');g.addColorStop(1,'#060407');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let tier=0;tier<3;tier++){const ry=-.98+tier*.17;x.strokeStyle='rgba(201,168,90,'+(.55-tier*.12)+')';x.lineWidth=2;x.beginPath();x.ellipse(SX(0),SY(ry+.75),SS(1.85-tier*.08),SS(.75),0,Math.PI*1.04,Math.PI*1.96);x.stroke();
+  for(let j=0;j<26;j++){const a=Math.PI*(1.06+j/25*.88);const px=Math.cos(a)*(1.85-tier*.08),py=ry+.75+Math.sin(a)*.75;x.fillStyle='rgba(255,214,140,'+(.35+.25*Math.sin(st*1.5+j+tier))+')';x.beginPath();x.arc(SX(px),SY(py+.03),Math.max(1,SS(.008)),0,6.283);x.fill();
+   x.fillStyle='rgba(120,20,30,.55)';x.fillRect(SX(px)-SS(.03),SY(py+.04),SS(.06),SS(.05))}}
+ glow(SX(0),SY(-1.05),SS(.35),'#ffe2a0',.45);for(let i=0;i<12;i++){const a=i/12*6.283+st*.1;x.fillStyle='rgba(255,236,190,.8)';x.beginPath();x.arc(SX(Math.cos(a)*.13),SY(-1.05+Math.sin(a)*.04),Math.max(1,SS(.01)),0,6.283);x.fill()}
+}
+function stage(){const lit=litN/248;
+ const g=x.createRadialGradient(SX(0),SY(PODY-.35),0,SX(0),SY(PODY-.35),SS(1.3));g.addColorStop(0,'rgba(242,200,120,'+(.05+.18*lit)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(SX(0),SY(PODY-.25),SS(1.25),SS(.62),0,0,6.283);x.fill();
+ x.strokeStyle='#c9a85a44';x.lineWidth=1.2;x.beginPath();x.ellipse(SX(0),SY(PODY-.25),SS(1.25),SS(.62),0,0,6.283);x.stroke()}
+let pulse=0;
+function players(){
+ // strings (gidim)
+ strN=0;E.forEach(([a,b],i)=>{const A=P[a],B=P[b];const on=A.on&&B.on&&st>A.t0+.3&&st>B.t0+.3;if(on)strN++;x.strokeStyle=on?'rgba(242,200,120,'+(.22+.18*pulse)+')':'rgba(120,110,140,.12)';x.lineWidth=on?1.1:.6;x.beginPath();x.moveTo(SX(A.x),SY(A.y-.012));x.lineTo(SX(B.x),SY(B.y-.012));x.stroke()});
+ litN=0;P.forEach(p=>{const a=p.on?ease((st-p.t0)/.6):0;if(a>0)litN++;const F=FAM[p.f];const bob=a*.006*Math.sin(st*6.28*(1/BT)/2+p.ph);
+  const c=a>0?F.c:'#3c3848';const px=SX(p.x),py=SY(p.y+bob);const r=Math.max(1.6,SS(.014));
+  if(a>0)glow(px,py,r*4,F.c,.25*a+.2*a*pulse);
+  x.globalAlpha=.45+.55*a;x.fillStyle=c;x.beginPath();x.arc(px,py-r*1.2,r*.75,0,6.283);x.fill();x.fillRect(px-r*.7,py-r*.4,r*1.4,r*1.6);
+  x.strokeStyle=c;x.lineWidth=Math.max(1,r*.35);x.beginPath();
+  if(p.f==='vln'){x.moveTo(px-r*1.6,py-r*.6);x.lineTo(px+r*.6,py-r*1.5)}else if(p.f==='vc'||p.f==='cb'){x.moveTo(px+r*1.1,py-r*2);x.lineTo(px+r*1.1,py+r*1.5)}else if(p.f==='fl'){x.moveTo(px-r*1.8,py-r*1.1);x.lineTo(px+r*1.8,py-r*1.1)}else if(p.f==='tbn'){x.moveTo(px,py-r*.8);x.lineTo(px+r*2.2,py-r*.4)}else{x.arc(px,py+r*1.6,r*.9,Math.PI,0)}
+  x.stroke();x.globalAlpha=1})}
+function maestro(){const bx=0,by=PODY+.2;glow(SX(bx),SY(by-.1),SS(.28),'#fff1c8',.18+.1*pulse);
+ x.fillStyle='#2a1e14';x.fillRect(SX(bx-.11),SY(by+.16),SS(.22),SS(.06));
+ let b=0;if(playing){b=((st/BT)%1)}const arm=-.35-.25*Math.sin(b*Math.PI*2);
+ x.fillStyle='#0c0a10';x.strokeStyle='#3a3350';x.lineWidth=1.5;x.beginPath();x.moveTo(SX(bx-.12),SY(by+.16));x.quadraticCurveTo(SX(bx-.13),SY(by+.0),SX(bx-.06),SY(by-.03));x.lineTo(SX(bx+.06),SY(by-.03));x.quadraticCurveTo(SX(bx+.13),SY(by+.0),SX(bx+.12),SY(by+.16));x.closePath();x.fill();x.stroke();
+ x.beginPath();x.arc(SX(bx),SY(by-.085),SS(.048),0,6.283);x.fill();x.stroke();
+ const sx=bx+.07,sy=by;const ex=sx+.1,ey=sy+arm*.32;x.strokeStyle='#0c0a10';x.lineWidth=SS(.028);x.lineCap='round';x.beginPath();x.moveTo(SX(sx),SY(sy));x.lineTo(SX(ex),SY(ey));x.stroke();
+ x.strokeStyle='#fff6d8';x.lineWidth=2;x.beginPath();x.moveTo(SX(ex),SY(ey));x.lineTo(SX(ex+.07),SY(ey-.1));x.stroke();if(started)glow(SX(ex+.07),SY(ey-.1),SS(.05),'#fff1b8',.9);
+ x.strokeStyle='#0c0a10';x.lineWidth=SS(.028);x.beginPath();x.moveTo(SX(bx-.07),SY(by));x.lineTo(SX(bx-.15),SY(by+.05+.03*Math.sin(st*2)));x.stroke()}
+function curtains(){const o=curT<0?0:ease((st-curT)/3);if(o>=1)return;const w=W/2*(1-o);
+ [0,1].forEach(s=>{const x0=s?W-w:0;const g=x.createLinearGradient(x0,0,x0+w,0);for(let i=0;i<=10;i++)g.addColorStop(i/10,i%2?'#7a0f1c':'#a3172a');x.fillStyle=g;x.fillRect(x0,0,w,H);
+  x.fillStyle='rgba(242,200,120,.8)';x.fillRect(s?x0:x0+w-4,0,4,H)});
+ x.fillStyle='#5a0a14';x.fillRect(0,0,W,H*.06);x.fillStyle='#c9a85a';x.fillRect(0,H*.06,W,3)}
+
+function letterIdx(){if(fast)return Math.min(GL.length,Math.floor((st-fastT0)*28));const t=vt();return Math.min(GL.length,Math.floor(cl(t/dur,0,1)*GL.length))}
+const GATE={y:-.13,l:-.62,r:.62};let flyL=[],lastK=0,curV=-1;
+function gate(){const y=GATE.y;x.strokeStyle='rgba(201,168,90,.7)';x.lineWidth=3;
+ // two curtains: outer opening on the left, inner opening on the right (Yoma 5:1)
+ x.beginPath();x.moveTo(SX(GATE.l+.1),SY(y-.06));x.lineTo(SX(GATE.r+.05),SY(y-.06));x.stroke();
+ x.beginPath();x.moveTo(SX(GATE.l-.05),SY(y+.06));x.lineTo(SX(GATE.r-.1),SY(y+.06));x.stroke();
+ glow(SX(GATE.l),SY(y-.06),SS(.05),'#9ff0b8',.5);glow(SX(GATE.r),SY(y+.06),SS(.05),'#9ff0b8',.5);
+ txt('פרוכת',0,y-.12,Math.max(11,SS(.04)),'#c9a85a')}
+function maestroH(){const bx=0,by=PODY+.16;const t0=curT<0?1e9:curT;const intro=started?ease((st-t0-.5)/2.2):0;
+ glow(SX(bx),SY(by),SS(.3),'#f2c878',.25+.15*pulse);
+ x.fillStyle='#2a1e14';x.fillRect(SX(bx-.12),SY(by+.17),SS(.24),SS(.06));
+ txt('ה',bx,by,Math.max(36,SS(.28)),GOLD);
+ const b=(playing||fast)?((st/BT)%1):0;const hx=bx-.15,hy=by-.05+(-.12-.1*Math.sin(b*6.283))*intro;
+ const yx=lerp(0,hx,intro),yy=lerp(-1.1,hy,intro);
+ if(started){glow(SX(yx),SY(yy),SS(.07),'#fff1b8',.9);txt('י',yx,yy,Math.max(18,SS(.12)),'#fff6d8')}
+ if(started&&st-t0<3.5){x.globalAlpha=1-ease((st-t0-2.5)/1);txt('המאסטרו ה׳ לוקח את השרביט: י',0,by+.3,Math.max(12,SS(.045)),'#e8dcc0');x.globalAlpha=1}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(now-(frame.l||now))/1000));frame.l=now;st+=dt;
+ const K=letterIdx();let d=0;while(d<6&&K>DAYEND[d])d++;
+ pulse=(playing||fast)?Math.pow(1-((st/BT)%1),3):0;
+ // new letters enter
+ for(let k=lastK;k<K;k++){if(flyL.length<70)flyL.push({c:GL[k],k,t0:st})}lastK=K;
+ // light players: day i lights family i proportionally to letters inside the day
+ DAYS.forEach((D,i)=>{const f=D[2];if(!f)return;const a=i?DAYEND[i-1]+1:0,b=DAYEND[i];const arr=BYF[f];const k=K>b?arr.length:K<a?0:Math.floor(arr.length*(K-a)/(b-a+1));
+  arr.forEach((pl,j)=>{if(j<k){if(!pl.on){pl.on=1;pl.t0=st}}else pl.on=0});FAMON[f]=k>0?1:0});
+ const v=K>0?GVI[Math.min(K,GL.length)-1]:-1;
+ if(v!==curV&&K>0){curV=v;const D=DAYS[d];capEl.innerHTML='<span id="day"><b>'+D[0]+'</b></span> · '+GV[v]+(D[2]?' <span style="color:#8a8fa5;font-size:13px">· בונה: '+FAM[D[2]].o+'</span>':'')}
+ house();stage();players();gate();
+ // letters: enter left opening, walk between curtains, leave on the right, fly to a lit player
+ flyL=flyL.filter(o=>{const u=(st-o.t0)/1.6;if(u>1)return false;let px,py;
+  if(u<.25){const q=u/.25;px=lerp(-1.05,GATE.l,q);py=lerp(GATE.y-.18,GATE.y,q)}
+  else if(u<.65){const q=(u-.25)/.4;px=lerp(GATE.l,GATE.r,q);py=GATE.y}
+  else{const q=ease((u-.65)/.35);if(!o.tg){const lit=P.filter(p=>p.on);o.tg=lit.length?lit[(o.k*37)%lit.length]:P[(o.k*37)%P.length]}px=lerp(GATE.r,o.tg.x,q);py=lerp(GATE.y,o.tg.y,q)}
+  x.globalAlpha=1-Math.max(0,(u-.85)/.15);txt(o.c,px,py,Math.max(12,SS(.05)),'#fff1b8');x.globalAlpha=1;return true});
+ maestroH();
+ if(d>=5&&K>GVI.indexOf(26)){const f=ease((st-(frame.ad||(frame.ad=st)))/1.5);x.globalAlpha=f;txt('זָכָר וּנְקֵבָה בָּרָא אֹתָם · גוף האישה והאיש',0,PODY+.38,Math.max(12,SS(.05)),'#ffb0c8');x.globalAlpha=1}
+ const done=K>=GL.length;
+ if(done){if(!frame.done){frame.done=st;capEl.innerHTML='<b>שַׁבָּת.</b> '+GL.length+' אותיות נכנסו מהפתח השמאלי ובנו את הגוף: <b>רמ״ח</b> איברים ו<b>שס״ה</b> גידים, <b>613</b>. "וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ". המאסטרו הוא <b>ה</b>, והשרביט שבידו הוא ה<b>י</b>: ה׳ ניצח על ספר בראשית ובנה את חלבוני התאים בגוף <b>האישה והאיש</b>. ארבע הרקמות: <b>עצב</b>, <b>שריר</b>, <b>אפיתל</b> ו<b>חיבור</b>, ושס״ה הגידים הם רקמת החיבור.'}
+  const f=ease((st-frame.done)/2);x.globalAlpha=f;txt('248 + 365 = 613',0,-.32,Math.max(15,SS(.07)),GOLD);const g2=ease((st-frame.done-2)/1.5);x.globalAlpha=g2;[['עצב','#9fb8ff',.42],['שריר','#ffb36a',.14],['אפיתל','#9ff0b8',-.14],['חיבור','#f2c878',-.42]].forEach(q=>txt(q[0],q[2],PODY+.5,Math.max(13,SS(.055)),q[1]));x.globalAlpha=1}
+ curtains();
+ if(started)cnt.textContent=DAYS[d][0]+' · אותיות: '+K+' / '+GL.length+' · איברים: '+litN+' / 248 · גידים: '+strN+' / 365';
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

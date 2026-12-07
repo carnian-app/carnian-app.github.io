@@ -75,7 +75,8 @@ const ST=[
  {d:12,cam:[0,0,1],  t:'<b>חלוקה: 1 · 2 · 4 · 8.</b> DNMT1 מעתיק את המתילים לתא הבת, והכתרים בקצות הכרומוזומים (TTAGGG, שלוש ז׳ כמו תגי שעטנ״ז ג״ץ) מתקצרים בכל חלוקה.'},
  {d:11,cam:[0,0,1],  t:'',sex:1},
  {d:12,cam:[0,0,1],  t:'האות לא נשארת בתא אחד. בתא עצב, <b>פוטון</b> פוגע ב<b>שער שבקרום</b> (צ׳אנלרודופסין, נובל 2026), השער נפתח, והאות עוברת ב<b>סינפסה</b> לתא הבא.'},
- {d:16,cam:[0,.32,1.08], t:'<b>כוריאוגרפיה.</b> כל תא מנוגן בקצבים בבת אחת: לב, <b>ATP סינתאז</b>, ריסים, <b>סידן</b>, <b>p53</b> והשעון. כל קצב נכתב עם <b>2π</b>, וכולם נוצרים מבפנים. <i>(המהירים מוצגים לאט, האיטיים מהר)</i>'},
+ {d:16,cam:[0,.32,1.08], t:'<b>כוריאוגרפיה.</b> כל תא מנוגן בקצבים בבת אחת: לב, <b>ATP סינתאז</b>, ריסים, <b>סידן</b>, <b>p53</b> והשעון. ובשלפוחית שבסינפסה <b>V-ATPase</b>: אותו מנוע הפוך, שורף ATP ודוחס מימן פנימה. בדרך כלל אחד לשלפוחית. כל קצב נכתב עם <b>2π</b>, וכולם נוצרים מבפנים. <i>(המהירים מוצגים לאט, האיטיים מהר)</i>'},
+ {d:14,cam:[0,0,1],  t:'<b>יד אחת.</b> מולקולה ובבואתה במראה, כמו שתי ידיים. החיים בחרו צד: חומצות האמינו <b>שמאליות</b>, הסוכרים <b>ימניים</b>. <b>קגאן וסואי</b> (נובל לכימיה 2026) הראו איך עודף זעיר של יד אחת <b>מעתיק את עצמו</b>, סבב אחרי סבב, עד שכמעט הכול באותה יד. <i>(ההקבלה לאותיות שנכנסות משמאל היא של מאיר ולד)</i>'},
  {d:7, cam:[0,0,1],  t:'<b>הוי״ה</b>: היה, הווה ויהיה. זה סרטון של <b>מאיר ולד</b> שרק ממחיש את הפעילות המקומית. <a href="symphony.html" style="color:#f2c878">🎼 לגמר: סימפוניה ›</a>'}
 ];
 const SEXT={w:'<b>אישה:</b> בכל תא כרומוזום X אחד <b>שותק</b> כולו, עטוף ב-RNA בשם XIST. כרומוזום שלם שהפך לשקט.',
@@ -445,11 +446,12 @@ function SCH(t,k){ // choreography of rhythms
   ['ריסים · 10–20 בשנייה','#9fb8ff',(cx,cy)=>{for(let i=0;i<7;i++){const ph=t*6.283*1.5-i*.6,bx=cx-.12+i*.04;x.strokeStyle='#9fb8ff';x.lineWidth=2;x.beginPath();x.moveTo(SX(bx),SY(cy+.06));x.quadraticCurveTo(SX(bx+.03*Math.sin(ph)),SY(cy),SX(bx+.06*Math.sin(ph)),SY(cy-.07));x.stroke()}txt('×1/10',cx,cy+.15,Math.max(10,SS(.035)),'#8a8fa5')}],
   ['סידן · גל כל כמה שניות','#ffe58a',(cx,cy)=>{const u=(t/3)%1;x.strokeStyle='#ffe58a';x.globalAlpha=1-u;x.lineWidth=2.5;x.beginPath();x.arc(SX(cx),SY(cy),SS(.02+.1*u),0,6.283);x.stroke();x.globalAlpha=1;dot(cx,cy,.02,'#ffe58a')}],
   ['p53 · כל ~5.5 שעות','#e9c46a',(cx,cy)=>{x.strokeStyle='#e9c46a';x.lineWidth=2;x.beginPath();for(let i=0;i<=40;i++){const u=i/40,px=cx-.13+u*.26,py=cy+.04-.08*Math.pow(Math.max(0,Math.sin((u*2-t*.25)*6.283)),3);i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();txt('מואץ',cx,cy+.15,Math.max(10,SS(.035)),'#8a8fa5')}],
+  ['V-ATPase · אותו מנוע, הפוך','#7fd0d0',(cx,cy)=>{x.strokeStyle='#7fd0d055';x.lineWidth=1.5;x.beginPath();x.arc(SX(cx),SY(cy+.01),SS(.12),0,6.283);x.stroke();const a=-t*6.283*1.3;x.strokeStyle='#7fd0d0';x.lineWidth=2;x.beginPath();x.arc(SX(cx),SY(cy),SS(.06),0,6.283);x.stroke();for(let i=0;i<6;i++){const q=a+i*6.283/6;dot(cx+Math.cos(q)*.06,cy+Math.sin(q)*.06,.012,'#c8f0f0')}for(let i=0;i<3;i++){const u=((t*.8+i/3)%1);x.globalAlpha=(1-u)*.9;txt('H⁺',cx+.13-u*.1,cy-.05+u*.08,Math.max(9,SS(.03)),'#ffe58a');x.globalAlpha=1}txt('×1/100 · שלפוחית',cx,cy+.15,Math.max(10,SS(.035)),'#8a8fa5')}],
   ['שעון · 24 שעות','#c9a0ff',(cx,cy)=>{x.strokeStyle='#c9a0ff';x.lineWidth=2;x.beginPath();x.arc(SX(cx),SY(cy),SS(.08),0,6.283);x.stroke();const a=t*6.283/12-Math.PI/2;x.beginPath();x.moveTo(SX(cx),SY(cy));x.lineTo(SX(cx+Math.cos(a)*.07),SY(cy+Math.sin(a)*.07));x.stroke();txt('מואץ',cx,cy+.15,Math.max(10,SS(.035)),'#8a8fa5')}]
  ];
- items.forEach((it,i)=>{const f=ease((k-.4-i*.7)/.8);if(f<=0)return;const a=-Math.PI/2+i*6.283/6,cx=Math.cos(a)*.6,cy=Math.sin(a)*.6;x.globalAlpha=f;it[2](cx,cy);x.globalAlpha=f;txt(it[0],cx,cy+(cy<0?-.17:.24),Math.max(11,SS(.042)),it[1]);x.globalAlpha=1;
+ items.forEach((it,i)=>{const f=ease((k-.4-i*.7)/.8);if(f<=0)return;const a=-Math.PI/2+i*6.283/7,cx=Math.cos(a)*.6,cy=Math.sin(a)*.6;x.globalAlpha=f;it[2](cx,cy);x.globalAlpha=f;txt(it[0],cx,cy+(cy<0?-.17:.24),Math.max(11,SS(.042)),it[1]);x.globalAlpha=1;
   x.strokeStyle='rgba(242,200,120,'+(.15*f)+')';x.lineWidth=1;x.beginPath();x.moveTo(SX(cx*.55),SY(cy*.55));x.lineTo(SX(cx*.3),SY(cy*.3));x.stroke()});
- const g=ease((k-5)/1.2);if(g>0){x.globalAlpha=g;glow(SX(0),SY(0),SS(.25),'#f2c878',.35);txt('2π',0,-.03,Math.max(22,SS(.12)),GOLD);txt('כוריאוגרפיה',0,.1,Math.max(13,SS(.05)),'#e8dcc0');x.globalAlpha=1}
+ const g=ease((k-5.6)/1.2);if(g>0){x.globalAlpha=g;glow(SX(0),SY(0),SS(.25),'#f2c878',.35);txt('2π',0,-.03,Math.max(22,SS(.12)),GOLD);txt('כוריאוגרפיה',0,.1,Math.max(13,SS(.05)),'#e8dcc0');x.globalAlpha=1}
 }
 function SB(t,k){ // one breath
  // bronchial tree
@@ -502,7 +504,23 @@ function SN(t,k){ // neuron, light gate, synapse
  if(k>7){const u=ease((k-7)/2);letterAt(0,lerp(post[1]-.15,post[1]+.25,u),.06)}
  txt('התא הבא',.38,post[1]+.15,Math.max(12,SS(.045)),'#9fb8ff');
 }
-const SC=[SA,SB,S0,S1,S2,S3,S4,S5,SK,SM,S6,S7,SN,SCH,S8];
+function SY1(t,k){ // one hand: chirality + autocatalytic amplification (Soai)
+ const fa=ease(k/1.2);x.globalAlpha=fa;
+ x.setLineDash([5,5]);x.strokeStyle='#c9a85a88';x.lineWidth=1.5;x.beginPath();x.moveTo(SX(0),SY(-.78));x.lineTo(SX(0),SY(-.12));x.stroke();x.setLineDash([]);txt('מראה',0,-.83,Math.max(11,SS(.04)),'#c9a85a');
+ [[-1,'#f2c878','שמאל · L','כמו כל חומצות האמינו'],[1,'#9fb8ff','ימין · D','הבבואה']].forEach(([sg,c,l1,l2])=>{const cx=sg*.42,cy=-.45,w=Math.sin(t*.8)*.02;
+  const G=[[0,-.17,'H','#e8dcc0'],[-.17*sg,.03,'NH₂','#9fb8ff'],[.17*sg,.03,'COOH','#ff9a9a'],[0,.17,'R','#9ff0b8']];
+  G.forEach(([gx,gy,n,gc],i)=>{x.strokeStyle=c;x.lineWidth=i===3?Math.max(2,SS(.03)):2;x.beginPath();x.moveTo(SX(cx),SY(cy));x.lineTo(SX(cx+gx*.8+w),SY(cy+gy*.8));x.stroke();txt(n,cx+gx+w,cy+gy,Math.max(11,SS(.045)),gc)});
+  dot(cx,cy,.035,c);txt('C',cx,cy,Math.max(10,SS(.035)),'#05060b');txt(l1,cx,cy+.3,Math.max(12,SS(.048)),c);txt(l2,cx,cy+.37,Math.max(10,SS(.035)),'#8a8fa5')});
+ x.globalAlpha=1;
+ // autocatalysis: each molecule copies its own hand; a tiny excess wins
+ const rk=k-3.2;if(rk<=0)return;const fb=ease(rk/1);x.globalAlpha=fb;
+ const rounds=cl(Math.floor(rk/2),0,4);let f=.52;for(let r=0;r<rounds;r++)f=f*f*f/(f*f*f+(1-f)*(1-f)*(1-f));
+ x.strokeStyle='#c9a85a66';x.lineWidth=1.5;x.beginPath();x.arc(SX(0),SY(.36),SS(.3),0,6.283);x.stroke();
+ for(let i=0;i<140;i++){const h=((i*2654435761)>>>0)/4294967296;const a=i*2.39996+t*(.2+.3*((i%7)/7)),r=.27*Math.sqrt((i+.5)/140);dot(Math.cos(a)*r,.36+Math.sin(a)*r,.011,h<f?'#f2c878':'#9fb8ff',.9)}
+ txt(rounds?'סבב '+rounds:'כמעט חצי-חצי',0,-.02,Math.max(12,SS(.045)),'#e8dcc0');
+ if(rounds>=4){txt('יד אחת',0,.74,Math.max(15,SS(.06)),GOLD);glow(SX(0),SY(.36),SS(.35),'#f2c878',.15)}
+ else txt('כל מולקולה מעתיקה את היד שלה',0,.74,Math.max(11,SS(.04)),'#8a8fa5');x.globalAlpha=1}
+const SC=[SA,SB,S0,S1,S2,S3,S4,S5,SK,SM,S6,S7,SN,SCH,SY1,S8];
 
 // ---------- loop ----------
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;

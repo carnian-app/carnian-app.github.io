@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תא · מסע של אות · SES</title>
+<meta name="description" content="הדמיה של מאיר ולד: מסע של אות אחת דרך התא. SES · Sentio Ergo Sum.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#05060b;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:2px 0 0;font-size:22px;color:#f2c878;font-weight:700}
+.sw{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 54px));left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.sw button,.ctl button{font-family:inherit;background:#11131d;color:#e8dcc0;border:1px solid #c9a85a55;border-radius:16px;padding:4px 14px;font-size:14px;cursor:pointer}
+.sw button.on{background:#c9a85a;color:#05060b}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0d16cc;border:1px solid #c9a85a44;border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.55;min-height:3.2em;backdrop-filter:blur(6px)}
+.cap b{color:#f2c878}
+.cap .n{color:#c9a85a;font-size:13px;display:block;margin-bottom:2px}
+.ctl{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5;pointer-events:none}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>תא · מסע של אות</h1></div>
+<a class="home" href="adam.html">SES ›</a>
+<div class="sw"><button id="bw" class="on">אישה</button><button id="bm">איש</button></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button id="prev">‹ הקודם</button><button id="pp">⏸</button><button id="next">הבא ›</button></div>
+<div class="foot">סרטון של מאיר ולד שרק ממחיש את הפעילות המקומית · הדמיה, לא מדידה ולא טיפול</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,U,DPR;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);U=Math.min(W,H*0.78)*0.44}
+addEventListener('resize',rs);rs();
+const qs=new URLSearchParams(location.search);
+const LET=(qs.get('l')||'א').slice(0,1);
+let sex=qs.get('s')==='m'?'m':'w';
+const COL={A:'#f2c878',T:'#6fb3ff',C:'#7be0a6',G:'#ff7a8a'};
+const GOLD='#f2c878',ME='#ffe28a';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---------- world ----------
+const NUC={x:0,y:-0.05,ro:0.40,ri:0.355};
+const GAP=(NUC.ro+NUC.ri)/2;
+const pores=[];for(let i=0;i<10;i++)pores.push(Math.PI*i/5);
+const mito=[[0.66,-0.42,0.6],[-0.62,0.38,2.2],[0.15,0.72,0.2],[-0.35,-0.68,-0.4],[0.78,0.2,1.4],[-0.8,-0.1,1.7]];
+const lys=[[0.42,-0.7],[-0.7,0.62],[0.62,0.6],[-0.15,0.85]];
+const golgi={x:0.48,y:0.52};
+const GATES=[Math.PI-0.05,0.75,2.3,4.1,5.4];
+const cyto=[];for(let i=0;i<1100;i++){let a=rnd(0,6.283),r=Math.sqrt(Math.random())*0.96;cyto.push({x:Math.cos(a)*r,y:Math.sin(a)*r,p:rnd(0,6.28),s:rnd(.5,1.4)})}
+const ribo=[];for(let i=0;i<160;i++){let a=rnd(0.35,2.8),r=rnd(0.47,0.6);ribo.push({x:NUC.x+Math.cos(a)*r,y:NUC.y+Math.sin(a)*r})}
+const BASES='ACGT';
+const chrom=[];for(let k=0;k<7;k++){let pts=[],a=rnd(0,6.28),r=rnd(.05,.25);for(let i=0;i<46;i++){a+=rnd(-.5,.5);r=cl(r+rnd(-.03,.03),.02,.31);pts.push({x:NUC.x+Math.cos(a)*r,y:NUC.y+Math.sin(a)*r,b:BASES[(Math.random()*4)|0]})}chrom.push(pts)}
+const atp=[];
+
+// ---------- camera ----------
+const cam={x:0,y:0,s:1},camT={x:0,y:0,s:1};
+const SX=w=>W/2+(w-cam.x)*cam.s*U, SY=w=>H*0.47+(w-cam.y)*cam.s*U, SS=v=>v*cam.s*U;
+
+// ---------- stages ----------
+const ST=[
+ {d:11,cam:[0,0,1], t:'<b>נשימה אחת.</b> מולקולת <b>חמצן</b> יורדת בעץ הסימפונים אל נאדית הריאה, נקשרת ל<b>ברזל</b> שבהמוגלובין, וכדורית אדומה נושאת אותה אל התא.'},
+ {d:9, cam:[0,0,1],  t:'<b>תא אחד.</b> קרום כפול, אברונים, <b>כספות</b> סגורות שנפתחות לרגע, וגרעין עם שתי פרוכות. בתוכו 3 מיליארד אותיות.'},
+ {d:9, cam:[-0.25,-0.05,1.5], t:'אות שנאמרה נכנסת דרך <b>הפרוכת הראשונה</b>, בשער <b>7</b> השמאלי.'},
+ {d:10,cam:[-GAP,-0.05,5],  t:'בין שתי הפרוכות האות נמדדת מול מקומה, ומקבלת <b>CH₃</b>: יוצאת כ-<b>6</b>, או מתהפכת ל-<b>9</b>. <i>(המודל של מאיר ולד)</i>'},
+ {d:10,cam:[-0.12,-0.05,5.5],t:'היא יוצאת מהפרוכת השנייה ונצמדת ל<b>שער של C</b>. על שני הגדילים CH₃ מול CH₃, כמו <b>6 מעל 9</b>: יחד <b>8</b>.'},
+ {d:13,cam:[0.0,0.1,2.9], t:'<b>הקריאה.</b> <b>טופואיזומראז</b> מתיר את הקשרים לפני הפולימראז. האקסונים נקראים, האינטרונים שותקים. <b>הספלייסוזום</b> סוגר את השקט לטבעת סביב <b>א׳</b> אחת. GT=72 · AG=17 טוב.'},
+ {d:12,cam:[0.3,0.08,1.35], t:'ה-<b>mRNA</b> יוצא דרך <b>נקבובית הגרעין</b>. שיירה של <b>ריבוזומים</b> קוראת אותו שלשה אחרי שלשה, ה-tRNA מביאים את חומצות האמינו, והחלבון נבנה.'},
+ {d:13,cam:[0.5,0.42,2.1], t:'החלבון נארז בשקיק, ו<b>קינזין</b> נושא אותו בשתי רגליים על המיקרוטובולי אל קצה התא: <b>8 ננומטר</b> ו-<b>ATP</b> אחד לכל צעד.'},
+ {d:14,cam:[-.05,0,1.12], t:'בתוך <b>המיטוכונדריה</b>, שוב שתי פרוכות. האלקטרונים קופצים בשרשרת ושואבים <b>יוני מימן</b>, ובסוף <b>החמצן מהנשימה</b> פוגש מימן והופך ל<b>מים</b>. המימן חוזר דרך <b>ATP סינתאז</b> ומסובב את הטבעת.'},
+ {d:12,cam:[0,0,1],  t:'<b>חלוקה: 1 · 2 · 4 · 8.</b> DNMT1 מעתיק את המתילים לתא הבת, והכתרים בקצות הכרומוזומים (TTAGGG) מתקצרים בכל חלוקה.'},
+ {d:11,cam:[0,0,1],  t:'',sex:1},
+ {d:12,cam:[0,0,1],  t:'האות לא נשארת בתא אחד. בתא עצב, <b>פוטון</b> פוגע ב<b>שער שבקרום</b> (צ׳אנלרודופסין, נובל 2026), השער נפתח, והאות עוברת ב<b>סינפסה</b> לתא הבא.'},
+ {d:7, cam:[0,0,1],  t:'זה סרטון של <b>מאיר ולד</b> שרק ממחיש את הפעילות המקומית.'}
+];
+const SEXT={w:'<b>אישה:</b> בכל תא כרומוזום X אחד <b>שותק</b> כולו, עטוף ב-RNA בשם XIST. כרומוזום שלם שהפך לשקט.',
+            m:'<b>איש:</b> השוטון של תא הזרע מסתובב בזרם של <b>יוני מימן</b>. הצדיק מסובב את המנוע.'};
+let si=0,st=0,playing=true,last=performance.now(),T=0;
+const capEl=document.getElementById('cap');
+function setCap(){capEl.innerHTML='<span class="n">'+(si+1)+' / '+ST.length+'</span>'+(ST[si].sex?SEXT[sex]:ST[si].t)}
+function go(i){si=(i+ST.length)%ST.length;st=0;const c=ST[si].cam;camT.x=c[0];camT.y=c[1];camT.s=c[2];setCap()}
+document.getElementById('next').onclick=()=>go(si+1);
+document.getElementById('prev').onclick=()=>go(si-1);
+document.getElementById('pp').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸':'▶'};
+const bw=document.getElementById('bw'),bm=document.getElementById('bm');
+function setSex(s){sex=s;bw.classList.toggle('on',s==='w');bm.classList.toggle('on',s==='m');if(ST[si].sex)setCap()}
+bw.onclick=()=>setSex('w');bm.onclick=()=>setSex('m');setSex(sex);go(0);
+
+// ---------- drawing helpers ----------
+function glow(px,py,r,c,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+function dot(wx,wy,r,c,a=1){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(SX(wx),SY(wy),Math.max(.6,SS(r)),0,6.283);x.fill();x.globalAlpha=1}
+function txt(s,wx,wy,px,c,al='center'){x.direction=/[\u0590-\u05FF]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign=al;x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
+function wob(a,t){return 1+0.018*Math.sin(a*5+t*0.9)+0.012*Math.sin(a*9-t*1.3)}
+
+// ---------- cell ----------
+function drawCell(t,alpha,opt={}){
+ x.globalAlpha=alpha;
+ // cytoplasm glow
+ const g=x.createRadialGradient(SX(0),SY(0),SS(.1),SX(0),SY(0),SS(1.05));g.addColorStop(0,'#13213a');g.addColorStop(1,'#0a0f1e');
+ x.fillStyle=g;x.beginPath();for(let i=0;i<=120;i++){const a=i/120*6.283,r=wob(a,t);const px=SX(Math.cos(a)*r),py=SY(Math.sin(a)*r);i?x.lineTo(px,py):x.moveTo(px,py)}x.fill();
+ // membrane: lipid bilayer (two layers of heads, tails inside) with protein gates
+ const hr=Math.max(.7,SS(.0075));
+ for(let i=0;i<330;i++){const a=i/330*6.283,r=wob(a,t);if(GATES.some(g=>Math.abs(((a-g+9.4248)%6.2832)-3.1416)<.03))continue;
+  const c=Math.cos(a),sn=Math.sin(a);
+  if(hr>2){x.strokeStyle='rgba(233,196,106,.45)';x.lineWidth=Math.max(.6,hr*.35);x.beginPath();x.moveTo(SX(c*r*1.011),SY(sn*r*1.011));x.lineTo(SX(c*r*1.002),SY(sn*r*1.002));x.moveTo(SX(c*r*.989),SY(sn*r*.989));x.lineTo(SX(c*r*.998),SY(sn*r*.998));x.stroke()}
+  for(const rr of [r*1.013,r*.987]){x.fillStyle=(i+(rr>r?0:1))%2?'#e9c46a':'#d6ae55';x.beginPath();x.arc(SX(c*rr),SY(sn*rr),hr,0,6.283);x.fill()}}
+ for(const g of GATES){const r=wob(g,t),c=Math.cos(g),sn=Math.sin(g);x.save();x.translate(SX(c*r),SY(sn*r));x.rotate(g);x.fillStyle='#8fa3c8';x.beginPath();x.ellipse(0,0,SS(.024),SS(.016),0,0,6.283);x.fill();x.fillStyle='#05060b';x.beginPath();x.ellipse(0,0,SS(.024),SS(.004),0,0,6.283);x.fill();x.restore()}
+ // cytoskeleton
+ x.strokeStyle='rgba(140,170,255,.10)';x.lineWidth=1;for(let i=0;i<14;i++){const a=i*0.45+.2;x.beginPath();x.moveTo(SX(NUC.x+Math.cos(a)*.42),SY(NUC.y+Math.sin(a)*.42));x.quadraticCurveTo(SX(Math.cos(a+.4)*.75),SY(Math.sin(a+.4)*.75),SX(Math.cos(a+.15)*.97),SY(Math.sin(a+.15)*.97));x.stroke()}
+ // cytoplasm particles
+ for(const p of cyto){const px=p.x+0.006*Math.sin(t*p.s+p.p),py=p.y+0.006*Math.cos(t*p.s*1.1+p.p);dot(px,py,.0035,'#7fa6d8',.35*alpha)}
+ x.globalAlpha=alpha;
+ // ER
+ x.strokeStyle='rgba(120,170,255,.55)';x.lineWidth=Math.max(1,SS(.012));
+ for(let k=0;k<4;k++){const r=.47+k*.04;x.beginPath();for(let i=0;i<=60;i++){const a=.35+i/60*2.45;const rr=r+.012*Math.sin(i*.9+t+k);const px=SX(NUC.x+Math.cos(a)*rr),py=SY(NUC.y+Math.sin(a)*rr);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ for(const r of ribo)dot(r.x,r.y,.006,'#ff9ab0',.8*alpha);
+ // golgi
+ x.strokeStyle='rgba(255,150,120,.75)';
+ for(let k=0;k<5;k++){x.lineWidth=Math.max(1.2,SS(.016));x.beginPath();x.arc(SX(golgi.x+.18),SY(golgi.y+.1),SS(.2+k*.035),3.5,4.5);x.stroke()}
+ // lysosomes / vesicles
+ for(const l of lys){dot(l[0],l[1],.045,'#b96bd6',.55*alpha);dot(l[0],l[1],.03,'#d79bf0',.6*alpha)}
+ for(let i=0;i<10;i++){const a=t*.2+i*.63;dot(golgi.x+Math.cos(a)*.16,golgi.y+.05+Math.sin(a)*.12,.012,'#ffd0a0',.7*alpha)}
+ // vaults: closed barrels that open for a moment
+ for(let i=0;i<6;i++){const vx=[-.6,.3,-.15,.7,-.45,.05][i],vy=[.12,-.62,.62,-.15,-.42,-.8][i]+.01*Math.sin(t*.5+i),rot=i*.9+t*.05;
+  const op=Math.max(0,Math.sin(t*.45+i*1.7))**8;drawVault(vx,vy,rot,op,alpha)}
+ // centrosome
+ dot(-0.32,0.42,.02,'#9fe3ff',.9*alpha);dot(-0.29,0.45,.02,'#9fe3ff',.9*alpha);
+ // mitochondria
+ for(const m of mito)drawMito(m[0],m[1],m[2],t,alpha);
+ // ATP sparks
+ if(opt.atp){if(Math.random()<.5){const m=mito[(Math.random()*mito.length)|0];atp.push({x:m[0],y:m[1],tx:opt.atp[0],ty:opt.atp[1],k:0})}
+  for(let i=atp.length-1;i>=0;i--){const a=atp[i];a.k+=.012;if(a.k>=1){atp.splice(i,1);continue}const px=lerp(a.x,a.tx,a.k)+.05*Math.sin(a.k*9),py=lerp(a.y,a.ty,a.k);glow(SX(px),SY(py),SS(.03),'#ffe58a',.9*alpha);}}
+ // nucleus
+ drawNucleus(t,alpha,opt);
+ x.globalAlpha=1;
+}
+function drawVault(cx,cy,rot,op,alpha){x.save();x.translate(SX(cx),SY(cy));x.rotate(rot);x.globalAlpha=alpha;const a=SS(.045),b=SS(.028),g=SS(.014)*op;
+ if(op>.05){for(let i=0;i<5;i++){x.fillStyle=i%2?'#ff9ad0':'#f2b36a';x.beginPath();x.arc((i-2)*a*.25,0,Math.max(.8,SS(.006)),0,6.283);x.fill()}}
+ for(const sg of [-1,1]){x.save();x.translate(sg*g,0);x.fillStyle='#3fb8a8';x.beginPath();x.ellipse(0,0,a,b,0,sg<0?Math.PI/2:-Math.PI/2,sg<0?Math.PI*1.5:Math.PI/2);x.fill();
+  x.strokeStyle='rgba(230,255,250,.55)';x.lineWidth=Math.max(.5,SS(.003));for(let k=1;k<4;k++){x.beginPath();x.moveTo(sg*a*k/4,-b*Math.sqrt(1-(k/4)**2));x.lineTo(sg*a*k/4,b*Math.sqrt(1-(k/4)**2));x.stroke()}x.restore()}
+ x.restore();x.globalAlpha=1}
+function drawMito(cx,cy,rot,t,alpha){x.save();x.translate(SX(cx),SY(cy));x.rotate(rot);const a=SS(.13),b=SS(.06);
+ x.globalAlpha=alpha;x.fillStyle='#d9663f';x.beginPath();x.ellipse(0,0,a,b,0,0,6.283);x.fill();
+ x.fillStyle='#f2a35a';x.beginPath();x.ellipse(0,0,a*.86,b*.72,0,0,6.283);x.fill();
+ x.strokeStyle='#a6402a';x.lineWidth=Math.max(1,SS(.008));x.beginPath();for(let i=0;i<7;i++){const px=-a*.75+i*a*.25;x.moveTo(px,-b*.6);x.quadraticCurveTo(px+a*.12,0,px,b*.6)}x.stroke();x.restore()}
+function drawNucleus(t,alpha,opt){
+ const cx=SX(NUC.x),cy=SY(NUC.y);
+ const g=x.createRadialGradient(cx,cy,0,cx,cy,SS(NUC.ri));g.addColorStop(0,'#3a2a5c');g.addColorStop(1,'#21183a');
+ x.globalAlpha=alpha;x.fillStyle=g;x.beginPath();x.arc(cx,cy,SS(NUC.ri),0,6.283);x.fill();
+ // nucleolus
+ glow(SX(NUC.x+.08),SY(NUC.y+.06),SS(.11),'#6b4ca8',.9*alpha);x.globalAlpha=alpha;
+ // chromatin with letters
+ if(!opt.noChrom)for(const ch of chrom){x.globalAlpha=alpha;x.strokeStyle='rgba(200,170,255,.25)';x.lineWidth=Math.max(1,SS(.006));x.beginPath();ch.forEach((p,i)=>{const px=SX(p.x),py=SY(p.y);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  for(const p of ch)dot(p.x,p.y,.0055,COL[p.b],.85*alpha)}
+ // two parochot
+ x.globalAlpha=alpha;
+ for(const r of [NUC.ro,NUC.ri]){x.strokeStyle=r===NUC.ro?'#b9a3ff':'#8f7bdf';x.lineWidth=Math.max(1.5,SS(.012));
+  for(let i=0;i<pores.length;i++){const a0=pores[i]+0.07,a1=pores[(i+1)%pores.length]-0.07+(i===pores.length-1?6.283:0);x.beginPath();x.arc(cx,cy,SS(r),a0,a1);x.stroke()}}
+ // pores
+ for(const a of pores){const px=SX(NUC.x+Math.cos(a)*GAP),py=SY(NUC.y+Math.sin(a)*GAP);x.strokeStyle='#e8d48a';x.lineWidth=Math.max(1,SS(.007));x.beginPath();x.arc(px,py,SS(.028),0,6.283);x.stroke()}
+ if(opt.gates){txt('7',NUC.x-NUC.ro-.07,NUC.y,Math.max(12,SS(.06)),GOLD);txt('7',NUC.x+NUC.ro+.07,NUC.y,Math.max(12,SS(.06)),GOLD)}
+ x.globalAlpha=1;
+}
+
+// ---------- the letter ----------
+function letterAt(wx,wy,sz,a=1){glow(SX(wx),SY(wy),SS(sz*2.4),'#fff1b8',.8*a);x.globalAlpha=a;txt(LET,wx,wy+sz*.05,Math.max(10,SS(sz*2)),'#fff6d8');x.globalAlpha=1}
+function methyl(wx,wy,sz,flip,a=1){x.globalAlpha=a;glow(SX(wx),SY(wy),SS(sz*2),ME,.7*a);
+ x.save();x.translate(SX(wx),SY(wy));if(flip)x.rotate(Math.PI);x.fillStyle=ME;x.font='700 '+Math.max(8,SS(sz*1.5))+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CH₃',0,0);x.restore();x.globalAlpha=1}
+
+// ---------- stage scenes ----------
+function S0(t,k){ // build from particles
+ const a=ease(k/3);drawCell(t,a,{gates:k>4});
+ if(k<3){for(let i=0;i<220;i++){const ang=i*2.4,r=lerp(2.2,wob(ang,t),ease(k/3));dot(Math.cos(ang)*r,Math.sin(ang)*r,.008,'#e9c46a',1-a)}}
+}
+function S1(t,k){drawCell(t,1,{gates:true});
+ const p=ease(k/6);const wx=lerp(-1.35,-NUC.ro-.01,p),wy=NUC.y+.12*Math.sin(p*3.14)*(1-p);
+ letterAt(wx,wy,.05);
+ if(p>.25&&p<.5){const r=wob(GATES[0],t);glow(SX(Math.cos(GATES[0])*r),SY(Math.sin(GATES[0])*r),SS(.09),'#9fe3ff',.8*Math.sin((p-.25)/.25*3.14))}
+ if(k>6){glow(SX(-NUC.ro),SY(NUC.y),SS(.12),'#fff1b8',.5+.3*Math.sin(k*6))}
+}
+function S2(t,k){drawCell(t,1,{gates:true});
+ const gx=-GAP,gy=NUC.y;
+ // consciousness point: pulsing rings
+ for(let i=0;i<3;i++){const r=((k*0.5+i/3)%1);x.strokeStyle='rgba(255,241,184,'+(1-r)*.7+')';x.lineWidth=2;x.beginPath();x.arc(SX(gx),SY(gy),SS(.03+r*.1),0,6.283);x.stroke()}
+ letterAt(gx,gy,.03);
+ const m=ease((k-2.5)/2);if(m>0){methyl(gx,gy-.06*m,.02,false,m);}
+ if(k>5){const f=ease((k-5)/1.2);x.globalAlpha=f;txt('6',gx+.07,gy+.06,Math.max(14,SS(.045)),'#9ff0b8');x.globalAlpha=f*.4;txt('9',gx-.07,gy+.06,Math.max(14,SS(.045)),'#ff9a9a');
+  x.globalAlpha=f;txt('אמת',gx+.07,gy+.1,Math.max(12,SS(.02)),'#9ff0b8');x.globalAlpha=f*.5;txt('שקר',gx-.07,gy+.1,Math.max(12,SS(.02)),'#ff9a9a');x.globalAlpha=1}
+}
+function ladder(cx,cy,w,n,hl,t,k){ // horizontal DNA ladder, hl=index of CG
+ const seqTop='ATGCCGATTACGGA'.slice(0,n),comp={A:'T',T:'A',C:'G',G:'C'};
+ const dx=w/(n-1),top=[],bot=[];
+ for(let i=0;i<n;i++){const px=cx-w/2+i*dx,yo=.006*Math.sin(i*.55+t*.6);top.push([px,cy-.03+yo]);bot.push([px,cy+.03-yo])}
+ for(const arr of [top,bot]){x.strokeStyle='rgba(185,163,255,.7)';x.lineWidth=Math.max(1,SS(.004));x.beginPath();arr.forEach((p,i)=>i?x.lineTo(SX(p[0]),SY(p[1])):x.moveTo(SX(p[0]),SY(p[1])));x.stroke()}
+ for(let i=0;i<n;i++){const b=seqTop[i],c=comp[b],[px,ty]=top[i],by=bot[i][1];
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=Math.max(1,SS(.0025));x.beginPath();x.moveTo(SX(px),SY(ty));x.lineTo(SX(px),SY(by));x.stroke();
+  dot(px,ty,.0075,COL[b]);dot(px,by,.0075,COL[c]);
+  txt(b,px,ty-.017,Math.max(11,SS(.011)),COL[b]);txt(c,px,by+.017,Math.max(11,SS(.011)),COL[c]);
+ }
+ return {x:cx-w/2+hl*dx,dx};
+}
+function S3(t,k){drawCell(t,.35,{noChrom:true});
+ const L=ladder(-0.12,-0.05,.22,14,4,t,k); // index4 = C (ATGC C...) -> seq[4]='C', [5]='G'
+ const cx=L.x,cy=-0.05;
+ const p=ease(k/2.5);
+ // letter comes from the gap (left) to C
+ if(k<3.2){const sx=lerp(-GAP+.0,cx,p),sy=lerp(cy-.09,cy-.03,p);letterAt(sx,sy,.008,1-ease((k-2.5)/.7));methyl(sx,sy-.018,.006,false,1-ease((k-2.5)/.7))}
+ const on=ease((k-2.6)/1);
+ if(on>0){
+  // highlight CG gate
+  x.globalAlpha=on;x.strokeStyle=GOLD;x.lineWidth=2;x.strokeRect(SX(cx-.006),SY(cy-.062),SS(L.dx+.012),SS(.124));x.globalAlpha=1;
+  methyl(cx,cy-.075,.011,false,on); // on C top
+  methyl(cx+L.dx,cy+.075,.011,true,on); // on C bottom (rotated 180)
+ }
+ if(k>5){const f=ease((k-5)/1.2);x.globalAlpha=f;txt('6',cx-.028,cy-.075,Math.max(16,SS(.02)),'#9ff0b8');txt('9',cx+L.dx+.028,cy+.075,Math.max(16,SS(.02)),'#9ff0b8');
+  txt('6 מעל 9 = 8',cx+L.dx/2,cy+.12,Math.max(14,SS(.015)),GOLD);x.globalAlpha=1}
+}
+function S4(t,k){drawCell(t,.3,{noChrom:true});
+ // gene: exon intron exon intron exon
+ const y=0.04,x0=-0.24,x1=0.28;const seg=[['E',.08],['I',.12],['E',.07],['I',.12],['E',.07]];
+ const tot=seg.reduce((s,v)=>s+v[1],0);
+ // DNA strip
+ let cx=x0;const parts=[];
+ for(const [tp,l] of seg){const w=l/tot*(x1-x0);parts.push({tp,a:cx,b:cx+w});cx+=w}
+ for(const pt of parts){x.fillStyle=pt.tp==='E'?'#e9c46a':'#262b40';x.fillRect(SX(pt.a),SY(y-.012),SS(pt.b-pt.a),SS(.024))}
+ txt('DNA',x0-.04,y,Math.max(12,SS(.016)),'#b9a3ff');
+ // polymerase moving
+ const pp=ease(k/4.5),px=lerp(x0,x1,pp);
+ if(pp<1){// supercoil ahead, topoisomerase relaxing it
+  for(const sg of [1,-1]){x.strokeStyle=sg>0?'#b9a3ff':'#8f7bdf';x.lineWidth=Math.max(1,SS(.004));x.beginPath();for(let i=0;i<=30;i++){const u=i/30,qx=px+.012+u*.07,qy=y+sg*.014*Math.sin(u*28+t*6)*(1-u*.4);i?x.lineTo(SX(qx),SY(qy)):x.moveTo(SX(qx),SY(qy))}x.stroke()}
+  const tx=px+.095;glow(SX(tx),SY(y),SS(.026),'#ffb347',.6+.3*Math.sin(t*8));dot(tx,y,.011,'#ffb347');
+  if(k<4.6)txt('טופואיזומראז',tx+.01,y+.04,Math.max(11,SS(.013)),'#ffb347')}
+ glow(SX(px),SY(y),SS(.03),'#7fd0ff',.9);dot(px,y,.012,'#9fe3ff');
+ if(k<4.6)txt('פולימראז',px,y-.04,Math.max(12,SS(.016)),'#9fe3ff');
+ // pre-mRNA below
+ const ry=y+.07;
+ const sp=ease((k-5)/4); // splicing progress
+ let rx=x0;
+ for(const pt of parts){const w=pt.b-pt.a;if(pt.a>px)break;const end=Math.min(pt.b,px);
+  if(pt.tp==='E'){
+   // exons slide together during splicing
+   let shift=0;const before=parts.filter(q=>q.tp==='I'&&q.b<=pt.a).reduce((s,q)=>s+(q.b-q.a),0);shift=-before*sp;
+   for(let q=pt.a;q<end;q+=.007){const b=BASES[((q*500)|0)%4];dot(q+shift,ry,.0055,COL[b])}
+  }else{
+   if(sp<=0){for(let q=pt.a;q<end;q+=.007)dot(q,ry,.005,'#4a5070')}
+   else{ // lariat around A
+    const mid=(pt.a+pt.b)/2,R=(pt.b-pt.a)/2*(1-.55*sp),lift=.05*sp;
+    const al=1-ease((k-11)/1.5);
+    const shiftL=-parts.filter(q=>q.tp==='I'&&q.b<=pt.a).reduce((s,q)=>s+(q.b-q.a),0)*sp;
+    for(let i=0;i<40;i++){const a=i/40*6.283;dot(mid+shiftL*.5+Math.cos(a)*R*.6,ry+lift+Math.sin(a)*R*.45*sp,.005,'#4a5070',al)}
+    const ax=mid+shiftL*.5+R*.6,ay=ry+lift;glow(SX(ax),SY(ay),SS(.02),'#fff1b8',.8*al);dot(ax,ay,.009,COL.A,al);
+    if(sp>.4){x.globalAlpha=al;txt('א',ax+.03,ay,Math.max(16,SS(.028)),GOLD);x.globalAlpha=1}
+   }
+  }}
+ txt('RNA',x0-.04,ry,Math.max(12,SS(.016)),'#e8dcc0');
+ // GT / AG labels
+ if(k>2&&k<9){const i1=parts[1];x.globalAlpha=ease((k-2)/1);txt('GT · 72',i1.a+.03,y-.04,Math.max(12,SS(.014)),'#9ff0b8');txt('AG · 17',i1.b-.03,y-.04,Math.max(12,SS(.014)),'#9ff0b8');x.globalAlpha=1}
+ if(sp>0&&sp<1){x.globalAlpha=Math.sin(sp*3.14);txt('ספלייסוזום',0.02,ry+.13,Math.max(13,SS(.018)),'#ff9ab0');x.globalAlpha=1}
+ if(k>10.5){x.globalAlpha=ease((k-10.5)/1);txt('השקט נחתך · הקריאה נשארת',0.02,ry+.13,Math.max(13,SS(.017)),GOLD);x.globalAlpha=1}
+}
+function S5(t,k){const rb=[0.5,0.28];drawCell(t,1,{atp:k>3?rb:null,gates:true});
+ const pore=[NUC.x+GAP,NUC.y];
+ const p=ease(k/4);
+ // mRNA string travels: from inside to pore to ribosome
+ const n=18;for(let i=0;i<n;i++){const q=cl(p*1.6-i*.04,0,1);
+  let wx,wy;if(q<.5){const u=q/.5;wx=lerp(0.12,pore[0],u);wy=lerp(0.05,pore[1],u)}else{const u=(q-.5)/.5;wx=lerp(pore[0],rb[0],u);wy=lerp(pore[1],rb[1],u)+.04*Math.sin(u*3.14)}
+  dot(wx,wy,.008,COL[BASES[i%4]])}
+ // polysome: several ribosomes along the mRNA, each with two subunits, tRNAs and a growing chain
+ const rs=[[pore[0]+.03,pore[1]+.09],[pore[0]+.075,pore[1]+.2],[rb[0],rb[1]]];
+ rs.forEach((r,j)=>{if(p<.35+j*.2)return;const age=k-(2+j*1.2);
+  glow(SX(r[0]),SY(r[1]),SS(.06),'#ff9ab0',.6);
+  x.fillStyle='#c06a84';x.beginPath();x.ellipse(SX(r[0]),SY(r[1]-.016),SS(.034),SS(.024),0,0,6.283);x.fill();
+  x.fillStyle='#e39ab0';x.beginPath();x.ellipse(SX(r[0]),SY(r[1]+.016),SS(.028),SS(.014),0,0,6.283);x.fill();
+  // tRNA dropping in
+  const ph=(t*1.2+j*.4)%1;const tyy=r[1]-.11+ph*.09;x.globalAlpha=1-ph;txt('Y',r[0]+.01,tyy,Math.max(10,SS(.03)),'#7be0a6');x.globalAlpha=1;
+  const m=Math.max(0,Math.min(20,(age*4)|0));for(let i=0;i<m;i++){const a=i*.55;dot(r[0]-.03-i*.007,r[1]-.04-.015*Math.sin(a+t),.006,i%3?'#7be0a6':'#9fe3ff')}});
+ if(k>5)txt('חלבון',rb[0]-.17,rb[1]-.06,Math.max(11,SS(.035)),'#9ff0b8');
+ txt('ריבוזומים',rb[0]+.02,rb[1]+.08,Math.max(11,SS(.035)),'#ff9ab0');
+ if(k>3){const cod=['AUG','GCC','UCC','GAU'][((t*1.2)|0)%4];txt(cod,rb[0]+.11,rb[1]-.02,Math.max(10,SS(.028)),'#e8dcc0')}
+}
+function miniCell(cx,cy,r,t,met){x.globalAlpha=1;
+ const g=x.createRadialGradient(SX(cx),SY(cy),0,SX(cx),SY(cy),SS(r));g.addColorStop(0,'#1a2a48');g.addColorStop(1,'#0c1222');x.fillStyle=g;x.beginPath();x.arc(SX(cx),SY(cy),SS(r),0,6.283);x.fill();
+ x.strokeStyle='#e9c46a';x.lineWidth=Math.max(1,SS(r*.05));x.beginPath();x.arc(SX(cx),SY(cy),SS(r),0,6.283);x.stroke();
+ x.fillStyle='#3a2a5c';x.beginPath();x.arc(SX(cx),SY(cy-r*.05),SS(r*.4),0,6.283);x.fill();
+ x.strokeStyle='#b9a3ff';x.lineWidth=Math.max(1,SS(r*.03));x.beginPath();x.arc(SX(cx),SY(cy-r*.05),SS(r*.4),0,6.283);x.stroke();x.beginPath();x.arc(SX(cx),SY(cy-r*.05),SS(r*.36),0,6.283);x.stroke();
+ for(let i=0;i<met;i++){const a=i*1.3;dot(cx+Math.cos(a)*r*.2,cy-r*.05+Math.sin(a)*r*.2,r*.05,ME)}
+}
+function S6(t,k){
+ const lv=Math.min(3,Math.floor(k/2.6)); // 0..3 => 1,2,4,8
+ const f=ease((k-lv*2.6)/1.2);
+ const n=1<<lv;const r=lv===0?.9:lv===1?.5:lv===2?.36:.24;
+ const pos=[];if(n===1)pos.push([0,0]);else if(n===2)pos.push([-.5,0],[.5,0]);else if(n===4)pos.push([-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]);else for(let i=0;i<8;i++){pos.push([-.78+(i%4)*.52,i<4?-.28:.28])}
+ const prevN=n>>1;
+ pos.forEach((p,i)=>{let cx=p[0],cy=p[1];if(lv>0&&f<1){const pp=pos.length/2;cx=lerp(p[0]*.55,p[0],f);cy=lerp(p[1]*.55,p[1],f)}miniCell(cx,cy,r*(lv===0?1:lerp(1.15,1,f)),t,5)});
+ const lab=['1','1 · 2','1 · 2 · 4','1 · 2 · 4 · 8'][lv];txt(lab,0,-.78,Math.max(16,SS(.09)),GOLD);
+ // telomere crowns shortening
+ const len=4-lv;const bx=-.36,by=.78;
+ x.fillStyle='#b9a3ff';x.fillRect(SX(bx),SY(by-.02),SS(.72),SS(.04));
+ for(let s of [-1,1])for(let i=0;i<len;i++){const tx=s<0?bx-.06-i*.11:bx+.72+.06+i*.11;txt('זזז',tx,by,Math.max(18,SS(.09)),GOLD)}
+ txt('TTAGGG · כתר 777',0,by+.1,Math.max(13,SS(.055)),'#e8dcc0');
+}
+function S7(t,k){
+ if(sex==='w'){drawCell(t,.25,{});
+  // two X chromosomes in the nucleus
+  const xs=[[-.14,0,1],[.14,0,0]];
+  for(const [cx,cy,on] of xs){x.save();x.translate(SX(cx),SY(cy));
+   x.lineCap='round';x.lineWidth=SS(.05);
+   for(const a of [.7,-.7]){x.strokeStyle=on?'#e9c46a':'#3b3f58';x.beginPath();x.moveTo(-Math.sin(a)*SS(.16),-Math.cos(a)*SS(.16));x.lineTo(Math.sin(a)*SS(.16),Math.cos(a)*SS(.16));x.stroke()}
+   x.restore();
+   if(!on){for(let i=0;i<60;i++){const a=i*.9+t*.4,r=.07+.08*((i*37)%10)/10;dot(cx+Math.cos(a)*r,cy+Math.sin(a)*r,.008,'#9a8cff',.6)}
+    txt('XIST',cx,cy+.25,Math.max(12,SS(.05)),'#b9a3ff');txt('שותק',cx,cy-.25,Math.max(12,SS(.05)),'#8a8fa5')}
+   else{glow(SX(cx),SY(cy),SS(.22),'#f2c878',.25);txt('X',cx,cy+.25,Math.max(12,SS(.05)),GOLD);txt('נקרא',cx,cy-.25,Math.max(12,SS(.05)),GOLD)}
+  }
+ }else{
+  // sperm with flagellum spinning on H+ flow
+  const hx=-.35,hy=0;
+  x.save();x.translate(SX(hx),SY(hy));const hg=x.createRadialGradient(0,0,0,0,0,SS(.16));hg.addColorStop(0,'#3a2a5c');hg.addColorStop(1,'#1b2440');x.fillStyle=hg;x.beginPath();x.ellipse(0,0,SS(.17),SS(.11),0,0,6.283);x.fill();
+  x.strokeStyle='#e9c46a';x.lineWidth=2;x.stroke();x.restore();
+  dot(hx+.2,hy,.03,'#d9663f');
+  x.strokeStyle='#e8dcc0';x.lineWidth=Math.max(1.5,SS(.012));x.beginPath();
+  for(let i=0;i<=120;i++){const u=i/120,px=hx+.22+u*1.0,py=hy+.11*u*Math.sin(u*12-t*9);i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();
+  // motor & H+
+  const mx=hx+.22,my=hy;x.save();x.translate(SX(mx),SY(my));x.rotate(t*6);x.strokeStyle=GOLD;x.lineWidth=2;for(let i=0;i<6;i++){x.rotate(1.047);x.beginPath();x.moveTo(0,0);x.lineTo(SS(.035),0);x.stroke()}x.restore();
+  for(let i=0;i<14;i++){const u=((t*.5+i/14)%1),a=i*2.4;const px=mx+Math.cos(a)*(.25*(1-u)),py=my+Math.sin(a)*(.25*(1-u));txt('H⁺',px,py,Math.max(9,SS(.03)),'#9fe3ff')}
+  txt('שוטון',hx+.7,hy-.2,Math.max(12,SS(.05)),'#e8dcc0');txt('מנוע · H⁺',mx,my+.12,Math.max(11,SS(.04)),GOLD);
+ }
+}
+function S8(t,k){drawCell(t,.6,{gates:true});const f=ease(k/2);x.globalAlpha=f;txt(LET,0,-.05,Math.max(30,SS(.22)),'#fff6d8');x.globalAlpha=1;glow(SX(0),SY(-.05),SS(.4),'#fff1b8',.25*f)}
+function SK(t,k){drawCell(t,.5,{});
+ const a0=[0.3,0.26],ang=0.75,r=wob(ang,t)*.985,a1=[Math.cos(ang)*r,Math.sin(ang)*r];
+ const L=Math.hypot(a1[0]-a0[0],a1[1]-a0[1]),ux=(a1[0]-a0[0])/L,uy=(a1[1]-a0[1])/L,nx=-uy,ny=ux;
+ // microtubule
+ for(let i=0;i<70;i++){const u=i/69;for(const o of [-1,1])dot(a0[0]+ux*L*u+nx*o*.008,a0[1]+uy*L*u+ny*o*.008,.0075,(i+(o>0?1:0))%2?'#cfe0ff':'#8fa8e0')}
+ // stepping kinesin
+ const steps=36,n=Math.min(steps,Math.floor(Math.max(0,k-1)*4)),f=(Math.max(0,k-1)*4)%1;
+ const st=L*.9/steps,base=Math.min(n,steps)*st;
+ const back=base,front=base+st;const lift=n<steps?Math.sin(f*3.14):0;
+ const fA=(n%2===0)?back+st*2*ease(f)*(n<steps?1:0):front, fB=(n%2===0)?front:back+st*2*ease(f)*(n<steps?1:0);
+ const P=u=>[a0[0]+ux*u,a0[1]+uy*u];
+ const pa=P(fA),pb=P(fB),mid=P((fA+fB)/2);
+ const hip=[mid[0]-nx*.035,mid[1]-ny*.035],ves=[mid[0]-nx*.085,mid[1]-ny*.085];
+ x.strokeStyle='#ffb36b';x.lineWidth=Math.max(1.5,SS(.006));x.beginPath();
+ x.moveTo(SX(pa[0]-nx*.008*(n%2?0:lift)),SY(pa[1]-ny*.008*(n%2?0:lift)));x.lineTo(SX(hip[0]),SY(hip[1]));x.lineTo(SX(pb[0]-nx*.008*(n%2?lift:0)),SY(pb[1]-ny*.008*(n%2?lift:0)));x.moveTo(SX(hip[0]),SY(hip[1]));x.lineTo(SX(ves[0]),SY(ves[1]));x.stroke();
+ dot(pa[0],pa[1],.008,'#ff8c42');dot(pb[0],pb[1],.008,'#ff8c42');
+ const vf=n>=steps?1-ease((k-1-steps/4)/1.5):1;
+ x.globalAlpha=vf;x.fillStyle='rgba(185,163,255,.35)';x.strokeStyle='#e9c46a';x.lineWidth=2;x.beginPath();x.arc(SX(ves[0]),SY(ves[1]),SS(.045),0,6.283);x.fill();x.stroke();
+ for(let i=0;i<7;i++){const a=i*.9+t;dot(ves[0]+Math.cos(a)*.016,ves[1]+Math.sin(a)*.016,.005,'#7be0a6',vf)}x.globalAlpha=1;
+ if(n<steps&&f<.25)glow(SX(hip[0]),SY(hip[1]),SS(.03),'#ffe58a',.9);
+ if(n>=steps){const b=ease((k-1-steps/4)/1.5);for(let i=0;i<10;i++){const a=ang+(i-4.5)*.08;dot(Math.cos(a)*(r+.02+b*.1),Math.sin(a)*(r+.02+b*.1),.006,'#7be0a6',1-b)}txt('הגיע ליעד',a1[0]-.14,a1[1]+.06,Math.max(15,SS(.03)),'#9ff0b8')}
+ txt('קינזין',hip[0]+nx*.07+.05,hip[1]+ny*.07,Math.max(15,SS(.03)),'#ffb36b');
+ txt('8 ננומטר · ATP אחד לכל צעד',.5,.28,Math.max(14,SS(.026)),GOLD);
+ txt('מיקרוטובולי',a0[0]+.02,a0[1]+.07,Math.max(13,SS(.022)),'#cfe0ff');
+}
+function SM(t,k){drawCell(t,.18,{});
+ // dark panel
+ x.fillStyle='rgba(5,6,11,.82)';x.fillRect(SX(-1.05),SY(-.78),SS(2.1),SS(1.5));
+ const yo=-.45,yi=0;
+ // membranes (bilayers)
+ const bil=(yy,col)=>{for(let i=0;i<120;i++){const xx=-1+i/119*2;dot(xx,yy-.022,.008,col);dot(xx,yy+.022,.008,col)}x.strokeStyle='rgba(233,196,106,.3)';x.lineWidth=1;for(let i=0;i<120;i+=2){const xx=-1+i/119*2;x.beginPath();x.moveTo(SX(xx),SY(yy-.014));x.lineTo(SX(xx),SY(yy+.014));x.stroke()}};
+ bil(yo,'#c99a3a');bil(yi,'#e9c46a');
+ txt('קרום חיצוני',-.78,yo-.07,Math.max(11,SS(.04)),'#c99a3a');txt('קרום פנימי',-.8,yi+.22,Math.max(11,SS(.04)),'#e9c46a');
+ txt('בין הקרומים',-.35,-.33,Math.max(10,SS(.035)),'#8a8fa5');txt('מטריקס',-.05,.5,Math.max(10,SS(.035)),'#8a8fa5');
+ // complexes
+ const cx=[-.72,-.48,-.18,.12];const cc=['#d9668f','#e8a23a','#9a6be0','#5fa8e0'];const nm=['I','II','III','IV'];
+ cx.forEach((c,i)=>{x.fillStyle=cc[i];x.beginPath();x.ellipse(SX(c),SY(yi+(i===1?.03:0)),SS(.075),SS(i===1?.05:.1),0,0,6.283);x.fill();txt(nm[i],c,yi+.15,Math.max(12,SS(.045)),cc[i])});
+ // electrons hopping I->III->IV and II->III
+ const e=(t*.6)%1;const path=e<.5?[cx[0],cx[2],e/.5]:[cx[2],cx[3],(e-.5)/.5];
+ const ex=lerp(path[0],path[1],ease(path[2]));glow(SX(ex),SY(yi-.02-.05*Math.sin(path[2]*3.14)),SS(.03),'#9ff6ff',1);
+ const e2=(t*.6+.3)%1;if(e2<.5){const ex2=lerp(cx[1],cx[2],ease(e2/.5));glow(SX(ex2),SY(yi+.03),SS(.025),'#9ff6ff',.8)}
+ txt('e⁻',ex,yi-.12,Math.max(11,SS(.04)),'#9ff6ff');
+ // protons pumped up at I, III, IV
+ for(let j=0;j<3;j++){const c=[cx[0],cx[2],cx[3]][j];for(let i=0;i<3;i++){const u=((t*.7+i/3+j*.2)%1);txt('H⁺',c+(i-1)*.03,lerp(yi+.05,yo+.06,u),Math.max(9,SS(.03)),'#ffe58a')}}
+ // proton cloud in intermembrane space
+ for(let i=0;i<26;i++){const xx=-.95+((i*0.37+t*.03)%1)*1.9,yy=-.22+.12*Math.sin(i*1.7+t*.5);dot(xx,yy,.007,'#ffe58a',.55)}
+ // water at IV
+ const wv=(t*.5)%1;x.globalAlpha=Math.sin(wv*3.14);txt('O₂ + H⁺ + e⁻ → H₂O',cx[3],yi+.3+wv*.06,Math.max(11,SS(.04)),'#9fe3ff');x.globalAlpha=1;
+ dot(cx[3]+.0,yi+.42,.02,'#5fa8e0');dot(cx[3]-.025,yi+.44,.012,'#e8f6ff');dot(cx[3]+.025,yi+.44,.012,'#e8f6ff');
+ // ATP synthase
+ const sx=.6,rot=t*2.2;
+ x.save();x.translate(SX(sx),SY(yi));x.fillStyle='#2ec4b6';x.beginPath();x.ellipse(0,0,SS(.1),SS(.045),0,0,6.283);x.fill();
+ for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;const px=Math.cos(a)*SS(.085),py=Math.sin(a)*SS(.035);x.fillStyle=Math.sin(a)>0?'#7ff0e0':'#1a8f85';x.beginPath();x.arc(px,py,SS(.016),0,6.283);x.fill()}x.restore();
+ x.fillStyle='#ffb36b';x.fillRect(SX(sx-.012),SY(yi+.04),SS(.024),SS(.13));
+ for(let i=0;i<3;i++){const a=i*2.094+rot*.0;x.fillStyle=i===((rot/2.094|0)%3)?'#ff7aa8':'#c25a86';x.beginPath();x.ellipse(SX(sx+Math.cos(a+1.57)*.05),SY(yi+.22+Math.sin(a+1.57)*.025),SS(.05),SS(.06),0,0,6.283);x.fill()}
+ x.fillStyle='#3a5aa8';x.fillRect(SX(sx+.1),SY(yi-.05),SS(.018),SS(.3));
+ // protons falling through synthase
+ for(let i=0;i<4;i++){const u=((t*.9+i/4)%1);txt('H⁺',sx-.12+.02*Math.sin(u*6),lerp(yo+.08,yi-.04,u),Math.max(9,SS(.03)),'#ffe58a')}
+ // ATP out
+ for(let i=0;i<3;i++){const u=((t*.66+i/3)%1);x.globalAlpha=1-u;txt('ATP',sx+.05+u*.25,yi+.3+u*.18,Math.max(10,SS(.035)),'#ffe58a');x.globalAlpha=1}
+ txt('ATP סינתאז',sx,yi+.46,Math.max(13,SS(.045)),'#2ec4b6');
+ txt('טבעת של 8 · 3 ATP בכל סיבוב',sx-.1,yi+.58,Math.max(12,SS(.038)),GOLD);
+}
+function SB(t,k){ // one breath
+ // bronchial tree
+ const segs=[];(function br(x0,y0,a,l,d){const x1=x0+Math.cos(a)*l,y1=y0+Math.sin(a)*l;segs.push([x0,y0,x1,y1,d]);if(d<5){br(x1,y1,a-.45,l*.72,d+1);br(x1,y1,a+.45,l*.72,d+1)}})(-0.35,-0.85,Math.PI/2,.32,0);
+ for(const g of segs){x.strokeStyle='rgba(255,150,150,.75)';x.lineWidth=Math.max(1,SS(.03/(g[4]+1)));x.beginPath();x.moveTo(SX(g[0]),SY(g[1]));x.lineTo(SX(g[2]),SY(g[3]));x.stroke();if(g[4]===5)dot(g[2],g[3],.022,'#ff9a9a',.55)}
+ txt('עץ הסימפונים',-.35,-.95,Math.max(13,SS(.05)),'#ffb0b0');
+ // O2 path: down the main branch to a leaf
+ const leaf=segs.filter(g=>g[4]===5)[11];const path=[[-0.35,-0.85]];let cur=leaf;
+ const chain=[];for(let g=leaf;g;){chain.unshift(g);g=segs.find(q=>Math.abs(q[2]-g[0])<1e-9&&Math.abs(q[3]-g[1])<1e-9)}
+ chain.forEach(g=>path.push([g[2],g[3]]));
+ const capY=leaf[3]+.12;
+ path.push([leaf[2],capY]);
+ const rbcStart=[leaf[2],capY],cellPos=[.65,.55];
+ const p=cl(k/5,0,1);
+ const seg=Math.min(path.length-2,Math.floor(p*(path.length-1))),u=p*(path.length-1)-seg;
+ let ox=lerp(path[seg][0],path[seg+1][0],u),oy=lerp(path[seg][1],path[seg+1][1],u);
+ // capillary
+ x.strokeStyle='rgba(200,60,70,.6)';x.lineWidth=Math.max(2,SS(.05));x.beginPath();x.moveTo(SX(leaf[2]-.3),SY(capY));x.quadraticCurveTo(SX(.3),SY(capY+.05),SX(cellPos[0]),SY(cellPos[1]));x.stroke();
+ // RBC
+ const q=ease((k-5.5)/4);const rx=q>0?lerp(rbcStart[0],cellPos[0]-.12,q):leaf[2]-.12+.12*ease((k-4)/1.5),ry=q>0?lerp(capY,cellPos[1]-.02,q)+.05*Math.sin(q*3.14):capY;
+ x.fillStyle='#c0303a';x.beginPath();x.ellipse(SX(rx),SY(ry),SS(.07),SS(.045),0,0,6.283);x.fill();x.fillStyle='#8a1f28';x.beginPath();x.ellipse(SX(rx),SY(ry),SS(.035),SS(.02),0,0,6.283);x.fill();
+ if(p>=1){ox=rx;oy=ry-.02}
+ glow(SX(ox),SY(oy),SS(.04),'#ffffff',.7);dot(ox-.012,oy,.012,'#ff4d4d');dot(ox+.012,oy,.012,'#ff4d4d');txt('O₂',ox,oy-.05,Math.max(12,SS(.04)),'#ffffff');
+ if(k>5){x.globalAlpha=ease((k-5)/1);txt('המוגלובין · ברזל',rx,ry+.1,Math.max(12,SS(.04)),'#ff9a9a');x.globalAlpha=1}
+ // our cell waiting
+ const ca=ease((k-6)/3);if(ca>0){x.globalAlpha=ca;x.strokeStyle='#e9c46a';x.lineWidth=2;x.beginPath();x.arc(SX(cellPos[0]),SY(cellPos[1]),SS(.16),0,6.283);x.stroke();x.fillStyle='#3a2a5c';x.beginPath();x.arc(SX(cellPos[0]),SY(cellPos[1]),SS(.06),0,6.283);x.fill();x.globalAlpha=1;txt('התא',cellPos[0],cellPos[1]+.22,Math.max(12,SS(.045)),GOLD)}
+}
+function SN(t,k){ // neuron, light gate, synapse
+ const pre=[0,-.38],post=[0,.42];
+ // axon
+ x.strokeStyle='#5d7fd0';x.lineWidth=Math.max(3,SS(.07));x.beginPath();x.moveTo(SX(0),SY(-1.1));x.lineTo(SX(0),SY(pre[1]-.15));x.stroke();
+ const bulb=(c,flip)=>{x.save();x.translate(SX(c[0]),SY(c[1]));if(flip)x.scale(1,-1);const g=x.createLinearGradient(0,-SS(.3),0,SS(.2));g.addColorStop(0,'#2a4aa0');g.addColorStop(1,'#7fa6ff');x.fillStyle=g;x.beginPath();x.moveTo(-SS(.05),-SS(.3));x.quadraticCurveTo(-SS(.3),SS(.0),-SS(.2),SS(.2));x.lineTo(SS(.2),SS(.2));x.quadraticCurveTo(SS(.3),0,SS(.05),-SS(.3));x.closePath();x.fill();x.restore()};
+ bulb(pre,false);bulb(post,true);
+ // light gate (channelrhodopsin) on axon membrane
+ const gy=-.8;const open=ease((k-2)/.6);
+ x.fillStyle='#2ec4b6';x.fillRect(SX(-.06),SY(gy-.04),SS(.035),SS(.08));x.fillRect(SX(.025+.0*open),SY(gy-.04),SS(.035),SS(.08));
+ if(open>0){x.fillStyle='#05060b';x.fillRect(SX(-.025),SY(gy-.04),SS(.05*open),SS(.08))}
+ // photon
+ if(k<2.2){const u=k/2;x.strokeStyle='#fff3a0';x.lineWidth=2;x.beginPath();for(let i=0;i<=40;i++){const v=i/40,px=lerp(-.9,-.07,u)-.25+v*.25,py=gy+.03*Math.sin(v*20-t*20);i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();glow(SX(lerp(-.9,-.07,u)),SY(gy),SS(.05),'#fff3a0',1)}
+ txt('פוטון',-.55,gy-.1,Math.max(13,SS(.045)),'#fff3a0');txt('שער של אור',.32,gy,Math.max(13,SS(.045)),'#2ec4b6');
+ // ions + signal wave
+ if(k>2.2){for(let i=0;i<5;i++){const u=((t*.8+i/5)%1);txt('+',-.01+.0,gy+u*.15-.05,Math.max(11,SS(.04)),'#ffe58a')}
+  const w=cl((k-2.6)/2,0,1);glow(SX(0),SY(lerp(gy,pre[1],w)),SS(.09),'#fff1b8',.9*(1-ease((k-4.6)/.6)))}
+ // vesicles release
+ const rel=ease((k-4.6)/1.2);
+ for(let i=0;i<9;i++){const a=i*.7,vx=Math.cos(a)*.09,vy=pre[1]+.05+Math.sin(a)*.04;const ty=lerp(vy,pre[1]+.25+.02*Math.sin(i),rel);dot(vx*(1+rel*.6),ty,.013,'#ffe58a',rel>.95?1-ease((k-6.5)/1):1)}
+ txt('סינפסה',.38,(pre[1]+post[1])/2,Math.max(12,SS(.045)),'#8a8fa5');
+ // receptors light, letter passes
+ const rec=ease((k-6)/1);for(let i=-3;i<=3;i++)dot(i*.05,post[1]-.2,.014,rec>0?'#9ff0b8':'#3a5a7a',.5+.5*rec);
+ if(k>7){const u=ease((k-7)/2);letterAt(0,lerp(post[1]-.15,post[1]+.25,u),.06)}
+ txt('התא הבא',.38,post[1]+.15,Math.max(12,SS(.045)),'#9fb8ff');
+}
+const SC=[SB,S0,S1,S2,S3,S4,S5,SK,SM,S6,S7,SN,S8];
+
+// ---------- loop ----------
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ if(playing){st+=dt;if(st>ST[si].d)go(si+1)}
+ const z=1-Math.pow(.0015,dt);cam.x=lerp(cam.x,camT.x,z);cam.y=lerp(cam.y,camT.y,z);cam.s=Math.exp(lerp(Math.log(cam.s),Math.log(camT.s),z));
+ x.fillStyle='#05060b';x.fillRect(0,0,W,H);
+ // stars
+ for(let i=0;i<70;i++){const sx=(i*137.5)%W,sy=(i*91.7+i*i)%H;x.fillStyle='rgba(255,255,255,'+(.15+.15*Math.sin(T+i))+')';x.fillRect(sx,sy,1.2,1.2)}
+ SC[si](T,st);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

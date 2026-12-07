@@ -128,7 +128,9 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button id="mic">🎤 דבר</button>
   <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
+  <a id="cellLink" href="cell.html" style="color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🧬 תא · מסע של אות</a>
 </div>
+<script>document.getElementById('cellLink').onclick=function(e){var l=((document.getElementById('bl')||{}).textContent||'א').trim().charAt(0);if(!/[\u05D0-\u05EA]/.test(l))l='א';this.href='cell.html?l='+encodeURIComponent(l)};</script>
 <div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>
 
 <div class="hshem" id="hs"><b>ה׳</b><span>אני איתך</span></div>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מסך · SES</title>
+<meta name="description" content="מסך: בראשית, ה׳, בוקר, נשימה, צליל, מסך וערב. דף של מאיר ולד ב-SES · Sentio Ergo Sum. להרגעה בלבד, לא טיפול.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#05060b;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:2px 0 0;font-size:22px;color:#f2c878;font-weight:700}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:6px;pointer-events:auto}
+.dots button{font-family:inherit;background:#11131d;color:#c9a85a;border:1px solid #c9a85a44;border-radius:12px;padding:2px 9px;font-size:13px;cursor:pointer}
+.dots button.on{background:#c9a85a;color:#05060b}
+button,input{font-family:inherit}
+.btn{background:#11131d;color:#e8dcc0;border:1px solid #c9a85a55;border-radius:16px;padding:5px 14px;font-size:15px;cursor:pointer}
+.btn.on{background:#c9a85a;color:#05060b}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0d16cc;border:1px solid #c9a85a44;border-radius:14px;padding:10px 14px;font-size:16.5px;line-height:1.55;backdrop-filter:blur(6px)}
+.cap b{color:#f2c878}
+.ctl{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5;pointer-events:none}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px}
+.panel{position:fixed;top:calc(104px + env(safe-area-inset-top));left:12px;right:12px;max-width:620px;margin:0 auto;display:none;text-align:center}
+.panel.on{display:block}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+#pm{bottom:calc(180px + env(safe-area-inset-bottom));overflow:auto;background:#0b0d16dd;border:1px solid #c9a85a33;border-radius:14px;padding:12px;text-align:right}
+#pm h3{margin:0 0 4px;color:#f2c878;font-size:17px}
+.modeh{color:#e8dcc0;font-size:15px;line-height:1.6;margin:0 0 10px}
+.lets{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+.lets button{width:34px;height:34px;font-size:19px;background:#11131d;color:#e8dcc0;border:1px solid #c9a85a44;border-radius:8px;cursor:pointer;padding:0}
+.lets button.on{background:#c9a85a;color:#05060b}
+.vs{font-size:18px;line-height:1.75;color:#eef0f6;margin:6px 0 10px}
+.vs span{color:#8a8fa5;font-size:13px;margin-left:6px}
+.me{border-top:1px solid #c9a85a33;padding-top:8px;color:#f2c878;font-size:18px;line-height:1.6}
+.me small{display:block;color:#8a8fa5;font-size:12.5px}
+input[type=text]{background:#11131d;color:#eef0f6;border:1px solid #c9a85a66;border-radius:10px;padding:6px 10px;font-size:16px;width:9em}
+.ss{color:#e8dcc0;font-size:14px;margin-top:6px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>מסך</h1><div class="dots" id="dots"></div></div>
+<a class="home" href="adam.html">SES ›</a>
+<div class="panel" id="pm">
+ <p class="modeh"><b style="color:#f2c878">לפני שהרגליים נוגעות ברצפה:</b> "מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה, רַבָּה אֱמוּנָתֶךָ". ואחר כך מים, מכלי לכלי.</p>
+ <h3>אות ליום · תהלים קי״ט</h3>
+ <div class="lets" id="lets"></div>
+ <div class="vs" id="vs"></div>
+ <div class="me">השם שלך: <input type="text" id="nm" value="מאיר" maxlength="20"><div id="mes"></div>
+ <small>לא "אני", אלא בשמך: המילים שייכות לבעלים, ואתה הצופה שמשתמש בהן. (דיבור עצמי בגוף שלישי נחקר כמוריד תגובה רגשית: Kross 2014, Moser 2017.)</small></div>
+</div>
+<div class="panel" id="pn"><div class="mini"><button class="btn on" data-m="426">4-2-6 · הרגעה</button><button class="btn" data-m="box">קופסה 4-4-4-4 · ריכוז</button><button class="btn" id="hum">מממ בנשיפה</button></div></div>
+<div class="panel" id="ps"><div class="mini"><button class="btn" id="play">▶ הפעלה</button><button class="btn" id="eve">🌙 ערב</button><label class="ss">עוצמה <input type="range" id="vol" min="0" max="100" value="25" style="width:90px;vertical-align:middle"></label></div><div class="ss" id="sinfo">🎧 עם אוזניות</div></div>
+<div class="panel" id="pk"><div class="mini"><input type="text" id="kw" placeholder="מה מכביד?" maxlength="24"><button class="btn" id="kno">לא שלי ↩</button><button class="btn" id="kyes">שלי ↓</button></div></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button class="btn" id="prev">‹ הקודם</button><button class="btn" id="next">הבא ›</button></div>
+<div class="foot">להרגעה בלבד, לא טיפול רפואי · המודל של מאיר ולד · <a href="cell.html" style="color:#c9a85a;pointer-events:auto">🧬 תא</a></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H,R,CX,CY,DPR;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);R=Math.min(W,H*0.62)*0.42;CX=W/2;CY=H*0.44}
+addEventListener('resize',rs);rs();
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const GOLD='#f2c878';
+const SX=v=>CX+v*R,SY=v=>CY+v*R,SS=v=>v*R;
+function glow(px,py,r,c,a){if(r<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+function dot(wx,wy,r,c,a=1){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(SX(wx),SY(wy),Math.max(.6,SS(r)),0,6.283);x.fill();x.globalAlpha=1}
+function txt(s,wx,wy,px,c,al='center'){x.direction=/[֐-׿]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign=al;x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
+const BL=['ב','ר','א','ש','י','ת'];
+const PS=["אַשְׁרֵי תְמִימֵי־דָרֶךְ הַהֹלְכִים בְּתוֹרַת יְהֹוָה׃", "אַשְׁרֵי נֹצְרֵי עֵדֹתָיו בְּכׇל־לֵב יִדְרְשׁוּהוּ׃", "אַף לֹא־פָעֲלוּ עַוְלָה בִּדְרָכָיו הָלָכוּ׃", "אַתָּה צִוִּיתָה פִקֻּדֶיךָ לִשְׁמֹר מְאֹד׃", "אַחֲלַי יִכֹּנוּ דְרָכָי לִשְׁמֹר חֻקֶּיךָ׃", "אָז לֹא־אֵבוֹשׁ בְּהַבִּיטִי אֶל־כׇּל־מִצְוֺתֶיךָ׃", "אוֹדְךָ בְּיֹשֶׁר לֵבָב בְּלׇמְדִי מִשְׁפְּטֵי צִדְקֶךָ׃", "אֶת־חֻקֶּיךָ אֶשְׁמֹר אַל־תַּעַזְבֵנִי עַד־מְאֹד׃", "בַּמֶּה יְזַכֶּה־נַּעַר אֶת־אׇרְחוֹ לִשְׁמֹר כִּדְבָרֶךָ׃", "בְּכׇל־לִבִּי דְרַשְׁתִּיךָ אַל־תַּשְׁגֵּנִי מִמִּצְוֺתֶיךָ׃", "בְּלִבִּי צָפַנְתִּי אִמְרָתֶךָ לְמַעַן לֹא אֶחֱטָא־לָךְ׃", "בָּרוּךְ אַתָּה יְהֹוָה לַמְּדֵנִי חֻקֶּיךָ׃", "בִּשְׂפָתַי סִפַּרְתִּי כֹּל מִשְׁפְּטֵי־פִיךָ׃", "בְּדֶרֶךְ עֵדְוֺתֶיךָ שַּׂשְׂתִּי כְּעַל כׇּל־הוֹן׃", "בְּפִקּוּדֶיךָ אָשִׂיחָה וְאַבִּיטָה אֹרְחֹתֶיךָ׃", "בְּחֻקֹּתֶיךָ אֶשְׁתַּעֲשָׁע לֹא אֶשְׁכַּח דְּבָרֶךָ׃", "גְּמֹל עַל־עַבְדְּךָ אֶחְיֶה וְאֶשְׁמְרָה דְבָרֶךָ׃", "גַּל־עֵינַי וְאַבִּיטָה נִפְלָאוֹת מִתּוֹרָתֶךָ׃", "גֵּר אָנֹכִי בָאָרֶץ אַל־תַּסְתֵּר מִמֶּנִּי מִצְוֺתֶיךָ׃", "גָּרְסָה נַפְשִׁי לְתַאֲבָה אֶל־מִשְׁפָּטֶיךָ בְכׇל־עֵת׃", "גָּעַרְתָּ זֵדִים אֲרוּרִים הַשֹּׁגִים מִמִּצְוֺתֶיךָ׃", "גַּל מֵעָלַי חֶרְפָּה וָבוּז כִּי עֵדֹתֶיךָ נָצָרְתִּי׃", "גַּם יָשְׁבוּ שָׂרִים בִּי נִדְבָּרוּ עַבְדְּךָ יָשִׂיחַ בְּחֻקֶּיךָ׃", "גַּם־עֵדֹתֶיךָ שַׁעֲשֻׁעָי אַנְשֵׁי עֲצָתִי׃", "דָּבְקָה לֶעָפָר נַפְשִׁי חַיֵּנִי כִּדְבָרֶךָ׃", "דְּרָכַי סִפַּרְתִּי וַתַּעֲנֵנִי לַמְּדֵנִי חֻקֶּיךָ׃", "דֶּרֶךְ־פִּקּוּדֶיךָ הֲבִינֵנִי וְאָשִׂיחָה בְּנִפְלְאוֹתֶיךָ׃", "דָּלְפָה נַפְשִׁי מִתּוּגָה קַיְּמֵנִי כִּדְבָרֶךָ׃", "דֶּרֶךְ־שֶׁקֶר הָסֵר מִמֶּנִּי וְתוֹרָתְךָ חׇנֵּנִי׃", "דֶּרֶךְ־אֱמוּנָה בָחָרְתִּי מִשְׁפָּטֶיךָ שִׁוִּיתִי׃", "דָּבַקְתִּי בְעֵדְוֺתֶיךָ יְהֹוָה אַל־תְּבִישֵׁנִי׃", "דֶּרֶךְ־מִצְוֺתֶיךָ אָרוּץ כִּי תַרְחִיב לִבִּי׃", "הוֹרֵנִי יְהֹוָה דֶּרֶךְ חֻקֶּיךָ וְאֶצְּרֶנָּה עֵקֶב׃", "הֲבִינֵנִי וְאֶצְּרָה תוֹרָתֶךָ וְאֶשְׁמְרֶנָּה בְכׇל־לֵב׃", "הַדְרִיכֵנִי בִּנְתִיב מִצְוֺתֶיךָ כִּי־בוֹ חָפָצְתִּי׃", "הַט־לִבִּי אֶל־עֵדְוֺתֶיךָ וְאַל אֶל־בָּצַע׃", "הַעֲבֵר עֵינַי מֵרְאוֹת שָׁוְא בִּדְרָכֶךָ חַיֵּנִי׃", "הָקֵם לְעַבְדְּךָ אִמְרָתֶךָ אֲשֶׁר לְיִרְאָתֶךָ׃", "הַעֲבֵר חֶרְפָּתִי אֲשֶׁר יָגֹרְתִּי כִּי מִשְׁפָּטֶיךָ טוֹבִים׃", "הִנֵּה תָּאַבְתִּי לְפִקֻּדֶיךָ בְּצִדְקָתְךָ חַיֵּנִי׃", "וִיבֹאֻנִי חֲסָדֶךָ יְהֹוָה תְּשׁוּעָתְךָ כְּאִמְרָתֶךָ׃", "וְאֶעֱנֶה חֹרְפִי דָבָר כִּי־בָטַחְתִּי בִּדְבָרֶךָ׃", "וְאַל־תַּצֵּל מִפִּי דְבַר־אֱמֶת עַד־מְאֹד כִּי לְמִשְׁפָּטֶךָ יִחָלְתִּי׃", "וְאֶשְׁמְרָה תוֹרָתְךָ תָמִיד לְעוֹלָם וָעֶד׃", "וְאֶתְהַלְּכָה בָרְחָבָה כִּי פִקֻּדֶיךָ דָרָשְׁתִּי׃", "וַאֲדַבְּרָה בְעֵדֹתֶיךָ נֶגֶד מְלָכִים וְלֹא אֵבוֹשׁ׃", "וְאֶשְׁתַּעֲשַׁע בְּמִצְוֺתֶיךָ אֲשֶׁר אָהָבְתִּי׃", "וְאֶשָּׂא־כַפַּי אֶל־מִצְוֺתֶיךָ אֲשֶׁר אָהָבְתִּי וְאָשִׂיחָה בְחֻקֶּיךָ׃", "זְכֹר־דָּבָר לְעַבְדֶּךָ עַל אֲשֶׁר יִחַלְתָּנִי׃", "זֹאת נֶחָמָתִי בְעׇנְיִי כִּי אִמְרָתְךָ חִיָּתְנִי׃", "זֵדִים הֱלִיצֻנִי עַד־מְאֹד מִתּוֹרָתְךָ לֹא נָטִיתִי׃", "זָכַרְתִּי מִשְׁפָּטֶיךָ מֵעוֹלָם יְהֹוָה וָאֶתְנֶחָם׃", "זַלְעָפָה אֲחָזַתְנִי מֵרְשָׁעִים עֹזְבֵי תּוֹרָתֶךָ׃", "זְמִרוֹת הָיוּ־לִי חֻקֶּיךָ בְּבֵית מְגוּרָי׃", "זָכַרְתִּי בַלַּיְלָה שִׁמְךָ יְהֹוָה וָאֶשְׁמְרָה תּוֹרָתֶךָ׃", "זֹאת הָיְתָה־לִּי כִּי פִקֻּדֶיךָ נָצָרְתִּי׃", "חֶלְקִי יְהֹוָה אָמַרְתִּי לִשְׁמֹר דְּבָרֶיךָ׃", "חִלִּיתִי פָנֶיךָ בְכׇל־לֵב חׇנֵּנִי כְּאִמְרָתֶךָ׃", "חִשַּׁבְתִּי דְרָכָי וָאָשִׁיבָה רַגְלַי אֶל־עֵדֹתֶיךָ׃", "חַשְׁתִּי וְלֹא הִתְמַהְמָהְתִּי לִשְׁמֹר מִצְוֺתֶיךָ׃", "חֶבְלֵי רְשָׁעִים עִוְּדֻנִי תּוֹרָתְךָ לֹא שָׁכָחְתִּי׃", "חֲצוֹת־לַיְלָה אָקוּם לְהוֹדוֹת לָךְ עַל מִשְׁפְּטֵי צִדְקֶךָ׃", "חָבֵר אָנִי לְכׇל־אֲשֶׁר יְרֵאוּךָ וּלְשֹׁמְרֵי פִּקּוּדֶיךָ׃", "חַסְדְּךָ יְהֹוָה מָלְאָה הָאָרֶץ חֻקֶּיךָ לַמְּדֵנִי׃", "טוֹב עָשִׂיתָ עִם־עַבְדְּךָ יְהֹוָה כִּדְבָרֶךָ׃", "טוּב טַעַם וָדַעַת לַמְּדֵנִי כִּי בְמִצְוֺתֶיךָ הֶאֱמָנְתִּי׃", "טֶרֶם אֶעֱנֶה אֲנִי שֹׁגֵג וְעַתָּה אִמְרָתְךָ שָׁמָרְתִּי׃", "טוֹב־אַתָּה וּמֵטִיב לַמְּדֵנִי חֻקֶּיךָ׃", "טָפְלוּ עָלַי שֶׁקֶר זֵדִים אֲנִי בְּכׇל־לֵב אֶצֹּר פִּקּוּדֶיךָ׃", "טָפַשׁ כַּחֵלֶב לִבָּם אֲנִי תּוֹרָתְךָ שִׁעֲשָׁעְתִּי׃", "טוֹב־לִי כִי־עֻנֵּיתִי לְמַעַן אֶלְמַד חֻקֶּיךָ׃", "טוֹב־לִי תוֹרַת־פִּיךָ מֵאַלְפֵי זָהָב וָכָסֶף׃", "יָדֶיךָ עָשׂוּנִי וַיְכוֹנְנוּנִי הֲבִינֵנִי וְאֶלְמְדָה מִצְוֺתֶיךָ׃", "יְרֵאֶיךָ יִרְאוּנִי וְיִשְׂמָחוּ כִּי לִדְבָרְךָ יִחָלְתִּי׃", "יָדַעְתִּי יְהֹוָה כִּי־צֶדֶק מִשְׁפָּטֶיךָ וֶאֱמוּנָה עִנִּיתָנִי׃", "יְהִי־נָא חַסְדְּךָ לְנַחֲמֵנִי כְּאִמְרָתְךָ לְעַבְדֶּךָ׃", "יְבֹאוּנִי רַחֲמֶיךָ וְאֶחְיֶה כִּי־תוֹרָתְךָ שַׁעֲשֻׁעָי׃", "יֵבֹשׁוּ זֵדִים כִּי־שֶׁקֶר עִוְּתוּנִי אֲנִי אָשִׂיחַ בְּפִקּוּדֶיךָ׃", "יָשׁוּבוּ לִי יְרֵאֶיךָ וְיֹדְעֵי עֵדֹתֶיךָ׃", "יְהִי־לִבִּי תָמִים בְּחֻקֶּיךָ לְמַעַן לֹא אֵבוֹשׁ׃", "כָּלְתָה לִתְשׁוּעָתְךָ נַפְשִׁי לִדְבָרְךָ יִחָלְתִּי׃", "כָּלוּ עֵינַי לְאִמְרָתֶךָ לֵאמֹר מָתַי תְּנַחֲמֵנִי׃", "כִּי־הָיִיתִי כְּנֹאד בְּקִיטוֹר חֻקֶּיךָ לֹא שָׁכָחְתִּי׃", "כַּמָּה יְמֵי־עַבְדֶּךָ מָתַי תַּעֲשֶׂה בְרֹדְפַי מִשְׁפָּט׃", "כָּרוּ־לִי זֵדִים שִׁיחוֹת אֲשֶׁר לֹא כְתוֹרָתֶךָ׃", "כׇּל־מִצְוֺתֶיךָ אֱמוּנָה שֶׁקֶר רְדָפוּנִי עׇזְרֵנִי׃", "כִּמְעַט כִּלּוּנִי בָאָרֶץ וַאֲנִי לֹא־עָזַבְתִּי פִקֻּדֶיךָ׃", "כְּחַסְדְּךָ חַיֵּנִי וְאֶשְׁמְרָה עֵדוּת פִּיךָ׃", "לְעוֹלָם יְהֹוָה דְּבָרְךָ נִצָּב בַּשָּׁמָיִם׃", "לְדֹר וָדֹר אֱמוּנָתֶךָ כּוֹנַנְתָּ אֶרֶץ וַתַּעֲמֹד׃", "לְמִשְׁפָּטֶיךָ עָמְדוּ הַיּוֹם כִּי הַכֹּל עֲבָדֶיךָ׃", "לוּלֵי תוֹרָתְךָ שַׁעֲשֻׁעָי אָז אָבַדְתִּי בְעׇנְיִי׃", "לְעוֹלָם לֹא־אֶשְׁכַּח פִּקּוּדֶיךָ כִּי בָם חִיִּיתָנִי׃", "לְךָ־אֲנִי הוֹשִׁיעֵנִי כִּי פִקּוּדֶיךָ דָרָשְׁתִּי׃", "לִי קִוּוּ רְשָׁעִים לְאַבְּדֵנִי עֵדֹתֶיךָ אֶתְבּוֹנָן׃", "לְכׇל־תִּכְלָה רָאִיתִי קֵץ רְחָבָה מִצְוָתְךָ מְאֹד׃", "מָה־אָהַבְתִּי תוֹרָתֶךָ כׇּל־הַיּוֹם הִיא שִׂיחָתִי׃", "מֵאֹיְבַי תְּחַכְּמֵנִי מִצְוֺתֶךָ כִּי לְעוֹלָם הִיא־לִי׃", "מִכׇּל־מְלַמְּדַי הִשְׂכַּלְתִּי כִּי עֵדְוֺתֶיךָ שִׂיחָה לִי׃", "מִזְּקֵנִים אֶתְבּוֹנָן כִּי פִקּוּדֶיךָ נָצָרְתִּי׃", "מִכׇּל־אֹרַח רָע כָּלִאתִי רַגְלָי לְמַעַן אֶשְׁמֹר דְּבָרֶךָ׃", "מִמִּשְׁפָּטֶיךָ לֹא־סָרְתִּי כִּי־אַתָּה הוֹרֵתָנִי׃", "מַה־נִּמְלְצוּ לְחִכִּי אִמְרָתֶךָ מִדְּבַשׁ לְפִי׃", "מִפִּקּוּדֶיךָ אֶתְבּוֹנָן עַל־כֵּן שָׂנֵאתִי כׇּל־אֹרַח שָׁקֶר׃", "נֵר־לְרַגְלִי דְבָרֶךָ וְאוֹר לִנְתִיבָתִי׃", "נִשְׁבַּעְתִּי וָאֲקַיֵּמָה לִשְׁמֹר מִשְׁפְּטֵי צִדְקֶךָ׃", "נַעֲנֵיתִי עַד־מְאֹד יְהֹוָה חַיֵּנִי כִדְבָרֶךָ׃", "נִדְבוֹת פִּי רְצֵה־נָא יְהֹוָה וּמִשְׁפָּטֶיךָ לַמְּדֵנִי׃", "נַפְשִׁי בְכַפִּי תָמִיד וְתוֹרָתְךָ לֹא שָׁכָחְתִּי׃", "נָתְנוּ רְשָׁעִים פַּח לִי וּמִפִּקּוּדֶיךָ לֹא תָעִיתִי׃", "נָחַלְתִּי עֵדְוֺתֶיךָ לְעוֹלָם כִּי־שְׂשׂוֹן לִבִּי הֵמָּה׃", "נָטִיתִי לִבִּי לַעֲשׂוֹת חֻקֶּיךָ לְעוֹלָם עֵקֶב׃", "סֵעֲפִים שָׂנֵאתִי וְתוֹרָתְךָ אָהָבְתִּי׃", "סִתְרִי וּמָגִנִּי אָתָּה לִדְבָרְךָ יִחָלְתִּי׃", "סוּרוּ־מִמֶּנִּי מְרֵעִים וְאֶצְּרָה מִצְוֺת אֱלֹהָי׃", "סׇמְכֵנִי כְאִמְרָתְךָ וְאֶחְיֶה וְאַל־תְּבִישֵׁנִי מִשִּׂבְרִי׃", "סְעָדֵנִי וְאִוָּשֵׁעָה וְאֶשְׁעָה בְחֻקֶּיךָ תָמִיד׃", "סָלִיתָ כׇּל־שׁוֹגִים מֵחֻקֶּיךָ כִּי־שֶׁקֶר תַּרְמִיתָם׃", "סִגִים הִשְׁבַּתָּ כׇל־רִשְׁעֵי־אָרֶץ לָכֵן אָהַבְתִּי עֵדֹתֶיךָ׃", "סָמַר מִפַּחְדְּךָ בְשָׂרִי וּמִמִּשְׁפָּטֶיךָ יָרֵאתִי׃", "עָשִׂיתִי מִשְׁפָּט וָצֶדֶק בַּל־תַּנִּיחֵנִי לְעֹשְׁקָי׃", "עֲרֹב עַבְדְּךָ לְטוֹב אַל־יַעַשְׁקֻנִי זֵדִים׃", "עֵינַי כָּלוּ לִישׁוּעָתֶךָ וּלְאִמְרַת צִדְקֶךָ׃", "עֲשֵׂה עִם־עַבְדְּךָ כְחַסְדֶּךָ וְחֻקֶּיךָ לַמְּדֵנִי׃", "עַבְדְּךָ־אָנִי הֲבִינֵנִי וְאֵדְעָה עֵדֹתֶיךָ׃", "עֵת לַעֲשׂוֹת לַיהֹוָה הֵפֵרוּ תּוֹרָתֶךָ׃", "עַל־כֵּן אָהַבְתִּי מִצְוֺתֶיךָ מִזָּהָב וּמִפָּז׃", "עַל־כֵּן כׇּל־פִּקּוּדֵי כֹל יִשָּׁרְתִּי כׇּל־אֹרַח שֶׁקֶר שָׂנֵאתִי׃", "פְּלָאוֹת עֵדְוֺתֶיךָ עַל־כֵּן נְצָרָתַם נַפְשִׁי׃", "פֵּתַח דְּבָרֶיךָ יָאִיר מֵבִין פְּתָיִים׃", "פִּי־פָעַרְתִּי וָאֶשְׁאָפָה כִּי לְמִצְוֺתֶיךָ יָאָבְתִּי׃", "פְּנֵה־אֵלַי וְחׇנֵּנִי כְּמִשְׁפָּט לְאֹהֲבֵי שְׁמֶךָ׃", "פְּעָמַי הָכֵן בְּאִמְרָתֶךָ וְאַל־תַּשְׁלֶט־בִּי כׇל־אָוֶן׃", "פְּדֵנִי מֵעֹשֶׁק אָדָם וְאֶשְׁמְרָה פִּקּוּדֶיךָ׃", "פָּנֶיךָ הָאֵר בְּעַבְדֶּךָ וְלַמְּדֵנִי אֶת־חֻקֶּיךָ׃", "פַּלְגֵי־מַיִם יָרְדוּ עֵינָי עַל לֹא־שָׁמְרוּ תוֹרָתֶךָ׃", "צַדִּיק אַתָּה יְהֹוָה וְיָשָׁר מִשְׁפָּטֶיךָ׃", "צִוִּיתָ צֶדֶק עֵדֹתֶיךָ וֶאֱמוּנָה מְאֹד׃", "צִמְּתַתְנִי קִנְאָתִי כִּי־שָׁכְחוּ דְבָרֶיךָ צָרָי׃", "צְרוּפָה אִמְרָתְךָ מְאֹד וְעַבְדְּךָ אֲהֵבָהּ׃", "צָעִיר אָנֹכִי וְנִבְזֶה פִּקֻּדֶיךָ לֹא שָׁכָחְתִּי׃", "צִדְקָתְךָ צֶדֶק לְעוֹלָם וְתוֹרָתְךָ אֱמֶת׃", "צַר־וּמָצוֹק מְצָאוּנִי מִצְוֺתֶיךָ שַׁעֲשֻׁעָי׃", "צֶדֶק עֵדְוֺתֶיךָ לְעוֹלָם הֲבִינֵנִי וְאֶחְיֶה׃", "קָרָאתִי בְכׇל־לֵב עֲנֵנִי יְהֹוָה חֻקֶּיךָ אֶצֹּרָה׃", "קְרָאתִיךָ הוֹשִׁיעֵנִי וְאֶשְׁמְרָה עֵדֹתֶיךָ׃", "קִדַּמְתִּי בַנֶּשֶׁף וָאֲשַׁוֵּעָה לִדְבָרְךָ יִחָלְתִּי׃", "קִדְּמוּ עֵינַי אַשְׁמֻרוֹת לָשִׂיחַ בְּאִמְרָתֶךָ׃", "קוֹלִי שִׁמְעָה כְחַסְדֶּךָ יְהֹוָה כְּמִשְׁפָּטֶךָ חַיֵּנִי׃", "קָרְבוּ רֹדְפֵי זִמָּה מִתּוֹרָתְךָ רָחָקוּ׃", "קָרוֹב אַתָּה יְהֹוָה וְכׇל־מִצְוֺתֶיךָ אֱמֶת׃", "קֶדֶם יָדַעְתִּי מֵעֵדֹתֶיךָ כִּי לְעוֹלָם יְסַדְתָּם׃", "רְאֵה־עׇנְיִי וְחַלְּצֵנִי כִּי־תוֹרָתְךָ לֹא שָׁכָחְתִּי׃", "רִיבָה רִיבִי וּגְאָלֵנִי לְאִמְרָתְךָ חַיֵּנִי׃", "רָחוֹק מֵרְשָׁעִים יְשׁוּעָה כִּי־חֻקֶּיךָ לֹא דָרָשׁוּ׃", "רַחֲמֶיךָ רַבִּים יְהֹוָה כְּמִשְׁפָּטֶיךָ חַיֵּנִי׃", "רַבִּים רֹדְפַי וְצָרָי מֵעֵדְוֺתֶיךָ לֹא נָטִיתִי׃", "רָאִיתִי בֹגְדִים וָאֶתְקוֹטָטָה אֲשֶׁר אִמְרָתְךָ לֹא שָׁמָרוּ׃", "רְאֵה כִּי־פִקּוּדֶיךָ אָהָבְתִּי יְהֹוָה כְּחַסְדְּךָ חַיֵּנִי׃", "רֹאשׁ־דְּבָרְךָ אֱמֶת וּלְעוֹלָם כׇּל־מִשְׁפַּט צִדְקֶךָ׃", "שָׂרִים רְדָפוּנִי חִנָּם וּמִדְּבָרְךָ פָּחַד לִבִּי׃", "שָׂשׂ אָנֹכִי עַל־אִמְרָתֶךָ כְּמוֹצֵא שָׁלָל רָב׃", "שֶׁקֶר שָׂנֵאתִי וַאֲתַעֵבָה תּוֹרָתְךָ אָהָבְתִּי׃", "שֶׁבַע בַּיּוֹם הִלַּלְתִּיךָ עַל מִשְׁפְּטֵי צִדְקֶךָ׃", "שָׁלוֹם רָב לְאֹהֲבֵי תוֹרָתֶךָ וְאֵין־לָמוֹ מִכְשׁוֹל׃", "שִׂבַּרְתִּי לִישׁוּעָתְךָ יְהֹוָה וּמִצְוֺתֶיךָ עָשִׂיתִי׃", "שָׁמְרָה נַפְשִׁי עֵדֹתֶיךָ וָאֹהֲבֵם מְאֹד׃", "שָׁמַרְתִּי פִקּוּדֶיךָ וְעֵדֹתֶיךָ כִּי כׇל־דְּרָכַי נֶגְדֶּךָ׃", "תִּקְרַב רִנָּתִי לְפָנֶיךָ יְהֹוָה כִּדְבָרְךָ הֲבִינֵנִי׃", "תָּבוֹא תְחִנָּתִי לְפָנֶיךָ כְּאִמְרָתְךָ הַצִּילֵנִי׃", "תַּבַּעְנָה שְׂפָתַי תְּהִלָּה כִּי תְלַמְּדֵנִי חֻקֶּיךָ׃", "תַּעַן לְשׁוֹנִי אִמְרָתֶךָ כִּי כׇל־מִצְוֺתֶיךָ צֶּדֶק׃", "תְּהִי־יָדְךָ לְעׇזְרֵנִי כִּי פִקּוּדֶיךָ בָחָרְתִּי׃", "תָּאַבְתִּי לִישׁוּעָתְךָ יְהֹוָה וְתוֹרָתְךָ שַׁעֲשֻׁעָי׃", "תְּחִי־נַפְשִׁי וּתְהַלְלֶךָּ וּמִשְׁפָּטֶךָ יַעְזְרֻנִי׃", "תָּעִיתִי כְּשֶׂה אֹבֵד בַּקֵּשׁ עַבְדֶּךָ כִּי מִצְוֺתֶיךָ לֹא שָׁכָחְתִּי׃"];
+const qs=new URLSearchParams(location.search);
+// ---------- stations ----------
+const ST=[
+ {n:'בראשית',p:null,t:'שש אותיות של <b>בראשית</b> מסתדרות מחדש, כמו בתיקוני זוהר: <b>ברא שית</b>, ברא שש; <b>ברית אש</b>; <b>ירא שבת</b>. שש קצוות ומרכז אחד: שבעה עיגולים, ובשביעי, שבת.'},
+ {n:'ה׳',p:null,t:'"העולם הזה נברא בה׳" (מנחות כט ע״ב). היא פתוחה למטה: מי שרוצה לצאת, יוצא. למעלה משמאל יש פתח: מי שחוזר נכנס משם, כי באותה דרך קשה לחזור. <b>"תָּעִיתִי כְּשֶׂה אֹבֵד בַּקֵּשׁ עַבְדֶּךָ"</b> (תהלים קי״ט, קעו). וה׳ אחת שינתה גורל: אברם 243 + ה׳ = <b>אברהם 248 = רחם</b> = רמ״ח איברים (נדרים לב ע״ב). הריון = 271, כתשעה חודשים; אמא = 42.'},
+ {n:'בוקר',p:'pm',t:'בחר <b>אות ליום</b> וקרא את שמונת הפסוקים שלה. אחר כך אמור את המשפטים <b>בשמך</b>, לא "אני".'},
+ {n:'נשימה',p:'pn',t:'עקוב אחרי העיגול. <b>4-2-6</b>: הנשיפה ארוכה מהשאיפה, והגוף מאט. <b>קופסה</b>: ספירה שווה לריכוז, בצורת ם סגורה. <b>מממ</b>: המהום בפה סגור בזמן הנשיפה. אם מסתחרר, עוצרים ונושמים רגיל.'},
+ {n:'צליל',p:'ps',t:'בסיס <b>528</b>, ומתחתיו 264 ו-132. בין האוזניים יש הפרש קטן שיורד לאט, מ-10 ל-5 הרץ (בערב עד 3), והפעימה מאטה מ-60 ל-50 לדקה. <b>עם אוזניות.</b> אין כאן "תדר מרפא": יש האטה.'},
+ {n:'מסך',p:'pk',t:'כתוב מה מכביד. מה <b>שאינו שלך</b> פוגש את המסך וחוזר (אור חוזר). מה <b>שבחרת</b> עובר ונעשה כלי. זו <b>בזעת</b>: לא אדישות, בחירה.'},
+ {n:'ערב',p:null,t:'ערב. אור <b>207</b> + חושך <b>334</b> = ישראל <b>541</b>. וספר תהלים לא נגמר באמן: <b>"כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ הַלְלוּיָהּ"</b> (קנ, ו). על כל נשימה ונשימה. ויעקב נאבק <b>"עַד עֲלוֹת הַשָּׁחַר"</b>, הרגע שבו חושך ואור נוגעים, ושם קיבל את השם <b>ישראל</b> (בראשית לב). ועץ היוחסין של כולנו מתכנס לאחד: <b>"לְפִיכָךְ נִבְרָא אָדָם יְחִידִי"</b> (סנהדרין ד, ה).'}
+];
+let si=0,st=0,last=performance.now();
+const dotsEl=document.getElementById('dots'),capEl=document.getElementById('cap');
+ST.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>go(i);dotsEl.appendChild(b)});
+function go(i){si=(i+ST.length)%ST.length;st=0;capEl.innerHTML=ST[si].t;[...dotsEl.children].forEach((b,j)=>b.classList.toggle('on',j===si));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===ST[si].p));
+ if(si!==4&&AU.on)stopAudio()}
+document.getElementById('next').onclick=()=>go(si+1);document.getElementById('prev').onclick=()=>go(si-1);
+// ---------- 0: Bereshit ----------
+const ARR=[[[0,1,2,3,4,5],'בְּרֵאשִׁית'],[[0,1,2,-1,3,4,5],'בָּרָא שִׁית · ברא שש'],[[0,1,4,5,-1,2,3],'בְּרִית אֵשׁ'],[[4,1,2,-1,3,0,5],'יְרֵא שַׁבָּת']];
+function arrPos(a){const sp=.24,n=a.length;const out={};let col=0;const w=a.reduce((s,v)=>s+(v<0?.6:1),0);let acc=0;for(const v of a){const c=v<0?.6:1;const cx=(w/2-acc-c/2)*sp;acc+=c;if(v>=0)out[v]=cx}return out}
+function S0(k){
+ const per=4,cyc=ARR.length*per;const kk=Math.min(k,cyc+.01);const i=Math.min(ARR.length-1,Math.floor(kk/per)),u=ease((kk-i*per)/1.2);
+ const A=arrPos(ARR[Math.max(0,i-1)][0]),B=arrPos(ARR[i][0]);
+ for(let j=0;j<6;j++){const px=i===0?B[j]:lerp(A[j],B[j],u);const isA=j===2;
+  if(isA)glow(SX(px),SY(-.5),SS(.16),'#fff1b8',.45);txt(BL[j],px,-.5,Math.max(30,SS(.2)),isA?'#fff6d8':'#e9c46a')}
+ const la=ease((kk-i*per-.6)/.6)*(1-ease((kk-i*per-3.4)/.5)*(i<ARR.length-1||k<cyc?1:0));
+ if(k<cyc){x.globalAlpha=Math.max(0,la);txt(ARR[i][1],0,-.22,Math.max(16,SS(.075)),'#e8dcc0');x.globalAlpha=1}
+ // seed of life
+ const sd=ease((k-cyc)/1.5);if(sd>0){const r=.17,cy=.3;x.strokeStyle='#c9a85a';x.lineWidth=1.6;
+  const cs=[[0,0]];for(let a=0;a<6;a++)cs.push([Math.cos(a*Math.PI/3+Math.PI/2)*r,Math.sin(a*Math.PI/3+Math.PI/2)*r]);
+  cs.forEach((c,j)=>{const f=ease((k-cyc-j*.35)/.6);if(f<=0)return;x.globalAlpha=f*(j?0.85:1);x.strokeStyle=j?'#c9a85a':GOLD;x.beginPath();x.arc(SX(c[0]),SY(cy+c[1]),SS(r),0,6.283*f);x.stroke()});x.globalAlpha=1;
+  const f2=ease((k-cyc-3)/1);if(f2>0){x.globalAlpha=f2;txt('6 + 1 = 7 · שש ימים ושבת',0,cy+.33,Math.max(14,SS(.06)),GOLD);x.globalAlpha=1}}
+}
+// ---------- 1: He ----------
+function S1(k){
+ const Rr=.27,L=-.21,TOP=-.42,BOT=.28,GAPB=-.17,lw=Math.max(5,SS(.07));
+ const dark=ease((k-2)/1.5);
+ if(dark>0){const g=x.createLinearGradient(0,SY(.3),0,SY(.95));g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(.85*dark)+')');x.fillStyle=g;x.fillRect(0,SY(.3),W,SY(.95)-SY(.3));x.globalAlpha=dark*.8;txt('חושך',.44,.56,Math.max(14,SS(.06)),'#7c7f99');x.globalAlpha=1}
+ x.globalAlpha=ease(k/1.2);x.strokeStyle='#fff1b8';x.lineWidth=lw;x.lineCap='round';
+ x.beginPath();x.moveTo(SX(L-.04),SY(TOP));x.lineTo(SX(Rr+.03),SY(TOP));x.moveTo(SX(Rr),SY(TOP));x.lineTo(SX(Rr),SY(BOT));x.moveTo(SX(L),SY(GAPB));x.lineTo(SX(L),SY(BOT));x.stroke();
+ const crown=ease((k-8)/1),tx=L+.02;x.strokeStyle=crown>0?'#ffd76a':'#fff1b8';x.lineWidth=Math.max(2,SS(.025));x.beginPath();x.moveTo(SX(tx),SY(TOP));x.lineTo(SX(tx),SY(TOP-.1));x.stroke();
+ x.fillStyle=x.strokeStyle;x.beginPath();x.arc(SX(tx),SY(TOP-.11),SS(.022),0,6.283);x.fill();if(crown>0)glow(SX(tx),SY(TOP-.11),SS(.12),'#ffd76a',.8*crown);x.globalAlpha=1;
+ const P=[[.03,-.12],[.03,BOT+.02],[.03,.5],[-.15,.56],[-.42,.45],[-.45,-.06],[-.4,(TOP+GAPB)/2],[L,(TOP+GAPB)/2],[-.02,(TOP+GAPB)/2+.02],[tx,TOP-.11]];
+ const T=[1.8,3,4,4.6,5.2,6.2,6.8,7.2,7.6,8.4];let px=P[0][0],py=P[0][1];
+ if(k>=T[T.length-1]){px=P[P.length-1][0];py=P[P.length-1][1]}else if(k>T[0]){for(let i=0;i<T.length-1;i++){if(k<=T[i+1]){const u=ease((k-T[i])/(T[i+1]-T[i]));px=lerp(P[i][0],P[i+1][0],u);py=lerp(P[i][1],P[i+1][1],u);break}}}
+ const dim=py>.3?.45:1;if(k>.5){glow(SX(px),SY(py),SS(.1),'#fff1b8',.9*dim);dot(px,py,.022,'#ffffff',dim);txt('אור',px+.09,py-.03,Math.max(13,SS(.045)),'#fff6d8')}
+ const lab=(s,a,b,wx,wy,c)=>{if(k>a&&k<b){x.globalAlpha=ease((k-a)/.5)*(1-ease((k-b+.5)/.5));txt(s,wx,wy,Math.max(13,SS(.05)),c);x.globalAlpha=1}};
+ lab('העולם הזה נברא בה׳',.8,2.6,0,-.72,'#e8dcc0');lab('יוצא · פתוח למטה',2.6,4.8,.34,.42,'#e8dcc0');lab('חוזר · הפתח העליון, משמאל',5.6,8.3,-.02,-.62,'#9ff0b8');lab('מוכתר',8.3,9.6,tx-.02,TOP-.3,'#ffd76a');
+ if(k>11.5){x.globalAlpha=ease((k-11.5)/1);txt('אברם 243 + ה׳ 5 = אברהם 248 = רחם',0,.95,Math.max(13,SS(.052)),'#9ff0b8');x.globalAlpha=1}
+ if(k>9.4){x.globalAlpha=ease((k-9.4)/1);txt('תָּעִיתִי כְּשֶׂה אֹבֵד',0,.68,Math.max(16,SS(.07)),'#e8dcc0');txt('בַּקֵּשׁ עַבְדֶּךָ',0,.8,Math.max(16,SS(.07)),GOLD);x.globalAlpha=1}
+}
+// ---------- 2: morning (DOM) ----------
+const LET='אבגדהוזחטיכלמנסעפצקרשת'.split('');
+const letsEl=document.getElementById('lets'),vsEl=document.getElementById('vs'),nm=document.getElementById('nm'),mes=document.getElementById('mes');
+let curL=Math.floor(Date.now()/864e5)%22;
+try{const v=localStorage.getItem('ses_name');if(v)nm.value=v}catch(e){}
+LET.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{curL=i;showL()};letsEl.appendChild(b)});
+function showL(){[...letsEl.children].forEach((b,j)=>b.classList.toggle('on',j===curL));vsEl.innerHTML=PS.slice(curL*8,curL*8+8).map((v,j)=>'<div><span>'+(curL*8+j+1)+'</span>'+v+'</div>').join('');showMe()}
+function showMe(){const n=(nm.value||'').trim()||'מאיר';try{localStorage.setItem('ses_name',n)}catch(e){}mes.innerHTML=n+' מרגיש. '+n+' רואה. '+n+' מבין.<br><span style="color:#e8dcc0;font-size:15px">Sentio, ergo '+n+'.</span>'}
+nm.oninput=showMe;showL();
+// ---------- 3: breath ----------
+let bmode='426',hum=false;
+document.querySelectorAll('#pn [data-m]').forEach(b=>b.onclick=()=>{bmode=b.dataset.m;st=0;document.querySelectorAll('#pn [data-m]').forEach(q=>q.classList.toggle('on',q===b))});
+const humB=document.getElementById('hum');humB.onclick=()=>{hum=!hum;humB.classList.toggle('on',hum)};
+function S3(k){
+ const seq=bmode==='426'?[['שאיפה',4],['עצירה',2],[hum?'מממ…':'נשיפה',6]]:[['שאיפה',4],['עצירה',4],[hum?'מממ…':'נשיפה',4],['עצירה',4]];
+ const tot=seq.reduce((s,q)=>s+q[1],0);let u=k%tot,ph=0;while(u>seq[ph][1]){u-=seq[ph][1];ph++}const f=u/seq[ph][1],rem=Math.ceil(seq[ph][1]-u);
+ const cy=.12;let r;
+ if(ph===0)r=lerp(.16,.42,ease(f));else if(seq[ph][0]==='עצירה')r=ph===1?.42:.16;else r=lerp(.42,.16,ease(f));
+ if(bmode==='box'){const s=.34,P=[[s,s],[s,-s],[-s,-s],[-s,s],[s,s]];
+  x.strokeStyle='#c9a85a88';x.lineWidth=3;x.beginPath();x.rect(SX(-s),SY(cy-s),SS(2*s),SS(2*s));x.stroke();
+  const a=P[ph],b=P[ph+1];const dx=lerp(a[0],b[0],f),dy=lerp(a[1],b[1],f);glow(SX(dx),SY(cy+dy),SS(.1),'#fff1b8',.9);dot(dx,cy+dy,.025,'#fff');
+  txt('ם',0,cy,Math.max(20,SS(.16)),'#c9a85a55')}
+ else{glow(SX(0),SY(cy),SS(r*1.5),'#f2c87855',.6);x.strokeStyle=GOLD;x.lineWidth=2.5;x.beginPath();x.arc(SX(0),SY(cy),SS(r),0,6.283);x.stroke()}
+ txt(seq[ph][0],0,cy-.02,Math.max(20,SS(.09)),'#fff6d8');txt(String(rem),0,cy+.1,Math.max(16,SS(.07)),'#c9a85a');
+ if(hum&&seq[ph][0].startsWith('מ')){for(let i=0;i<3;i++){const rr=r+.05+((k*0.6+i/3)%1)*.25;x.globalAlpha=.5*(1-((k*0.6+i/3)%1));x.strokeStyle='#9ff0b8';x.beginPath();x.arc(SX(0),SY(cy),SS(rr),0,6.283);x.stroke()}x.globalAlpha=1}
+}
+// ---------- 4: sound ----------
+const AU={on:false};let eve=false;const sinfo=document.getElementById('sinfo'),playB=document.getElementById('play'),eveB=document.getElementById('eve'),vol=document.getElementById('vol');
+eveB.onclick=()=>{eve=!eve;eveB.classList.toggle('on',eve);if(AU.on){stopAudio();startAudio()}};
+vol.oninput=()=>{if(AU.on)AU.master.gain.setTargetAtTime(vol.value/100*.5,AU.ac.currentTime,.1)};
+playB.onclick=()=>AU.on?stopAudio():startAudio();
+function startAudio(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,DUR=360;
+ const master=ac.createGain();master.gain.value=0;master.gain.linearRampToValueAtTime(vol.value/100*.5,t+4);master.connect(ac.destination);
+ const am=ac.createGain();am.gain.value=.8;am.connect(master);const lfo=ac.createOscillator(),ld=ac.createGain();lfo.frequency.setValueAtTime(1,t);lfo.frequency.linearRampToValueAtTime(50/60,t+DUR);ld.gain.value=.2;lfo.connect(ld);ld.connect(am.gain);lfo.start();
+ const mg=ac.createChannelMerger(2);mg.connect(am);
+ const oL=ac.createOscillator(),oR=ac.createOscillator();oL.frequency.value=528;oR.frequency.setValueAtTime(538,t);oR.frequency.linearRampToValueAtTime(528+(eve?3:5),t+DUR);
+ const gL=ac.createGain(),gR=ac.createGain();gL.gain.value=gR.gain.value=.35;oL.connect(gL);oR.connect(gR);gL.connect(mg,0,0);gR.connect(mg,0,1);oL.start();oR.start();
+ const subs=[[264,.18],[132,.14]].map(([f,g])=>{const o=ac.createOscillator(),gg=ac.createGain();o.frequency.value=f;gg.gain.value=g;o.connect(gg);gg.connect(am);o.start();return o});
+ Object.assign(AU,{on:true,ac,master,oscs:[oL,oR,lfo,...subs],t0:t,DUR});playB.textContent='■ עצירה';playB.classList.add('on')}catch(e){sinfo.textContent='הדפדפן לא מאפשר צליל כאן'}}
+function stopAudio(){if(!AU.on)return;const ac=AU.ac;AU.master.gain.setTargetAtTime(0,ac.currentTime,.3);setTimeout(()=>{try{ac.close()}catch(e){}},1500);AU.on=false;playB.textContent='▶ הפעלה';playB.classList.remove('on')}
+function S4(k){
+ let diff=10,bpm=60;if(AU.on){const p=cl((AU.ac.currentTime-AU.t0)/AU.DUR,0,1);diff=lerp(10,eve?3:5,p);bpm=lerp(60,50,p)}
+ sinfo.textContent='🎧 עם אוזניות · שמאל 528 · ימין '+(528+diff).toFixed(1)+' · הפרש '+diff.toFixed(1)+' הרץ · '+Math.round(bpm)+' לדקה';
+ // double helix, turning with the beat difference
+ const ph=(AU.on?k*diff*.15:k*.4),cy=.15,n=26;
+ for(let i=0;i<n;i++){const y=lerp(-.45,.75,i/(n-1));const a=ph+i*.45;const xa=Math.sin(a)*.22,xb=-xa,za=Math.cos(a);
+  if(i%2===0){x.strokeStyle='#ffffff22';x.lineWidth=1.5;x.beginPath();x.moveTo(SX(xa),SY(cy+y-.15));x.lineTo(SX(xb),SY(cy+y-.15));x.stroke()}
+  dot(xa,cy+y-.15,.018,za>0?'#f2c878':'#8a6a30');dot(xb,cy+y-.15,.018,za<0?'#9fb8ff':'#3a4a7a');
+  if(i===7){txt('6',xa+(xa>0?.08:-.08),cy+y-.15,Math.max(13,SS(.05)),GOLD)}if(i===16){txt('9',xb+(xb>0?.08:-.08),cy+y-.15,Math.max(13,SS(.05)),'#9fb8ff')}}
+ const pulse=AU.on?(.5+.5*Math.sin((AU.ac.currentTime-AU.t0)*bpm/60*6.283)):0;glow(SX(0),SY(cy+.15),SS(.35),'#f2c878',.15+.25*pulse);
+}
+// ---------- 5: screen ----------
+const kw=document.getElementById('kw');let words=[],vessel=[];
+function addW(mine){const s=(kw.value||'').trim();if(!s)return;words.push({s,mine,t0:st});kw.value=''}
+document.getElementById('kno').onclick=()=>addW(false);document.getElementById('kyes').onclick=()=>addW(true);
+kw.addEventListener('keydown',e=>{if(e.key==='Enter')addW(false)});
+function S5(k){
+ const top=-.45,bot=.55;x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(SX(0),SY(top));x.lineTo(SX(0),SY(bot));x.stroke();glow(SX(0),SY(.05),SS(.3),'#f2c87833',.6);
+ txt('מסך',0,top-.07,Math.max(14,SS(.055)),GOLD);
+ // vessel (left)
+ const vx=-.55,vy=.45;x.strokeStyle='#9ff0b8';x.lineWidth=2.5;x.beginPath();x.moveTo(SX(vx-.2),SY(vy-.12));x.quadraticCurveTo(SX(vx),SY(vy+.2),SX(vx+.2),SY(vy-.12));x.stroke();
+ txt('כלי',vx,vy+.17,Math.max(13,SS(.05)),'#9ff0b8');if(vessel.length)glow(SX(vx),SY(vy),SS(.18+.02*Math.min(vessel.length,6)),'#9ff0b8',.35);
+ vessel.slice(-4).forEach((s,i)=>txt(s,vx,vy-.32+i*.07,Math.max(12,SS(.045)),'#c8f5d6'));
+ if(!words.length&&!vessel.length){txt('כתוב מילה למעלה',.45,.05,Math.max(13,SS(.05)),'#8a8fa5')}
+ words=words.filter(w=>{const u=k-w.t0;const y=-.1+((w.s.length*7)%5)*.08;
+  if(!w.mine){const p=u/2.4;if(p>1)return false;const xx=p<.5?lerp(.75,.04,ease(p*2)):lerp(.04,.8,ease((p-.5)*2));x.globalAlpha=p<.5?1:1-ease((p-.5)*2);
+   if(p>.45&&p<.6)glow(SX(.02),SY(y),SS(.12),'#ffd76a',.8);txt(w.s,xx+.1,y,Math.max(16,SS(.07)),'#ffb0a0');x.globalAlpha=1;return true}
+  else{const p=u/2.6;if(p>1){vessel.push(w.s);return false}let xx,yy;if(p<.45){xx=lerp(.75,-.02,ease(p/.45));yy=y}else{const q=ease((p-.45)/.55);xx=lerp(-.02,vx,q);yy=lerp(y,vy-.05,q)}
+   if(p>.4&&p<.55)glow(SX(0),SY(y),SS(.1),'#9ff0b8',.7);txt(w.s,xx,yy,Math.max(16,SS(.07)),'#c8f5d6');return true}});
+}
+// ---------- 6: evening ----------
+const STARS=[...Array(60)].map((_,i)=>[(Math.sin(i*12.9898)*43758.5453%1+1)%1,(Math.sin(i*78.233)*12345.678%1+1)%1]);
+function S6(k){
+ STARS.forEach((s,i)=>{const a=ease((k-i*.05)/2)*(.4+.4*Math.sin(k*.8+i));x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(s[0]*W,s[1]*H*.75,1.4,1.4)});x.globalAlpha=1;
+ const f=ease((k-.5)/1.2),y1=-.25,y2=-.14,fs=Math.max(17,SS(.075)),fn=Math.max(14,SS(.055));x.globalAlpha=f;
+ [['אור','207',.5,'#fff6d8'],['+','',.25,'#e8dcc0'],['חושך','334',0,'#9aa0c0'],['=','',-.25,'#e8dcc0'],['ישראל','541',-.5,GOLD]].forEach(q=>{txt(q[0],q[2],y1,fs,q[3]);if(q[1])txt(q[1],q[2],y2,fn,q[3])});x.globalAlpha=1;
+ const g=ease((k-3)/2);if(g>0){x.globalAlpha=g;txt('כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ',0,.18,Math.max(19,SS(.085)),'#fff6d8');x.globalAlpha=ease((k-5)/1.5);txt('הַלְלוּיָהּ',0,.34,Math.max(24,SS(.12)),GOLD);
+  const br=.5+.5*Math.sin(k*2*Math.PI/12*1);glow(SX(0),SY(.34),SS(.25+.08*br),'#f2c878',.25*g);x.globalAlpha=1}
+}
+function tree(k){const f=ease((k-7)/2);if(f<=0)return;const top=.5,bot=.86,L=5;
+ for(let l=0;l<L;l++){const n=Math.pow(2,L-1-l),y0=bot-(bot-top)*l/(L-1),y1=bot-(bot-top)*(l+1)/(L-1);
+  for(let j=0;j<n;j++){const x0=(j-(n-1)/2)*(.9/Math.pow(2,L-1-l))*1.6/ (1),xx0=(j-(n-1)/2)*(1.4/n);
+   const pn=n/2,pj=Math.floor(j/2),xx1=pn>=1?(pj-(pn-1)/2)*(1.4/pn):0;
+   const g=ease((k-7-l*.4)/1);if(g<=0)continue;x.globalAlpha=f*.8;dot(xx0,y0,.012,l===0?'#9aa0c0':'#e8dcc0',g);
+   if(l<L-1){x.strokeStyle='rgba(242,200,120,'+(.35*g)+')';x.lineWidth=1.2;x.beginPath();x.moveTo(SX(xx0),SY(y0));x.lineTo(SX(lerp(xx0,xx1,g)),SY(lerp(y0,y1,g)));x.stroke()}}}
+ x.globalAlpha=1;const h=ease((k-9)/1);if(h>0){glow(SX(0),SY(top),SS(.07),'#f2c878',h);x.globalAlpha=h;txt('אדם אחד',.2,top-.02,Math.max(12,SS(.045)),GOLD);x.globalAlpha=1}}
+const _S6=S6;function S6b(k){_S6(k);tree(k)}
+const SC=[S0,S1,null,S3,S4,S5,S6b];
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;st+=dt;
+ x.fillStyle='#05060b';x.fillRect(0,0,W,H);
+ if(SC[si])SC[si](st);
+ requestAnimationFrame(frame)}
+const s0=parseInt(qs.get('s')||'0');go(isNaN(s0)?0:s0);requestAnimationFrame(frame);
+</script>
+</body></html>

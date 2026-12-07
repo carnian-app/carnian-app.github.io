@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>העץ · נתינה וקבלה · SES</title>
+<meta name="description" content="עשר ספירות על הגוף, 22 נתיבים של אותיות, ובאמצע הלב: ל״ב. קריאה של מאיר ולד ב-SES · Sentio Ergo Sum.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#05060b;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:max(8px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
+h1{margin:2px 0 0;font-size:21px;color:#f2c878;font-weight:700}
+.sub{color:#a9adbf;font-size:13px;margin-top:2px}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0c14e0;border:1px solid #c9a85a55;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.55;backdrop-filter:blur(6px);min-height:72px}
+.cap b{color:#f2c878}.cap .r{color:#9fd8ff}.cap .l{color:#ffb38a}
+.ctl{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+.ctl button{font-family:inherit;background:#12131c;color:#e8dcc0;border:1px solid #c9a85a77;border-radius:18px;padding:5px 14px;font-size:15px;cursor:pointer}
+.foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5;padding:0 8px}
+.foot a{color:#c9a85a}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px;z-index:2}
+a.out{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;color:#05060b;background:#c9a85a;text-decoration:none;font-size:14px;border-radius:14px;padding:3px 12px;font-weight:700;z-index:2}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>העץ · נתינה וקבלה</h1><div class="sub">10 ספירות · 22 נתיבים · ל״ב</div></div>
+<a class="home" href="adam.html">SES ›</a>
+<a class="out" href="cell.html">🧬 תא</a>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button id="prev">› הקודם</button><button id="pp">⏸</button><button id="next">הבא ‹</button></div>
+<div class="foot">קריאה של מאיר ולד · מקורות: ספר יצירה א׳ א׳, תיקוני זוהר (פתח אליהו), בעל הסולם · הביולוגיה אמיתית, החיבור הוא קריאה ולא הוכחה · <a href="symphony.html">🎼 סימפוניה</a> · <a href="masach.html">מסך</a></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR,U,CX,CY;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);const av=H-70-190;U=Math.min(W*.42,av*.48);CX=W/2;CY=70+av*.5}
+addEventListener('resize',rs);rs();
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SX=v=>CX+v*U,SY=v=>CY+v*U,SS=v=>v*U,GOLD='#f2c878',RC='#9fd8ff',LC='#ffb38a';
+function glow(px,py,r,c,a){if(r<=0||a<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=Math.min(1,a);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
+function txt(s,wx,wy,px,c){x.direction=/[֐-׿]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
+// the figure stands with its back to us (like the maestro), so its right side is on our right
+// col: 1 = right / giving, -1 = left / receiving, 0 = middle / balance
+const S=[
+ {n:'כתר',x:0,y:-.98,col:0,b:'מעל הראש',z:'"כתר עליון": מעל הכול, לפני שיש נותן ומקבל.'},
+ {n:'חכמה',x:.46,y:-.74,col:1,b:'מוחא · המוח',z:'"חכמה מוחא, איהו מחשבה מלגו": הניצוץ הראשון, נקודה שנותנת.'},
+ {n:'בינה',x:-.46,y:-.74,col:-1,b:'ליבא · הלב',z:'"בינה ליבא, ובה הלב מבין": מקבלת את הנקודה ופורשת אותה לצורה.'},
+ {n:'חסד',x:.46,y:-.33,col:1,b:'דרועא ימינא · זרוע ימין',z:'"חסד דרועא ימינא": נתינה בלי גבול.'},
+ {n:'גבורה',x:-.46,y:-.33,col:-1,b:'דרועא שמאלא · זרוע שמאל',z:'"גבורה דרועא שמאלא": גבול, צמצום, מידה.'},
+ {n:'תפארת',x:0,y:-.12,col:0,b:'גופא · הגוף',z:'"תפארת גופא": האיזון בין הנתינה לגבול. כאן הקו האמצעי.'},
+ {n:'נצח',x:.46,y:.15,col:1,b:'שוקא ימינא · רגל ימין',z:'"נצח והוד תרין שוקין": הנתינה ממשיכה ללכת.'},
+ {n:'הוד',x:-.46,y:.15,col:-1,b:'שוקא שמאלא · רגל שמאל',z:'"נצח והוד תרין שוקין": הקבלה מודה ומעכלת.'},
+ {n:'יסוד',x:0,y:.4,col:0,b:'סיומא דגופא · אות ברית',z:'"יסוד סיומא דגופא, אות ברית קודש": הצינור שמעביר הלאה.'},
+ {n:'מלכות',x:0,y:.72,col:0,b:'פה · כפות הרגליים',z:'"מלכות פה, תורה שבעל פה קרינן לה": כאן הכול נעשה מילה ומעשה.'}];
+// 22 paths (the common diagram; traditions differ on which letter sits on which path)
+const P=[[0,1],[0,2],[0,5],[1,2],[1,5],[1,3],[2,5],[2,4],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,8],[5,7],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9]];
+const AB='אבגדהוזחטיכלמנסעפצקרשת';
+const PAIRS=[
+ '<b>שלושה קווים.</b> <span class="r">הקו הימני</span> (חכמה, חסד, נצח) נותן ומתפשט. <span class="l">הקו השמאלי</span> (בינה, גבורה, הוד) מקבל, מצמצם ונותן צורה. <b>הקו האמצעי</b> מאזן. העץ עומד בגבו אלינו, כמו המאסטרו, ולכן הימין שלו בצד ימין שלנו.',
+ '<b>"בשלשים ושתים נתיבות פליאות חכמה"</b> (ספר יצירה א׳ א׳): <b>10</b> ספירות ועוד <b>22</b> אותיות. <b>32 = ל״ב</b>, לב. האותיות הן הנתיבים שבהם הנתינה עוברת לקבלה. <i>(יש כמה סידורים מסורתיים של האותיות על הנתיבים; כאן הן זורמות בלי לקבוע סידור אחד.)</i>',
+ '<b>נשימה.</b> <span class="r">הנשיפה נותנת</span> פחמן דו-חמצני לעולם, <span class="l">השאיפה מקבלת</span> חמצן. שני הקווים מתחלפים בכל נשימה, והגוף באמצע.',
+ '<b>הלב.</b> <span class="r">בכיווץ הוא נותן</span> דם לכל הגוף, <span class="l">בהרפיה הוא מקבל</span> אותו בחזרה. כ-100,000 פעמים ביום.',
+ '<b>שני המנועים.</b> <span class="l">ATP סינתאז מקבל</span> זרם של מימן ובזכותו נותן ATP. <span class="r">V-ATPase נותן</span> ATP ובזכותו מקבל מימן לתוך השלפוחית, שנטענת רק כדי לתת את האות לתא הבא. אותו גלגל, שני כיוונים. <a href="cell.html" style="color:#f2c878">ראה בדף התא ›</a>',
+ '<b>השתוות הצורה.</b> בעל הסולם: הכלי נברא עם רצון לקבל, והתיקון הוא <b>לקבל כדי להשפיע</b>. השלפוחית ממלאת את עצמה רק כדי לתת, והקו האמצעי הוא המקום שבו קבלה ונתינה נעשות אחת.'];
+let si=0,st=0,playing=true,T=0,last=performance.now(),sel=-1,selT=0;const capEl=document.getElementById('cap');
+function setCap(){capEl.innerHTML=PAIRS[si]+' <span style="color:#8a8fa5;font-size:12px">· '+(si+1)+'/'+PAIRS.length+' · גע בספירה</span>'}
+function go(i){si=(i+PAIRS.length)%PAIRS.length;st=0;sel=-1;setCap()}
+document.getElementById('next').onclick=()=>go(si+1);document.getElementById('prev').onclick=()=>go(si-1);
+document.getElementById('pp').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸':'▶'};
+cv.addEventListener('click',e=>{let b=-1,bd=1e9;S.forEach((s,i)=>{const d=Math.hypot(e.clientX-SX(s.x),e.clientY-SY(s.y));if(d<bd){bd=d;b=i}});if(bd<Math.max(28,SS(.13))){sel=b;selT=T;const s=S[b];capEl.innerHTML='<b>'+s.n+'</b> · '+s.b+' · '+s.z+' <span style="color:#8a8fa5;font-size:12px">· תיקוני זוהר, פתח אליהו</span>'}});
+go(0);
+const flies=[];let nextFly=0;
+function figure(br){ // a body seen from behind, breathing
+ x.strokeStyle='rgba(201,168,90,.28)';x.fillStyle='rgba(201,168,90,.05)';x.lineWidth=1.5;const s=1+.012*br;
+ x.beginPath();x.arc(SX(0),SY(-.78),SS(.13),0,6.283);x.fill();x.stroke();
+ x.beginPath();x.moveTo(SX(-.1),SY(-.63));x.quadraticCurveTo(SX(-.34*s),SY(-.6),SX(-.36*s),SY(-.42));x.lineTo(SX(-.5),SY(-.02));x.lineTo(SX(-.42),SY(0));x.lineTo(SX(-.27*s),SY(-.3));x.lineTo(SX(-.24*s),SY(.1));
+ x.lineTo(SX(-.36),SY(.7));x.lineTo(SX(-.2),SY(.72));x.lineTo(SX(-.03),SY(.3));x.lineTo(SX(.03),SY(.3));x.lineTo(SX(.2),SY(.72));x.lineTo(SX(.36),SY(.7));x.lineTo(SX(.24*s),SY(.1));x.lineTo(SX(.27*s),SY(-.3));x.lineTo(SX(.42),SY(0));x.lineTo(SX(.5),SY(-.02));x.lineTo(SX(.36*s),SY(-.42));x.quadraticCurveTo(SX(.34*s),SY(-.6),SX(.1),SY(-.63));x.closePath();x.fill();x.stroke()}
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;T+=dt;if(playing){st+=dt;if(st>11)go(si+1)}
+ requestAnimationFrame(frame);x.fillStyle='#05060b';x.fillRect(0,0,W,H);
+ for(let i=0;i<60;i++){const sx=(i*137.5)%W,sy=(i*91.7+i*i)%H;x.fillStyle='rgba(255,255,255,'+(.12+.12*Math.sin(T+i))+')';x.fillRect(sx,sy,1.2,1.2)}
+ const br=Math.sin(T*6.283/6); // one breath every 6 s: >0 giving (exhale) <0 receiving (inhale)
+ const give=Math.max(0,br),recv=Math.max(0,-br);
+ figure(br);
+ // column halos
+ glow(SX(.46),SY(-.3),SS(.55),RC,.08+.22*give);glow(SX(-.46),SY(-.3),SS(.55),LC,.08+.22*recv);
+ // paths
+ P.forEach(([a,b])=>{const A=S[a],B=S[b];const hl=sel>=0&&(a===sel||b===sel);x.strokeStyle=hl?'rgba(242,200,120,.85)':'rgba(201,168,90,.32)';x.lineWidth=hl?2.4:1.4;x.beginPath();x.moveTo(SX(A.x),SY(A.y));x.lineTo(SX(B.x),SY(B.y));x.stroke()});
+ // letters flow along the paths: from giving side toward receiving side and downward
+ if(playing&&T>nextFly&&flies.length<26){nextFly=T+.28;const pi=Math.floor(Math.random()*22);let [a,b]=P[pi];const A=S[a],B=S[b];
+  if(A.col<B.col||(A.col===B.col&&A.y>B.y))[a,b]=[b,a];flies.push({a,b,t0:T,c:AB[(Math.random()*22)|0]})}
+ for(let i=flies.length-1;i>=0;i--){const f=flies[i],u=(T-f.t0)/2.4;if(u>1){flies.splice(i,1);continue}const A=S[f.a],B=S[f.b],q=ease(u);
+  x.globalAlpha=Math.sin(Math.PI*u);txt(f.c,lerp(A.x,B.x,q),lerp(A.y,B.y,q),Math.max(11,SS(.05)),'#fff1c8');x.globalAlpha=1}
+ // sefirot
+ S.forEach((s,i)=>{const c=s.col>0?RC:s.col<0?LC:GOLD;const k=s.col>0?give:s.col<0?recv:.5+.3*Math.sin(T*1.3);const on=i===sel;
+  glow(SX(s.x),SY(s.y),SS(.16+(on?.06:0)),c,.25+.45*k+(on?.3:0));
+  x.fillStyle='#0b0c14';x.strokeStyle=c;x.lineWidth=on?3:2;x.beginPath();x.arc(SX(s.x),SY(s.y),Math.max(16,SS(.085)),0,6.283);x.fill();x.stroke();
+  txt(s.n,s.x,s.y,Math.max(11,SS(.045)),c)});
+ // heart = lamed-bet in the middle
+ const h=.5+.5*Math.pow(Math.max(0,Math.sin(T*6.283*1.1)),6);
+ glow(SX(0),SY(-.42),SS(.12+.04*h),'#ff7a7a',.35+.35*h);txt('ל״ב',0,-.42,Math.max(14,SS(.07)),'#ffb0b0');
+ txt('10 + 22 = 32',0,-.5,Math.max(9,SS(.03)),'#8a8fa5');
+ // column labels
+ txt('נותן',.78,-.95,Math.max(12,SS(.045)),RC);txt('מקבל',-.78,-.95,Math.max(12,SS(.045)),LC);
+ txt(br>0?'נשיפה · נתינה':'שאיפה · קבלה',0,.92,Math.max(11,SS(.04)),br>0?RC:LC)}
+requestAnimationFrame(frame);
+</script>
+</body></html>

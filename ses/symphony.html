@@ -2,25 +2,24 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הסימפוניה ה-9 של המאסטרו ה׳ · SES</title>
-<meta name="description" content="סימפוניה: הגוף כאצטדיון, כל איבר קבוצת כלים, והאותיות נכנסות מבחירה חופשית. הדמיה של מאיר ולד ב-SES · Sentio Ergo Sum.">
+<meta name="description" content="אופרה של הגוף: רמ״ח נגנים, שס״ה מיתרים, והאותיות נכנסות מבחירה חופשית. הדמיה של מאיר ולד ב-SES · Sentio Ergo Sum.">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#05060b;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
+html,body{margin:0;height:100%;background:#070509;color:#eef0f6;font-family:"Frank Ruhl Libre",serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
+.top{position:fixed;top:max(8px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}
 .kick{color:#c9a85a;font-size:12px;letter-spacing:.08em;margin:0}
-h1{margin:2px 0 0;font-size:22px;color:#f2c878;font-weight:700}
-#cnt{color:#e8dcc0;font-size:14px;margin-top:2px}
-.cap{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0d16cc;border:1px solid #c9a85a44;border-radius:14px;padding:10px 14px;font-size:16.5px;line-height:1.55;backdrop-filter:blur(6px)}
+h1{margin:2px 0 0;font-size:20px;color:#f2c878;font-weight:700;text-shadow:0 0 12px #000}
+#cnt{color:#e8dcc0;font-size:13.5px;margin-top:2px;text-shadow:0 0 8px #000}
+.cap{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0 auto;max-width:620px;background:#0b0810d9;border:1px solid #c9a85a55;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.55;backdrop-filter:blur(6px)}
 .cap b{color:#f2c878}
 .ctl{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
-.ctl button{font-family:inherit;background:#11131d;color:#e8dcc0;border:1px solid #c9a85a66;border-radius:18px;padding:6px 16px;font-size:16px;cursor:pointer}
+.ctl button{font-family:inherit;background:#140f18;color:#e8dcc0;border:1px solid #c9a85a77;border-radius:18px;padding:6px 16px;font-size:16px;cursor:pointer}
 .ctl button.l{width:46px;padding:6px 0;font-weight:700;font-size:18px}
-.ctl button:disabled{opacity:.35}
 .foot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#8a8fa5}
 .foot a{color:#c9a85a}
-a.out{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;color:#05060b;background:#c9a85a;text-decoration:none;font-size:14px;border-radius:14px;padding:3px 12px;font-weight:700}
-a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px}
+a.out{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;color:#05060b;background:#c9a85a;text-decoration:none;font-size:14px;border-radius:14px;padding:3px 12px;font-weight:700;z-index:2}
+a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c9a85a;text-decoration:none;font-size:13px;z-index:2}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>הסימפוניה ה-9 של המאסטרו ה׳</h1><div id="cnt"></div></div>
@@ -28,113 +27,141 @@ a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c
 <a class="out" href="mehila.html">↩ יציאה</a>
 <div class="cap" id="cap"></div>
 <div class="ctl" id="ctl"><button id="go">🎼 הרם את המקל</button></div>
-<div class="foot">הדמיה של מאיר ולד · לחן: בטהובן, הסימפוניה ה-9 (נחלת הכלל), מסונתז בדפדפן · <a href="cell.html">🧬 תא</a> · <a href="masach.html">מסך</a></div>
+<div class="foot">הדמיה של מאיר ולד · לחן: בטהובן, הסימפוניה ה-9, "שיר השמחה" (נחלת הכלל), מסונתז בדפדפן · <a href="cell.html">🧬 תא</a> · <a href="masach.html">מסך</a></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 let W,H,DPR,U,CX,CY;
-function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);U=Math.min(W,H*0.7)*0.47;CX=W/2;CY=H*0.42}
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);U=Math.min(W*.5,H*.36);CX=W/2;CY=H*.43}
 addEventListener('resize',rs);rs();
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<0?0:t>1?1:t*t*(3-2*t),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const SX=v=>CX+v*U,SY=v=>CY+v*U,SS=v=>v*U,GOLD='#f2c878';
-function glow(px,py,r,c,a){if(r<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
-function dot(wx,wy,r,c,a=1){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(SX(wx),SY(wy),Math.max(.6,SS(r)),0,6.283);x.fill();x.globalAlpha=1}
+function glow(px,py,r,c,a){if(r<=0||a<=0)return;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=Math.min(1,a);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
 function txt(s,wx,wy,px,c){x.direction=/[֐-׿]/.test(s)?'rtl':'ltr';x.fillStyle=c;x.font='700 '+px+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,SX(wx),SY(wy))}
-// ---- sections: organ = instrument group ----
-const SEC=[
- {o:'מוח',i:'כינורות',c:'#9fb8ff',a:-2.55,r:.62,v:'vln'},
- {o:'ריאות',i:'חלילים',c:'#9ff0b8',a:-2.05,r:.78,v:'fl'},
- {o:'לב',i:'טימפני',c:'#ff7a7a',a:-1.5708,r:.86,v:'timp'},
- {o:'שרירים',i:'טרומבונים',c:'#ffb36a',a:-1.09,r:.78,v:'tbn'},
- {o:'כבד',i:'צ׳לו',c:'#c9a0ff',a:-.59,r:.62,v:'vc'},
- {o:'כליות',i:'קונטרבס',c:'#7fd0d0',a:-1.5708,r:.42,v:'cb'}
-];
-const POS={vln:[-.66,.2],fl:[-.44,-.1],timp:[0,-.27],tbn:[.44,-.1],vc:[.66,.2],cb:[0,.16]};
-SEC.forEach(s=>{s.x=POS[s.v][0];s.y=POS[s.v][1];s.on=0;s.t0=0;s.pl=[...Array(9)].map((_,j)=>[(j%3-1)*.085+(Math.floor(j/3)%2?.04:0),(Math.floor(j/3)-1)*.06])});
+// ---------- families ----------
+const FAM={
+ vln:{o:'מוח',i:'כינורות',c:'#9fb8ff'},
+ fl:{o:'ריאות',i:'חלילים וקלרינטים',c:'#9ff0b8'},
+ timp:{o:'לב',i:'טימפני ותופים',c:'#ff7a7a'},
+ tbn:{o:'שרירים',i:'טרומבונים וקרנות',c:'#ffb36a'},
+ vc:{o:'כבד',i:'צ׳לו וויולות',c:'#c9a0ff'},
+ cb:{o:'כליות',i:'קונטרבסים',c:'#7fd0d0'}};
+const ORDER=['vln','fl','timp','tbn','vc','cb'];
+// ---------- 248 players in 7 rows ----------
+const ROWS=[24,30,34,38,40,42,40];const P=[];const PODY=.62;
+ROWS.forEach((n,ri)=>{const r=.3+ri*.105,a0=Math.PI*(1.08+ri*.005),a1=Math.PI*(1.92-ri*.005);
+ for(let j=0;j<n;j++){const a=lerp(a0,a1,n>1?j/(n-1):.5);const px=Math.cos(a)*r*1.05,py=PODY+Math.sin(a)*r*.62;const side=j/(n-1);
+  let f;if(ri<=1)f=side<.5?'vln':'vc';else if(ri===2)f=side<.55?'vln':'cb';else if(ri===3)f='fl';else if(ri===4)f='tbn';else if(ri===5)f=side<.33?'vln':side>.67?'cb':'vc';else f='timp';
+  P.push({x:px,y:py,f,ri,on:0,t0:0,ph:Math.random()*6.28})}});
+const FCNT={};P.forEach(p=>FCNT[p.f]=(FCNT[p.f]||0)+1);
+// ---------- 365 strings (gidim) ----------
+const E=[];let idx=0;const rowStart=[];ROWS.forEach(n=>{rowStart.push(idx);idx+=n});
+ROWS.forEach((n,ri)=>{for(let j=0;j<n-1;j++)E.push([rowStart[ri]+j,rowStart[ri]+j+1])});
+let need=365-E.length;for(let ri=0;ri<ROWS.length-1&&need>0;ri++){const n=ROWS[ri],per=Math.ceil(need/(ROWS.length-1-ri));const step=Math.max(1,n/per);
+ for(let k=0;k<per&&need>0;k++){const j=Math.min(n-1,Math.floor(k*step));const a=P[rowStart[ri]+j];let best=-1,bd=9;for(let q=0;q<ROWS[ri+1];q++){const b=P[rowStart[ri+1]+q];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<bd){bd=d;best=rowStart[ri+1]+q}}E.push([rowStart[ri]+j,best]);need--}}
+// ---------- state ----------
+let st=0,started=false,joined=0,lastIn=0,curtain=0,curT=-1,flies=[],litN=0,strN=0,finale=-1;
 const COLS={A:'#e9c46a',T:'#ff7a7a',C:'#9fb8ff',G:'#9ff0b8'};
-let stage=0,st=0,beat=0,joined=0,flies=[],started=false,lastIn=0,cells=1;
 const capEl=document.getElementById('cap'),ctl=document.getElementById('ctl'),cnt=document.getElementById('cnt');
-const CAP0='אצטדיון אחד, כ-<b>37 טריליון</b> נגנים, ובכל אחד פרטיטורה של <b>3 מיליארד אותיות</b>. המאסטרו עומד בגבו אלינו: <b>"וְרָאִיתָ אֶת אֲחֹרָי, וּפָנַי לֹא יֵרָאוּ"</b> (שמות לג, כג).';
-capEl.innerHTML=CAP0;
-// ---- audio ----
-let AC=null,MG=null,nextT=0,noteI=0;
-const NT={D3:146.83,E3:164.81,'F#3':185,G3:196,A3:220,D4:293.66,E4:329.63,'F#4':369.99,G4:392,A4:440,C$:277.18};
-const MEL=['F#4','F#4','G4','A4','A4','G4','F#4','E4','D4','D4','E4','F#4','F#4','E4','E4','-','F#4','F#4','G4','A4','A4','G4','F#4','E4','D4','D4','E4','F#4','E4','D4','D4','-'];
-const DUR=[1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2,0,1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2,0];
-const ROOT=['D','A','D','A','D','A','D','D'];
-const RF={D:73.42,A:110};
-const BPM=96,BT=60/BPM;
-function env(g,t,a,d,s,len,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+d);g.gain.setTargetAtTime(s,t+d,.1);g.gain.setTargetAtTime(0,t+len,rel)}
-function voice(type,f,t,len,amp,opt={}){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
- let node=o;if(opt.lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=opt.lp;o.connect(fl);node=fl}
- if(opt.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.value=f*.006;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+len+1)}
- node.connect(g);g.connect(MG);env(g,t,amp,opt.att||.04,amp*.8,len,opt.rel||.12);o.start(t);o.stop(t+len+1)}
-function timp(t,amp){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(98,t);o.frequency.exponentialRampToValueAtTime(55,t+.25);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.7)}
-function on(v){const s=SEC.find(q=>q.v===v);return s&&s.on}
-function sched(){if(!AC)return;while(nextT<AC.currentTime+.25){const i=noteI%MEL.length,bar=Math.floor((noteI%MEL.length)/4),n=MEL[i],d=DUR[i];
-  if(d>0){const len=d*BT*.95;
-   if(n!=='-'){const f=NT[n];
-    if(on('vln'))voice('sawtooth',f*2,nextT,len,.09,{lp:2600,vib:1});
-    if(on('fl'))voice('triangle',f*4,nextT,len,.06,{vib:1,att:.06});
-    if(!on('vln')&&!on('fl')&&joined===0){} }
-   if(i%4===0){const r=ROOT[Math.min(7,bar%8)];const rf=RF[r];
-    if(on('vc'))voice('sawtooth',rf*2,nextT,BT*4*.95,.07,{lp:900,att:.1,rel:.3});
-    if(on('cb'))voice('sine',rf,nextT,BT*4*.95,.16,{att:.08,rel:.3});
-    if(on('tbn')){const ch=r==='D'?[146.83,185,220]:[110,138.59,164.81];ch.forEach(f=>voice('sawtooth',f,nextT,BT*4*.9,.035,{lp:1100,att:.15,rel:.3}))}
-    if(on('timp')){timp(nextT,.5);timp(nextT+BT*.35,.25)}else{timp(nextT,.16);timp(nextT+BT*.35,.08)}}
-   if(i===noteI%MEL.length)beatQ.push([nextT,i]);
-   nextT+=d*BT}
-  noteI++}}
+capEl.innerHTML='בית האופרה של הגוף: <b>רמ״ח נגנים</b>, <b>שס״ה מיתרים</b>, ובכל נגן פרטיטורה של 3 מיליארד אותיות. המאסטרו עומד בגבו אלינו: <b>"וְרָאִיתָ אֶת אֲחֹרָי, וּפָנַי לֹא יֵרָאוּ"</b> (שמות לג, כג).';
+// ---------- audio ----------
+let AC=null,MG=null,REV=null,nextT=0,noteI=0,BT=60/104,choir=false,bar0=0;
+const N={A3:220,D4:293.66,E4:329.63,'F#4':369.99,G4:392,A4:440,B4:493.88};
+const SEQ=[ // [note,beats]
+['F#4',1],['F#4',1],['G4',1],['A4',1],['A4',1],['G4',1],['F#4',1],['E4',1],['D4',1],['D4',1],['E4',1],['F#4',1],['F#4',1.5],['E4',.5],['E4',2],
+['F#4',1],['F#4',1],['G4',1],['A4',1],['A4',1],['G4',1],['F#4',1],['E4',1],['D4',1],['D4',1],['E4',1],['F#4',1],['E4',1.5],['D4',.5],['D4',2],
+['E4',1],['E4',1],['F#4',1],['D4',1],['E4',1],['F#4',.5],['G4',.5],['F#4',1],['D4',1],['E4',1],['F#4',.5],['G4',.5],['F#4',1],['E4',1],['D4',1],['E4',1],['A3',2],
+['F#4',1],['F#4',1],['G4',1],['A4',1],['A4',1],['G4',1],['F#4',1],['E4',1],['D4',1],['D4',1],['E4',1],['F#4',1],['E4',1.5],['D4',.5],['D4',2]];
+const BARS=['D','A','D','A','D','A','D','AD','A','D','A','A','D','A','D','AD'];
+const CH={D:[73.42,146.83,185,220,293.66],A:[55,110,138.59,164.81,220],G:[49,98,123.47,146.83,196]};
+let beatPos=0,barI=0;
+function mkRev(){const len=AC.sampleRate*2.6,b=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const cv=AC.createConvolver();cv.buffer=b;return cv}
+function out(n,wet=.28){n.connect(MG);const g=AC.createGain();g.gain.value=wet;n.connect(g);g.connect(REV)}
+function v(type,f,t,len,amp,o={}){const det=o.det||[0];det.forEach(d=>{const os=AC.createOscillator(),g=AC.createGain();os.type=type;os.frequency.setValueAtTime(f,t);os.detune.value=d;let n=os;
+ if(o.lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||.7;os.connect(fl);n=fl}
+ if(o.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.2+Math.random()*.6;lg.gain.value=f*.007;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+len+1.5)}
+ n.connect(g);out(g,o.wet);const a=amp/det.length,at=o.att||.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+at);g.gain.setTargetAtTime(a*.75,t+at,.15);g.gain.setTargetAtTime(0,t+len,o.rel||.15);os.start(t);os.stop(t+len+1.5)})}
+function timp(t,amp,f=98){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.3);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);out(g,.35);o.start(t);o.stop(t+.9)}
+const ON=f=>FAMON[f]>0;const FAMON={vln:0,fl:0,timp:0,tbn:0,vc:0,cb:0};
+function sched(){if(!AC)return;while(nextT<AC.currentTime+.3){const [n,d]=SEQ[noteI%SEQ.length];const len=d*BT;
+  // bar boundaries
+  if(Math.abs(beatPos%4)<1e-6){const bi=Math.floor(beatPos/4)%16;const r=BARS[bi];const half=r.length>1;
+   for(let h=0;h<(half?2:1);h++){const root=r[h],ch=CH[root],t0=nextT+h*2*BT,bl=(half?2:4)*BT;
+    if(ON('cb'))v('sawtooth',ch[0]*2,t0,bl*.95,.12,{lp:500,att:.1,rel:.4,det:[-6,6]});
+    if(ON('tbn'))[ch[2],ch[3],ch[4]].forEach(f=>v('sawtooth',f,t0,bl*.92,.045,{lp:1300,att:.18,rel:.4,det:[-5,5]}));
+    if(ON('vc')){const arp=[ch[1],ch[2]*1,ch[3],ch[2]];for(let k=0;k<(half?2:4);k++)v('sawtooth',arp[k%4],t0+k*BT,BT*.9,.06,{lp:1400,att:.03,rel:.2,det:[-7,7]})}
+    if(choir)[ch[2]*2,ch[3]*2,ch[4]*2].forEach(f=>v('triangle',f,t0,bl*.95,.05,{lp:1800,att:.35,rel:.6,vib:1,det:[-8,0,8],wet:.5}))}
+   if(ON('timp')){timp(nextT,.55,root(bi));timp(nextT+2*BT,.35,root(bi))}else{timp(nextT,.16);timp(nextT+BT*.35,.08)}
+   barI++}
+  if(ON('vln'))v('sawtooth',N[n]*2,nextT,len*.96,.14,{lp:3200,vib:1,det:[-9,0,9],att:.06});
+  if(ON('fl'))v('triangle',N[n]*4,nextT,len*.92,.06,{vib:1,att:.07,wet:.4});
+  if(!ON('vln')&&joined>0&&ON('fl')){} 
+  beatQ.push(nextT);nextT+=len;beatPos+=d;noteI++}}
+function root(bi){return BARS[bi][0]==='D'?73.42*1.33:110*.89}
 let beatQ=[];
-function startAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.8;
- const comp=AC.createDynamicsCompressor();MG.connect(comp);comp.connect(AC.destination);nextT=AC.currentTime+3.2;noteI=0;tuning();setInterval(sched,60)}catch(e){}}
-function tuning(){const t=AC.currentTime;[[440,'sawtooth',.06,1200],[220,'sawtooth',.05,900],[440,'triangle',.05,0]].forEach(([f,ty,a,lp],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f*(1+(i-1)*.002);let n=o;if(lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(MG);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+1.2);g.gain.setTargetAtTime(0,t+2.4,.25);o.start(t);o.stop(t+4)})}
-function chime(L){if(!AC)return;const f={A:440,T:587.33,C:659.25,G:783.99}[L],t=AC.currentTime;[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;o.connect(g);g.connect(MG);g.gain.setValueAtTime(.18/(h*h),t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.start(t);o.stop(t+1.5)})}
-// ---- interaction ----
-document.getElementById('go').onclick=()=>{started=true;stage=1;st=0;startAudio();
+function startAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.75;const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;MG.connect(comp);comp.connect(AC.destination);
+ REV=mkRev();const rg=AC.createGain();rg.gain.value=.9;REV.connect(rg);rg.connect(comp);
+ tuning();nextT=AC.currentTime+4.2;setInterval(sched,60)}catch(e){}}
+function tuning(){const t=AC.currentTime;[[440,'sawtooth',.05,1300,0],[440,'triangle',.05,0,.5],[220,'sawtooth',.05,800,1],[880,'triangle',.03,0,1.4],[110,'sawtooth',.05,500,1.8]].forEach(([f,ty,a,lp,dl])=>{v(ty,f,t+dl,3.4-dl,a,{lp:lp||0,att:.8,rel:.5,vib:1,det:[-6,6],wet:.5})})}
+function chime(L){if(!AC)return;const f={A:440,T:587.33,C:659.25,G:783.99}[L],t=AC.currentTime;[1,2,3,4.2].forEach(h=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;o.connect(g);out(g,.5);g.gain.setValueAtTime(.16/(h*h),t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.start(t);o.stop(t+1.9)})}
+// ---------- interaction ----------
+document.getElementById('go').onclick=()=>{started=true;curT=st;startAudio();
  ctl.innerHTML='';['A','T','C','G'].forEach(L=>{const b=document.createElement('button');b.className='l';b.textContent=L;b.style.color=COLS[L];b.onclick=()=>enter(L);ctl.appendChild(b)});
- capEl.innerHTML='המקל מורם, התזמורת מכוונת ל-לה, והלב פועם. עכשיו <b>אתה בוחר</b>: לחץ על אות, והיא נכנסת. כל אות יוצאת כ<b>שליח mRNA</b> אל קבוצה אחת.'};
-function enter(L){if(joined>=SEC.length)return;lastIn=st;chime(L);const s=SEC[joined];joined++;flies.push({L,t0:st,s});}
-// ---- draw ----
-function seats(){for(let row=0;row<9;row++){const ry=.95+row*.07,n=40+row*6;for(let j=0;j<n;j++){const a=Math.PI+(j/(n-1))*Math.PI;const px=Math.cos(a)*ry*1.25,py=Math.sin(a)*ry*.55-.05;if(Math.abs(px)>1.6)continue;const tw=.25+.25*Math.sin(st*1.3+j*1.7+row);dot(px,py,.006,'#c9a85a',tw)}}}
-function maestro(){const bx=0,by=.78;
- const b=beatPhase();const arm=-.35-.25*Math.sin(b*Math.PI*2);
- x.fillStyle='#0e0f16';x.strokeStyle='#2b2f45';x.lineWidth=1.5;
- x.beginPath();x.moveTo(SX(bx-.16),SY(by+.35));x.quadraticCurveTo(SX(bx-.17),SY(by+.02),SX(bx-.08),SY(by-.04));x.lineTo(SX(bx+.08),SY(by-.04));x.quadraticCurveTo(SX(bx+.17),SY(by+.02),SX(bx+.16),SY(by+.35));x.closePath();x.fill();x.stroke();
- x.beginPath();x.arc(SX(bx),SY(by-.11),SS(.065),0,6.283);x.fill();x.stroke();
- // right arm + baton
- const sx=bx+.09,sy=by;const ex=sx+.12,ey=sy+arm*.4;x.strokeStyle='#0e0f16';x.lineWidth=SS(.035);x.lineCap='round';x.beginPath();x.moveTo(SX(sx),SY(sy));x.lineTo(SX(ex),SY(ey));x.stroke();
- x.strokeStyle='#fff6d8';x.lineWidth=2;x.beginPath();x.moveTo(SX(ex),SY(ey));x.lineTo(SX(ex+.08),SY(ey-.12));x.stroke();if(started)glow(SX(ex+.08),SY(ey-.12),SS(.05),'#fff1b8',.8);
- x.strokeStyle='#0e0f16';x.lineWidth=SS(.035);x.beginPath();x.moveTo(SX(bx-.09),SY(by));x.lineTo(SX(bx-.18),SY(by+.06+.03*Math.sin(st*2)));x.stroke()}
-function beatPhase(){if(!AC||!started)return 0;return ((AC.currentTime-(nextT-0))/BT%1+1)%1}
-let pulse=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(now-(frame.l||now))/1000));frame.l=now;st+=dt;
- x.fillStyle='#05060b';x.fillRect(0,0,W,H);
- seats();
- // stage floor
- const lit=joined/SEC.length;const g=x.createRadialGradient(SX(0),SY(.25),0,SX(0),SY(.25),SS(1.1));g.addColorStop(0,'rgba(242,200,120,'+(.05+.12*lit)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(SX(0),SY(.25),SS(1.05),SS(.6),0,0,6.283);x.fill();
- x.strokeStyle='#c9a85a33';x.lineWidth=1;x.beginPath();x.ellipse(SX(0),SY(.25),SS(1.05),SS(.6),0,0,6.283);x.stroke();
- if(AC&&started){const bp=((AC.currentTime/BT)%1);pulse=Math.pow(1-bp,3)}
- SEC.forEach(s=>{const a=s.on?ease((st-s.t0)/1):0;
-  if(a>0)glow(SX(s.x),SY(s.y),SS(.2+.05*pulse),s.c,.35*a+.15*a*pulse);
-  s.pl.forEach((p,j)=>{const wob=s.on?.004*Math.sin(st*6+j):0;dot(s.x+p[0],s.y+p[1]+wob,.021,a>0?s.c:'#3a3d52',.4+.6*a)});
-  x.globalAlpha=.55+.45*a;txt(s.o,s.x,s.y-.15,Math.max(13,SS(.05)),a>0?s.c:'#8a8fa5');txt(s.i,s.x,s.y+.15,Math.max(11,SS(.038)),a>0?'#e8dcc0':'#6a6f85');x.globalAlpha=1});
- // flying letters -> mRNA ribbons
- flies=flies.filter(f=>{const u=st-f.t0;const c0=[0,.55];
-  if(u<1){const p=ease(u);const yy=lerp(1.25,c0[1],p);glow(SX(0),SY(yy),SS(.08),COLS[f.L],.8);txt(f.L,0,yy,Math.max(20,SS(.09)),COLS[f.L]);return true}
-  const p=cl((u-1)/1.6,0,1);const cx1=(f.s.x)*.3,cy1=c0[1]-.35;
-  x.strokeStyle=COLS[f.L];x.lineWidth=3;x.setLineDash([6,6]);x.lineDashOffset=-st*40;x.beginPath();const N=30;for(let i=0;i<=N*p;i++){const q=i/N;const px=(1-q)*(1-q)*0+2*(1-q)*q*cx1+q*q*f.s.x,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*f.s.y;i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();x.setLineDash([]);
-  if(p<1){const q=p,px=2*(1-q)*q*cx1+q*q*f.s.x,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*f.s.y;glow(SX(px),SY(py),SS(.06),COLS[f.L],.9);txt('mRNA',px,py-.06,Math.max(10,SS(.035)),'#e8dcc0')}
-  if(p>=1&&!f.s.on){f.s.on=1;f.s.t0=st;onJoin(f.s)}
-  return u<3.2});
- maestro();
- // cell counter
- const target=joined>=SEC.length?37e12:Math.pow(10,joined*2);cells=cells+(target-cells)*Math.min(1,dt*1.5);
- if(started)cnt.textContent=(joined>=SEC.length&&cells>36.9e12)?'תאים: כ-37 טריליון':'תאים: '+Math.round(cells).toLocaleString('he-IL');
- if(started&&joined<SEC.length&&st-lastIn>7&&st>5){enter(['A','T','C','G'][joined%4])}
- if(joined>=SEC.length&&SEC.every(s=>s.on)&&!frame.done&&st-SEC[SEC.length-1].t0>4){frame.done=1;capEl.innerHTML='<b>כל הגוף מנגן.</b> כ-37 טריליון תאים, פרטיטורה אחת, ומאסטרו שרואים רק את גבו. אירוע של <b>פעם אחת בחיים</b>.'}
- if(frame.done){const f=ease((st-SEC[SEC.length-1].t0-4)/2);x.globalAlpha=f;txt('פעם אחת בחיים',0,-.62,Math.max(20,SS(.09)),GOLD);x.globalAlpha=1}
+ capEl.innerHTML='המסך נפתח. התזמורת מכוונת ל-<b>לה</b>, והלב פועם. עכשיו <b>אתה בוחר</b>: כל אות שנכנסת יוצאת כ<b>שליח mRNA</b> ומעירה משפחה שלמה של נגנים.'};
+function enter(L){if(joined>=ORDER.length)return;lastIn=st;chime(L);flies.push({L,t0:st,f:ORDER[joined]});joined++}
+function wake(f){FAMON[f]=1;let k=0;P.forEach(p=>{if(p.f===f){p.on=1;p.t0=st+k*.012+Math.random()*.4;k++}});
+ const F=FAM[f];capEl.innerHTML='<b>'+F.o+'</b> נכנס: '+F.i+' · '+FCNT[f]+' נגנים.'+(joined<ORDER.length?' עוד אות.':'');
+ if(ORDER.every(q=>FAMON[q])){finale=st;choir=true}}
+// ---------- drawing ----------
+function house(){ // balconies + chandelier
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a0d12');g.addColorStop(.5,'#0b070b');g.addColorStop(1,'#060407');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let tier=0;tier<3;tier++){const ry=-.98+tier*.17;x.strokeStyle='rgba(201,168,90,'+(.55-tier*.12)+')';x.lineWidth=2;x.beginPath();x.ellipse(SX(0),SY(ry+.75),SS(1.85-tier*.08),SS(.75),0,Math.PI*1.04,Math.PI*1.96);x.stroke();
+  for(let j=0;j<26;j++){const a=Math.PI*(1.06+j/25*.88);const px=Math.cos(a)*(1.85-tier*.08),py=ry+.75+Math.sin(a)*.75;x.fillStyle='rgba(255,214,140,'+(.35+.25*Math.sin(st*1.5+j+tier))+')';x.beginPath();x.arc(SX(px),SY(py+.03),Math.max(1,SS(.008)),0,6.283);x.fill();
+   x.fillStyle='rgba(120,20,30,.55)';x.fillRect(SX(px)-SS(.03),SY(py+.04),SS(.06),SS(.05))}}
+ glow(SX(0),SY(-1.05),SS(.35),'#ffe2a0',.45);for(let i=0;i<12;i++){const a=i/12*6.283+st*.1;x.fillStyle='rgba(255,236,190,.8)';x.beginPath();x.arc(SX(Math.cos(a)*.13),SY(-1.05+Math.sin(a)*.04),Math.max(1,SS(.01)),0,6.283);x.fill()}
 }
-function onJoin(s){capEl.innerHTML='<b>'+s.o+'</b> נכנס: '+s.i+'. '+(joined<SEC.length?'עוד אות, ועוד קבוצה מצטרפת.':'')}
+function stage(){const lit=litN/248;
+ const g=x.createRadialGradient(SX(0),SY(PODY-.35),0,SX(0),SY(PODY-.35),SS(1.3));g.addColorStop(0,'rgba(242,200,120,'+(.05+.18*lit)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(SX(0),SY(PODY-.25),SS(1.25),SS(.62),0,0,6.283);x.fill();
+ x.strokeStyle='#c9a85a44';x.lineWidth=1.2;x.beginPath();x.ellipse(SX(0),SY(PODY-.25),SS(1.25),SS(.62),0,0,6.283);x.stroke()}
+let pulse=0;
+function players(){
+ // strings (gidim)
+ strN=0;E.forEach(([a,b],i)=>{const A=P[a],B=P[b];const on=A.on&&B.on&&st>A.t0+.3&&st>B.t0+.3;if(on)strN++;x.strokeStyle=on?'rgba(242,200,120,'+(.22+.18*pulse)+')':'rgba(120,110,140,.12)';x.lineWidth=on?1.1:.6;x.beginPath();x.moveTo(SX(A.x),SY(A.y-.012));x.lineTo(SX(B.x),SY(B.y-.012));x.stroke()});
+ litN=0;P.forEach(p=>{const a=p.on?ease((st-p.t0)/.6):0;if(a>0)litN++;const F=FAM[p.f];const bob=a*.006*Math.sin(st*6.28*(1/BT)/2+p.ph);
+  const c=a>0?F.c:'#3c3848';const px=SX(p.x),py=SY(p.y+bob);const r=Math.max(1.6,SS(.014));
+  if(a>0)glow(px,py,r*4,F.c,.25*a+.2*a*pulse);
+  x.globalAlpha=.45+.55*a;x.fillStyle=c;x.beginPath();x.arc(px,py-r*1.2,r*.75,0,6.283);x.fill();x.fillRect(px-r*.7,py-r*.4,r*1.4,r*1.6);
+  x.strokeStyle=c;x.lineWidth=Math.max(1,r*.35);x.beginPath();
+  if(p.f==='vln'){x.moveTo(px-r*1.6,py-r*.6);x.lineTo(px+r*.6,py-r*1.5)}else if(p.f==='vc'||p.f==='cb'){x.moveTo(px+r*1.1,py-r*2);x.lineTo(px+r*1.1,py+r*1.5)}else if(p.f==='fl'){x.moveTo(px-r*1.8,py-r*1.1);x.lineTo(px+r*1.8,py-r*1.1)}else if(p.f==='tbn'){x.moveTo(px,py-r*.8);x.lineTo(px+r*2.2,py-r*.4)}else{x.arc(px,py+r*1.6,r*.9,Math.PI,0)}
+  x.stroke();x.globalAlpha=1})}
+function maestro(){const bx=0,by=PODY+.2;glow(SX(bx),SY(by-.1),SS(.28),'#fff1c8',.18+.1*pulse);
+ x.fillStyle='#2a1e14';x.fillRect(SX(bx-.11),SY(by+.16),SS(.22),SS(.06));
+ let b=0;if(AC&&started){b=((AC.currentTime/BT)%1)}const arm=-.35-.25*Math.sin(b*Math.PI*2);
+ x.fillStyle='#0c0a10';x.strokeStyle='#3a3350';x.lineWidth=1.5;x.beginPath();x.moveTo(SX(bx-.12),SY(by+.16));x.quadraticCurveTo(SX(bx-.13),SY(by+.0),SX(bx-.06),SY(by-.03));x.lineTo(SX(bx+.06),SY(by-.03));x.quadraticCurveTo(SX(bx+.13),SY(by+.0),SX(bx+.12),SY(by+.16));x.closePath();x.fill();x.stroke();
+ x.beginPath();x.arc(SX(bx),SY(by-.085),SS(.048),0,6.283);x.fill();x.stroke();
+ const sx=bx+.07,sy=by;const ex=sx+.1,ey=sy+arm*.32;x.strokeStyle='#0c0a10';x.lineWidth=SS(.028);x.lineCap='round';x.beginPath();x.moveTo(SX(sx),SY(sy));x.lineTo(SX(ex),SY(ey));x.stroke();
+ x.strokeStyle='#fff6d8';x.lineWidth=2;x.beginPath();x.moveTo(SX(ex),SY(ey));x.lineTo(SX(ex+.07),SY(ey-.1));x.stroke();if(started)glow(SX(ex+.07),SY(ey-.1),SS(.05),'#fff1b8',.9);
+ x.strokeStyle='#0c0a10';x.lineWidth=SS(.028);x.beginPath();x.moveTo(SX(bx-.07),SY(by));x.lineTo(SX(bx-.15),SY(by+.05+.03*Math.sin(st*2)));x.stroke()}
+function curtains(){const o=curT<0?0:ease((st-curT)/3);if(o>=1)return;const w=W/2*(1-o);
+ [0,1].forEach(s=>{const x0=s?W-w:0;const g=x.createLinearGradient(x0,0,x0+w,0);for(let i=0;i<=10;i++)g.addColorStop(i/10,i%2?'#7a0f1c':'#a3172a');x.fillStyle=g;x.fillRect(x0,0,w,H);
+  x.fillStyle='rgba(242,200,120,.8)';x.fillRect(s?x0:x0+w-4,0,4,H)});
+ x.fillStyle='#5a0a14';x.fillRect(0,0,W,H*.06);x.fillStyle='#c9a85a';x.fillRect(0,H*.06,W,3)}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(now-(frame.l||now))/1000));frame.l=now;st+=dt;
+ if(AC&&started){const bp=(AC.currentTime/BT)%1;pulse=Math.pow(1-bp,3)}
+ house();stage();players();
+ // letters flying -> mRNA ribbons to family centroid
+ flies=flies.filter(f=>{const u=st-f.t0;const c0=[0,PODY+.05];const tgt=P.filter(p=>p.f===f.f);const tx=tgt.reduce((s,p)=>s+p.x,0)/tgt.length,ty=tgt.reduce((s,p)=>s+p.y,0)/tgt.length;
+  if(u<1){const yy=lerp(1.35,c0[1],ease(u));glow(SX(0),SY(yy),SS(.08),COLS[f.L],.9);txt(f.L,0,yy,Math.max(20,SS(.09)),COLS[f.L]);return true}
+  const p=cl((u-1)/1.4,0,1),cx1=tx*.4,cy1=c0[1]-.45;x.strokeStyle=COLS[f.L];x.lineWidth=3;x.setLineDash([6,6]);x.lineDashOffset=-st*40;x.beginPath();
+  for(let i=0;i<=30*p;i++){const q=i/30;const px=2*(1-q)*q*cx1+q*q*tx,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*ty;i?x.lineTo(SX(px),SY(py)):x.moveTo(SX(px),SY(py))}x.stroke();x.setLineDash([]);
+  if(p<1){const q=p,px=2*(1-q)*q*cx1+q*q*tx,py=(1-q)*(1-q)*c0[1]+2*(1-q)*q*cy1+q*q*ty;glow(SX(px),SY(py),SS(.06),COLS[f.L],.9);txt('mRNA',px,py-.06,Math.max(10,SS(.035)),'#e8dcc0')}
+  if(p>=1&&!FAMON[f.f])wake(f.f);return u<3});
+ maestro();curtains();
+ if(started)cnt.textContent='איברים: '+litN+' / 248 · גידים: '+strN+' / 365';
+ if(started&&joined<ORDER.length&&st-lastIn>7&&st-curT>5)enter(['A','T','C','G'][joined%4]);
+ if(finale>0){const f=ease((st-finale-3)/2);if(f>0){x.globalAlpha=f;txt('248 + 365 = 613',0,-.45,Math.max(16,SS(.075)),GOLD);txt('רמ״ח = אברהם = רחם',0,-.33,Math.max(13,SS(.055)),'#e8dcc0');x.globalAlpha=1}
+  if(st-finale>3&&!frame.cap){frame.cap=1;capEl.innerHTML='<b>רמ״ח איברים</b> מנגנים, ו<b>שס״ה גידים</b> מחברים ביניהם: 248 + 365 = <b>613</b>. רמ״ח = <b>אברהם</b> = <b>רחם</b>. מקהלה נכנסת: הסימפוניה ה-9 של המאסטרו ה׳. <b>פעם אחת בחיים.</b>'}
+  for(let i=0;i<10;i++){const u=((st*.25+i/10)%1);const L='ATCG'[i%4];x.globalAlpha=(1-u)*f;txt(L,(i/9-.5)*1.6,lerp(.2,-.9,u),Math.max(12,SS(.05)),COLS[L]);x.globalAlpha=1}}
+}
 requestAnimationFrame(frame);
 </script>
 </body></html>

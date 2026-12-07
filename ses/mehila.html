@@ -76,6 +76,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 </style>
 </head>
 <body>
+<a id="pearlSym" href="berliner.html" title="הסימפוניה" aria-label="הסימפוניה" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:45;display:flex;flex-direction:row-reverse;align-items:center;gap:6px;color:#d8b26a;text-decoration:none;font-size:14px"><span>🎼 הסימפוניה</span><img src="pearl.svg" alt="" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 0 14px rgba(217,173,69,.55)"></a>
 <a href="./" style="display:flex;align-items:center;gap:8px;align-self:flex-start;color:#d8b26a;text-decoration:none;font-size:14px;margin-bottom:12px"><img src="pearl.svg" alt="" width="34" height="34" style="border-radius:50%;box-shadow:0 0 12px rgba(217,173,69,.45)">חזרה ל-SES</a>
 <h1>פרטיטורת המחילה</h1>
 <div class="en">The Partitura of Forgiveness · JTR</div>
@@ -128,9 +129,9 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button id="mic">🎤 דבר</button>
   <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
-  <a id="cellLink" href="cell.html" style="color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🧬 תא · מסע של אות</a>
-  <a href="masach.html" style="color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">מסך</a>
-  <a href="symphony.html" style="color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🎼 סימפוניה</a>
+  <a id="cellLink" href="cell.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🧬 תא · מסע של אות</a>
+  <a href="masach.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">מסך</a>
+  <a href="symphony.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🎼 סימפוניה</a>
 </div>
 <script>document.getElementById('cellLink').onclick=function(e){var l=((document.getElementById('bl')||{}).textContent||'א').trim().charAt(0);if(!/[\u05D0-\u05EA]/.test(l))l='א';this.href='cell.html?l='+encodeURIComponent(l)};</script>
 <div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>

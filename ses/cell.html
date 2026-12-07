@@ -23,7 +23,7 @@ a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c
 <canvas id="c"></canvas>
 <div class="top"><p class="kick">SES · Sentio Ergo Sum</p><h1>תא · מסע של אות</h1></div>
 <a class="home" href="adam.html">SES ›</a>
-<div class="sw"><button id="bw" class="on">אישה</button><button id="bm">איש</button></div>
+<div class="sw"><button id="bw" class="on">אישה</button><button id="bm">איש</button><button id="bt">🕍 מקדש</button></div>
 <div class="cap" id="cap"></div>
 <div class="ctl"><button id="prev">‹ הקודם</button><button id="pp">⏸</button><button id="next">הבא ›</button></div>
 <div class="foot">סרטון של מאיר ולד שרק ממחיש את הפעילות המקומית · הדמיה, לא מדידה ולא טיפול</div>
@@ -62,19 +62,20 @@ const SX=w=>W/2+(w-cam.x)*cam.s*U, SY=w=>H*0.47+(w-cam.y)*cam.s*U, SS=v=>v*cam.s
 
 // ---------- stages ----------
 const ST=[
+ {d:12,cam:[0,0,1], t:'<b>בְּרֵאשִׁית.</b> הא׳ כתובה ואינה נשמעת. ארבע אותיות החיים, A·T·C·G, הן יחד <b>111 = אל״ף</b>. והא׳ בנויה מי׳ עליונה, י׳ תחתונה הפוכה ו-ו׳ באלכסון: שני <b>CH₃</b> וחיבור ביניהם, <b>26 = הוי״ה</b>. <i>(לפי הטבלה של מאיר ולד)</i>'},
  {d:11,cam:[0,0,1], t:'<b>נשימה אחת.</b> מולקולת <b>חמצן</b> יורדת בעץ הסימפונים אל נאדית הריאה, נקשרת ל<b>ברזל</b> שבהמוגלובין, וכדורית אדומה נושאת אותה אל התא.'},
  {d:9, cam:[0,0,1],  t:'<b>תא אחד.</b> קרום כפול, אברונים, <b>כספות</b> סגורות שנפתחות לרגע, וגרעין עם שתי פרוכות. בתוכו 3 מיליארד אותיות.'},
  {d:9, cam:[-0.25,-0.05,1.5], t:'אות שנאמרה נכנסת דרך <b>הפרוכת הראשונה</b>, בשער <b>7</b> השמאלי.'},
- {d:10,cam:[-GAP,-0.05,5],  t:'בין שתי הפרוכות האות נמדדת מול מקומה, ומקבלת <b>CH₃</b>: יוצאת כ-<b>6</b>, או מתהפכת ל-<b>9</b>. <i>(המודל של מאיר ולד)</i>'},
+ {d:11,cam:[-GAP,-0.05,4.2],  t:'האות נכנסת ב<b>פתח השמאלי</b> של הפרוכת החיצונה, הולכת ב<b>אמה טרקסין</b>, ויוצאת ב<b>פתח הימני</b> של הפנימית (משנה יומא ה׳ א׳). בדרך היא נמדדת: <b>CH₃ משמאל = אמת (6)</b>, CH₃ מימין = שקר (9). <i>(המודל של מאיר ולד)</i>'},
  {d:10,cam:[-0.12,-0.05,5.5],t:'היא יוצאת מהפרוכת השנייה ונצמדת ל<b>שער של C</b>. על שני הגדילים CH₃ מול CH₃, כמו <b>6 מעל 9</b>: יחד <b>8</b>.'},
  {d:13,cam:[0.0,0.1,2.9], t:'<b>הקריאה.</b> <b>טופואיזומראז</b> מתיר את הקשרים לפני הפולימראז. האקסונים נקראים, האינטרונים שותקים. <b>הספלייסוזום</b> סוגר את השקט לטבעת סביב <b>א׳</b> אחת. GT=72 · AG=17 טוב.'},
  {d:12,cam:[0.3,0.08,1.35], t:'ה-<b>mRNA</b> יוצא דרך <b>נקבובית הגרעין</b>. שיירה של <b>ריבוזומים</b> קוראת אותו שלשה אחרי שלשה, ה-tRNA מביאים את חומצות האמינו, והחלבון נבנה.'},
  {d:13,cam:[0.5,0.42,2.1], t:'החלבון נארז בשקיק, ו<b>קינזין</b> נושא אותו בשתי רגליים על המיקרוטובולי אל קצה התא: <b>8 ננומטר</b> ו-<b>ATP</b> אחד לכל צעד.'},
  {d:14,cam:[-.05,0,1.12], t:'בתוך <b>המיטוכונדריה</b>, שוב שתי פרוכות. האלקטרונים קופצים בשרשרת ושואבים <b>יוני מימן</b>, ובסוף <b>החמצן מהנשימה</b> פוגש מימן והופך ל<b>מים</b>. המימן חוזר דרך <b>ATP סינתאז</b> ומסובב את הטבעת.'},
- {d:12,cam:[0,0,1],  t:'<b>חלוקה: 1 · 2 · 4 · 8.</b> DNMT1 מעתיק את המתילים לתא הבת, והכתרים בקצות הכרומוזומים (TTAGGG) מתקצרים בכל חלוקה.'},
+ {d:12,cam:[0,0,1],  t:'<b>חלוקה: 1 · 2 · 4 · 8.</b> DNMT1 מעתיק את המתילים לתא הבת, והכתרים בקצות הכרומוזומים (TTAGGG, שלוש ז׳ כמו תגי שעטנ״ז ג״ץ) מתקצרים בכל חלוקה.'},
  {d:11,cam:[0,0,1],  t:'',sex:1},
  {d:12,cam:[0,0,1],  t:'האות לא נשארת בתא אחד. בתא עצב, <b>פוטון</b> פוגע ב<b>שער שבקרום</b> (צ׳אנלרודופסין, נובל 2026), השער נפתח, והאות עוברת ב<b>סינפסה</b> לתא הבא.'},
- {d:7, cam:[0,0,1],  t:'זה סרטון של <b>מאיר ולד</b> שרק ממחיש את הפעילות המקומית.'}
+ {d:7, cam:[0,0,1],  t:'<b>הוי״ה</b>: היה, הווה ויהיה. זה סרטון של <b>מאיר ולד</b> שרק ממחיש את הפעילות המקומית.'}
 ];
 const SEXT={w:'<b>אישה:</b> בכל תא כרומוזום X אחד <b>שותק</b> כולו, עטוף ב-RNA בשם XIST. כרומוזום שלם שהפך לשקט.',
             m:'<b>איש:</b> השוטון של תא הזרע מסתובב בזרם של <b>יוני מימן</b>. הצדיק מסובב את המנוע.'};
@@ -87,7 +88,9 @@ document.getElementById('prev').onclick=()=>go(si-1);
 document.getElementById('pp').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸':'▶'};
 const bw=document.getElementById('bw'),bm=document.getElementById('bm');
 function setSex(s){sex=s;bw.classList.toggle('on',s==='w');bm.classList.toggle('on',s==='m');if(ST[si].sex)setCap()}
-bw.onclick=()=>setSex('w');bm.onclick=()=>setSex('m');setSex(sex);go(0);
+bw.onclick=()=>setSex('w');bm.onclick=()=>setSex('m');setSex(sex);
+let temple=qs.get('t')==='1';const bt=document.getElementById('bt');bt.classList.toggle('on',temple);bt.onclick=()=>{temple=!temple;bt.classList.toggle('on',temple)};
+go(0);
 
 // ---------- drawing helpers ----------
 function glow(px,py,r,c,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.globalAlpha=1}
@@ -172,9 +175,18 @@ function methyl(wx,wy,sz,flip,a=1){x.globalAlpha=a;glow(SX(wx),SY(wy),SS(sz*2),M
 
 // ---------- stage scenes ----------
 function S0(t,k){ // build from particles
- const a=ease(k/3);drawCell(t,a,{gates:k>4});
+ const a=ease(k/3);drawCell(t,a,{gates:k>4});if(k>3.5)labels(ease((k-3.5)/1));
  if(k<3){for(let i=0;i<220;i++){const ang=i*2.4,r=lerp(2.2,wob(ang,t),ease(k/3));dot(Math.cos(ang)*r,Math.sin(ang)*r,.008,'#e9c46a',1-a)}}
 }
+const LBL=[ // [x,y, bio, temple]
+ [-.9,-.62,'קרום כפול · שערים','חומה ושערים'],
+ [.0,-.5,'שתי ממברנות · נקבובית','שתי פרוכות · אמה טרקסין'],
+ [.0,.08,'גרעין · DNA','קודש הקודשים · הלוחות'],
+ [.66,-.3,'מיטוכונדריה','המזבח · אש תמיד'],
+ [-.62,.25,'רשת וריבוזומים','הכהנים'],
+ [.62,.75,'ליזוזום','הכיור'],
+ [-.55,.52,'ציטופלזמה','העזרה']];
+function labels(a){for(const l of LBL){x.globalAlpha=a;const s=temple?l[3]:l[2];x.font='700 '+Math.max(11,SS(.045))+'px "Frank Ruhl Libre",serif';const w=x.measureText(s).width+12;x.fillStyle='rgba(5,6,11,.72)';x.fillRect(SX(l[0])-w/2,SY(l[1])-11,w,22);txt(s,l[0],l[1],Math.max(11,SS(.045)),temple?'#f2c878':'#cfe0ff');x.globalAlpha=1}}
 function S1(t,k){drawCell(t,1,{gates:true});
  const p=ease(k/6);const wx=lerp(-1.35,-NUC.ro-.01,p),wy=NUC.y+.12*Math.sin(p*3.14)*(1-p);
  letterAt(wx,wy,.05);
@@ -182,13 +194,25 @@ function S1(t,k){drawCell(t,1,{gates:true});
  if(k>6){glow(SX(-NUC.ro),SY(NUC.y),SS(.12),'#fff1b8',.5+.3*Math.sin(k*6))}
 }
 function S2(t,k){drawCell(t,1,{gates:true});
- const gx=-GAP,gy=NUC.y;
+ // two openings: outer parochet open on the left (south), inner on the right (north) — Yoma 5:1
+ const aO=Math.PI+0.13,aI=Math.PI-0.13;
+ const P=(a,r)=>[NUC.x+Math.cos(a)*r,NUC.y+Math.sin(a)*r];
+ const oO=P(aO,NUC.ro),oI=P(aI,NUC.ri);
+ for(const [o,lab,dy] of [[oO,'פתח שמאלי · דרום',-.035],[oI,'פתח ימני · צפון',.035]]){glow(SX(o[0]),SY(o[1]),SS(.03),'#9ff0b8',.6);txt(lab,o[0]-(dy<0?.1:-.02),o[1]+dy*1.6,Math.max(11,SS(.012)),'#9ff0b8')}
+ // path: outside -> outer opening (left) -> along the gap -> inner opening (right) -> inside
+ const u=cl(k/7,0,1);let px,py;
+ if(u<.25){const v=u/.25,s0=P(aO,NUC.ro+.07);px=lerp(s0[0],oO[0],v);py=lerp(s0[1],oO[1],v)}
+ else if(u<.8){const v=(u-.25)/.55,a=lerp(aO,aI,v),p=P(a,GAP);px=p[0];py=p[1]}
+ else{const v=(u-.8)/.2,e=P(aI,NUC.ri-.05);px=lerp(oI[0],e[0],v);py=lerp(oI[1],e[1],v)}
+ if(u>.3&&u<.8)txt('אמה טרקסין',-GAP-.045,NUC.y,Math.max(10,SS(.009)),'#8a8fa5');
+ const gx=px,gy=py;
  // consciousness point: pulsing rings
  for(let i=0;i<3;i++){const r=((k*0.5+i/3)%1);x.strokeStyle='rgba(255,241,184,'+(1-r)*.7+')';x.lineWidth=2;x.beginPath();x.arc(SX(gx),SY(gy),SS(.03+r*.1),0,6.283);x.stroke()}
- letterAt(gx,gy,.03);
- const m=ease((k-2.5)/2);if(m>0){methyl(gx,gy-.06*m,.02,false,m);}
- if(k>5){const f=ease((k-5)/1.2);x.globalAlpha=f;txt('6',gx+.07,gy+.06,Math.max(14,SS(.045)),'#9ff0b8');x.globalAlpha=f*.4;txt('9',gx-.07,gy+.06,Math.max(14,SS(.045)),'#ff9a9a');
-  x.globalAlpha=f;txt('אמת',gx+.07,gy+.1,Math.max(12,SS(.02)),'#9ff0b8');x.globalAlpha=f*.5;txt('שקר',gx-.07,gy+.1,Math.max(12,SS(.02)),'#ff9a9a');x.globalAlpha=1}
+ letterAt(gx,gy,.022);
+ // CH3 on the left (up = left hand when facing the holy of holies) = truth; ghost CH3 on the right = falsehood
+ const m=ease((k-2.2)/1.5);if(m>0){methyl(gx,gy-.045*m,.014,false,m);methyl(gx,gy+.045*m,.012,true,.25*m)}
+ if(k>3.5){const f=ease((k-3.5)/1);x.globalAlpha=f;txt('6 · אמת',gx-.075,gy-.05,Math.max(13,SS(.016)),'#9ff0b8');x.globalAlpha=f*.45;txt('9 · שקר',gx-.075,gy+.05,Math.max(13,SS(.016)),'#ff9a9a');x.globalAlpha=1}
+ if(k>7.5){x.globalAlpha=ease((k-7.5)/1);txt('"הפרוכת החיצונה פרופה מן הדרום והפנימית מן הצפון" · יומא ה׳ א׳',-GAP+.02,NUC.y+.12,Math.max(11,SS(.0085)),GOLD);x.globalAlpha=1}
 }
 function ladder(cx,cy,w,n,hl,t,k){ // horizontal DNA ladder, hl=index of CG
  const seqTop='ATGCCGATTACGGA'.slice(0,n),comp={A:'T',T:'A',C:'G',G:'C'};
@@ -328,7 +352,7 @@ function S7(t,k){
   txt('שוטון',hx+.7,hy-.2,Math.max(12,SS(.05)),'#e8dcc0');txt('מנוע · H⁺',mx,my+.12,Math.max(11,SS(.04)),GOLD);
  }
 }
-function S8(t,k){drawCell(t,.6,{gates:true});const f=ease(k/2);x.globalAlpha=f;txt(LET,0,-.05,Math.max(30,SS(.22)),'#fff6d8');x.globalAlpha=1;glow(SX(0),SY(-.05),SS(.4),'#fff1b8',.25*f)}
+function S8(t,k){drawCell(t,.6,{gates:true});const f=ease(k/2);x.globalAlpha=f;txt(LET,0,-.05,Math.max(30,SS(.22)),'#fff6d8');x.globalAlpha=1;glow(SX(0),SY(-.05),SS(.4),'#fff1b8',.25*f);if(k>2.5){x.globalAlpha=ease((k-2.5)/1);txt('הוי״ה · היה, הווה ויהיה',0,.62,Math.max(15,SS(.07)),GOLD);x.globalAlpha=1}}
 function SK(t,k){drawCell(t,.5,{});
  const a0=[0.3,0.26],ang=0.75,r=wob(ang,t)*.985,a1=[Math.cos(ang)*r,Math.sin(ang)*r];
  const L=Math.hypot(a1[0]-a0[0],a1[1]-a0[1]),ux=(a1[0]-a0[0])/L,uy=(a1[1]-a0[1])/L,nx=-uy,ny=ux;
@@ -392,6 +416,26 @@ function SM(t,k){drawCell(t,.18,{});
  txt('ATP סינתאז',sx,yi+.46,Math.max(13,SS(.045)),'#2ec4b6');
  txt('טבעת של 8 · 3 ATP בכל סיבוב',sx-.1,yi+.58,Math.max(12,SS(.038)),GOLD);
 }
+function SA(t,k){ // Bereshit: the silent alef
+ const word=['ב','ר','א','ש','י','ת'];const n=word.length,sp=.24;
+ const lift=ease((k-3)/1.5),apart=ease((k-6.5)/1.5);
+ for(let i=0;i<n;i++){const ch=word[i];const wx=(n-1)/2*sp-i*sp,isA=ch==='א';
+  const yy=-.35-(isA?lift*.25:0);
+  if(isA){glow(SX(wx),SY(yy),SS(.18),'#fff1b8',.35+.4*lift)}
+  x.globalAlpha=isA?1:(1-.55*lift);txt(ch,wx,yy,Math.max(30,SS(.2)),isA?'#fff6d8':'#c9a85a');x.globalAlpha=1}
+ if(k>1.2&&k<3.2){x.globalAlpha=ease((k-1.2)/.6);txt('בְּרֵאשִׁית · הא׳ כתובה ואינה נשמעת',0,-.02,Math.max(14,SS(.06)),'#e8dcc0');x.globalAlpha=1}
+ if(k>4.2){const f=ease((k-4.2)/1);x.globalAlpha=f;
+  const L=[['A','1',COL.A],['T','100',COL.T],['C','3',COL.C],['G','7',COL.G]];
+  L.forEach((q,i)=>{const wx=.36-i*.24;txt(q[0],wx,.02,Math.max(20,SS(.1)),q[2]);txt(q[1],wx,.13,Math.max(12,SS(.05)),'#e8dcc0')});
+  txt('= 111 = אל״ף',0,.26,Math.max(16,SS(.075)),GOLD);x.globalAlpha=1}
+ if(k>6.5){// alef anatomy: upper yud, lower yud (rotated), diagonal vav
+  const cx=0,cy=.62,f=apart;x.globalAlpha=f;
+  x.strokeStyle='#fff1b8';x.lineWidth=Math.max(3,SS(.03));x.lineCap='round';x.beginPath();x.moveTo(SX(cx-.18),SY(cy-.14));x.lineTo(SX(cx+.18),SY(cy+.14));x.stroke();
+  txt('י',cx+.2-.06*(1-f),cy-.13,Math.max(22,SS(.13)),ME);
+  x.save();x.translate(SX(cx-.2+.06*(1-f)),SY(cy+.13));x.rotate(Math.PI);x.fillStyle=ME;x.font='700 '+Math.max(22,SS(.13))+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.fillText('י',0,0);x.restore();
+  txt('CH₃',cx+.38,cy-.13,Math.max(12,SS(.05)),ME);txt('CH₃',cx-.38,cy+.13,Math.max(12,SS(.05)),ME);
+  txt('10 + 10 + 6 = 26 = הוי״ה',0,cy+.3,Math.max(13,SS(.055)),GOLD);x.globalAlpha=1}
+}
 function SB(t,k){ // one breath
  // bronchial tree
  const segs=[];(function br(x0,y0,a,l,d){const x1=x0+Math.cos(a)*l,y1=y0+Math.sin(a)*l;segs.push([x0,y0,x1,y1,d]);if(d<5){br(x1,y1,a-.45,l*.72,d+1);br(x1,y1,a+.45,l*.72,d+1)}})(-0.35,-0.85,Math.PI/2,.32,0);
@@ -443,7 +487,7 @@ function SN(t,k){ // neuron, light gate, synapse
  if(k>7){const u=ease((k-7)/2);letterAt(0,lerp(post[1]-.15,post[1]+.25,u),.06)}
  txt('התא הבא',.38,post[1]+.15,Math.max(12,SS(.045)),'#9fb8ff');
 }
-const SC=[SB,S0,S1,S2,S3,S4,S5,SK,SM,S6,S7,SN,S8];
+const SC=[SA,SB,S0,S1,S2,S3,S4,S5,SK,SM,S6,S7,SN,S8];
 
 // ---------- loop ----------
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;

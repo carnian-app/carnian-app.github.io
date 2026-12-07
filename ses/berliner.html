@@ -30,7 +30,7 @@ a.home{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#c
 <a class="out" href="symphony.html">↩ יציאה</a>
 <div id="yt"><div id="ytp"></div></div>
 <div class="cap" id="cap"></div>
-<div class="ctl" id="ctl"><button id="go">▶ עם ברלינר · 59 דק׳</button><button id="fast">⚡ מהיר · כ-דקה</button></div>
+<div class="ctl" id="ctl"><button id="go">▶ עם ברלינר · 59 דק׳</button><button id="fast">⚡ מהיר · ששת הימים</button></div>
 <div class="foot">"Genesis", פואמה סימפונית לקריין ותזמורת · מלחין: ברוך ברלינר · התזמורת הסימפונית הישראלית ראשון לציון, 2024 · מנוגן מיוטיוב · ההדמיה של מאיר ולד · <a href="symphony.html">🎼 סימפוניה</a></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');
@@ -81,7 +81,28 @@ const DAYS=[
  ['יוֹם חֲמִישִׁי','דָּגִים וְעוֹף','tbn'],
  ['יוֹם הַשִּׁשִּׁי','"נַעֲשֶׂה אָדָם"','cb'],
  ['שַׁבָּת','"וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ"',null]];
-capEl.innerHTML='המאסטרו הוא <b>ה</b>, והשרביט שלו הוא <b>י</b>. ספר בראשית הוא הפרטיטורה: <b>'+GL.length+' אותיות</b> של מעשה בראשית נכנסות אחת-אחת מ<b>הפתח השמאלי של הפרוכת</b>, יוצאות מימין, ובונות את הגוף, יום אחרי יום, עד <b>שבת</b>. בחר: עם ההקלטה של ברלינר, או מהיר.';
+
+// ---------- Berliner timeline: album tracks, seconds (approx.) ----------
+const ALB=3373;
+const SEG=[
+ {n:'פרולוג',a:0,b:409},
+ {n:'בריאת העולם · ששת הימים',a:409,b:700,k0:0,k1:1671},
+ {n:'מעבר · שבת',a:700,b:850,k0:1671,k1:GL.length,fr:.6},
+ {n:'בריאת אדם וחוה',a:850,b:1038,src:'adam',ref:'ב׳ ד׳–כ״ה'},
+ {n:'מעבר',a:1038,b:1133},
+ {n:'הגירוש מגן עדן',a:1133,b:1289,src:'out',ref:'ג׳'},
+ {n:'קין והבל',a:1289,b:2202,src:'cain',ref:'ד׳'},
+ {n:'נח',a:2202,b:2709,src:'noah',ref:'ו׳–ז׳ י׳'},
+ {n:'המבול',a:2709,b:3062,src:'flood',ref:'ז׳ י״א–ח׳'},
+ {n:'אות הברית · הקשת',a:3062,b:3373,src:'cov',ref:'ט׳ א׳–י״ז'}];
+let ALL=GL,AV=[],AVI=[],AVS=[],alT=0,curSeg=-1;
+(async()=>{try{const strip=s=>s.replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,'').replace(/\*\([^)]*\)/g,'').replace(/\{[^}]*\}/g,'').replace(/\([^)]*\)\s*\[([^\]]*)\]/g,'$1').replace(/[֑-ֽ֯׀]/g,'').replace(/\s+/g,' ').trim();
+ const ch={};await Promise.all([2,3,4,6,7,8,9].map(async c=>{const j=await fetch('https://www.sefaria.org/api/v3/texts/Genesis.'+c+'?version=hebrew').then(r=>r.json());ch[c]=j.versions[0].text.map(strip)}));
+ const R=(c,a,b)=>ch[c].slice(a-1,b);const SRC={adam:R(2,4,25),out:R(3,1,24),cain:R(4,1,26),noah:[...R(6,1,22),...R(7,1,10)],flood:[...R(7,11,24),...R(8,1,22)],cov:R(9,1,17)};
+ let s=GL;SEG.forEach((g,si)=>{if(!g.src)return;g.k0=s.length;SRC[g.src].forEach(v=>{const L=v.replace(/[^א-ת]/g,'');AV.push(v);for(let i=0;i<L.length;i++){AVI.push(AV.length-1);AVS.push(si)}s+=L});g.k1=s.length});
+ ALL=s}catch(e){}})();
+function segAt(t){let i=0;while(i<SEG.length-1&&t>=SEG[i].b)i++;return i}
+capEl.innerHTML='המאסטרו הוא <b>ה</b>, והשרביט שלו הוא <b>י</b>. ספר בראשית הוא הפרטיטורה: <b>'+GL.length+' אותיות</b> של מעשה בראשית נכנסות אחת-אחת מ<b>הפתח השמאלי של הפרוכת</b>, יוצאות מימין, ובונות את הגוף, יום אחרי יום, עד <b>שבת</b>. ואחרי שבת הגוף <b>חי את הסיפור</b>: אדם וחוה, הגירוש, קין והבל, נח, המבול והקשת, כל אות בזמן שלה ביצירה של ברלינר (בראשית א׳–ט׳). בחר: עם ההקלטה, או מהיר (ששת הימים בלבד). <span style="color:#8a8fa5;font-size:13px">הזמנים לפי רצועות האלבום, בקירוב.</span>';
 // order players inside each family
 const BYF={};P.forEach(p=>{(BYF[p.f]=BYF[p.f]||[]).push(p)});Object.values(BYF).forEach(a=>a.sort((u,v)=>u.ri-v.ri||u.x-v.x));
 let YP=null,ready=false,dur=3539,curDay=-1,playing=false;
@@ -125,7 +146,13 @@ function curtains(){const o=curT<0?0:ease((st-curT)/3);if(o>=1)return;const w=W/
   x.fillStyle='rgba(242,200,120,.8)';x.fillRect(s?x0:x0+w-4,0,4,H)});
  x.fillStyle='#5a0a14';x.fillRect(0,0,W,H*.06);x.fillStyle='#c9a85a';x.fillRect(0,H*.06,W,3)}
 
-function letterIdx(){if(fast)return Math.min(GL.length,Math.floor((st-fastT0)*28));const t=vt();return Math.min(GL.length,Math.floor(cl(t/dur,0,1)*GL.length))}
+function letterIdx(){if(fast)return Math.min(GL.length,Math.floor((st-fastT0)*28));const t=vt()*ALB/dur;alT=t;const si=segAt(t);curSeg=si;let K=0;
+ for(let i=0;i<=si;i++){const g=SEG[i];if(g.k1===undefined)continue;K=i<si?g.k1:Math.floor(g.k0+(g.k1-g.k0)*cl((t-g.a)/((g.b-g.a)*(g.fr||1)),0,1))}return Math.min(ALL.length,K)}
+function flood(){if(fast||curSeg!==8)return;const g=SEG[8],q=cl((alT-g.a)/(g.b-g.a),0,1),l=Math.sin(Math.PI*q);if(l<=0)return;const y0=SY(.78-.72*l);
+ const gr=x.createLinearGradient(0,y0,0,H);gr.addColorStop(0,'rgba(80,140,220,.42)');gr.addColorStop(1,'rgba(20,40,90,.6)');x.fillStyle=gr;x.fillRect(0,y0,W,H-y0);
+ x.strokeStyle='rgba(180,220,255,.5)';x.lineWidth=1.5;x.beginPath();for(let i=0;i<=40;i++){const px=i/40*W;const py=y0+3*Math.sin(i*.7+st*2);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+function rainbow(){if(fast||curSeg<9)return;const g=SEG[9],q=ease((alT-g.a)/((g.b-g.a)*.5));if(q<=0)return;const C=['#ff5a5a','#ffa04a','#ffe066','#7be07b','#5ab0ff','#6a6aff','#b07aff'];
+ x.lineWidth=Math.max(2,SS(.022));C.forEach((c,i)=>{x.strokeStyle=c;x.globalAlpha=.75;x.beginPath();x.arc(SX(0),SY(PODY),SS(.98-i*.026),Math.PI,Math.PI+Math.PI*q);x.stroke()});x.globalAlpha=1}
 const GATE={y:-.13,l:-.62,r:.62};let flyL=[],lastK=0,curV=-1;
 function gate(){const y=GATE.y;x.strokeStyle='rgba(201,168,90,.7)';x.lineWidth=3;
  // two curtains: outer opening on the left, inner opening on the right (Yoma 5:1)
@@ -145,26 +172,29 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(
  const K=letterIdx();let d=0;while(d<6&&K>DAYEND[d])d++;
  pulse=(playing||fast)?Math.pow(1-((st/BT)%1),3):0;
  // new letters enter
- for(let k=lastK;k<K;k++){if(flyL.length<70)flyL.push({c:GL[k],k,t0:st})}lastK=K;
+ for(let k=Math.max(lastK,K-70);k<K;k++){if(flyL.length<70)flyL.push({c:ALL[k],k,t0:st})}lastK=K;
  // light players: day i lights family i proportionally to letters inside the day
  DAYS.forEach((D,i)=>{const f=D[2];if(!f)return;const a=i?DAYEND[i-1]+1:0,b=DAYEND[i];const arr=BYF[f];const k=K>b?arr.length:K<a?0:Math.floor(arr.length*(K-a)/(b-a+1));
   arr.forEach((pl,j)=>{if(j<k){if(!pl.on){pl.on=1;pl.t0=st}}else pl.on=0});FAMON[f]=k>0?1:0});
- const v=K>0?GVI[Math.min(K,GL.length)-1]:-1;
- if(v!==curV&&K>0){curV=v;const D=DAYS[d];capEl.innerHTML='<span id="day"><b>'+D[0]+'</b></span> · '+GV[v]+(D[2]?' <span style="color:#8a8fa5;font-size:13px">· בונה: '+FAM[D[2]].o+'</span>':'')}
- house();stage();players();gate();
+ const inX=K>GL.length,xi=K-1-GL.length;const v=inX?'x'+AVI[xi]:(K>0?GVI[Math.min(K,GL.length)-1]:-1);
+ if(!fast&&started&&curSeg!==frame.ps){frame.ps=curSeg;const g=SEG[curSeg];if(curSeg===0)capEl.innerHTML='<span id="day"><b>פרולוג</b></span> · כשבע דקות של תזמורת לפני שהקריין פותח. האותיות מחכות מאחורי הפרוכת, והמאסטרו מרים את השרביט.';else if(g.k1===undefined){curV=v;capEl.innerHTML='<span id="day"><b>'+g.n+'</b></span> · '+(g.src?'(הטקסט לא נטען)':'התזמורת מנגנת. אין אותיות חדשות, הגוף נושם.')}}
+ if(inX&&v!==curV){curV=v;const g=SEG[AVS[xi]];capEl.innerHTML='<span id="day"><b>'+g.n+'</b></span> <span style="color:#8a8fa5;font-size:13px">(בראשית '+g.ref+')</span> · '+AV[AVI[xi]]}
+ else if(!inX&&v!==curV&&K>0){curV=v;const D=DAYS[d];capEl.innerHTML='<span id="day"><b>'+D[0]+'</b></span> · '+GV[v]+(D[2]?' <span style="color:#8a8fa5;font-size:13px">· בונה: '+FAM[D[2]].o+'</span>':'')}
+ house();rainbow();stage();players();gate();
  // letters: enter left opening, walk between curtains, leave on the right, fly to a lit player
  flyL=flyL.filter(o=>{const u=(st-o.t0)/1.6;if(u>1)return false;let px,py;
   if(u<.25){const q=u/.25;px=lerp(-1.05,GATE.l,q);py=lerp(GATE.y-.18,GATE.y,q)}
   else if(u<.65){const q=(u-.25)/.4;px=lerp(GATE.l,GATE.r,q);py=GATE.y}
   else{const q=ease((u-.65)/.35);if(!o.tg){const lit=P.filter(p=>p.on);o.tg=lit.length?lit[(o.k*37)%lit.length]:P[(o.k*37)%P.length]}px=lerp(GATE.r,o.tg.x,q);py=lerp(GATE.y,o.tg.y,q)}
   x.globalAlpha=1-Math.max(0,(u-.85)/.15);txt(o.c,px,py,Math.max(12,SS(.05)),'#fff1b8');x.globalAlpha=1;return true});
- maestroH();
+ maestroH();flood();
  if(d>=5&&K>GVI.indexOf(26)){const f=ease((st-(frame.ad||(frame.ad=st)))/1.5);x.globalAlpha=f;txt('זָכָר וּנְקֵבָה בָּרָא אֹתָם · גוף האישה והאיש',0,PODY+.38,Math.max(12,SS(.05)),'#ffb0c8');x.globalAlpha=1}
- const done=K>=GL.length;
- if(done){if(!frame.done){frame.done=st;capEl.innerHTML='<b>שַׁבָּת.</b> '+GL.length+' אותיות נכנסו מהפתח השמאלי ובנו את הגוף: <b>רמ״ח</b> איברים ו<b>שס״ה</b> גידים, <b>613</b>. "וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ". המאסטרו הוא <b>ה</b>, והשרביט שבידו הוא ה<b>י</b>: ה׳ ניצח על ספר בראשית ובנה את חלבוני התאים בגוף <b>האישה והאיש</b>. ארבע הרקמות: <b>עצב</b>, <b>שריר</b>, <b>אפיתל</b> ו<b>חיבור</b>, ושס״ה הגידים הם רקמת החיבור.'}
+ const done=K>=GL.length,fin=!fast&&alT>=SEG[9].b-12;
+ if(fin&&!frame.fin){frame.fin=st;frame.done=st;capEl.innerHTML='<b>אוֹת הַבְּרִית.</b> '+ALL.length+' אותיות של בראשית א׳–ט׳ נכנסו מהפתח השמאלי. פרק א׳ בנה את הגוף, <b>248 + 365 = 613</b>, ושאר הפרקים הם החיים שלו. "וְהָיְתָה הַקֶּשֶׁת בֶּעָנָן וּרְאִיתִיהָ לִזְכֹּר בְּרִית עוֹלָם". המאסטרו <b>ה</b> מוריד את השרביט <b>י</b>.'}
+ if(done&&(fast||fin||K<=GL.length)){if(!frame.done){frame.done=st;capEl.innerHTML='<b>שַׁבָּת.</b> '+GL.length+' אותיות נכנסו מהפתח השמאלי ובנו את הגוף: <b>רמ״ח</b> איברים ו<b>שס״ה</b> גידים, <b>613</b>. "וַיְכֻלּוּ הַשָּׁמַיִם וְהָאָרֶץ". המאסטרו הוא <b>ה</b>, והשרביט שבידו הוא ה<b>י</b>: ה׳ ניצח על ספר בראשית ובנה את חלבוני התאים בגוף <b>האישה והאיש</b>. ארבע הרקמות: <b>עצב</b>, <b>שריר</b>, <b>אפיתל</b> ו<b>חיבור</b>, ושס״ה הגידים הם רקמת החיבור.'}
   const f=ease((st-frame.done)/2);x.globalAlpha=f;txt('248 + 365 = 613',0,-.32,Math.max(15,SS(.07)),GOLD);const g2=ease((st-frame.done-2)/1.5);x.globalAlpha=g2;[['עצב','#9fb8ff',.42],['שריר','#ffb36a',.14],['אפיתל','#9ff0b8',-.14],['חיבור','#f2c878',-.42]].forEach(q=>txt(q[0],q[2],PODY+.5,Math.max(13,SS(.055)),q[1]));x.globalAlpha=1}
  curtains();
- if(started)cnt.textContent=DAYS[d][0]+' · אותיות: '+K+' / '+GL.length+' · איברים: '+litN+' / 248 · גידים: '+strN+' / 365';
+ if(started)cnt.textContent=(!fast&&curSeg>=0&&(curSeg!==1||K<1)?SEG[curSeg].n:DAYS[d][0])+' · אותיות: '+K+' / '+(fast?GL.length:ALL.length)+' · איברים: '+litN+' / 248 · גידים: '+strN+' / 365';
 }
 requestAnimationFrame(frame);
 </script>

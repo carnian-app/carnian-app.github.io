@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ZUZU 6000 · שמי היקום</title>
+<meta property="og:title" content="ZUZU 6000 · שמי היקום">
+<meta property="og:description" content="תרום יצירה לשמיים. האנושות מצביעה באנרגיות. כל הצבעה מטביעה ZUZU על שמך.">
+<style>
+:root{--bg:#04030c;--ink:#efe9ff;--dim:#8e86b3;--gold:#e8c46a;--card:#0d0b1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;top:0;left:0;right:0;padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font-weight:700;letter-spacing:.12em;font-size:15px}
+.brand small{display:block;font-weight:400;letter-spacing:0;font-size:12px;margin-top:3px}
+.brand a{color:#c9a85a;pointer-events:auto}
+.stat{text-align:left}
+.stat b{display:block;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--dim)}
+#wallet{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:13px;color:var(--dim);pointer-events:none}
+#wallet b{color:var(--gold);font-size:16px}
+#hint{position:fixed;top:42%;left:0;right:0;text-align:center;color:var(--dim);font-size:15px;line-height:1.7;pointer-events:none}
+#bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 16px;display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,rgba(4,3,12,.95) 40%)}
+.btn{background:var(--gold);color:#1a1405;border:0;border-radius:26px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25);font-weight:400}
+.btn:disabled{opacity:.4}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px 22px;transform:translateY(105%);transition:transform .3s;max-height:86vh;overflow:auto;z-index:4;border-top:1px solid #2a2550}
+.sheet.on{transform:none}
+.sheet h3{font-size:17px;margin-bottom:10px;color:var(--gold)}
+.sheet .x{position:absolute;top:12px;left:14px;background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer}
+.lbl{font-size:12px;color:var(--dim);margin:12px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw.on{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.chip{min-width:38px;height:38px;padding:0 10px;border-radius:12px;border:1px solid #2f2a55;background:#141130;color:var(--ink);font-size:18px;cursor:pointer}
+.chip.word{font-size:14px;height:32px}
+.chip.on{background:#2b2560;border-color:var(--gold)}
+#preview{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;font-size:20px}
+#preview .sym{font-size:44px;line-height:1}
+.en{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.en button{border:1px solid #2f2a55;background:#141130;color:var(--ink);border-radius:12px;padding:8px 0 6px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.en button i{width:12px;height:12px;border-radius:50%}
+.en button:disabled{opacity:.3}
+.bars{display:flex;gap:4px;align-items:flex-end;height:54px;margin:10px 0}
+.bars div{flex:1;border-radius:4px 4px 0 0;min-height:3px}
+.big{text-align:center}
+.big .sym{font-size:64px;line-height:1.1}
+.big .w{font-size:22px;margin-top:4px}
+.big .m{font-size:12px;color:var(--dim);margin-top:6px}
+.msg{font-size:13px;color:var(--gold);text-align:center;min-height:18px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+td{border-bottom:1px solid #241f45;padding:8px 4px}
+td:last-child{color:var(--gold);text-align:left}
+.small{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+#stampWrap{position:fixed;inset:0;background:rgba(2,1,8,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;z-index:6}
+#stampWrap.on{display:flex}
+#stampCanvas{width:min(86vw,420px);height:auto;border-radius:18px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header>
+  <div class="brand">ZUZU 6000<small><a href="zuzu6000.html">המניפסט ✦</a></small></div>
+  <div class="stat"><b id="numView">·</b><span>NUM · ספרות פאי שהאנושות הטביעה</span></div>
+</header>
+<div id="wallet"></div>
+<div id="hint">מתחבר לשמי היקום…</div>
+<div id="bottom">
+  <button class="btn" id="createBtn">✦ תרום לשמיים</button>
+  <button class="btn ghost" id="tableBtn">טבלת השמיים</button>
+</div>
+
+<!-- יצירה -->
+<div class="sheet" id="createSheet">
+  <button class="x" data-close>×</button>
+  <h3>התרומה שלך לשמיים</h3>
+  <div class="lbl">צבע</div><div class="row" id="colors"></div>
+  <div class="lbl">צליל</div><div class="row" id="tones"></div>
+  <div class="lbl">סמל</div><div class="row" id="symbols"></div>
+  <div class="lbl">מילה</div><div class="row" id="words"></div>
+  <div id="preview"></div>
+  <div style="text-align:center;margin-top:10px"><button class="btn" id="mintBtn">הטבע חותם ביקום</button></div>
+  <div class="msg" id="createMsg"></div>
+</div>
+
+<!-- יצירה קיימת + הצבעה -->
+<div class="sheet" id="voteSheet">
+  <button class="x" data-close>×</button>
+  <div class="big" id="voteBig"></div>
+  <div class="bars" id="voteBars"></div>
+  <div class="lbl" id="voteLbl">תן אנרגיה לתרומה הזו · אחת מכל אנרגיה ביום</div>
+  <div class="en" id="voteEn"></div>
+  <div class="msg" id="voteMsg"></div>
+</div>
+
+<!-- טבלת השמיים -->
+<div class="sheet" id="tableSheet">
+  <button class="x" data-close>×</button>
+  <h3>טבלת השמיים · גרסה 0.1</h3>
+  <table>
+    <tr><td>הצבעות לאדם ביום</td><td>10 · אחת לכל אנרגיה</td></tr>
+    <tr><td>ZUZU לכל הצבעה</td><td>1 · נרשם על שם היוצר</td></tr>
+    <tr><td>הצבעה לתרומה של עצמך</td><td>אסורה</td></tr>
+    <tr><td>תרומה לשמיים</td><td>פעם ב-30 שניות</td></tr>
+    <tr><td>חוק הפאה</td><td>טרם נקבע</td></tr>
+    <tr><td>המים התחתונים · מסחר</td><td>טרם נפתח</td></tr>
+  </table>
+  <p class="small">המים העליונים: ההצבעות קובעות כמה ZUZU קיבלת. המים התחתונים: השוק יקבע כמה כל אחד שווה.<br>הטבלה נכתבת בקוד פתוח. כל שינוי בה יוצע, ייבדק ויוחלט בגלוי. החוק היחיד שאינו משתנה: הקוד נשאר פתוח לתמיד.</p>
+</div>
+
+<div id="stampWrap">
+  <canvas id="stampCanvas" width="1080" height="1080"></canvas>
+  <div style="display:flex;gap:10px"><button class="btn" id="shareBtn">שתף את החותם</button><button class="btn ghost" id="closeStamp">חזרה לשמיים</button></div>
+</div>
+
+<script>
+// ---------- החומרים ----------
+const ENERGIES = [
+  {name:'שקט',color:'#f4f2ff'},{name:'אהבה',color:'#ff6b9a'},{name:'תודה',color:'#ffb35c'},{name:'שמחה',color:'#ffe45c'},{name:'תקווה',color:'#6fe39a'},
+  {name:'אומץ',color:'#ff7a4d'},{name:'חמלה',color:'#5fd6d0'},{name:'שלום',color:'#e8c46a'},{name:'פליאה',color:'#b98cff'},{name:'נתינה',color:'#6aa8ff'}];
+const COLORS = ['#ff6b9a','#ff7a4d','#ffb35c','#ffe45c','#c6f06a','#6fe39a','#5fd6d0','#6aa8ff','#7b7bff','#b98cff','#f08cf0','#f4f2ff'];
+const TONES = [1, 9/8, 5/4, 3/2, 5/3, 2, 9/4, 5/2];
+const NOTE_NAMES = ['דו','רה','מי','סול','לה','דו↑','רה↑','מי↑'];
+const SYMBOLS = ['✦','☀','☾','✿','♡','◯','△','✧','∞','❋','☁','❄','♪','⚘','◇','✺'];
+const WORDS = ['אור','אהבה','תודה','שלום','אמא','אבא','ילד','ים','שמש','ירח','כוכב','עץ','פרח','לחם','מים','בית',
+  'חבר','חיוך','תקווה','אמונה','חסד','צדק','אמת','רחמים','שמחה','ברכה','נשמה','לב','יד','דרך','שיר','ריקוד',
+  'גשם','רוח','אדמה','שמיים','זריחה','שקיעה','שקט','חופש','כבוד','ענווה','סליחה','נתינה','אומץ','פליאה','חלום','זיכרון',
+  'משפחה','ביחד','הקשבה','נחמה','יופי','חכמה','ילדות','מחר','היום','עולם','יקום','אחד','חיים','זרע','קשת','אינסוף'];
+const BASE_HZ = 264;
+
+// ---------- פאי ----------
+function piDigits(n){
+  const S = 10n ** BigInt(n + 12);
+  const at = x => { const X = BigInt(x), X2 = X*X; let t = S/X, s = t, k = 1n, g = -1n;
+    while (t !== 0n){ t /= X2; s += g*(t/(2n*k+1n)); g = -g; k++; } return s; };
+  return (4n*(4n*at(5) - at(239))).toString().slice(1, n+1);
+}
+let PI = piDigits(4000);
+const ensurePi = n => { while (n + 200 > PI.length) PI = piDigits(PI.length*2); };
+
+// ---------- שרת ----------
+const SB = 'https://tlvugvpvoenhzdheutxi.supabase.co/rest/v1/rpc/';
+const SB_KEY = 'sb_publishable_jS2gJUk3gES0iQIJ0MEsyw_VXo7R8jS';
+let DEVICE = '';
+try { DEVICE = localStorage.getItem('zuzu6000_dev') || ''; } catch(e){}
+if (!DEVICE){ DEVICE = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,'0')).join(''); try { localStorage.setItem('zuzu6000_dev', DEVICE); } catch(e){} }
+async function rpc(fn, body){
+  const r = await fetch(SB+fn, {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer '+SB_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+  const txt = await r.text();
+  if (!r.ok){ let m = txt; try { m = JSON.parse(txt).message || txt; } catch(e){} throw new Error(m); }
+  return txt ? JSON.parse(txt) : null;
+}
+const ERR = {'slow down':'רגע… כל תרומה בנשימה משלה', 'energy used today':'כבר נתת את האנרגיה הזו היום', 'own creation':'אי אפשר להצביע לתרומה של עצמך'};
+const errText = e => { const m = String(e.message||''); for (const k in ERR) if (m.includes(k)) return ERR[k]; return 'השמיים לא ענו, נסה שוב'; };
+
+let ONLINE = false, globalNum = 0, creations = [], me = {zuzu:0, count:0, used:[]};
+const bornAt = {};
+async function pull(){
+  try{
+    const st = await rpc('zuzu_creations', {p_device: DEVICE});
+    const first = !ONLINE; ONLINE = true;
+    globalNum = st.num; creations = st.creations || []; me = st.me || me;
+    ensurePi(globalNum + 1);
+    creations.forEach(c => { if (!(c.id in bornAt)) bornAt[c.id] = first ? -1e9 : performance.now(); });
+    render();
+  }catch(e){
+    if (!ONLINE) document.getElementById('hint').innerHTML = 'שמי היקום לא זמינים מכאן<br><span style="font-size:13px">פתח את הדף ב-carnian-app.github.io/ses/zuzu6000-sky.html</span>';
+  }
+}
+function render(){
+  document.getElementById('numView').textContent = globalNum.toLocaleString('he-IL');
+  document.getElementById('wallet').innerHTML = `ה-ZUZU שלי: <b>${me.zuzu}</b> · תרמת ${me.count} · אנרגיות שנשארו היום: ${10 - (me.used||[]).length}`;
+  document.getElementById('hint').innerHTML = creations.length ? '' : 'השמיים ריקים<br>היה הראשון שתורם';
+}
+pull(); setInterval(pull, 5000);
+
+// ---------- ציור ----------
+const sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+let W, H, stars = [], hits = [];
+function resize(){ const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; sky.width = W*d; sky.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+  stars = Array.from({length:Math.round(W*H/2600)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.1+.2, t:Math.random()*6.3})); }
+addEventListener('resize', resize); resize();
+const GOLDEN = Math.PI*(3-Math.sqrt(5));
+function draw(t){
+  ctx.fillStyle = '#04030c'; ctx.fillRect(0,0,W,H);
+  for (const s of stars){ ctx.fillStyle = `rgba(220,215,255,${.25*(.45+.55*Math.sin(t/900+s.t))})`; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill(); }
+  const cx = W/2, cy = H*.47, n = Math.max(creations.length, 30);
+  const scale = Math.min(W, H*.6)/2/(Math.sqrt(n)*1.15), rot = t/80000;
+  hits = [];
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const list = creations.slice().reverse();
+  list.forEach((c, i) => {
+    const slot = i + 1, a = slot*GOLDEN + rot, r = Math.sqrt(slot)*scale;
+    const x = cx + Math.cos(a)*r, y = cy + Math.sin(a)*r;
+    const col = COLORS[c.color] || '#fff', fresh = Math.max(0, 1 - (t - (bornAt[c.id] ?? -1e9))/2500);
+    const size = 9 + Math.min(18, Math.sqrt(c.votes)*3) + fresh*10;
+    const g = ctx.createRadialGradient(x,y,0,x,y,size*2.2); g.addColorStop(0, col+'aa'); g.addColorStop(1, col+'00');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,size*2.2,0,6.283); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `${Math.round(size*1.1)}px "Segoe UI Symbol",Arial`; ctx.fillText(SYMBOLS[c.symbol]||'✦', x, y);
+    if (c.mine){ ctx.strokeStyle = '#e8c46a'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x,y,size+6,0,6.283); ctx.stroke(); }
+    hits.push({x, y, r:Math.max(size+8, 22), c});
+  });
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 22px Consolas,monospace'; ctx.fillText('3', cx, cy);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+sky.addEventListener('click', e => {
+  let best = null, bd = 1e9;
+  for (const h of hits){ const d = Math.hypot(h.x - e.clientX, h.y - e.clientY); if (d < h.r && d < bd){ best = h; bd = d; } }
+  if (best) openVote(best.c);
+});
+
+// ---------- צליל ----------
+let AC;
+function tone(i){ try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); const now = AC.currentTime, f = BASE_HZ*TONES[i];
+  [[f,.16],[f*1.5,.05]].forEach(([fr,v]) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = fr;
+    g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(v,now+.03); g.gain.exponentialRampToValueAtTime(.0001,now+2.4);
+    o.connect(g).connect(AC.destination); o.start(now); o.stop(now+2.5); }); }catch(e){} }
+
+// ---------- גיליונות ----------
+const $ = id => document.getElementById(id);
+function openSheet(id){ document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === id)); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(''));
+$('tableBtn').onclick = () => openSheet('tableSheet');
+
+// יצירה
+const pick = {color:0, tone:0, symbol:0, word:0};
+function buildPicker(id, items, key, make){
+  const box = $(id); box.innerHTML = '';
+  items.forEach((it, i) => { const b = make(it, i); b.onclick = () => { pick[key] = i; [...box.children].forEach((c,j) => c.classList.toggle('on', j === i)); if (key === 'tone') tone(i); preview(); }; if (i === pick[key]) b.classList.add('on'); box.appendChild(b); });
+}
+buildPicker('colors', COLORS, 'color', c => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = c; return b; });
+buildPicker('tones', NOTE_NAMES, 'tone', n => { const b = document.createElement('button'); b.className = 'chip word'; b.textContent = '♪ ' + n; return b; });
+buildPicker('symbols', SYMBOLS, 'symbol', s => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s; return b; });
+buildPicker('words', WORDS, 'word', w => { const b = document.createElement('button'); b.className = 'chip word'; b.textContent = w; return b; });
+function preview(){ $('preview').innerHTML = `<span class="sym" style="color:${COLORS[pick.color]};text-shadow:0 0 18px ${COLORS[pick.color]}">${SYMBOLS[pick.symbol]}</span><span>${WORDS[pick.word]}</span>`; }
+preview();
+$('createBtn').onclick = () => { if (!ONLINE) return; $('createMsg').textContent = ''; openSheet('createSheet'); };
+$('mintBtn').onclick = async () => {
+  $('mintBtn').disabled = true;
+  try{
+    const r = await rpc('zuzu_create', {p_device:DEVICE, p_color:pick.color, p_tone:pick.tone, p_symbol:pick.symbol, p_word:pick.word});
+    ensurePi(r.num); tone(pick.tone); openSheet('');
+    await pull(); bornAt[r.id] = performance.now();
+    showStamp({num:r.num, color:pick.color, symbol:pick.symbol, word:pick.word});
+  }catch(e){ $('createMsg').textContent = errText(e); }
+  finally{ $('mintBtn').disabled = false; }
+};
+
+// הצבעה
+let current = null;
+function openVote(c){
+  current = c; tone(c.tone);
+  const col = COLORS[c.color];
+  $('voteBig').innerHTML = `<div class="sym" style="color:${col};text-shadow:0 0 22px ${col}">${SYMBOLS[c.symbol]}</div><div class="w">${WORDS[c.word]}</div>
+    <div class="m">NUM ${c.num} · הספרה ה-${c.num} של פאי: ${PI[c.num-1]} · ${c.votes} ZUZU${c.mine ? ' · התרומה שלך' : ''}</div>`;
+  const max = Math.max(1, ...c.spectrum);
+  $('voteBars').innerHTML = c.spectrum.map((v,i) => `<div title="${ENERGIES[i].name} ${v}" style="height:${Math.max(4, v/max*54)}px;background:${ENERGIES[i].color}"></div>`).join('');
+  const used = new Set(me.used || []);
+  $('voteEn').innerHTML = '';
+  ENERGIES.forEach((e,i) => { const b = document.createElement('button'); b.innerHTML = `<i style="background:${e.color}"></i>${e.name}`;
+    b.disabled = c.mine || used.has(i); b.onclick = () => vote(i); $('voteEn').appendChild(b); });
+  $('voteLbl').textContent = c.mine ? 'זו התרומה שלך · האנושות מצביעה עליה' : 'תן אנרגיה לתרומה הזו · אחת מכל אנרגיה ביום';
+  $('voteMsg').textContent = '';
+  openSheet('voteSheet');
+}
+async function vote(i){
+  if (!current) return;
+  try{
+    await rpc('zuzu_vote_on', {p_device:DEVICE, p_creation:current.id, p_energy:i});
+    tone(current.tone);
+    me.used = [...(me.used||[]), i];
+    current.spectrum[i]++; current.votes++;
+    $('voteMsg').textContent = `נתת ${ENERGIES[i].name} · ZUZU אחד הוטבע על שם היוצר`;
+    openVote(current); $('voteMsg').textContent = `נתת ${ENERGIES[i].name} · ZUZU אחד הוטבע על שם היוצר`;
+    pull();
+  }catch(e){ $('voteMsg').textContent = errText(e); }
+}
+
+// ---------- החותם ----------
+const sc = $('stampCanvas'), sx = sc.getContext('2d');
+let lastStamp = null;
+function showStamp(s){
+  lastStamp = s; const S = 1080, c = S/2, col = COLORS[s.color];
+  sx.fillStyle = '#07051a'; sx.fillRect(0,0,S,S);
+  for (let k=0;k<240;k++){ sx.fillStyle = `rgba(220,215,255,${Math.random()*.5})`; sx.beginPath(); sx.arc(Math.random()*S, Math.random()*S, Math.random()*1.8, 0, 6.283); sx.fill(); }
+  const g = sx.createRadialGradient(c,c,40,c,c,430); g.addColorStop(0, col+'55'); g.addColorStop(1, col+'00'); sx.fillStyle = g; sx.beginPath(); sx.arc(c,c,430,0,6.283); sx.fill();
+  sx.strokeStyle = '#e8c46a'; sx.lineWidth = 6; sx.beginPath(); sx.arc(c,c,380,0,6.283); sx.stroke(); sx.lineWidth = 2; sx.beginPath(); sx.arc(c,c,355,0,6.283); sx.stroke();
+  sx.save(); sx.translate(c,c); const ring = ('3'+PI.slice(0,120)).split('');
+  ring.forEach((ch,k) => { sx.save(); sx.rotate(k/ring.length*6.283); sx.fillStyle = 'rgba(232,196,106,.55)'; sx.font = '400 20px Consolas,monospace'; sx.textAlign = 'center'; sx.fillText(ch, 0, -366); sx.restore(); });
+  sx.restore();
+  sx.textAlign = 'center'; sx.direction = 'rtl';
+  sx.fillStyle = '#e8c46a'; sx.font = '700 44px Arial'; sx.fillText('ZUZU 6000', c, 290);
+  sx.fillStyle = '#fff'; sx.font = '700 58px Arial'; sx.fillText('הטביע חותם ביקום', c, 380);
+  sx.fillStyle = col; sx.font = '170px "Segoe UI Symbol",Arial'; sx.fillText(SYMBOLS[s.symbol], c, 560);
+  sx.fillStyle = '#fff'; sx.font = '700 56px Arial'; sx.fillText(WORDS[s.word], c, 660);
+  sx.fillStyle = '#efe9ff'; sx.font = '400 34px Arial'; sx.fillText(`הספרה ה-${s.num.toLocaleString('he-IL')} של פאי: ${PI[s.num-1]}`, c, 730);
+  sx.fillStyle = '#8e86b3'; sx.font = '400 28px Arial'; sx.fillText(`NUM ${s.num} · ${new Date().toLocaleDateString('he-IL')}`, c, 790);
+  sx.fillStyle = '#e8c46a'; sx.font = '400 24px Arial'; sx.fillText('הספרה ננעלה לנצח · לא תינתן לאף אחד שוב', c, 985);
+  sx.fillStyle = '#5d567f'; sx.font = '400 20px Arial'; sx.fillText('carnian-app.github.io/ses/zuzu6000.html', c, 1040);
+  $('stampWrap').classList.add('on');
+}
+$('closeStamp').onclick = () => $('stampWrap').classList.remove('on');
+let DL = null;
+try { window.claude && window.claude.use && window.claude.use('downloads').then(n => DL = n).catch(()=>{}); } catch(e){}
+$('shareBtn').onclick = () => { if (!lastStamp) return; sc.toBlob(async blob => {
+  const name = `ZUZU6000_NUM${lastStamp.num}.png`;
+  if (DL){ try { await DL.save({filename:name, data:blob}); return; } catch(e){ if (e && (e.code==='declined'||e.code==='rate_limited')) return; } }
+  try{ const f = new File([blob], name, {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'ZUZU 6000', text:'הטביע חותם ביקום · carnian-app.github.io/ses/zuzu6000.html'}); return; } }catch(e){ if (e && e.name==='AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+}, 'image/png'); };
+</script>
+</body>
+</html>

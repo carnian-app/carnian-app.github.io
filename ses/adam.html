@@ -705,6 +705,8 @@ function drawRise(now){for(let k=RISE.length-1;k>=0;k--){const r=RISE[k],a=(now-
  tp.addEventListener('pointerup',e=>{e.stopPropagation();clearTimeout(tm);tp.classList.remove('hold');if(long)return;long=true;leave()});
  tp.addEventListener('pointercancel',()=>{tp.classList.remove('hold')});tp.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(tm);if(!man.classList.contains('on'))openMan()});
  man.addEventListener('click',e=>{if(e.target===man)man.classList.remove('on')});
+ // קישור ישיר למניפסט: adam.html#manifest · ולסעיף ה-6: adam.html#manifest-6
+ if(location.hash.indexOf('#manifest')===0)setTimeout(()=>{openMan();if(location.hash==='#manifest-6'){const w=document.createTreeWalker(man,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.indexOf('רק לתודעה יש זכות בחירה')>=0){const el=n.parentElement;if(el.offsetParent!==null||el.getClientRects().length){el.scrollIntoView({block:'center'});el.style.background='rgba(232,196,106,.18)';break}}}}},900);
  function leave(){ex.style.display='block';requestAnimationFrame(()=>ex.classList.add('on'));let v=80;const f=setInterval(()=>{v-=8;try{PNO.setVolume(Math.max(0,v))}catch(e){}if(v<=0){clearInterval(f);try{PNO.pauseVideo()}catch(e){}}},110);
   setTimeout(()=>{try{window.close()}catch(e){}setTimeout(()=>{location.replace('about:blank')},250)},1300)}}// ---------- the start: the fingerprint, the piano inside it ----------
 const fc=$('fpc'),fx=fc.getContext('2d');const FP=[];{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=1;k<=10;k++){const n=10+k*7,gap=r()*6.28;for(let j=0;j<n;j++){const a=j/n*6.283;if(k>2&&Math.abs(((a-gap+9.42)%6.283)-3.14)<.3)continue;FP.push([Math.cos(a)*k*4.2,Math.sin(a)*k*5.4-k*.6,r()*6.28])}}}

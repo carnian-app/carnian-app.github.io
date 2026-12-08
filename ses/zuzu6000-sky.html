@@ -54,6 +54,14 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 td{border-bottom:1px solid #241f45;padding:8px 4px}
 td:last-child{color:var(--gold);text-align:left}
 .small{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+.offer{display:flex;align-items:center;gap:10px;border:1px solid #241f45;border-radius:14px;padding:10px;margin-bottom:8px}
+.offer .t{flex:1}
+.offer .t b{display:block;font-size:15px}
+.offer .t span{font-size:12px;color:var(--dim)}
+.offer .p{color:var(--gold);font-weight:700;font-size:16px;white-space:nowrap}
+.mini{border:1px solid #2f2a55;background:#141130;color:var(--ink);border-radius:10px;padding:6px 9px;font-size:13px;cursor:pointer}
+.mini.on{border-color:var(--gold);background:#2b2560}
+select,input[type=range]{width:100%;background:#141130;color:var(--ink);border:1px solid #2f2a55;border-radius:10px;padding:8px;font-size:14px}
 #stampWrap{position:fixed;inset:0;background:rgba(2,1,8,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;z-index:6}
 #stampWrap.on{display:flex}
 #stampCanvas{width:min(86vw,420px);height:auto;border-radius:18px}
@@ -68,7 +76,8 @@ td:last-child{color:var(--gold);text-align:left}
 <div id="wallet"></div>
 <div id="hint">מתחבר לשמי היקום…</div>
 <div id="bottom">
-  <button class="btn" id="createBtn">✦ תרום לשמיים</button>
+  <button class="btn" id="createBtn">✦ תרום</button>
+  <button class="btn ghost" id="marketBtn">🛒 שוק</button>
   <button class="btn ghost" id="modeBtn">🌍 כל היקום</button>
   <button class="btn ghost" id="tableBtn">טבלה</button>
 </div>
@@ -97,6 +106,23 @@ td:last-child{color:var(--gold);text-align:left}
   <div style="text-align:center;margin-top:12px"><button class="btn" id="valueBtn">שלח את החותם עם הערך שלו</button></div>
 </div>
 
+<!-- השוק · המים התחתונים -->
+<div class="sheet" id="marketSheet">
+  <button class="x" data-close>×</button>
+  <h3>השוק · המים התחתונים</h3>
+  <div class="small" id="mBal" style="margin:0 0 10px"></div>
+  <div id="mList"></div>
+  <div class="lbl">הצע מוצר או שירות</div>
+  <select id="mField"></select>
+  <div style="height:8px"></div>
+  <select id="mItem"></select>
+  <div class="lbl">מחיר: <b id="mPriceV">5</b> ZUZU · המחיר שלך, והשמיים יסמנו אם הוא הוגן</div>
+  <input type="range" id="mPrice" min="1" max="100" value="5">
+  <div style="text-align:center;margin-top:10px"><button class="btn" id="mOfferBtn">הצע לשמיים</button></div>
+  <div class="msg" id="mMsg"></div>
+  <p class="small">ZUZU אינו כסף ואינו ניתן להמרה לשקלים, לדולרים או לכל מטבע אחר. הוא נקנה רק במעשים ונותן רק בתוך השמיים. ליד כל הצעה, השמיים מסמנים אם המחיר הוגן.</p>
+</div>
+
 <!-- טבלת השמיים -->
 <div class="sheet" id="tableSheet">
   <button class="x" data-close>×</button>
@@ -108,7 +134,7 @@ td:last-child{color:var(--gold);text-align:left}
     <tr><td>הצבעה לתרומה של עצמך</td><td>אסורה</td></tr>
     <tr><td>תרומה לשמיים</td><td>פעם ב-30 שניות</td></tr>
     <tr><td>חוק הפאה</td><td>חלק שווה לכל אדם מכל מה שהשמיים מדפיסים · גודלו ייקבע בהצבעה</td></tr>
-    <tr><td>המים התחתונים · מסחר</td><td>טרם נפתח</td></tr>
+    <tr><td>המים התחתונים · השוק</td><td>פתוח · המוכר קובע מחיר, השמיים מסמנים אם הוגן · ZUZU אינו ניתן להמרה</td></tr>
   </table>
   <p class="small">השמיים הם בעלי הנכסים של כדור הארץ, וכל נכסיו שווים לכל אנשי העולם.<br>המים העליונים: ההצבעות קובעות כמה ZUZU קיבלת. המים התחתונים: השוק יקבע כמה כל אחד שווה.<br>הטבלה נכתבת בקוד פתוח. כל שינוי בה יוצע, ייבדק ויוחלט בגלוי. החוק היחיד שאינו משתנה: הקוד נשאר פתוח לתמיד.</p>
 </div>
@@ -175,7 +201,7 @@ async function pull(){
 }
 function render(){
   document.getElementById('numView').textContent = globalNum.toLocaleString('he-IL');
-  document.getElementById('wallet').innerHTML = `ה-ZUZU שלי: <b>${me.zuzu}</b> · תרמת ${me.count} · אנרגיות שנשארו היום: ${10 - (me.used||[]).length}`;
+  document.getElementById('wallet').innerHTML = `ה-ZUZU שלי: <b>${(typeof marketLoaded !== 'undefined' && marketLoaded) ? market.balance : me.zuzu}</b> · תרמת ${me.count} · אנרגיות שנשארו היום: ${10 - (me.used||[]).length}`;
   document.getElementById('hint').innerHTML = creations.length ? '' : 'השמיים ריקים<br>היה הראשון שתורם';
 }
 pull(); setInterval(pull, 5000);
@@ -359,7 +385,7 @@ function showStamp(s){
 $('valueBtn').onclick = () => { if (!current) return; openSheet(''); showStamp({num:current.num, color:current.color, symbol:current.symbol, word:current.word, zuzu:current.votes, spectrum:current.spectrum}); };
 $('wallet').onclick = () => { if (!ONLINE) return; const mine = creations.filter(c => c.mine); const best = mine.slice().sort((a,b) => b.votes - a.votes)[0];
   if (!best){ $('createMsg').textContent = 'עוד לא תרמת לשמיים'; openSheet('createSheet'); return; }
-  showStamp({num:best.num, color:best.color, symbol:best.symbol, word:best.word, zuzu:me.zuzu, spectrum:best.spectrum, wallet:mine.length}); };
+  showStamp({num:best.num, color:best.color, symbol:best.symbol, word:best.word, zuzu:((typeof marketLoaded !== 'undefined' && marketLoaded) ? market.balance : me.zuzu), spectrum:best.spectrum, wallet:mine.length}); };
 $('closeStamp').onclick = () => $('stampWrap').classList.remove('on');
 let DL = null;
 try { window.claude && window.claude.use && window.claude.use('downloads').then(n => DL = n).catch(()=>{}); } catch(e){}
@@ -369,6 +395,46 @@ $('shareBtn').onclick = () => { if (!lastStamp) return; sc.toBlob(async blob => 
   try{ const f = new File([blob], name, {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'ZUZU 6000', text:'הטביע חותם ביקום · carnian-app.github.io/ses/zuzu6000.html'}); return; } }catch(e){ if (e && e.name==='AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
 }, 'image/png'); };
+
+// ---------- השוק · המים התחתונים ----------
+const FIELDS = ['ביטחון והצלה','ניהול','מקצועות אקדמיים','טכנאים','משרד','שירותים ומכירות','חקלאות, ייעור ודיג','מלאכה ובנייה','מכונות ונהיגה','עבודות יסוד'];
+const ITEMS = ['לחם','ירקות','פירות','ביצים','חלב','מים','ארוחה','עוגה','בגד','נעליים','ספר','צעצוע','כלי בית','רהיט','תכשיט','ציור',
+  'שיר','צילום','פסל','נר','פרחים','צמח','שיעור פרטי','הוראה','תרגום','ייעוץ','טיפול','עיסוי','תספורת','ניקיון','בישול','כביסה',
+  'שמרטפות','עזרה לקשיש','הסעה','משלוח','הובלה','תיקון','חשמל','אינסטלציה','צביעה','נגרות','גינון','בנייה','תיקון מחשב','בניית אתר','אפליקציה','עיצוב',
+  'צילום אירוע','וידאו','מוזיקה','הופעה','ריקוד','אימון','יוגה','שחייה','טיול מודרך','לינה','השאלת חפץ','אופניים','הקשבה','חברותא','המצאה חדשה','מקצוע חדש'];
+let market = {balance:0, offers:[], flow:[]}, marketLoaded = false;
+async function pullMarket(){ try { market = await rpc('zuzu_market', {p_device:DEVICE}); marketLoaded = true; renderMarket(); render(); } catch(e){} }
+function renderMarket(){
+  $('mBal').innerHTML = `ה-ZUZU שלי לקנייה: <b style="color:var(--gold)">${market.balance}</b>`;
+  const box = $('mList'); box.innerHTML = '';
+  if (!market.offers.length){ box.innerHTML = '<div class="small" style="text-align:center">השוק עוד ריק · היה הראשון שמציע</div>'; }
+  market.offers.forEach(o => {
+    const d = document.createElement('div'); d.className = 'offer';
+    const fairTxt = (o.fair + o.unfair) ? `הוגן ${o.fair} · יקר ${o.unfair}` : 'עוד אין סימון';
+    d.innerHTML = `<div class="t"><b>${ITEMS[o.item]}</b><span>${FIELDS[o.field]} · ${fairTxt}${o.sold ? ' · נקנה ' + o.sold : ''}</span></div><div class="p">${o.price} ZUZU</div>`;
+    if (o.mine){ const c = document.createElement('button'); c.className = 'mini'; c.textContent = 'הסר'; c.onclick = async () => { try { await rpc('zuzu_offer_close', {p_device:DEVICE, p_offer:o.id}); pullMarket(); } catch(e){} }; d.appendChild(c); }
+    else {
+      const f = document.createElement('button'); f.className = 'mini' + (o.myfair === true ? ' on' : ''); f.textContent = '⚖ הוגן';
+      f.onclick = async () => { try { await rpc('zuzu_offer_fair', {p_device:DEVICE, p_offer:o.id, p_fair:true}); pullMarket(); } catch(e){} };
+      const u = document.createElement('button'); u.className = 'mini' + (o.myfair === false ? ' on' : ''); u.textContent = 'יקר';
+      u.onclick = async () => { try { await rpc('zuzu_offer_fair', {p_device:DEVICE, p_offer:o.id, p_fair:false}); pullMarket(); } catch(e){} };
+      const b = document.createElement('button'); b.className = 'mini'; b.style.borderColor = 'var(--gold)'; b.textContent = 'קנה';
+      b.onclick = async () => {
+        try { const r = await rpc('zuzu_buy', {p_device:DEVICE, p_offer:o.id}); $('mMsg').textContent = `קנית ${ITEMS[o.item]} ב-${r.paid} ZUZU · ה-ZUZU עבר למוכר`; tone(3); pullMarket(); pull(); }
+        catch(e){ const m = String(e.message||''); $('mMsg').textContent = m.includes('not enough') ? 'אין לך מספיק ZUZU · תרום לשמיים וקבל אנרגיה' : 'הקנייה לא עברה, נסה שוב'; } };
+      d.append(f, u, b);
+    }
+    box.appendChild(d);
+  });
+}
+FIELDS.forEach((f,i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i} · ${f}`; $('mField').appendChild(o); });
+ITEMS.forEach((f,i) => { const o = document.createElement('option'); o.value = i; o.textContent = f; $('mItem').appendChild(o); });
+pullMarket(); setInterval(pullMarket, 15000);
+$('mPrice').oninput = () => $('mPriceV').textContent = $('mPrice').value;
+$('marketBtn').onclick = () => { if (!ONLINE) return; $('mMsg').textContent = ''; openSheet('marketSheet'); pullMarket(); };
+$('mOfferBtn').onclick = async () => {
+  try { await rpc('zuzu_offer_create', {p_device:DEVICE, p_field:+$('mField').value, p_item:+$('mItem').value, p_price:+$('mPrice').value}); $('mMsg').textContent = 'ההצעה עלתה לשוק'; pullMarket(); }
+  catch(e){ const m = String(e.message||''); $('mMsg').textContent = m.includes('too many') ? 'עד 10 הצעות פתוחות לכל אחד' : m.includes('slow') ? 'רגע… הצעה אחת בכל חצי דקה' : 'ההצעה לא עלתה, נסה שוב'; } };
 
 // ---------- המוסיקה של כלכלת ZUZU 6000 · 999 הרץ ----------
 const MUSIC_ID = 'qfN6PLCkCs8';

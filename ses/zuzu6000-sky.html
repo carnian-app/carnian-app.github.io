@@ -21,7 +21,8 @@ header{position:fixed;top:0;left:0;right:0;padding:12px 16px;display:flex;justif
 #wallet{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:13px;color:var(--dim);cursor:pointer}
 #wallet b{color:var(--gold);font-size:16px}
 #hint{position:fixed;top:42%;left:0;right:0;text-align:center;color:var(--dim);font-size:15px;line-height:1.7;pointer-events:none}
-#bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 16px;display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,rgba(4,3,12,.95) 40%)}
+#bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 8px 16px;display:flex;gap:6px;justify-content:center;background:linear-gradient(transparent,rgba(4,3,12,.95) 40%)}
+#bottom .btn{padding:11px 14px;font-size:15px}
 .btn{background:var(--gold);color:#1a1405;border:0;border-radius:26px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25);font-weight:400}
 .btn:disabled{opacity:.4}
@@ -68,7 +69,8 @@ td:last-child{color:var(--gold);text-align:left}
 <div id="hint">מתחבר לשמי היקום…</div>
 <div id="bottom">
   <button class="btn" id="createBtn">✦ תרום לשמיים</button>
-  <button class="btn ghost" id="tableBtn">טבלת השמיים</button>
+  <button class="btn ghost" id="modeBtn">🌍 כל היקום</button>
+  <button class="btn ghost" id="tableBtn">טבלה</button>
 </div>
 
 <!-- יצירה -->
@@ -101,6 +103,7 @@ td:last-child{color:var(--gold);text-align:left}
   <h3>טבלת השמיים · גרסה 0.1</h3>
   <table>
     <tr><td>הצבעות לאדם ביום</td><td>10 · אחת לכל אנרגיה</td></tr>
+    <tr><td>מקום התרומה בשמיים</td><td>הנקודה שמעל ראש התורם ברגע התרומה</td></tr>
     <tr><td>ZUZU לכל הצבעה</td><td>1 · נרשם על שם היוצר</td></tr>
     <tr><td>הצבעה לתרומה של עצמך</td><td>אסורה</td></tr>
     <tr><td>תרומה לשמיים</td><td>פעם ב-30 שניות</td></tr>
@@ -183,27 +186,72 @@ let W, H, stars = [], hits = [];
 function resize(){ const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; sky.width = W*d; sky.height = H*d; ctx.setTransform(d,0,0,d,0,0);
   stars = Array.from({length:Math.round(W*H/2600)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.1+.2, t:Math.random()*6.3})); }
 addEventListener('resize', resize); resize();
-const GOLDEN = Math.PI*(3-Math.sqrt(5));
+// ---------- השמיים האמיתיים: כוכבי Yale BSC (בהירות עד 4.6, דרך d3-celestial) ----------
+let SKY = [];
+// הקטלוג נטען מהשמיים של SES עצמם (adam.html), אותם כוכבים אמיתיים
+fetch('adam.html').then(r => r.text()).then(s => { const i = s.indexOf('const SKY=['); if (i < 0) return; const j = s.indexOf('];', i); SKY = JSON.parse(s.slice(i + 10, j + 1)); }).catch(() => {});
+const RAD = Math.PI/180;
+let SPOT = null, SKYMODE = 'dome'; // dome = השמיים מעליי · all = כל היקום
+function locate(){ return new Promise(res => {
+  if (SPOT) return res(SPOT); let done = 0;
+  const fb = () => { if (done) return; done = 1; let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+    const T = {'Asia/Jerusalem':[32.07,34.81],'Asia/Tel_Aviv':[32.07,34.81],'Europe/London':[51.5,-.12],'America/New_York':[40.71,-74]};
+    const p = T[tz] || [30, -new Date().getTimezoneOffset()/4]; SPOT = {lat:p[0], lon:p[1], exact:0}; res(SPOT); };
+  try { navigator.geolocation.getCurrentPosition(p => { if (done) return; done = 1; SPOT = {lat:p.coords.latitude, lon:p.coords.longitude, exact:1}; res(SPOT); }, fb, {timeout:7000, maximumAge:600000}); } catch(e){ fb(); }
+  setTimeout(fb, 7500); }); }
+locate();
+function lstDeg(lon, d){ const jd = d.getTime()/864e5 + 2440587.5, T = (jd-2451545)/36525;
+  const g = 280.46061837 + 360.98564736629*(jd-2451545) + T*T*.000387933; return ((g + lon)%360 + 360)%360; }
+function altaz(ra, dec, lat, lst){ const H = (lst - ra)*RAD, de = dec*RAD, la = lat*RAD;
+  const alt = Math.asin(Math.sin(la)*Math.sin(de) + Math.cos(la)*Math.cos(de)*Math.cos(H));
+  const az = Math.atan2(-Math.sin(H)*Math.cos(de), Math.cos(la)*Math.sin(de) - Math.sin(la)*Math.cos(de)*Math.cos(H));
+  return {alt, az:(az + 2*Math.PI)%(2*Math.PI)}; }
+let geo = null;
+function project(ra, dec){
+  if (SKYMODE === 'all'){ const m = 14, w = W - 2*m, h = Math.min(H*.62, w/2);
+    const top = H*.47 - h/2; return {x: m + w - (ra/360)*w, y: top + (90 - dec)/180*h, vis:true}; }
+  const p = altaz(ra, dec, geo.lat, geo.lst); if (p.alt <= 0) return {vis:false};
+  const r = geo.R*(1 - p.alt/(Math.PI/2)); return {x: geo.cx + r*Math.sin(p.az) * -1, y: geo.cy - r*Math.cos(p.az), vis:true}; }
+let hidden = 0;
 function draw(t){
   ctx.fillStyle = '#04030c'; ctx.fillRect(0,0,W,H);
-  for (const s of stars){ ctx.fillStyle = `rgba(220,215,255,${.25*(.45+.55*Math.sin(t/900+s.t))})`; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill(); }
-  const cx = W/2, cy = H*.47, n = Math.max(creations.length, 30);
-  const scale = Math.min(W, H*.6)/2/(Math.sqrt(n)*1.15), rot = t/80000;
-  hits = [];
+  const here = SPOT || {lat:32.07, lon:34.81}, now = new Date();
+  geo = {lat:here.lat, lst:lstDeg(here.lon, now), cx:W/2, cy:H*.47, R:Math.min(W*.41, H*.34)};
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const list = creations.slice().reverse();
-  list.forEach((c, i) => {
-    const slot = i + 1, a = slot*GOLDEN + rot, r = Math.sqrt(slot)*scale;
-    const x = cx + Math.cos(a)*r, y = cy + Math.sin(a)*r;
+  if (SKYMODE === 'dome'){
+    const g = ctx.createRadialGradient(geo.cx, geo.cy, 0, geo.cx, geo.cy, geo.R); g.addColorStop(0,'#0b0a24'); g.addColorStop(1,'#05041a');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(geo.cx, geo.cy, geo.R, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,196,106,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(geo.cx, geo.cy, geo.R, 0, 6.283); ctx.stroke();
+    ctx.fillStyle = 'rgba(232,196,106,.7)'; ctx.font = '13px Arial';
+    [['צפון',0],['מזרח',90],['דרום',180],['מערב',270]].forEach(([n,a]) => { const r = geo.R + 14; ctx.fillText(n, geo.cx - Math.sin(a*RAD)*r, geo.cy - Math.cos(a*RAD)*r); });
+  } else {
+    const m = 14, w = W - 2*m, h = Math.min(H*.62, w/2), top = H*.47 - h/2;
+    ctx.fillStyle = '#07061c'; ctx.fillRect(m, top, w, h); ctx.strokeStyle = 'rgba(232,196,106,.35)'; ctx.strokeRect(m, top, w, h);
+    ctx.strokeStyle = 'rgba(232,196,106,.12)'; ctx.beginPath(); ctx.moveTo(m, top + h/2); ctx.lineTo(m + w, top + h/2); ctx.stroke();
+  }
+  for (const [ra0, dec, mag] of SKY){ const p = project((ra0 + 360)%360, dec); if (!p.vis) continue;
+    const r = Math.max(.4, (5.2 - mag)*.55); ctx.fillStyle = `rgba(235,232,255,${Math.min(1, .35 + (4.6 - mag)*.18)})`; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill(); }
+  // אתה כאן: הנקודה שמעל ראשך
+  const me = project(geo.lst, here.lat);
+  if (me.vis){ ctx.strokeStyle = '#c0283a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(me.x, me.y, 7 + Math.sin(t/400)*2, 0, 6.283); ctx.stroke();
+    ctx.fillStyle = '#ff5a6e'; ctx.font = '11px Arial'; ctx.fillText('מעליך', me.x, me.y + 18); }
+  hits = []; hidden = 0;
+  creations.slice().reverse().forEach(c => {
+    if (c.ra == null) return;
+    const p = project(c.ra, c.dec); if (!p.vis){ hidden++; return; }
     const col = COLORS[c.color] || '#fff', fresh = Math.max(0, 1 - (t - (bornAt[c.id] ?? -1e9))/2500);
-    const size = 9 + Math.min(18, Math.sqrt(c.votes)*3) + fresh*10;
-    const g = ctx.createRadialGradient(x,y,0,x,y,size*2.2); g.addColorStop(0, col+'aa'); g.addColorStop(1, col+'00');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,size*2.2,0,6.283); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `${Math.round(size*1.1)}px "Segoe UI Symbol",Arial`; ctx.fillText(SYMBOLS[c.symbol]||'✦', x, y);
-    if (c.mine){ ctx.strokeStyle = '#e8c46a'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x,y,size+6,0,6.283); ctx.stroke(); }
-    hits.push({x, y, r:Math.max(size+8, 22), c});
+    const size = 9 + Math.min(16, Math.sqrt(c.votes)*3) + fresh*10;
+    const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,size*2.2); g.addColorStop(0, col+'aa'); g.addColorStop(1, col+'00');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,size*2.2,0,6.283); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `${Math.round(size*1.1)}px "Segoe UI Symbol",Arial`; ctx.fillText(SYMBOLS[c.symbol]||'✦', p.x, p.y);
+    if (c.mine){ ctx.strokeStyle = '#e8c46a'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p.x,p.y,size+6,0,6.283); ctx.stroke(); }
+    hits.push({x:p.x, y:p.y, r:Math.max(size+8, 22), c});
   });
-  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 22px Consolas,monospace'; ctx.fillText('3', cx, cy);
+  ctx.fillStyle = 'rgba(200,195,235,.75)'; ctx.font = '12px Arial';
+  const capY = SKYMODE === 'dome' ? geo.cy + geo.R + 34 : H*.47 + Math.min(H*.62, (W-28)/2)/2 + 18;
+  ctx.fillText(SKYMODE === 'dome'
+    ? `השמיים האמיתיים מעליך עכשיו${SPOT && SPOT.exact ? '' : ' (מיקום משוער)'}${hidden ? ` · ${hidden} תרומות מתחת לאופק` : ''}`
+    : 'כל היקום · כל תרומה במקום שמעל ראש מי שתרם', W/2, capY);
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
@@ -225,6 +273,7 @@ const $ = id => document.getElementById(id);
 function openSheet(id){ document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === id)); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(''));
 $('tableBtn').onclick = () => openSheet('tableSheet');
+$('modeBtn').onclick = () => { SKYMODE = SKYMODE === 'dome' ? 'all' : 'dome'; $('modeBtn').textContent = SKYMODE === 'dome' ? '🌍 כל היקום' : '🔭 מעליי'; };
 
 // יצירה
 const pick = {color:0, tone:0, symbol:0, word:0};
@@ -242,7 +291,8 @@ $('createBtn').onclick = () => { if (!ONLINE) return; $('createMsg').textContent
 $('mintBtn').onclick = async () => {
   $('mintBtn').disabled = true;
   try{
-    const r = await rpc('zuzu_create', {p_device:DEVICE, p_color:pick.color, p_tone:pick.tone, p_symbol:pick.symbol, p_word:pick.word});
+    const spot = await locate(); const ra = Math.round(lstDeg(spot.lon, new Date()))%360, dec = Math.round(spot.lat);
+    const r = await rpc('zuzu_create_at', {p_device:DEVICE, p_color:pick.color, p_tone:pick.tone, p_symbol:pick.symbol, p_word:pick.word, p_ra:ra, p_dec:dec});
     ensurePi(r.num); tone(pick.tone); openSheet('');
     await pull(); bornAt[r.id] = performance.now();
     showStamp({num:r.num, color:pick.color, symbol:pick.symbol, word:pick.word});
@@ -256,7 +306,7 @@ function openVote(c){
   current = c; tone(c.tone);
   const col = COLORS[c.color];
   $('voteBig').innerHTML = `<div class="sym" style="color:${col};text-shadow:0 0 22px ${col}">${SYMBOLS[c.symbol]}</div><div class="w">${WORDS[c.word]}</div>
-    <div class="m">NUM ${c.num} · הספרה ה-${c.num} של פאי: ${PI[c.num-1]} · ${c.votes} ZUZU${c.mine ? ' · התרומה שלך' : ''}</div>`;
+    <div class="m">NUM ${c.num} · הספרה ה-${c.num} של פאי: ${PI[c.num-1]} · ${c.votes} ZUZU${c.mine ? ' · התרומה שלך' : ''}${c.ra != null ? `<br>מקומה בשמיים: עלייה ישרה ${c.ra}° · נטייה ${c.dec}°` : ''}</div>`;
   const max = Math.max(1, ...c.spectrum);
   $('voteBars').innerHTML = c.spectrum.map((v,i) => `<div title="${ENERGIES[i].name} ${v}" style="height:${Math.max(4, v/max*54)}px;background:${ENERGIES[i].color}"></div>`).join('');
   const used = new Set(me.used || []);

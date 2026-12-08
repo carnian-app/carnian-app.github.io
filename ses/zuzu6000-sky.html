@@ -61,7 +61,7 @@ td:last-child{color:var(--gold);text-align:left}
 <body>
 <canvas id="sky"></canvas>
 <header>
-  <div class="brand">ZUZU 6000<small><a href="zuzu6000.html">המניפסט ✦</a></small></div>
+  <div class="brand">ZUZU 6000<small><a href="zuzu6000.html">המניפסט ✦</a> · <a href="#" id="musicBtn">♪ 999</a></small></div>
   <div class="stat"><b id="numView">·</b><span>NUM · ספרות פאי שהאנושות הטביעה</span></div>
 </header>
 <div id="wallet"></div>
@@ -109,6 +109,7 @@ td:last-child{color:var(--gold);text-align:left}
   <p class="small">השמיים הם בעלי הנכסים של כדור הארץ, וכל נכסיו שווים לכל אנשי העולם.<br>המים העליונים: ההצבעות קובעות כמה ZUZU קיבלת. המים התחתונים: השוק יקבע כמה כל אחד שווה.<br>הטבלה נכתבת בקוד פתוח. כל שינוי בה יוצע, ייבדק ויוחלט בגלוי. החוק היחיד שאינו משתנה: הקוד נשאר פתוח לתמיד.</p>
 </div>
 
+<div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none"></div>
 <div id="stampWrap">
   <canvas id="stampCanvas" width="1080" height="1080"></canvas>
   <div style="display:flex;gap:10px"><button class="btn" id="shareBtn">שתף את החותם</button><button class="btn ghost" id="closeStamp">חזרה לשמיים</button></div>
@@ -310,6 +311,20 @@ $('shareBtn').onclick = () => { if (!lastStamp) return; sc.toBlob(async blob => 
   try{ const f = new File([blob], name, {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'ZUZU 6000', text:'הטביע חותם ביקום · carnian-app.github.io/ses/zuzu6000.html'}); return; } }catch(e){ if (e && e.name==='AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
 }, 'image/png'); };
+
+// ---------- המוסיקה של כלכלת ZUZU 6000 · 999 הרץ ----------
+const MUSIC_ID = 'qfN6PLCkCs8';
+let YTP = null, musicOn = true, musicStarted = false;
+(function(){ const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
+window.onYouTubeIframeAPIReady = () => {
+  YTP = new YT.Player('yt', {videoId: MUSIC_ID, playerVars: {autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: MUSIC_ID},
+    events: {onReady: () => { try { YTP.setVolume(55); } catch(e){} }, onStateChange: e => { if (e.data === 0 && musicOn) YTP.playVideo(); }}});
+};
+function startMusic(){ if (!YTP || !YTP.playVideo || musicStarted || !musicOn) return; try { YTP.unMute(); YTP.playVideo(); musicStarted = true; } catch(e){} }
+addEventListener('pointerdown', e => { if (e.target && e.target.id === 'musicBtn') return; startMusic(); }, {capture:true});
+document.getElementById('musicBtn').onclick = e => { e.preventDefault(); e.stopPropagation();
+  musicOn = !musicOn; e.target.textContent = musicOn ? '♪ 999' : '♪ ✕';
+  try { if (musicOn){ YTP.unMute(); YTP.playVideo(); musicStarted = true; } else { YTP.pauseVideo(); } } catch(err){} };
 </script>
 </body>
 </html>

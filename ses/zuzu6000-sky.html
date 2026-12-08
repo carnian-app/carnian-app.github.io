@@ -18,7 +18,7 @@ header{position:fixed;top:0;left:0;right:0;padding:12px 16px;display:flex;justif
 .stat{text-align:left}
 .stat b{display:block;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
 .stat span{font-size:11px;color:var(--dim)}
-#wallet{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:13px;color:var(--dim);pointer-events:none}
+#wallet{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:13px;color:var(--dim);cursor:pointer}
 #wallet b{color:var(--gold);font-size:16px}
 #hint{position:fixed;top:42%;left:0;right:0;text-align:center;color:var(--dim);font-size:15px;line-height:1.7;pointer-events:none}
 #bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 16px;display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,rgba(4,3,12,.95) 40%)}
@@ -92,6 +92,7 @@ td:last-child{color:var(--gold);text-align:left}
   <div class="lbl" id="voteLbl">תן אנרגיה לתרומה הזו · אחת מכל אנרגיה ביום</div>
   <div class="en" id="voteEn"></div>
   <div class="msg" id="voteMsg"></div>
+  <div style="text-align:center;margin-top:12px"><button class="btn" id="valueBtn">שלח את החותם עם הערך שלו</button></div>
 </div>
 
 <!-- טבלת השמיים -->
@@ -293,15 +294,22 @@ function showStamp(s){
   sx.restore();
   sx.textAlign = 'center'; sx.direction = 'rtl';
   sx.fillStyle = '#e8c46a'; sx.font = '700 44px Arial'; sx.fillText('ZUZU 6000', c, 290);
-  sx.fillStyle = '#fff'; sx.font = '700 58px Arial'; sx.fillText('הטביע חותם ביקום', c, 380);
-  sx.fillStyle = col; sx.font = '170px "Segoe UI Symbol",Arial'; sx.fillText(SYMBOLS[s.symbol], c, 560);
-  sx.fillStyle = '#fff'; sx.font = '700 56px Arial'; sx.fillText(WORDS[s.word], c, 660);
-  sx.fillStyle = '#efe9ff'; sx.font = '400 34px Arial'; sx.fillText(`הספרה ה-${s.num.toLocaleString('he-IL')} של פאי: ${PI[s.num-1]}`, c, 730);
-  sx.fillStyle = '#8e86b3'; sx.font = '400 28px Arial'; sx.fillText(`NUM ${s.num} · ${new Date().toLocaleDateString('he-IL')}`, c, 790);
-  sx.fillStyle = '#e8c46a'; sx.font = '400 24px Arial'; sx.fillText('הספרה ננעלה לנצח · לא תינתן לאף אחד שוב', c, 985);
-  sx.fillStyle = '#5d567f'; sx.font = '400 20px Arial'; sx.fillText('carnian-app.github.io/ses/zuzu6000.html', c, 1040);
+  sx.fillStyle = '#fff'; sx.font = '700 58px Arial'; sx.fillText(s.wallet ? 'ארנק ZUZU' : 'הטביע חותם ביקום', c, 380);
+  const Z = s.zuzu != null;
+  sx.fillStyle = col; sx.font = (Z ? '130px' : '170px') + ' "Segoe UI Symbol",Arial'; sx.fillText(SYMBOLS[s.symbol], c, Z ? 515 : 560);
+  sx.fillStyle = '#fff'; sx.font = '700 56px Arial'; sx.fillText(WORDS[s.word], c, Z ? 612 : 660);
+  sx.fillStyle = '#efe9ff'; sx.font = '400 34px Arial'; sx.fillText(`הספרה ה-${s.num.toLocaleString('he-IL')} של פאי: ${PI[s.num-1]}`, c, Z ? 672 : 730);
+  sx.fillStyle = '#8e86b3'; sx.font = '400 28px Arial'; sx.fillText(`NUM ${s.num} · ${new Date().toLocaleDateString('he-IL')}`, c, Z ? 722 : 790);
+  if (Z){ sx.fillStyle = '#e8c46a'; sx.font = '700 50px Arial'; sx.fillText(`שווי: ${s.zuzu} ZUZU`, c, 805);
+    if (s.spectrum){ const mx = Math.max(1, ...s.spectrum); s.spectrum.forEach((v,i) => { sx.fillStyle = ENERGIES[i].color; const h = 6 + v/mx*34; sx.fillRect(c - 250 + i*50 + 8, 990 - h, 34, h); }); } }
+  sx.fillStyle = '#e8c46a'; sx.font = '400 24px Arial'; sx.fillText('הספרה ננעלה לנצח · לא תינתן לאף אחד שוב', c, Z ? 1028 : 985);
+  sx.fillStyle = '#5d567f'; sx.font = '400 20px Arial'; sx.fillText('carnian-app.github.io/ses/zuzu6000-sky.html', c, Z ? 1062 : 1040);
   $('stampWrap').classList.add('on');
 }
+$('valueBtn').onclick = () => { if (!current) return; openSheet(''); showStamp({num:current.num, color:current.color, symbol:current.symbol, word:current.word, zuzu:current.votes, spectrum:current.spectrum}); };
+$('wallet').onclick = () => { if (!ONLINE) return; const mine = creations.filter(c => c.mine); const best = mine.slice().sort((a,b) => b.votes - a.votes)[0];
+  if (!best){ $('createMsg').textContent = 'עוד לא תרמת לשמיים'; openSheet('createSheet'); return; }
+  showStamp({num:best.num, color:best.color, symbol:best.symbol, word:best.word, zuzu:me.zuzu, spectrum:best.spectrum, wallet:mine.length}); };
 $('closeStamp').onclick = () => $('stampWrap').classList.remove('on');
 let DL = null;
 try { window.claude && window.claude.use && window.claude.use('downloads').then(n => DL = n).catch(()=>{}); } catch(e){}

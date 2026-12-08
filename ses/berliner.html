@@ -50,12 +50,15 @@ const SEQ=[
  ['_5OvgQW6FG4',342,'הפריה · השוטון מגיע לביצית','Nucleus Medical Media',0],
  ['Min1l1SIOCQ',83,'100 השעות הראשונות · עובר אמיתי מתחלק','Ovoclinic · צילום מעבדה',0],
  ['7Hk9jct2ozY',439,'האותיות: ה-DNA נכרך, משוכפל ונקרא','WEHI · Drew Berry',1],
+ ['Xe-83tBcxhs',223,'השבר מוצא את התאום ומתוקן','WEHI · Drew Berry',1],
  ['IvJrDsRuWxQ',163,'חלוקת התא · הכרומוזומים נתפסים','WEHI · Drew Berry',2],
  ['0JpOJ4F4984',256,'הכרומוזום והקינטוכור','WEHI · Drew Berry',2],
  ['wJyUtbn0O5Y',192,'החיים הפנימיים של התא','XVIVO · Harvard',3],
  ['tO-W8mvBa78',75,'שלד התא','WEHI · Drew Berry',3],
  ['gbycQf1TbM0',213,'קינזין צועד על המסילה','Discovery Science',3],
+ ['WhCczIqADuI',300,'האור בוקע את המים · Photosystem II','This Glorious Clockwork',3,150],
  ['OT5AXGS1aL8',135,'ATP סינתאז · המנוע של האנרגיה','WEHI · Drew Berry',3],
+ ['VdSb1Ef4hBw',247,'מנוע השוט · פרוטונים מסובבים גלגל','iJEP Studio',3],
  ['rctrP93qkPI',257,'שערי התא','iJEP Studio',3],
  ['g7FExgKr-x4',368,'מביצית לשלוש שכבות · הרקמות נולדות','Alila Medical Media',4],
  ['aEAIdZxgXxs',204,'צינור העצבים · המוח וחוט השדרה','About Medicine',4],
@@ -82,7 +85,7 @@ window.onYouTubeIframeAPIReady=function(){
  BG=new YT.Player('bgp',{videoId:'E7EOjkGVmyo',playerVars:{rel:0,controls:0,playsinline:1,loop:1,playlist:'E7EOjkGVmyo',modestbranding:1},events:{onReady:()=>{bgReady=true}}});
  MV=new YT.Player('mvp',{videoId:SEQ[0][0],playerVars:{rel:0,controls:0,playsinline:1,modestbranding:1,mute:1},events:{onReady:()=>{mvReady=true;try{MV.mute()}catch(e){}},onStateChange:e=>{if(e.data===0)play(idx+1)},onError:()=>play(idx+1)}})};
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-function play(i){idx=(i+SEQ.length)%SEQ.length;try{MV.loadVideoById(SEQ[idx][0]);MV.mute()}catch(e){}show()}
+function play(i){idx=(i+SEQ.length)%SEQ.length;try{const q=SEQ[idx];MV.loadVideoById(q[5]?{videoId:q[0],startSeconds:q[5],endSeconds:q[5]+q[1]}:q[0]);MV.mute()}catch(e){}show()}
 function show(){const s=SEQ[idx];document.getElementById('nt').textContent=(idx+1)+' / '+SEQ.length+' · '+s[2];document.getElementById('nc').textContent=s[3];
  document.getElementById('lad').innerHTML=LAD.map((n,i)=>'<span class="'+(i===s[4]?'on':i<s[4]?'done':'')+'">'+n+'</span>').join(' ← ')}
 show();
@@ -94,7 +97,7 @@ function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.
 let lastK=0,fl=[],cph=0,curV=-1,fin=false;
 function frame(now){requestAnimationFrame(frame);x.clearRect(0,0,W,H);
  const fr=document.getElementById('frame').getBoundingClientRect();
- let K=0;if(started&&ALL.length){let t=0;try{t=MV.getCurrentTime()||0}catch(e){}K=Math.min(ALL.length,Math.floor((CUM[idx]+Math.min(t,SEQ[idx][1]))/TOTAL*ALL.length))}
+ let K=0;if(started&&ALL.length){let t=0;try{t=Math.max(0,(MV.getCurrentTime()||0)-(SEQ[idx][5]||0))}catch(e){}K=Math.min(ALL.length,Math.floor((CUM[idx]+Math.min(t,SEQ[idx][1]))/TOTAL*ALL.length))}
  if(K<lastK-200){lastK=K;fl=[];fin=false}
  if(K>lastK){cph+=Math.min(K-lastK,40)*.05;for(let k=Math.max(lastK,K-6);k<K;k++)fl.push({c:ALL[k],t0:now,y:fr.top+fr.height*(.15+.7*Math.random())});lastK=K}
  fl=fl.filter(o=>{const u=(now-o.t0)/1400;if(u>1)return false;const px=-10+(fr.left+14)*u,py=o.y+Math.sin(u*6)*6;x.globalAlpha=Math.min(1,u*4)*(1-Math.max(0,(u-.8)/.2));x.fillStyle='#fff1c8';x.font='700 '+(14+6*u)+'px "Frank Ruhl Libre",serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#f2c878';x.shadowBlur=8;x.fillText(o.c,px,py);x.shadowBlur=0;return true});x.globalAlpha=1;

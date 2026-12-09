@@ -93,7 +93,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <div id="infoM" role="dialog" aria-modal="true" aria-label="איך זה עובד"><div class="infoC"><button id="infoX" aria-label="סגור">✕</button>
 <h3 style="margin:0 0 10px;color:var(--gold)">איך משתמשים במסך</h3>
 <p><b>שלושה דרכים להכניס מילים:</b> 🎤 דבר · כתיבה בשורה שמתחת לכדור · 📖 נגן מזמור מתהילים. כל אות מתנגנת בפסנתר, נכנסת לכדור ומקבלת צבע.</p>
-<p><b>הכדור:</b> כל שלוש אותיות הן קודון. אם העין נשארה כמו בכיול, הקודון שלו (6): האותיות ישרות, עם התגים בזהב (שעטנ״ז ג״ץ שלושה, בד״ק חי״ה אחד). אם העין חרגה, הקודון שלי (9): סדר האותיות מתהפך והן מתעוותות לפי רמת הניכוס 1–6. הצבע הוא צבע האור של תדר הקודון, לפי כלל האוקטבות.</p>
+<p><b>הכדור:</b> כל שלוש אותיות הן קודון. שתי העיניים יחד, אמון: הקודון שלו (6), האותיות ישרות, עם כתר ותגים בזהב (שעטנ״ז ג״ץ שלושה תגים, בד״ק חי״ה אחד). אף צד, אין אמון: הקודון שלי (9). צד אחד: ספרת הפאי מכריעה, זוגית 6 ואי־זוגית 9. בקודון שלי (9): סדר האותיות מתהפך והן מתעוותות לפי רמת הניכוס 1–6. הצבע הוא צבע האור של תדר הקודון, לפי כלל האוקטבות.</p>
 <p><b>חבר עין וכייל:</b> לוחצים, מאשרים מצלמה, ואז 21 שניות: 7 שניות מסתכלים על המאזניים במרכז, 7 על הנקודה הירוקה משמאל, 7 על הנקודה הירוקה מימין. מזיזים רק את העיניים. כך המצלמה לומדת את העיניים שלך, ואחר כך היא רואה לאן אתה מסתכל בזמן שהאותיות מתנגנות, וזה קובע 6 או 9. הכיול נשמר בטלפון.</p>
 <p><b>במיקרופון:</b> בטלפון, בזמן שהמיקרופון פתוח הצליל מושתק. לחץ "■ עצור" כדי לשמוע את מה שאמרת.</p>
 <p><b>ברקע, תמיד, בלופ: שני המתילים, CH3 CH3</b><br>528 הרץ · 5+2+8=15 · 1+5=6<br>כשלא מדברים, נשמע רק הרקע.</p>
@@ -303,15 +303,15 @@ $('ce').onclick=async()=>{
 $('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
 function eyeDecide(d){
   const ev=$('ev');
-  if(!eyeOn){win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין מתילציה · הקודון נשאר';return false}
-  if(!win.length){ev.style.color='var(--dim)';ev.textContent='העיניים לא נראו בקודון הזה · הקודון נשאר';return false}
+  if(!eyeOn){window.__six=true;win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין מתילציה · הקודון נשאר';return false}
+  if(!win.length){window.__six=true;ev.style.color='var(--dim)';ev.textContent='העיניים לא נראו בקודון הזה · הקודון נשאר';return false}
   const c={C:0,L:0,R:0,N:0};win.forEach(x=>c[x]++);win=[];
   let k='C';for(const x of ['L','R','N'])if(c[x]>c[k])k=x;
   let m,w;
   if(k==='C'){m=true;w='שתי העיניים יחד: אמון בשני החצאים · ממתל ← G מתקן'}
   else if(k==='N'){m=false;w='העיניים לא בחרו אף צד: אין אמון · לא ממתל · הקודון נשאר'}
   else{m=(+d)%2===0;w='העיניים בחרו '+(k==='L'?'שמאל':'ימין')+' · ספרת π '+d+(m?' זוגית ← ממתל · G מתקן':' אי־זוגית ← לא ממתל · הקודון נשאר')}
-  ev.style.color=m?'var(--good)':'var(--dim)';ev.textContent=w;return m;
+  window.__six=(k==='C')?true:(k==='N')?false:m;ev.style.color=m?'var(--good)':'var(--dim)';ev.textContent=w;return m;
 }
 
 // ---- the partitura ----
@@ -333,7 +333,7 @@ function codonEnd(){
   }
   $('gs').appendChild(sp);$('gs').scrollLeft=$('gs').scrollWidth;
   setTimeout(hashem,SPEED*.5);
-  SPH.codon(ok,tri);
+  SPH.codon(window.__six!==false,tri);
   tri=[];
 }
 function step(){
@@ -429,7 +429,8 @@ function rebuild(){if(!LET.length){items=ALEPH;return}const vis=LET.slice(-18);c
   const nine=o.st==='9',lv=o.lv||0,col=o.col||'#9a98c8',dk=nine?Math.min(.6,lv*.09):0,A=sp(col,dk),B=sp(col,Math.min(.8,dk+.25));
   for(const p of gl.P){let x=p[0],y=p[1],z=0;if(nine){const rr=Math.hypot(x,y),a=Math.atan2(y,x)+lv*.32*rr;x=rr*Math.cos(a);y=rr*Math.sin(a);x+=.04*lv*Math.sin(y*9+ci);z=.05*lv*Math.sin(x*7+y*5)}
    const P=[cx+x*sc,cy+y*sc,z*sc];out.push({p:add(P,[0,0,.015]),r:.016,s:A},{p:add(P,[0,0,-.015]),r:.016,s:B})}
-  if(o.st==='6'){const k=T3.includes(o.ch)?3:T1.includes(o.ch)?1:0;for(let t=0;t<k;t++){const tx=gl.lx+.05+t*.16;for(let q=0;q<4;q++)out.push({p:[cx+tx*sc,cy+(gl.top+.06+q*.07)*sc,0],r:.009,s:GOLD});out.push({p:[cx+tx*sc,cy+(gl.top+.36)*sc,0],r:.018,s:GOLD})}}
+  if(o.st==='6'){const k=T3.includes(o.ch)?3:T1.includes(o.ch)?1:0;for(let t=0;t<k;t++){const tx=gl.lx+.05+t*.16;for(let q=0;q<4;q++)out.push({p:[cx+tx*sc,cy+(gl.top+.06+q*.07)*sc,0],r:.009,s:GOLD});out.push({p:[cx+tx*sc,cy+(gl.top+.36)*sc,0],r:.018,s:GOLD})}
+   for(let q=-3;q<=3;q++){const a=q/3;out.push({p:[cx+a*.32*sc,cy+(gl.top+.62+.14*(1-a*a)+(q%2?0:.07))*sc,.01],r:q%2?.012:.017,s:GOLD})}}
  })});items=out}
 function legend(){const el=$('sphl');el.innerHTML='';cods.slice(-8).forEach(c=>{const s=document.createElement('span');s.style.background=c.col;s.textContent=c.l+' · '+c.f+'Hz · '+c.st+(c.st==='9'?' · רמה '+c.lv:'');el.appendChild(s)})}
 let R=rot([1,.4,.2],.6),T=0,last=performance.now(),drag=null;

@@ -262,14 +262,15 @@ function onRes(r){
   const st=gstate(g);win.push(st);trLive(g,st);$('orb').className='orb '+st;
   $('em').style.width={L:'20%',C:'50%',R:'80%',N:'5%'}[st];$('em').style.background=st==='N'?'var(--bad)':'var(--good)';
 }
-async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
+async function loop(){const v=$('cam');try{if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}}catch(e){}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
 async function startCam(){
+  for(let i=0;i<20&&typeof FaceMesh==='undefined';i++){if(!i)eyeToast('טוען את קורא העין… רגע');await new Promise(z=>setTimeout(z,500))}
   if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);eyeToast('קורא העין לא נטען. בדוק חיבור לאינטרנט ונסה שוב');return false}
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
   catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast('המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
-  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop();
+  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');try{await fm.initialize()}catch(e){}camRun=true;loop();
   return true;
 }
 function savedCal(){try{return JSON.parse(localStorage.getItem('jtr_cal')||'null')}catch(e){return null}}

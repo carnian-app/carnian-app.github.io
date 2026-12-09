@@ -445,7 +445,10 @@ function legPath(s,c,e,dir){const P=[];for(let i=0;i<=60;i++){const t=i/60,u=1-t
 const ALEPH=(()=>{const it=[];for(const L of [[[0,0,0],[-.22,.12,.06],[-.46,.46,0],1],[[0,0,0],[.22,-.12,-.06],[.46,-.46,0],1],[[.07,.05,0],[.3,.08,.06],[.4,.44,0],-1],[[-.07,-.05,0],[-.3,-.08,-.06],[-.4,-.44,0],-1]]){const P=legPath(...L);let len=0,nx=0,nr=0;
  for(let i=1;i<P.length-1;i++){len+=Math.hypot(...sub(P[i],P[i-1]));if(len<nx)continue;nx+=.016;const T=nrm(sub(P[i+1],P[i-1])),N=nrm(crs(T,Math.abs(T[2])>.9?[1,0,0]:[0,0,1])),B=crs(T,N),tp=Math.min(1,len/.08),ph=2*Math.PI*7*len,r=.05*tp;
   const pa=add(P[i],add(mul(N,r*Math.cos(ph)),mul(B,r*Math.sin(ph)))),pb=add(P[i],add(mul(N,-r*Math.cos(ph)),mul(B,-r*Math.sin(ph))));it.push({p:pa,r:.02,s:sp('#7f77dd')},{p:pb,r:.02,s:sp('#1d9e75')});
-  if(len>=nr&&tp>.5){nr+=.04;it.push({p:mul(add(pa,pb),.5),r:.012,s:sp('#ef9f27')})}}}return it})();
+  if(len>=nr&&tp>.5){nr+=.04;it.push({p:mul(add(pa,pb),.5),r:.012,s:sp('#ef9f27')})}}}
+ const G=sp('#f2c94c');for(let q=0;q<6;q++)it.push({p:[.4,.5+q*.035,0],r:.012,s:G});it.push({p:[.4,.73,0],r:.028,s:G});
+ for(let q=-6;q<=6;q++){const a=q/6;it.push({p:[a*.34,.62+.16*(1-a*a)+(q%2?0:.06),0],r:q%2?.015:.024,s:G})}
+ return it})();
 const T3='שעטנזגצץ',T1='בדקחיה';const oc=document.createElement('canvas');oc.width=oc.height=64;const og=oc.getContext('2d',{willReadFrequently:true});const GL={};
 function glyph(ch){if(GL[ch])return GL[ch];og.clearRect(0,0,64,64);og.font='bold 54px Arial, sans-serif';og.textAlign='center';og.textBaseline='middle';og.fillStyle='#000';og.fillText(ch,32,34);
  const d=og.getImageData(0,0,64,64).data,P=[];for(let y=1;y<64;y+=3)for(let x=1;x<64;x+=3)if(d[(y*64+x)*4+3]>128)P.push([(x-32)/27,-(y-34)/27]);

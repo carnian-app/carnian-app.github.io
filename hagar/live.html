@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hagar · השולחן החי</title>
+<meta name="theme-color" content="#000000">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e7c27a;--ink:#f3ead8;--dim:#a99c84}
+*{box-sizing:border-box}
+html,body{margin:0;background:#07060a;color:var(--ink);font-family:'Frank Ruhl Libre',Georgia,serif;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+h1{font-size:40px;margin:4px 0 0;color:var(--gold)}
+.sub{font-size:19px;margin:2px 0 18px}
+.card{background:#110e09;border:1px solid #4a3b22;border-radius:16px;padding:18px;margin:14px 0;text-align:right}
+.card p{margin:4px 0 12px;font-size:17px;line-height:1.6;color:#ddd2bc}
+input{font-family:inherit;font-size:18px;width:100%;padding:12px;border-radius:12px;border:1px solid #6b5a33;background:#1a1712;color:var(--ink);margin:6px 0 12px}
+button{font-family:inherit;font-size:17px;border-radius:12px;padding:11px 16px;border:1px solid var(--gold);background:var(--gold);color:#1a1408;cursor:pointer;font-weight:700}
+button.sec{background:transparent;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#room{display:none;padding:10px 8px 120px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 10px}
+#top b{color:var(--gold);font-size:20px}
+#st{font-size:14px;color:var(--dim)}
+#grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{position:relative;background:#000;border:1px solid #3a3020;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile.me video{transform:scaleX(-1)}
+.tile .nm{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:18px 8px 6px;font-size:16px;text-align:center}
+.tile .gl{position:absolute;top:6px;left:6px;font-size:13px;padding:4px 8px;border-radius:9px}
+.tile.turn{grid-column:1/-1;aspect-ratio:auto;height:52vh;border:2px solid var(--gold);box-shadow:0 0 24px rgba(231,194,122,.45)}
+.tile.turn .nm::before{content:'📖 קורא/ת עכשיו · '}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(10,8,5,.95);border-top:1px solid #4a3b22;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:20}
+#bar button{padding:10px 12px;font-size:16px}
+#cheers{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;background:radial-gradient(circle,rgba(231,194,122,.35),rgba(0,0,0,.85));pointer-events:none}
+#cheers div{font-size:120px;animation:pop 1.6s ease-out}
+#cheers b{font-size:56px;color:var(--gold)}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}30%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#stage{position:fixed;inset:0;background:#000;z-index:50;display:none}
+#gc{position:absolute;inset:0;width:100%;height:100%}
+#ctl{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,5,.92);border-top:1px solid #4a3b22;padding:12px 14px calc(12px + env(safe-area-inset-bottom));transition:opacity .4s;font-size:16px}
+#ctl.hide{opacity:0;pointer-events:none}
+#ctl label{display:flex;align-items:center;gap:10px;margin:6px 0;color:#ddd2bc}
+#ctl label span{min-width:70px}
+#ctl input[type=range]{flex:1;accent-color:var(--gold);margin:0;padding:0}
+.foot{font-size:13px;color:#7d715d;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+  <h1>Hagar</h1>
+  <div class="sub">השולחן החי · כל המשפחה, מכל העולם, באותו רגע</div>
+  <div class="card">
+    <p>טלפון אחד בקצה כל שולחן, שמצלם את כל מי שיושב בו. עד 6 שולחנות בעולם רואים ושומעים זה את זה, קוראים פסוקים ומרימים לחיים יחד.</p>
+    <label>השם שיופיע לכולם, למשל "משפחת ולד · ניו יורק"</label>
+    <input id="nm" maxlength="40" placeholder="השולחן שלנו">
+    <div class="row">
+      <button id="bNew">🕯 פתח שולחן חדש</button>
+      <button id="bJoin" class="sec" style="display:none">🪑 הצטרף לשולחן</button>
+    </div>
+  </div>
+  <div class="row"><a href="./" style="color:var(--gold)">↩ לכוס המים</a></div>
+  <div class="foot">© 2026 Hagar · SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald) · jalivald2@gmail.com</div>
+</div>
+
+<div id="room">
+  <div id="top"><div><b id="tt">השולחן</b><div id="st">מתחבר…</div></div><button id="bInv" class="sec">💌 הזמן</button></div>
+  <div id="grid"></div>
+</div>
+<div id="bar" style="display:none">
+  <button id="bTurn">📖 תורי לקרוא</button>
+  <button id="bCheers">🥂 לחיים!</button>
+  <button id="bMic" class="sec">🎤</button>
+  <button id="bCam" class="sec">📷</button>
+  <button id="bLeave" class="sec">✕ צא</button>
+</div>
+<div id="cheers"><div>🥂</div><b>לְחַיִּים!</b><span id="chw" style="font-size:20px;margin-top:8px"></span></div>
+
+<div id="stage">
+  <canvas id="gc"></canvas>
+  <div id="ctl">
+    <label><span>רוחב</span><input id="sw" type="range" min="30" max="100" value="62"></label>
+    <label><span>גודל</span><input id="ss" type="range" min="30" max="120" value="80"></label>
+    <label><span>גובה</span><input id="sy" type="range" min="-40" max="40" value="0"></label>
+    <div class="row"><button id="bFlip" class="sec">⇋ היפוך: פועל</button><button id="bFull" class="sec">⛶ מסך מלא</button><button id="bClose">✕ סגור</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const MAX=6,qs=new URLSearchParams(location.search);let code=(qs.get('t')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);
+try{$('nm').value=localStorage.getItem('hagar_name')||''}catch(e){}
+if(code){$('bJoin').style.display='';$('bNew').classList.add('sec');$('bNew').textContent='🕯 פתח שולחן אחר';$('bJoin').classList.remove('sec')}
+const myName=()=>($('nm').value.trim()||'שולחן')+'';
+let me=null,local=null,mySlot=0,turn=null;const P={};// peerId -> {call,conn,name,tile}
+
+// ---------- tiles ----------
+function tile(id,name,stream,isMe){let t=document.querySelector('.tile[data-id="'+id+'"]');
+  if(!t){t=document.createElement('div');t.className='tile'+(isMe?' me':'');t.dataset.id=id;
+    t.innerHTML='<video playsinline autoplay></video><div class="nm"></div><button class="gl sec">🥛 לכוס</button>';$('grid').appendChild(t);
+    t.querySelector('.gl').onclick=()=>glass(t.querySelector('video'),isMe)}
+  const v=t.querySelector('video');if(stream&&v.srcObject!==stream){v.srcObject=stream;v.muted=!!isMe;v.play().catch(()=>{})}
+  t.querySelector('.nm').textContent=name||'';return t}
+function drop(id){const t=document.querySelector('.tile[data-id="'+id+'"]');t&&t.remove();delete P[id];count()}
+function count(){const n=1+Object.values(P).filter(p=>p.stream).length;$('st').textContent=n+' שולחנות מחוברים · עד '+MAX;markTurn()}
+function markTurn(){document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('turn',t.dataset.id===turn))}
+
+// ---------- messages to everyone ----------
+function send(o){Object.values(P).forEach(p=>{try{p.conn&&p.conn.open&&p.conn.send(o)}catch(e){}})}
+function hello(conn){try{conn.send({t:'hi',name:myName(),turn})}catch(e){}}
+function onMsg(id,m){const p=P[id]||(P[id]={});
+  if(m.t==='hi'){p.name=m.name;if(p.tile)p.tile.querySelector('.nm').textContent=m.name;if(m.turn&&!turn){turn=m.turn;markTurn()}}
+  else if(m.t==='turn'){turn=m.id;markTurn()}
+  else if(m.t==='cheers'){cheers(m.name)}}
+function wireConn(conn){const id=conn.peer;(P[id]=P[id]||{}).conn=conn;
+  conn.on('open',()=>hello(conn));conn.on('data',m=>onMsg(id,m));conn.on('close',()=>{if(P[id]&&P[id].conn===conn)drop(id)})}
+function wireCall(call){const id=call.peer;const p=(P[id]=P[id]||{});if(p.call&&p.call!==call){try{p.call.close()}catch(e){}}p.call=call;
+  call.on('stream',s=>{p.stream=s;p.tile=tile(id,p.name||'מתחבר…',s,false);count()});
+  call.on('close',()=>{if(P[id]&&P[id].call===call)drop(id)});call.on('error',()=>{})}
+
+// ---------- join the table ----------
+async function enter(){
+  try{localStorage.setItem('hagar_name',myName())}catch(e){}
+  try{local=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){alert('צריך לאשר מצלמה ומיקרופון לאתר הזה, כדי שכולם יראו וישמעו את השולחן שלך');return}
+  $('home').style.display='none';$('room').style.display='block';$('bar').style.display='flex';$('tt').textContent='שולחן '+code;
+  history.replaceState(null,'','?t='+code);
+  try{await navigator.wakeLock.request('screen')}catch(e){}
+  claim(1)}
+function claim(i){if(i>MAX){$('st').textContent='השולחן מלא: כבר מחוברים '+MAX+' שולחנות';return}
+  const id='hagar-'+code+'-'+i;const pr=new Peer(id,{debug:0});
+  pr.on('error',e=>{if(e.type==='unavailable-id'){pr.destroy();claim(i+1)}else if(e.type!=='peer-unavailable'){$('st').textContent='בעיה בחיבור · מנסה שוב…'}});
+  pr.on('open',()=>{me=pr;mySlot=i;tile(id,myName()+' (אנחנו)',local,true);count();ring();setInterval(ring,5000)});
+  pr.on('call',call=>{call.answer(local);wireCall(call)});
+  pr.on('connection',conn=>wireConn(conn))}
+// the lower seat always calls the higher one, so two tables never call each other twice
+function ring(){if(!me)return;for(let j=mySlot+1;j<=MAX;j++){const id='hagar-'+code+'-'+j;const p=P[id];
+  if(p&&p.stream&&p.conn&&p.conn.open)continue;
+  if(p&&p.t&&Date.now()-p.t<9000)continue; // a call is still on its way
+  try{const conn=me.connect(id,{reliable:true}),call=me.call(id,local);P[id]={t:Date.now(),name:p&&p.name};wireConn(conn);wireCall(call)}catch(e){}}}
+
+$('bNew').onclick=()=>{code=Math.random().toString(36).slice(2,8);enter()};
+$('bJoin').onclick=()=>enter();
+$('bInv').onclick=async()=>{const url=location.origin+location.pathname+'?t='+code;const text='בואו לחגוג איתנו יחד ב-Hagar, כל המשפחה מכל העולם: '+url;
+  if(navigator.share){try{await navigator.share({title:'Hagar · השולחן החי',text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);alert('הקישור הועתק: '+url)}catch(e){prompt('העתק את הקישור:',url)}}};
+$('bTurn').onclick=()=>{turn=(turn===me.id)?null:me.id;markTurn();send({t:'turn',id:turn})};
+$('bCheers').onclick=()=>{cheers(myName());send({t:'cheers',name:myName()})};
+$('bMic').onclick=()=>{const a=local.getAudioTracks()[0];if(!a)return;a.enabled=!a.enabled;$('bMic').textContent=a.enabled?'🎤':'🔇'};
+$('bCam').onclick=()=>{const v=local.getVideoTracks()[0];if(!v)return;v.enabled=!v.enabled;$('bCam').textContent=v.enabled?'📷':'🚫'};
+$('bLeave').onclick=()=>{try{me&&me.destroy()}catch(e){}local&&local.getTracks().forEach(t=>t.stop());location.href='./'};
+
+// ---------- cheers, at the same moment everywhere ----------
+let ac=null;
+function clink(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime;
+  [[2637,0],[3136,.09],[2637,.32],[3520,.41]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';
+    g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.25,t+d+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.2);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+1.3)})}catch(e){}}
+function cheers(who){clink();$('chw').textContent=who?('מ'+who):'';const c=$('cheers');c.style.display='flex';c.firstElementChild.style.animation='none';void c.offsetWidth;c.firstElementChild.style.animation='';
+  clearTimeout(cheers.t);cheers.t=setTimeout(()=>c.style.display='none',2600);try{navigator.vibrate&&navigator.vibrate([60,80,60])}catch(e){}}
+
+// ---------- the water glass: one table inside a glass on your table ----------
+let S={w:62,s:80,y:0,flip:true};try{Object.assign(S,JSON.parse(localStorage.getItem('hagar_glass')||'{}'))}catch(e){}
+const saveS=()=>{try{localStorage.setItem('hagar_glass',JSON.stringify(S))}catch(e){}};
+$('sw').value=S.w;$('ss').value=S.s;$('sy').value=S.y;const ft=()=>$('bFlip').textContent='⇋ היפוך: '+(S.flip?'פועל':'כבוי');ft();
+$('sw').oninput=e=>{S.w=+e.target.value;saveS()};$('ss').oninput=e=>{S.s=+e.target.value;saveS()};$('sy').oninput=e=>{S.y=+e.target.value;saveS()};
+$('bFlip').onclick=()=>{S.flip=!S.flip;ft();saveS()};
+const gc=$('gc'),g=gc.getContext('2d');let gv=null,gmirror=false,grun=false,ht=null;
+function size(){gc.width=innerWidth*devicePixelRatio;gc.height=innerHeight*devicePixelRatio}addEventListener('resize',size);
+function showCtl(){$('ctl').classList.remove('hide');clearTimeout(ht);ht=setTimeout(()=>$('ctl').classList.add('hide'),4000)}gc.onclick=showCtl;
+function glass(v,isMe){gv=v;gmirror=isMe;$('stage').style.display='block';size();grun=true;showCtl();requestAnimationFrame(gl)}
+function gl(){if(!grun)return;const W=gc.width,H=gc.height;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(gv&&gv.videoWidth){const h=H*S.s/100,w=h*(gv.videoWidth/gv.videoHeight)*S.w/100;g.save();g.translate(W/2,H/2+S.y/100*H);
+    g.scale((S.flip?-1:1)*(gmirror?-1:1),1);g.drawImage(gv,-w/2,-h/2,w,h);g.restore()}
+  requestAnimationFrame(gl)}
+$('bClose').onclick=()=>{grun=false;$('stage').style.display='none';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+$('bFull').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+</script>
+</body>
+</html>

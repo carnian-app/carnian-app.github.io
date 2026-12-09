@@ -95,6 +95,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <h3 style="margin:0 0 10px;color:var(--gold)">איך משתמשים במסך</h3>
 <p><b>שלושה דרכים להכניס מילים:</b> 🎤 דבר · כתיבה בשורה שמתחת לכדור · 📖 נגן מזמור מתהילים. כל אות מתנגנת בפסנתר, נכנסת לכדור ומקבלת צבע.</p>
 <p><b>הכדור:</b> כל שלוש אותיות הן קודון. אם העין נשארה כמו בכיול, הקודון שלו (6): האותיות ישרות, עם התגים בזהב (שעטנ״ז ג״ץ שלושה, בד״ק חי״ה אחד). אם העין חרגה, הקודון שלי (9): סדר האותיות מתהפך והן מתעוותות לפי רמת הניכוס 1–6. הצבע הוא צבע האור של תדר הקודון, לפי כלל האוקטבות.</p>
+<p><b>חבר עין וכייל:</b> לוחצים, מאשרים מצלמה, ואז 21 שניות: 7 שניות מסתכלים על המאזניים במרכז, 7 על הנקודה הירוקה משמאל, 7 על הנקודה הירוקה מימין. מזיזים רק את העיניים. כך המצלמה לומדת את העיניים שלך, ואחר כך היא רואה לאן אתה מסתכל בזמן שהאותיות מתנגנות, וזה קובע 6 או 9. הכיול נשמר בטלפון.</p>
 <p><b>במיקרופון:</b> בטלפון, בזמן שהמיקרופון פתוח הצליל מושתק. לחץ "■ עצור" כדי לשמוע את מה שאמרת.</p>
 <p><b>ברקע, תמיד, בלופ: שני המתילים, CH3 CH3</b><br>528 הרץ · 5+2+8=15 · 1+5=6<br>כשלא מדברים, נשמע רק הרקע.</p>
 <p><b>העיניים בוחרות:</b> שמאל · ימין · שתיהן · אף צד.</p>
@@ -127,7 +128,10 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 </div>
 
 <div class="cal" id="cal">
-  <div class="t">שקילת הלב</div>
+  <div class="t">שקילת הלב · כיול העין</div>
+  <div id="cstep" style="font-size:20px;color:var(--ink);margin:8px 0 6px;line-height:1.4"></div>
+  <video id="cam2" playsinline muted style="width:120px;height:90px;object-fit:cover;border-radius:8px;transform:scaleX(-1);background:#000"></video>
+  <div id="cseen" style="font-size:15px;margin:4px 0 6px"></div>
   <svg viewBox="0 0 180 90" fill="none" stroke="#c9a24a" stroke-width="2"><line x1="90" y1="10" x2="90" y2="80"/><line x1="60" y1="80" x2="120" y2="80"/><line x1="30" y1="22" x2="150" y2="22"/><path d="M15 50 Q30 62 45 50 L30 22 Z"/><path d="M135 50 Q150 62 165 50 L150 22 Z"/><path d="M150 46 C146 36,150 30,156 28 C154 34,155 40,150 46 Z" fill="#efe9dc" stroke="none"/></svg>
   <div class="q" id="cq"></div>
   <div class="t">אין צורך לענות בקול. העין רק נלמדת, לא נשפטת.</div>
@@ -255,10 +259,10 @@ function onRes(r){
 async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
 async function startCam(){
-  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);return false}
+  if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);eyeToast('קורא העין לא נטען. בדוק חיבור לאינטרנט ונסה שוב');return false}
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
-  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);return false}
+  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);eyeToast('המצלמה לא אושרה. אשר גישה למצלמה בדפדפן ונסה שוב');return false}
   fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop();
   return true;
 }
@@ -267,24 +271,26 @@ function calibrate(){
   cal=null;eyeOn=false;calBuf={C:[],L:[],R:[]};calPh='C';let t=21;
   const Q=['אַיֶּכָּה?','אֵיפֹה הָיִיתָ בְּיָסְדִי אָרֶץ?','הֲיֵשׁ לַמָּטָר אָב?'];
   const dot=$('cdot');dot.style.display='none';
-  $('cal').style.display='block';$('cq').textContent=Q[0];$('cc').textContent=t;
+  $('cal').style.display='block';$('cq').textContent=Q[0];$('cc').textContent=t;try{$('cam2').srcObject=$('cam').srcObject;$('cam2').play()}catch(e){}
+  const ST={C:'1 מתוך 3 · הסתכל על המאזניים כאן במרכז',L:'2 מתוך 3 · הסתכל על הנקודה הירוקה בצד שמאל של המסך',R:'3 מתוך 3 · הסתכל על הנקודה הירוקה בצד ימין של המסך'};$('cstep').textContent=ST.C;
+  const seenIv=setInterval(()=>{if(!calPh){clearInterval(seenIv);return}const n=calBuf[calPh].length;$('cseen').innerHTML=n>3?'<span style="color:#9be0b2">✓ אני רואה את העיניים שלך</span>':'<span style="color:#e9a493">אני עדיין לא רואה את העיניים · התקרב למסך, באור טוב</span>'},400);
   phase('שלב 1 · שקילת הלב (כיול): הסתכל על המאזניים, ואחר כך על הנקודה הירוקה משמאל ומימין');
   const iv=setInterval(()=>{t--;$('cc').textContent=t>0?t:'';
     if(t>0){const p=t>14?'C':t>7?'L':'R';
-      if(p!==calPh){calPh=p;if(p==='C')dot.style.display='none';else{dot.style.display='block';if(p==='L'){dot.style.left='6%';dot.style.right='auto'}else{dot.style.right='6%';dot.style.left='auto'}}}
+      if(p!==calPh){calPh=p;$('cstep').textContent=ST[p];if(p==='C')dot.style.display='none';else{dot.style.display='block';if(p==='L'){dot.style.left='6%';dot.style.right='auto'}else{dot.style.right='6%';dot.style.left='auto'}}}
       $('cq').textContent=Q[p==='C'?0:p==='L'?1:2];return}
     clearInterval(iv);calPh=null;dot.style.display='none';
     const B=calBuf;
-    if(B.C.length<8||B.L.length<8||B.R.length<8){$('cal').style.display='none';$('es').textContent='לא ראיתי את העיניים מספיק.';phase('הכיול לא הצליח: העיניים לא נראו מספיק. נסה שוב באור טוב, קרוב למסך',1);return}
+    if(B.C.length<8||B.L.length<8||B.R.length<8){$('cal').style.display='none';$('es').textContent='לא ראיתי את העיניים מספיק.';phase('הכיול לא הצליח: העיניים לא נראו מספיק. נסה שוב באור טוב, קרוב למסך',1);eyeToast('הכיול לא הצליח: לא ראיתי את העיניים מספיק. התקרב למסך, באור טוב, ולחץ שוב');return}
     const av=a=>{const x=a.slice(Math.floor(a.length/4));return x.reduce((p,q)=>p+q)/x.length};
     const c={c:av(B.C),l:av(B.L),r:av(B.R)};
-    if(Math.abs(c.r-c.l)<.02){$('cal').style.display='none';$('es').textContent='לא הצלחתי להבחין בין שמאל לימין.';phase('הכיול לא הצליח: לא הבחנתי בין שמאל לימין. נסה שוב, קרוב יותר למסך',1);return}
+    if(Math.abs(c.r-c.l)<.02){$('cal').style.display='none';$('es').textContent='לא הצלחתי להבחין בין שמאל לימין.';phase('הכיול לא הצליח: לא הבחנתי בין שמאל לימין. נסה שוב, קרוב יותר למסך',1);eyeToast('הכיול לא הצליח: לא הבחנתי בין שמאל לימין. הזז רק את העיניים, לא את הראש, ונסה שוב');return}
     cal=c;eyeOn=true;
     try{localStorage.setItem('jtr_cal',JSON.stringify({v:2,c:c.c,l:c.l,r:c.r,at:Date.now()}))}catch(e){}
     $('es').textContent='המאזניים מאוזנים. העיניים נלמדו: שמאל, אמצע, ימין. הכיול נשמר.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
-    $('rc').style.display='';
-    phase('שלב 2 · לחץ "🎤 דבר" ודבר, והעיניים יבחרו צד');
+    $('rc').style.display='';$('cstep').textContent='הכיול הצליח ✓';$('cseen').textContent='';
+    phase('שלב 2 · לחץ "🎤 דבר" ודבר, והעיניים יבחרו צד');eyeToast('הכיול הצליח ✓ · עכשיו דבר, כתוב או נגן מזמור, והעין תבחר: 6 שלו או 9 שלי');
     setTimeout(()=>{$('cal').style.display='none'},5000);
   },1000);
 }
@@ -292,7 +298,7 @@ $('ce').onclick=async()=>{
   audio();ac.resume();ytOn();
   if(!await startCam())return;
   const sc=savedCal();
-  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
+  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';eyeToast('העין מחוברת ✓ · השתמשתי בכיול ששמרת מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. לכיול מחדש לחץ "כייל מחדש".');phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
   else calibrate();
 };
 $('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
@@ -449,6 +455,7 @@ return{
   cods.push({l:seg.map(o=>o.ch).join(''),f,col,st,lv});if(cods.length>40)cods=cods.slice(-40);rebuild();legend()},
  clear(){LET=[];cods=[];items=ALEPH;legend()}};
 })();
+function eyeToast(t){let d=$('eyeT');if(!d){d=document.createElement('div');d.id='eyeT';d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#1b1a14;border:1px solid var(--gold);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:16px;max-width:90vw;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',6000)}
 function wrGo(){const v=$('wr').value.trim();if(!v)return;audio();ac.resume();ytOn();speak(v,Date.now());$('wr').value=''}
 $('wrb').onclick=wrGo;$('wr').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wrGo()}});
 $('infoB').onclick=()=>$('infoM').classList.add('on');$('infoX').onclick=()=>$('infoM').classList.remove('on');$('infoM').onclick=e=>{if(e.target.id==='infoM')$('infoM').classList.remove('on')};

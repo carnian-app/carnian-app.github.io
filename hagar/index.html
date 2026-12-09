@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hagar · חג יחד</title>
+<meta name="theme-color" content="#000000">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e7c27a;--ink:#f3ead8;--dim:#a99c84;--bg:#07060a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Frank Ruhl Libre',Georgia,serif;overflow-x:hidden}
+main{max-width:620px;margin:0 auto;padding:28px 18px 60px;text-align:center}
+h1{font-size:44px;margin:6px 0 0;color:var(--gold);letter-spacing:2px}
+.sub{font-size:20px;color:var(--ink);margin:2px 0 18px}
+.verse{font-size:19px;line-height:1.7;color:var(--dim);border-top:1px solid #3a3020;border-bottom:1px solid #3a3020;padding:14px 4px;margin:0 0 22px}
+.verse b{color:var(--gold);font-weight:700}
+.card{background:#110e09;border:1px solid #4a3b22;border-radius:16px;padding:18px;margin:14px 0;text-align:right}
+.card h2{margin:0 0 6px;font-size:22px;color:var(--gold)}
+.card p{margin:4px 0 12px;font-size:17px;line-height:1.6;color:#ddd2bc}
+button{font-family:inherit;font-size:18px;border-radius:12px;padding:12px 18px;border:1px solid var(--gold);background:var(--gold);color:#1a1408;cursor:pointer;font-weight:700}
+button.sec{background:transparent;color:var(--gold)}
+button:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+#rec{display:none;margin-top:12px;text-align:center}
+#rec canvas{width:100%;max-width:360px;border-radius:12px;background:#000;border:1px solid #3a3020}
+#rst{font-size:17px;color:var(--gold);min-height:24px;margin:8px 0}
+.foot{font-size:13px;color:#7d715d;margin-top:28px;line-height:1.7}
+/* glass stage */
+#stage{position:fixed;inset:0;background:#000;z-index:50;display:none}
+#gc{position:absolute;inset:0;width:100%;height:100%}
+#ctl{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,5,.92);border-top:1px solid #4a3b22;padding:12px 14px calc(12px + env(safe-area-inset-bottom));transition:opacity .4s;font-size:16px}
+#ctl.hide{opacity:0;pointer-events:none}
+#ctl label{display:flex;align-items:center;gap:10px;margin:6px 0;color:#ddd2bc}
+#ctl label span{min-width:92px}
+#ctl input[type=range]{flex:1;accent-color:var(--gold)}
+#ctl .row{justify-content:center;margin-top:8px}
+#hint{position:absolute;top:14px;left:0;right:0;text-align:center;color:#6d6350;font-size:15px;transition:opacity .6s}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hagar</h1>
+  <div class="sub">חג יחד · כל המשפחה, מכל העולם, ליד שולחן אחד</div>
+  <div class="verse">וְשָׂמַחְתָּ בְּחַגֶּךָ אַתָּה וּבִנְךָ וּבִתֶּךָ וְעַבְדְּךָ וַאֲמָתֶךָ וְהַלֵּוִי <b>וְהַגֵּר</b> וְהַיָּתוֹם וְהָאַלְמָנָה אֲשֶׁר בִּשְׁעָרֶיךָ<br><span style="font-size:15px">דברים ט״ז, י״ד</span></div>
+
+  <div class="card">
+    <h2>🥛 כוס המים</h2>
+    <p>שים כוס מים עגולה ושקופה על השולחן, ואת הטלפון שלך מאחוריה, צמוד אליה. עמעם את האור בחדר. מי שיושב מול הכוס יראה את הדמות חיה בתוך המים.</p>
+    <div class="row">
+      <button id="bDemo">✨ נסה עכשיו עם דוגמה</button>
+      <button id="bMirror" class="sec">🪞 אני בתוך הכוס</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎥 הרגע שלך לחג</h2>
+    <p>הקלט 15 שניות: ברכה, שאלה, שיר. הרקע נמחק ונשארת רק אתה, על שחור, מוכן לכוס המים של המשפחה.</p>
+    <div class="row">
+      <button id="bRec">🎥 הקלט את הרגע שלי</button>
+      <button id="bPlay" class="sec" disabled>🥛 הצג בכוס</button>
+      <button id="bShare" class="sec" disabled>💌 שלח למשפחה</button>
+    </div>
+    <div id="rec"><canvas id="rc" width="480" height="640"></canvas><div id="rst"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>🕯 בקרוב</h2>
+    <p>שולחן משפחתי משותף: כל ענף של המשפחה מוסיף את הרגע שלו, והרגעים עוברים כמו לפיד ממזרח למערב, לפני שהחג נכנס בכל בית. ומקום שמור ליד השולחן למי שלבד בחג.</p>
+  </div>
+
+  <div class="foot">© 2026 Hagar · SES · Sentio Ergo Sum · כל הזכויות שמורות לעופר מאיר ולד (Ofer Meir Vald)<br>jalivald2@gmail.com</div>
+</main>
+
+<div id="stage">
+  <canvas id="gc"></canvas>
+  <div id="hint">נגיעה במסך מציגה את הכיוון</div>
+  <div id="ctl">
+    <label><span>רוחב</span><input id="sw" type="range" min="30" max="100" value="62"></label>
+    <label><span>גודל</span><input id="ss" type="range" min="30" max="120" value="80"></label>
+    <label><span>גובה</span><input id="sy" type="range" min="-40" max="40" value="0"></label>
+    <div class="row">
+      <button id="bFlip" class="sec">⇋ היפוך: פועל</button>
+      <button id="bFull" class="sec">⛶ מסך מלא</button>
+      <button id="bClose">✕ סגור</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+<script>
+const $=id=>document.getElementById(id);
+// ---------- settings (kept per device) ----------
+let S={w:62,s:80,y:0,flip:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('hagar_glass')||'{}'))}catch(e){}
+function saveS(){try{localStorage.setItem('hagar_glass',JSON.stringify(S))}catch(e){}}
+$('sw').value=S.w;$('ss').value=S.s;$('sy').value=S.y;
+function flipTxt(){$('bFlip').textContent='⇋ היפוך: '+(S.flip?'פועל':'כבוי')}flipTxt();
+$('sw').oninput=e=>{S.w=+e.target.value;saveS()};$('ss').oninput=e=>{S.s=+e.target.value;saveS()};$('sy').oninput=e=>{S.y=+e.target.value;saveS()};
+$('bFlip').onclick=()=>{S.flip=!S.flip;flipTxt();saveS()};
+
+// ---------- segmentation (background removed, on the device) ----------
+let seg=null,segOut=null;
+function getSeg(){if(seg)return seg;if(typeof SelfieSegmentation==='undefined')return null;
+  seg=new SelfieSegmentation({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/'+f});
+  seg.setOptions({modelSelection:1});seg.onResults(r=>{segOut=r});return seg}
+function drawCut(ctx,W,H,r){ // person only, on black
+  ctx.save();ctx.clearRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const t=document.createElement('canvas');t.width=W;t.height=H;const c=t.getContext('2d');
+  c.drawImage(r.segmentationMask,0,0,W,H);c.globalCompositeOperation='source-in';c.drawImage(r.image,0,0,W,H);
+  ctx.drawImage(t,0,0);ctx.restore()}
+
+// ---------- camera ----------
+let cam=null;
+async function openCam(audio){if(cam)return cam;
+  cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:!!audio});
+  const v=document.createElement('video');v.playsInline=true;v.muted=true;v.srcObject=cam;await v.play();cam.v=v;return cam}
+function closeCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+
+// ---------- the glass stage ----------
+const gc=$('gc'),g=gc.getContext('2d');let src=null,run=false,hideT=null,wake=null;
+function size(){gc.width=innerWidth*devicePixelRatio;gc.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);
+function showCtl(){$('ctl').classList.remove('hide');$('hint').style.opacity=0;clearTimeout(hideT);hideT=setTimeout(()=>$('ctl').classList.add('hide'),4000)}
+gc.onclick=showCtl;
+async function openStage(drawFn){src=drawFn;$('stage').style.display='block';size();run=true;showCtl();
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){}
+  requestAnimationFrame(loop)}
+function closeStage(){run=false;$('stage').style.display='none';try{wake&&wake.release()}catch(e){}wake=null;
+  if(play){play.pause()}closeCam();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('bClose').onclick=closeStage;
+$('bFull').onclick=()=>{const el=document.documentElement;(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{})};
+const off=document.createElement('canvas');off.width=480;off.height=640;const oc=off.getContext('2d');
+async function loop(t){if(!run)return;
+  await src(oc,off.width,off.height,t);
+  const W=gc.width,H=gc.height;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  // pre-distort for the water: flip left-right, squeeze the width; the glass stretches it back
+  const h=H*S.s/100,w=h*(off.width/off.height)*S.w/100;
+  g.save();g.translate(W/2,H/2+S.y/100*H);g.scale(S.flip?-1:1,1);g.drawImage(off,-w/2,-h/2,w,h);g.restore();
+  requestAnimationFrame(loop)}
+
+// demo: a glowing figure lighting candles, drawn by hand (no camera needed)
+function demo(c,W,H,t){c.fillStyle='#000';c.fillRect(0,0,W,H);const k=t/1000;
+  c.save();c.translate(W/2,H*.56);
+  const glow=(x,y,r,a)=>{const gr=c.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,214,140,'+a+')');gr.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+  // figure
+  c.fillStyle='rgba(240,225,200,.92)';c.beginPath();c.arc(0,-150,38,0,7);c.fill();
+  c.beginPath();c.moveTo(-70,-100);c.quadraticCurveTo(0,-125,70,-100);c.lineTo(95,120);c.lineTo(-95,120);c.closePath();c.fill();
+  // arms raised, slowly, blessing the candles
+  const a=Math.sin(k*1.2)*.12;c.strokeStyle='rgba(240,225,200,.92)';c.lineWidth=20;c.lineCap='round';
+  c.beginPath();c.moveTo(-60,-80);c.lineTo(-110,-20+a*120);c.moveTo(60,-80);c.lineTo(110,-20-a*120);c.stroke();
+  // two candles with live flames
+  for(const x of [-55,55]){c.fillStyle='#f4ead2';c.fillRect(x-9,150,18,70);const f=1+Math.sin(k*9+x)*.12;
+    glow(x,140,60*f,.55);c.fillStyle='rgba(255,236,170,.95)';c.beginPath();c.ellipse(x,138,7,16*f,0,0,7);c.fill()}
+  c.restore();
+  c.fillStyle='rgba(231,194,122,.85)';c.font='bold 44px Frank Ruhl Libre, serif';c.textAlign='center';c.fillText('חג שמח',W/2,H*.12)}
+$('bDemo').onclick=()=>openStage(demo);
+
+// mirror: you, live, background removed
+let busy=false;
+async function live(c,W,H){if(!cam||busy)return;const s=getSeg();if(!s){c.drawImage(cam.v,0,0,W,H);return}
+  busy=true;try{await s.send({image:cam.v})}catch(e){}busy=false;if(segOut)drawCut(c,W,H,segOut)}
+$('bMirror').onclick=async()=>{try{await openCam(false)}catch(e){alert('המצלמה לא אושרה לאתר הזה');return}openStage(live)};
+
+// ---------- record your moment ----------
+let blob=null,play=null;
+const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('hagar',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>ok(q.result);q.onerror=no});
+async function saveBlob(b){try{const d=await DB();d.transaction('m','readwrite').objectStore('m').put(b,'mine')}catch(e){}}
+async function loadBlob(){try{const d=await DB();return await new Promise(ok=>{const r=d.transaction('m').objectStore('m').get('mine');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
+(async()=>{blob=await loadBlob();if(blob){$('bPlay').disabled=false;$('bShare').disabled=false}})();
+
+$('bRec').onclick=async()=>{
+  try{await openCam(true)}catch(e){alert('המצלמה או המיקרופון לא אושרו לאתר הזה');return}
+  $('rec').style.display='block';const rc=$('rc'),c=rc.getContext('2d');$('bRec').disabled=true;
+  let n=3,going=true;$('rst').textContent='הקלטה מתחילה בעוד '+n;
+  const draw=async()=>{if(!going)return;await live(c,rc.width,rc.height);requestAnimationFrame(draw)};draw();
+  await new Promise(ok=>{const iv=setInterval(()=>{n--;if(n>0)$('rst').textContent='הקלטה מתחילה בעוד '+n;else{clearInterval(iv);ok()}},1000)});
+  const st=rc.captureStream(30);cam.getAudioTracks().forEach(t=>st.addTrack(t));
+  const mt=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+  const mr=new MediaRecorder(st,mt?{mimeType:mt}:{});const parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  mr.start();let left=15;$('rst').textContent='🔴 מקליט · '+left;
+  const iv=setInterval(()=>{left--;$('rst').textContent='🔴 מקליט · '+left;if(left<=0){clearInterval(iv);mr.stop()}},1000);
+  await new Promise(ok=>mr.onstop=ok);going=false;closeCam();
+  blob=new Blob(parts,{type:mr.mimeType||'video/webm'});await saveBlob(blob);
+  $('rst').textContent='✓ הרגע שלך נשמר במכשיר';$('bRec').disabled=false;$('bPlay').disabled=false;$('bShare').disabled=false};
+
+$('bPlay').onclick=async()=>{if(!blob)return;play=document.createElement('video');play.src=URL.createObjectURL(blob);play.playsInline=true;play.loop=true;
+  try{await play.play()}catch(e){}
+  openStage((c,W,H)=>{c.fillStyle='#000';c.fillRect(0,0,W,H);if(play.readyState>=2)c.drawImage(play,0,0,W,H)})};
+
+$('bShare').onclick=async()=>{if(!blob)return;const ext=(blob.type.includes('mp4')?'mp4':'webm');
+  const f=new File([blob],'hagar-moment.'+ext,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Hagar · הרגע שלי לחג',text:'הרגע שלי לחג. פתחו את carnian-app.github.io/hagar ושימו את הטלפון מאחורי כוס מים 🥛'})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}};
+</script>
+</body>
+</html>

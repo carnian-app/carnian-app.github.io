@@ -141,7 +141,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <div class="tx" id="tx"><span class="int">המילים שתאמר ייכתבו כאן…</span></div>
 
 <div class="sphw"><canvas id="sph" aria-label="כדור האותיות"></canvas></div>
-<div class="wrr"><input id="wr" dir="rtl" placeholder="כתוב, ואנטר…" autocomplete="off"><button id="wrb" class="sec" style="padding:8px 18px;font-size:16px">כתוב</button></div>
+<div class="wrr"><button id="mic2" style="padding:8px 16px;font-size:18px">🎤</button><input id="wr" dir="rtl" placeholder="כתוב, ואנטר…" autocomplete="off"><button id="wrb" class="sec" style="padding:8px 18px;font-size:16px">כתוב</button></div>
 <div class="sphl" id="sphl"></div>
 <div class="orb" id="orb"><span class="ol" id="ol">א</span><i class="oc"></i><span class="or" id="or">א</span></div>
 
@@ -289,7 +289,7 @@ function calibrate(){
     $('es').textContent='המאזניים מאוזנים. העיניים נלמדו: שמאל, אמצע, ימין. הכיול נשמר.';
     $('cq').textContent='לְשֵׁמַע אֹזֶן שְׁמַעְתִּיךָ וְעַתָּה עֵינִי רָאָתְךָ';
     $('rc').style.display='';$('cstep').textContent='הכיול הצליח ✓';$('cseen').textContent='';
-    phase('שלב 2 · לחץ "🎤 דבר" ודבר, והעיניים יבחרו צד');eyeToast('הכיול הצליח ✓ · עכשיו דבר, כתוב או נגן מזמור, והעין תבחר: 6 שלו או 9 שלי');
+    phase('שלב 2 · לחץ כאן או על 🎤 שליד שורת הכתיבה, ודבר');eyeToast('הכיול הצליח ✓ · עכשיו דבר, כתוב או נגן מזמור, והעין תבחר: 6 שלו או 9 שלי');
     setTimeout(()=>{$('cal').style.display='none'},5000);
   },1000);
 }
@@ -297,7 +297,7 @@ $('ce').onclick=async()=>{
   audio();ac.resume();ytOn();
   if(!await startCam())return;
   const sc=savedCal();
-  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';eyeToast('העין מחוברת ✓ · השתמשתי בכיול ששמרת מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. לכיול מחדש לחץ "כייל מחדש".');phase('שלב 2 · לחץ "🎤 דבר" ודבר: המילים יהפכו למתילים')}
+  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';eyeToast('העין מחוברת ✓ · השתמשתי בכיול ששמרת מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. לכיול מחדש לחץ "כייל מחדש".');phase('שלב 2 · לחץ כאן או על 🎤 שליד שורת הכתיבה, ודבר')}
   else calibrate();
 };
 $('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
@@ -457,7 +457,9 @@ return{
 function eyeToast(t){let d=$('eyeT');if(!d){d=document.createElement('div');d.id='eyeT';d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#1b1a14;border:1px solid var(--gold);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:16px;max-width:90vw;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',6000)}
 function wrGo(){const v=$('wr').value.trim();if(!v)return;audio();ac.resume();ytOn();speak(v,Date.now());$('wr').value=''}
 $('wrb').onclick=wrGo;$('wr').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wrGo()}});
-$('ph').onclick=()=>{if(!eyeOn&&!calPh)$('ce').click()};
+$('ph').onclick=()=>{if(calPh)return;if(!eyeOn)$('ce').click();else $('mic').click()};
+$('mic2').onclick=()=>$('mic').click();
+new MutationObserver(()=>{$('mic2').textContent=listening?'■':'🎤';$('mic2').className=$('mic').className}).observe($('mic'),{childList:true,attributes:true,characterData:true,subtree:true});
 $('infoB').onclick=()=>$('infoM').classList.add('on');$('infoX').onclick=()=>$('infoM').classList.remove('on');$('infoM').onclick=e=>{if(e.target.id==='infoM')$('infoM').classList.remove('on')};
 
 // ---- voice ----

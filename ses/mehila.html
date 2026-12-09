@@ -336,7 +336,11 @@ function heb(n){let s=n>=100?'ק':'';let m=n%100;if(m===15)return s+'טו';if(m=
 for(let n=1;n<=150;n++){const o=document.createElement('option');o.value=n;o.textContent='תהילים '+heb(n);$('ps').appendChild(o)}
 let psRun=0;
 try{const last=+localStorage.getItem('jtr_ps');if(last>=1&&last<=150)$('ps').value=last}catch(e){}
-$('psb').onclick=async()=>{
+let psOn=false;
+function psStop(){psOn=false;psRun++;Q.length=0;$('psb').textContent='📖 נגן מזמור';phase('המזמור נעצר');}
+$('psb').onclick=()=>{if(psOn)psStop();else psPlay();};
+async function psPlay(){
+  psOn=true;$('psb').textContent='⏹ עצור מזמור';
   audio();ac.resume();ytOn();const n=+$('ps').value;const my=++psRun;try{localStorage.setItem('jtr_ps',n)}catch(e){}Q.length=0;txt.length=0;txi=0;
   phase('מביא את תהילים '+heb(n)+'…');
   let vs;try{const j=await fetch('https://www.sefaria.org/api/texts/Psalms.'+n+'?context=0&pad=0').then(r=>r.json());vs=Array.isArray(j.he)?j.he:[j.he]}catch(e){phase('לא הצלחתי להביא את המזמור כרגע. נסה שוב.',1);return}
@@ -361,8 +365,8 @@ $('psb').onclick=async()=>{
   if(my!==psRun)return;
   await new Promise(r=>setTimeout(r,1500));
   if(my!==psRun)return;
-  $('ps').value=n%150+1;$('psb').click();
-};
+  $('ps').value=n%150+1;psPlay();
+}
 
 // ---- voice ----
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;

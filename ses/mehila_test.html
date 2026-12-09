@@ -448,18 +448,19 @@ const ALEPH=(()=>{const it=[];for(const L of [[[0,0,0],[-.22,.12,.06],[-.46,.46,
   if(len>=nr&&tp>.5){nr+=.04;it.push({p:mul(add(pa,pb),.5),r:.012,s:sp('#ef9f27')})}}}
  const G=sp('#f2c94c');for(let q=0;q<6;q++)it.push({p:[.4,.5+q*.035,0],r:.012,s:G});it.push({p:[.4,.73,0],r:.028,s:G});
  for(let q=-6;q<=6;q++){const a=q/6;it.push({p:[a*.34,.62+.16*(1-a*a)+(q%2?0:.06),0],r:q%2?.015:.024,s:G})}
- return it})();
+ it.forEach(o=>o.p=mul(o.p,1.12));return it})();
 const T3='שעטנזגצץ',T1='בדקחיה';const oc=document.createElement('canvas');oc.width=oc.height=64;const og=oc.getContext('2d',{willReadFrequently:true});const GL={};
 function glyph(ch){if(GL[ch])return GL[ch];og.clearRect(0,0,64,64);og.font='bold 54px Arial, sans-serif';og.textAlign='center';og.textBaseline='middle';og.fillStyle='#000';og.fillText(ch,32,34);
  const d=og.getImageData(0,0,64,64).data,P=[];for(let y=1;y<64;y+=3)for(let x=1;x<64;x+=3)if(d[(y*64+x)*4+3]>128)P.push([(x-32)/27,-(y-34)/27]);
  let top=-9;P.forEach(p=>top=Math.max(top,p[1]));let lx=9;P.filter(p=>p[1]>top-.12).forEach(p=>lx=Math.min(lx,p[0]));return GL[ch]={P,top,lx}}
-let LET=[],items=ALEPH,cods=[];
-function rebuild(){if(!LET.length){items=ALEPH;return}const vis=LET.slice(-18);const rows=[];for(let i=0;i<vis.length;i+=6)rows.push(vis.slice(i,i+6));
- const cell=.25,gap=.36,sc=cell*.5,out=[];
+let LET=[],items=ALEPH,cods=[],LB=[];const DAB='אבגדהוזחטיכלמנסעפצקרשתךםןףץ',DNA=ch=>{const i=Math.max(0,DAB.indexOf(ch)),B='ATCG';return B[(i>>4)&3]+B[(i>>2)&3]+B[i&3]};
+function rebuild(){if(!LET.length){items=ALEPH;LB=[];return}const vis=LET.slice(-18);const rows=[];for(let i=0;i<vis.length;i+=6)rows.push(vis.slice(i,i+6));
+ const cell=.25,gap=.42,sc=cell*.5,out=[];LB=[];
  rows.forEach((r,ri)=>{const n=r.length;r.forEach((o,ci)=>{const gl=glyph(o.ch),cx=((n-1)/2-ci)*cell,cy=((rows.length-1)/2-ri)*gap;
   const nine=o.st==='9',lv=o.lv||0,col=o.col||'#9a98c8',dk=nine?Math.min(.6,lv*.09):0,A=sp(col,dk),B=sp(col,Math.min(.8,dk+.25));
   for(const p of gl.P){let x=p[0],y=p[1],z=0;if(nine){const rr=Math.hypot(x,y),a=Math.atan2(y,x)+lv*.32*rr;x=rr*Math.cos(a);y=rr*Math.sin(a);x+=.04*lv*Math.sin(y*9+ci);z=.05*lv*Math.sin(x*7+y*5)}
    const P=[cx+x*sc,cy+y*sc,z*sc];out.push({p:add(P,[0,0,.015]),r:.016,s:A},{p:add(P,[0,0,-.015]),r:.016,s:B})}
+  LB.push({p:[cx,cy-.19,.02],t:DNA(o.ch)});
   if(o.st==='6'){const k=T3.includes(o.ch)?3:T1.includes(o.ch)?1:0;for(let t=0;t<k;t++){const tx=gl.lx+.05+t*.16;for(let q=0;q<4;q++)out.push({p:[cx+tx*sc,cy+(gl.top+.06+q*.07)*sc,0],r:.009,s:GOLD});out.push({p:[cx+tx*sc,cy+(gl.top+.36)*sc,0],r:.018,s:GOLD})}
    for(let q=-3;q<=3;q++){const a=q/3;out.push({p:[cx+a*.32*sc,cy+(gl.top+.62+.14*(1-a*a)+(q%2?0:.07))*sc,.01],r:q%2?.012:.017,s:GOLD})}}
  })});items=out}
@@ -476,7 +477,7 @@ function frame(now){const dt=Math.min(50,now-last);last=now;T+=dt;if(!still)R=mm
  g.fillStyle=bg;g.beginPath();g.arc(cx,cy,Rs*1.04,0,7);g.fill();g.strokeStyle='rgba(201,162,74,.6)';g.lineWidth=1;g.stroke();
  const L=[];for(const it of items){L.push([pr(ap(Lm,it.p)),it.r,it.s,0])}for(const r of ring)L.push([pr(ap(R,r)),.008,GREY,1]);if(!word)L.push([pr([0,0,0]),.04,GOLD,0]);
  L.sort((a,b)=>b[0][2]-a[0][2]);for(const [P,r,s,isR] of L){g.globalAlpha=isR?.15+.35*(1-(P[2]+1)/2):.5+.5*Math.min(1,(1-P[2])/1.4);const d=r*2*Rs*P[3];g.drawImage(s,P[0]-d/2,P[1]-d/2,d,d)}
- g.globalAlpha=1;requestAnimationFrame(frame)}
+ g.globalAlpha=1;if(word&&LB.length){g.textAlign='center';g.textBaseline='middle';g.fillStyle='#efe3c4';for(const lb of LB){const P=pr(ap(Lm,lb.p));g.font='bold '+Math.max(9,Math.round(Rs*.07*P[3]))+'px Courier New, monospace';g.fillText(lb.t,P[0],P[1])}}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 return{
  add(ch){if(!/[א-ת]/.test(ch))return;LET.push({ch,st:'p'});if(LET.length>60)LET=LET.slice(-60);rebuild()},

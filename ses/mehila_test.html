@@ -6,7 +6,7 @@
 <title>פרטיטורת המחילה</title>
 <style>
 :root{--bg:#0d0d10;--ink:#efe9dc;--dim:#8f8a80;--gold:#c9a24a;--bad:#c9553f;--good:#5fa777;--line:#2a2a30}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Frank Ruhl Libre","David",Georgia,serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:24px 14px 40px}
 h1{font-size:30px;margin:0}
 .en{direction:ltr;font-family:Georgia,serif;color:var(--dim);font-size:14px;margin:4px 0 14px;text-align:center}
@@ -81,8 +81,8 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 #infoX{position:absolute;top:10px;left:10px;width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
 .sphw{width:min(88vw,360px);margin:0 auto}
 #sph{width:100%;height:min(88vw,360px);display:block;touch-action:none}
-.wrr{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
-#wr{flex:1;max-width:300px;background:#1a1712;color:var(--ink);border:1px solid #6b5a33;border-radius:20px;padding:9px 14px;font-size:18px;font-family:inherit}
+.wrr{display:flex;gap:6px;justify-content:center;margin:6px 0 4px;width:100%;max-width:100%}
+#wr{flex:1;min-width:0;max-width:300px;background:#1a1712;color:var(--ink);border:1px solid #6b5a33;border-radius:20px;padding:9px 14px;font-size:18px;font-family:inherit}
 .sphl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 12px;font-size:13px}
 .sphl span{padding:2px 8px;border-radius:8px;color:#111}
 </style>
@@ -261,7 +261,7 @@ async function startCam(){
   if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);eyeToast('קורא העין לא נטען. בדוק חיבור לאינטרנט ונסה שוב');return false}
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
-  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · בלי עין אין תיקון',1);eyeToast('המצלמה לא אושרה. אשר גישה למצלמה בדפדפן ונסה שוב');return false}
+  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast('המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
   fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);camRun=true;loop();
   return true;
 }

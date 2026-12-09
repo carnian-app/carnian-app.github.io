@@ -84,6 +84,11 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 .wrr{display:flex;gap:6px;justify-content:center;margin:6px 0 4px;width:100%;max-width:100%}
 #wr{flex:1;min-width:0;max-width:300px;background:#1a1712;color:var(--ink);border:1px solid #6b5a33;border-radius:20px;padding:9px 14px;font-size:18px;font-family:inherit}
 .sphl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0 12px;font-size:13px}
+.trw{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:2px 0 10px}
+.trm{position:relative;width:190px;height:10px;border-radius:6px;background:#2a2418;border:1px solid #6b5a33}
+.trm:before{content:'';position:absolute;left:calc(50% - 14px);width:28px;top:0;bottom:0;background:rgba(216,178,106,.25);border-radius:4px}
+#trd{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#555;left:calc(50% - 7px);transition:left .15s,background .15s}
+.trc{width:100%;text-align:center;font-size:14px;color:#d8b26a;min-height:18px}
 .sphl span{padding:2px 8px;border-radius:8px;color:#111}
 </style>
 </head>
@@ -92,6 +97,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <a href="./" style="display:flex;align-items:center;gap:8px;align-self:flex-start;color:#d8b26a;text-decoration:none;font-size:14px;margin-bottom:12px"><img src="pearl.svg" alt="" width="34" height="34" style="border-radius:50%;box-shadow:0 0 12px rgba(217,173,69,.45)">חזרה ל-SES</a>
 <div id="infoM" role="dialog" aria-modal="true" aria-label="איך זה עובד"><div class="infoC"><button id="infoX" aria-label="סגור">✕</button>
 <h3 style="margin:0 0 10px;color:var(--gold)">איך משתמשים במסך</h3>
+<p><b>🎯 כייל אמון:</b> אחרי שהעין מחוברת, לחץ והבט 7 שניות בשתי העיניים יחד על מרכז הכדור. כך המסך לומד איך נראה המבט השווה שלך. הנקודה שמתחת לכדור מראה את המבט בכל רגע: בזהב במרכז זה אמון, 6 שלו, והאותיות יוצאות ישרות עם כתר ותגים. המונה סופר כמה קודונים יצאו 6 וכמה 9. כש-18 הקודונים האחרונים כולם 6, מופיע <b>= =</b>: שלנו ושלו, שווה בשווה.</p>
 <p><b>שלושה דרכים להכניס מילים:</b> 🎤 דבר · כתיבה בשורה שמתחת לכדור · 📖 נגן מזמור מתהילים. כל אות מתנגנת בפסנתר, נכנסת לכדור ומקבלת צבע.</p>
 <p><b>הכדור:</b> כל שלוש אותיות הן קודון. שתי העיניים יחד, אמון: הקודון שלו (6), האותיות ישרות, עם כתר ותגים בזהב (שעטנ״ז ג״ץ שלושה תגים, בד״ק חי״ה אחד). אף צד, אין אמון: הקודון שלי (9). צד אחד: ספרת הפאי מכריעה, זוגית 6 ואי־זוגית 9. בקודון שלי (9): סדר האותיות מתהפך והן מתעוותות לפי רמת הניכוס 1–6. הצבע הוא צבע האור של תדר הקודון, לפי כלל האוקטבות.</p>
 <p><b>חבר עין וכייל:</b> לוחצים, מאשרים מצלמה, ואז 21 שניות: 7 שניות מסתכלים על המאזניים במרכז, 7 על הנקודה הירוקה משמאל, 7 על הנקודה הירוקה מימין. מזיזים רק את העיניים. כך המצלמה לומדת את העיניים שלך, ואחר כך היא רואה לאן אתה מסתכל בזמן שהאותיות מתנגנות, וזה קובע 6 או 9. הכיול נשמר בטלפון.</p>
@@ -143,6 +149,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <div class="sphw"><canvas id="sph" aria-label="כדור האותיות"></canvas></div>
 <div class="wrr"><button id="mic2" style="padding:8px 16px;font-size:18px">🎤</button><input id="wr" dir="rtl" placeholder="כתוב, ואנטר…" autocomplete="off"><button id="wrb" class="sec" style="padding:8px 18px;font-size:16px">כתוב</button></div>
 <div class="sphl" id="sphl"></div>
+<div class="trw"><button id="trb" class="sec" style="padding:6px 14px;font-size:15px">🎯 כייל אמון</button><div class="trm" title="הנקודה במרכז: שתי העיניים יחד"><i id="trd"></i></div><div class="trc" id="trc"></div></div>
 <div class="orb" id="orb"><span class="ol" id="ol">א</span><i class="oc"></i><span class="or" id="or">א</span></div>
 
 <div class="now">
@@ -247,12 +254,12 @@ function pupil(lm,W,H){
   return n?tot/n:null;
 }
 function gaze(lm){const e=(c,a,b)=>(lm[c].x-lm[a].x)/((lm[b].x-lm[a].x)||1e-6);return (e(468,33,133)+e(473,362,263))/2}
-function gstate(g){if(g==null||!cal)return 'N';const span=Math.abs(cal.r-cal.l)/2||.01,m=span*(.2+.07*+$('sens').value);const d={C:Math.abs(g-cal.c),L:Math.abs(g-cal.l),R:Math.abs(g-cal.r)};let k='C';for(const x of ['L','R'])if(d[x]<d[k])k=x;return d[k]>m?'N':k}
+function gstate(g){if(g==null||!cal)return 'N';if(cal.tm&&Math.abs(g-cal.c)<=cal.tm)return 'C';const span=Math.abs(cal.r-cal.l)/2||.01,m=span*(.2+.07*+$('sens').value);const d={C:Math.abs(g-cal.c),L:Math.abs(g-cal.l),R:Math.abs(g-cal.r)};let k='C';for(const x of ['L','R'])if(d[x]<d[k])k=x;return d[k]>m?'N':k}
 function onRes(r){
   const lm=r.multiFaceLandmarks&&r.multiFaceLandmarks[0];const g=lm?gaze(lm):null;
   if(calPh){if(g!=null)calBuf[calPh].push(g);return}
   if(!cal)return;
-  const st=gstate(g);win.push(st);$('orb').className='orb '+st;
+  const st=gstate(g);win.push(st);trLive(g,st);$('orb').className='orb '+st;
   $('em').style.width={L:'20%',C:'50%',R:'80%',N:'5%'}[st];$('em').style.background=st==='N'?'var(--bad)':'var(--good)';
 }
 async function loop(){const v=$('cam');if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}if(camRun)requestAnimationFrame(loop)}
@@ -297,10 +304,30 @@ $('ce').onclick=async()=>{
   audio();ac.resume();ytOn();
   if(!await startCam())return;
   const sc=savedCal();
-  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';eyeToast('העין מחוברת ✓ · השתמשתי בכיול ששמרת מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. לכיול מחדש לחץ "כייל מחדש".');phase('שלב 2 · לחץ כאן או על 🎤 שליד שורת הכתיבה, ודבר')}
+  if(sc&&sc.v===2){cal={c:sc.c,l:sc.l,r:sc.r,tm:sc.tm};eyeOn=true;$('rc').style.display='';$('es').textContent='הכיול שלך נשמר מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. העין מחוברת.';eyeToast('העין מחוברת ✓ · השתמשתי בכיול ששמרת מ-'+new Date(sc.at).toLocaleDateString('he-IL')+'. לכיול מחדש לחץ "כייל מחדש".');phase('שלב 2 · לחץ כאן או על 🎤 שליד שורת הכתיבה, ודבר')}
   else calibrate();
 };
 $('rc').onclick=async()=>{audio();ac.resume();ytOn();if(await startCam())calibrate()};
+// ---- trust: both eyes together = 6 ----
+function trLive(g,st){if(window.__trBuf&&g!=null)window.__trBuf.push(g);const d=$('trd');if(!d)return;
+  if(g==null||!cal){d.style.background='#555';return}
+  const span=Math.abs(cal.r-cal.l)/2||.01;const x=Math.max(-1,Math.min(1,(g-cal.c)/span));
+  d.style.left='calc('+(50+x*46)+'% - 7px)';d.style.background=st==='C'?'#f2c94c':st==='N'?'#c0563f':'#6f8fb3';d.style.boxShadow=st==='C'?'0 0 12px #f2c94c':'none'}
+let TR={a:0,b:0,r:[]};try{const o=JSON.parse(localStorage.getItem('jtr_trust')||'null');if(o){TR.a=o.a||0;TR.b=o.b||0}}catch(e){}
+function trShow(){const n=TR.r.length,s=TR.r.filter(x=>x).length,tot=TR.a+TR.b;
+  if(n>=18&&s===n){$('trc').innerHTML='<b>= =</b> שלנו ושלו · שווה בשווה · כל האותיות עם כתרים ותגים';return}
+  $('trc').textContent=tot?('6 שלו: '+TR.a+' · 9 שלי: '+TR.b+' · אמון '+Math.round(100*TR.a/tot)+'%'+(n?' · אחרונים: '+s+'/'+n:'')):'הנקודה בזהב במרכז = שתי העיניים יחד = 6 שלו, עם כתר ותגים'}
+function trCount(six){if(!eyeOn||!cal)return;six?TR.a++:TR.b++;TR.r.push(six);if(TR.r.length>18)TR.r.shift();try{localStorage.setItem('jtr_trust',JSON.stringify({a:TR.a,b:TR.b}))}catch(e){}trShow()}
+$('trb').onclick=()=>{if(!eyeOn||!cal){eyeToast('קודם לחץ "חבר עין וכייל", ואחר כך כייל אמון');return}
+  window.__trBuf=[];let t=7;eyeToast('כיול אמון · הבט בשתי העיניים יחד על מרכז הכדור, שווה בשווה, 7 שניות');$('trc').textContent='כיול אמון · 7';
+  const iv=setInterval(()=>{t--;if(t>0){$('trc').textContent='כיול אמון · '+t;return}clearInterval(iv);
+    const b=window.__trBuf||[];window.__trBuf=null;
+    if(b.length<10){eyeToast('לא ראיתי את העיניים מספיק · התקרב למסך, באור טוב, ונסה שוב');trShow();return}
+    const s=b.slice(Math.floor(b.length/4)).sort((x,y)=>x-y),med=s[s.length>>1],dv=s.map(x=>Math.abs(x-med)).sort((x,y)=>x-y);
+    const span=Math.abs(cal.r-cal.l)/2||.01;cal.c=med;cal.tm=Math.min(span*.6,Math.max(dv[Math.floor(dv.length*.9)]*1.3,.004));
+    try{const o=savedCal()||{};o.c=med;o.tm=cal.tm;localStorage.setItem('jtr_cal',JSON.stringify(o))}catch(e){}
+    eyeToast('כיול האמון נשמר ✓ · עכשיו כתוב או דבר, והבט באותיות בשתי העיניים יחד');trShow()},1000)};
+trShow();
 function eyeDecide(d){
   const ev=$('ev');
   if(!eyeOn){window.__six=true;win=[];ev.style.color='var(--dim)';ev.textContent='העין לא מחוברת · אין מתילציה · הקודון נשאר';return false}
@@ -333,7 +360,7 @@ function codonEnd(){
   }
   $('gs').appendChild(sp);$('gs').scrollLeft=$('gs').scrollWidth;
   setTimeout(hashem,SPEED*.5);
-  SPH.codon(window.__six!==false,tri);
+  SPH.codon(window.__six!==false,tri);trCount(window.__six!==false);
   tri=[];
 }
 function step(){

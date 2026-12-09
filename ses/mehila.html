@@ -270,7 +270,7 @@ async function startCam(){
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
   catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast('המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
-  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');try{await fm.initialize()}catch(e){}camRun=true;loop();
+  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');camRun=true;loop();Promise.race([fm.initialize(),new Promise(z=>setTimeout(z,6000))]).catch(()=>{});
   return true;
 }
 function savedCal(){try{return JSON.parse(localStorage.getItem('jtr_cal')||'null')}catch(e){return null}}

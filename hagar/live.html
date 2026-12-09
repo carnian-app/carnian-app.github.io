@@ -27,6 +27,7 @@ button.sec{background:transparent;color:var(--gold)}
 .tile{position:relative;background:#000;border:1px solid #3a3020;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
 .tile video{width:100%;height:100%;object-fit:cover;display:block}
 .tile.me video{transform:scaleX(-1)}
+.tile.me.back video{transform:none}
 .tile .nm{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:18px 8px 6px;font-size:16px;text-align:center}
 .tile .gl{position:absolute;top:6px;left:6px;font-size:13px;padding:4px 8px;border-radius:9px}
 .tile.turn{grid-column:1/-1;aspect-ratio:auto;height:52vh;border:2px solid var(--gold);box-shadow:0 0 24px rgba(231,194,122,.45)}
@@ -84,9 +85,18 @@ body.tv #tvEmpty.on{display:flex}
   <button id="bTurn">📖 תורי לקרוא</button>
   <button id="bCheers">🥂 לחיים!</button>
   <button id="bTv" class="sec">📺 טלוויזיה</button>
+  <button id="bSw" class="sec">🔄</button>
   <button id="bMic" class="sec">🎤</button>
   <button id="bCam" class="sec">📷</button>
   <button id="bLeave" class="sec">✕ צא</button>
+</div>
+<div id="tvGuide" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px">
+ <div class="card" style="max-width:460px">
+  <h2 style="margin:0 0 8px;color:var(--gold);font-size:22px">📺 לחבר לטלוויזיה</h2>
+  <p><b>הכי מהיר, שיקוף מסך:</b> מושכים את התפריט מלמעלה בטלפון ← <b>Smart View</b> (בטלפונים אחרים: "שיקוף מסך" / "Cast") ← בוחרים את הטלוויזיה. הטלפון והטלוויזיה צריכים להיות על אותו Wi-Fi.</p>
+  <p><b>או בדפדפן של הטלוויזיה:</b> פותחים בה את הכתובת הזו, והטלוויזיה רק מציגה, בלי מצלמה:<br><span id="tvUrl" style="direction:ltr;display:inline-block;color:var(--gold);word-break:break-all"></span></p>
+  <div class="row"><button id="tvOk">הבנתי</button></div>
+ </div>
 </div>
 <div id="tvEmpty">מחכים לשולחנות מכל העולם…</div>
 <div id="cheers"><div>🥂</div><b>לְחַיִּים!</b><span id="chw" style="font-size:20px;margin-top:8px"></span></div>
@@ -106,9 +116,10 @@ body.tv #tvEmpty.on{display:flex}
 const $=id=>document.getElementById(id);
 const MAX=6,qs=new URLSearchParams(location.search);let code=(qs.get('t')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);
 try{$('nm').value=localStorage.getItem('hagar_name')||''}catch(e){}
+if(code&&qs.get('tv')==='1'){setTimeout(()=>{if(!$('nm').value)$('nm').value='📺 טלוויזיה';$('bJoin').click()},300)}
 if(code){$('bJoin').style.display='';$('bNew').classList.add('sec');$('bNew').textContent='🕯 פתח שולחן אחר';$('bJoin').classList.remove('sec')}
 const myName=()=>($('nm').value.trim()||'שולחן')+'';
-let me=null,local=null,mySlot=0,turn=null;const P={};// peerId -> {call,conn,name,tile}
+let me=null,local=null,mySlot=0,turn=null;const VIEW=qs.get('tv')==='1';const P={};// peerId -> {call,conn,name,tile}
 
 // ---------- tiles ----------
 function tile(id,name,stream,isMe){let t=document.querySelector('.tile[data-id="'+id+'"]');
@@ -123,25 +134,27 @@ function markTurn(){document.querySelectorAll('.tile').forEach(t=>t.classList.to
 
 // ---------- messages to everyone ----------
 function send(o){Object.values(P).forEach(p=>{try{p.conn&&p.conn.open&&p.conn.send(o)}catch(e){}})}
-function hello(conn){try{conn.send({t:'hi',name:myName(),turn})}catch(e){}}
+function hello(conn){try{conn.send({t:'hi',name:myName(),turn,view:VIEW})}catch(e){}}
 function onMsg(id,m){const p=P[id]||(P[id]={});
-  if(m.t==='hi'){p.name=m.name;if(p.tile)p.tile.querySelector('.nm').textContent=m.name;if(m.turn&&!turn){turn=m.turn;markTurn()}}
+  if(m.t==='hi'){p.name=m.name;p.view=!!m.view;if(p.tile){p.tile.querySelector('.nm').textContent=m.name;if(m.view)p.tile.style.display='none'}if(m.turn&&!turn){turn=m.turn;markTurn()}}
   else if(m.t==='turn'){turn=m.id;markTurn()}
   else if(m.t==='cheers'){cheers(m.name)}}
 function wireConn(conn){const id=conn.peer;(P[id]=P[id]||{}).conn=conn;
   conn.on('open',()=>hello(conn));conn.on('data',m=>onMsg(id,m));conn.on('close',()=>{if(P[id]&&P[id].conn===conn)drop(id)})}
 function wireCall(call){const id=call.peer;const p=(P[id]=P[id]||{});if(p.call&&p.call!==call){try{p.call.close()}catch(e){}}p.call=call;
-  call.on('stream',s=>{p.stream=s;p.tile=tile(id,p.name||'מתחבר…',s,false);count()});
+  call.on('stream',s=>{p.stream=s;p.tile=tile(id,p.name||'מתחבר…',s,false);if(p.view)p.tile.style.display='none';count()});
   call.on('close',()=>{if(P[id]&&P[id].call===call)drop(id)});call.on('error',()=>{})}
 
 // ---------- join the table ----------
 async function enter(){
   try{localStorage.setItem('hagar_name',myName())}catch(e){}
-  try{local=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
-  catch(e){alert('צריך לאשר מצלמה ומיקרופון לאתר הזה, כדי שכולם יראו וישמעו את השולחן שלך');return}
+  if(VIEW){const c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);local=c.captureStream(1)}
+  else{try{local=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){alert('צריך לאשר מצלמה ומיקרופון לאתר הזה, כדי שכולם יראו וישמעו את השולחן שלך');return}}
   $('home').style.display='none';$('room').style.display='block';$('bar').style.display='flex';$('tt').textContent='שולחן '+code;
   history.replaceState(null,'','?t='+code);
   try{await navigator.wakeLock.request('screen')}catch(e){}
+  if(VIEW){document.body.classList.add('tv');$('bTv').style.display='none';$('bSw').style.display='none';$('bMic').style.display='none';$('bCam').style.display='none';tvBar()}
   claim(1)}
 function claim(i){if(i>MAX){$('st').textContent='השולחן מלא: כבר מחוברים '+MAX+' שולחנות';return}
   const id='hagar-'+code+'-'+i;const pr=new Peer(id,{debug:0});
@@ -165,12 +178,24 @@ $('bMic').onclick=()=>{const a=local.getAudioTracks()[0];if(!a)return;a.enabled=
 $('bCam').onclick=()=>{const v=local.getVideoTracks()[0];if(!v)return;v.enabled=!v.enabled;$('bCam').textContent=v.enabled?'📷':'🚫'};
 $('bLeave').onclick=()=>{try{me&&me.destroy()}catch(e){}local&&local.getTracks().forEach(t=>t.stop());location.href='./'};
 
+// ---------- camera switch: front / back (the back camera is wider and sharper) ----------
+let facing='user';
+$('bSw').onclick=async()=>{if(!local||VIEW)return;const nf=facing==='user'?'environment':'user';
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:nf},width:{ideal:1280},height:{ideal:720}}});const nt=s.getVideoTracks()[0];
+    const old=local.getVideoTracks()[0];
+    Object.values(P).forEach(p=>{try{p.call&&p.call.peerConnection.getSenders().forEach(se=>{if(se.track&&se.track.kind==='video')se.replaceTrack(nt)})}catch(e){}});
+    if(old){local.removeTrack(old);old.stop()}local.addTrack(nt);facing=nf;
+    const me1=document.querySelector('.tile.me');if(me1){me1.classList.toggle('back',nf!=='user');const v=me1.querySelector('video');v.srcObject=local;v.play().catch(()=>{})}
+    $('bSw').textContent=nf==='user'?'🔄':'🔄 אחורית'}catch(e){alert('לא הצלחתי להחליף מצלמה בטלפון הזה')}};
+
 // ---------- TV mode: cast this phone to the TV (Smart View), everyone at the table sees the far tables ----------
 let tvT=null;
 function tvBar(){if(!document.body.classList.contains('tv'))return;$('bar').classList.remove('hide');clearTimeout(tvT);tvT=setTimeout(()=>$('bar').classList.add('hide'),3500)}
 function tvEmpty(){$('tvEmpty').classList.toggle('on',!document.querySelector('.tile:not(.me)'))}
 setInterval(tvEmpty,1500);
-$('bTv').onclick=()=>{const on=document.body.classList.toggle('tv');$('bTv').textContent=on?'📺 יציאה מטלוויזיה':'📺 טלוויזיה';
+$('tvOk').onclick=()=>{$('tvGuide').style.display='none';try{localStorage.setItem('hagar_tvguide','1')}catch(e){}};
+$('bTv').onclick=()=>{const on=document.body.classList.toggle('tv');
+  if(on&&!VIEW){let seen=null;try{seen=localStorage.getItem('hagar_tvguide')}catch(e){}if(!seen){$('tvUrl').textContent=location.origin+location.pathname+'?t='+code+'&tv=1';$('tvGuide').style.display='flex'}}$('bTv').textContent=on?'📺 יציאה מטלוויזיה':'📺 טלוויזיה';
   if(on){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});tvBar();tvEmpty()}
   else{$('bar').classList.remove('hide');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}};
 $('room').addEventListener('click',tvBar);

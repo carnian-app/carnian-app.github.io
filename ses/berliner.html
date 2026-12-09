@@ -85,10 +85,11 @@ window.onYouTubeIframeAPIReady=function(){
  BG=new YT.Player('bgp',{videoId:'E7EOjkGVmyo',playerVars:{rel:0,controls:0,playsinline:1,loop:1,playlist:'E7EOjkGVmyo',modestbranding:1},events:{onReady:()=>{bgReady=true;if(started)bgOn()},onStateChange:e=>{if(started&&(e.data===2||e.data===0||e.data===5))setTimeout(bgOn,400)}}});
  MV=new YT.Player('mvp',{videoId:SEQ[0][0],playerVars:{rel:0,controls:0,playsinline:1,modestbranding:1,mute:1},events:{onReady:()=>{mvReady=true;try{MV.mute()}catch(e){}},onStateChange:e=>{if(e.data===0)play(idx+1)},onError:()=>play(idx+1)}})};
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-function play(i){idx=(i+SEQ.length)%SEQ.length;try{const q=SEQ[idx];MV.loadVideoById(q[5]?{videoId:q[0],startSeconds:q[5],endSeconds:q[5]+q[1]}:q[0]);MV.mute()}catch(e){}show()}
+let PT=null;function play(i){clearTimeout(PT);idx=(i+SEQ.length)%SEQ.length;PT=setTimeout(()=>play(idx+1),(SEQ[idx][1]+5)*1000);try{const q=SEQ[idx];MV.loadVideoById(q[5]?{videoId:q[0],startSeconds:q[5],endSeconds:q[5]+q[1]}:q[0]);MV.mute()}catch(e){}show()}
 function show(){const s=SEQ[idx];document.getElementById('nt').textContent=(idx+1)+' / '+SEQ.length+' · '+s[2];document.getElementById('nc').textContent=s[3];
  document.getElementById('lad').innerHTML=LAD.map((n,i)=>'<span class="'+(i===s[4]?'on':i<s[4]?'done':'')+'">'+n+'</span>').join(' ← ')}
 show();
+setInterval(()=>{if(!started||!MV||!mvReady)return;try{const s=MV.getPlayerState();if(s===0)play(idx+1);else if(s===2||s===5)MV.playVideo()}catch(e){}},3000);
 function bgOn(){try{if(BG&&bgReady){BG.unMute();BG.setVolume(85);if(BG.getPlayerState()!==1)BG.playVideo()}}catch(e){}}
 document.getElementById('go').onclick=()=>{if(started)return;started=true;document.getElementById('cover').style.display='none';bgOn();if(mvReady)play(0);else{const w=setInterval(()=>{if(mvReady){clearInterval(w);play(0)}},300)}};
 addEventListener('click',()=>{if(started)bgOn()},true);addEventListener('touchend',()=>{if(started)bgOn()},true);

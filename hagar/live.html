@@ -45,6 +45,18 @@ button.sec{background:transparent;color:var(--gold)}
 #ctl label span{min-width:70px}
 #ctl input[type=range]{flex:1;accent-color:var(--gold);margin:0;padding:0}
 .foot{font-size:13px;color:#7d715d;margin-top:24px}
+/* TV mode: only the far tables, big, on black */
+body.tv{background:#000}
+body.tv #top,body.tv .tile.me,body.tv .tile .gl{display:none}
+body.tv #room{padding:0}
+body.tv #grid{gap:0;min-height:100vh;grid-template-columns:repeat(auto-fit,minmax(45vw,1fr));align-content:center}
+body.tv .tile{border:0;border-radius:0;aspect-ratio:16/10}
+body.tv .tile.turn{height:100vh;box-shadow:none;border:0}
+body.tv .tile .nm{font-size:22px;background:none;text-shadow:0 0 8px #000}
+body.tv #bar{transition:opacity .4s}
+body.tv #bar.hide{opacity:0;pointer-events:none}
+#tvEmpty{display:none;position:fixed;inset:0;align-items:center;justify-content:center;color:#6d6350;font-size:24px;text-align:center;padding:20px}
+body.tv #tvEmpty.on{display:flex}
 </style>
 </head>
 <body>
@@ -71,10 +83,12 @@ button.sec{background:transparent;color:var(--gold)}
 <div id="bar" style="display:none">
   <button id="bTurn">📖 תורי לקרוא</button>
   <button id="bCheers">🥂 לחיים!</button>
+  <button id="bTv" class="sec">📺 טלוויזיה</button>
   <button id="bMic" class="sec">🎤</button>
   <button id="bCam" class="sec">📷</button>
   <button id="bLeave" class="sec">✕ צא</button>
 </div>
+<div id="tvEmpty">מחכים לשולחנות מכל העולם…</div>
 <div id="cheers"><div>🥂</div><b>לְחַיִּים!</b><span id="chw" style="font-size:20px;margin-top:8px"></span></div>
 
 <div id="stage">
@@ -150,6 +164,16 @@ $('bCheers').onclick=()=>{cheers(myName());send({t:'cheers',name:myName()})};
 $('bMic').onclick=()=>{const a=local.getAudioTracks()[0];if(!a)return;a.enabled=!a.enabled;$('bMic').textContent=a.enabled?'🎤':'🔇'};
 $('bCam').onclick=()=>{const v=local.getVideoTracks()[0];if(!v)return;v.enabled=!v.enabled;$('bCam').textContent=v.enabled?'📷':'🚫'};
 $('bLeave').onclick=()=>{try{me&&me.destroy()}catch(e){}local&&local.getTracks().forEach(t=>t.stop());location.href='./'};
+
+// ---------- TV mode: cast this phone to the TV (Smart View), everyone at the table sees the far tables ----------
+let tvT=null;
+function tvBar(){if(!document.body.classList.contains('tv'))return;$('bar').classList.remove('hide');clearTimeout(tvT);tvT=setTimeout(()=>$('bar').classList.add('hide'),3500)}
+function tvEmpty(){$('tvEmpty').classList.toggle('on',!document.querySelector('.tile:not(.me)'))}
+setInterval(tvEmpty,1500);
+$('bTv').onclick=()=>{const on=document.body.classList.toggle('tv');$('bTv').textContent=on?'📺 יציאה מטלוויזיה':'📺 טלוויזיה';
+  if(on){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});tvBar();tvEmpty()}
+  else{$('bar').classList.remove('hide');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}};
+$('room').addEventListener('click',tvBar);
 
 // ---------- cheers, at the same moment everywhere ----------
 let ac=null;

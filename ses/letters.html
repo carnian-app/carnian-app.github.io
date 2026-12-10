@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>כוח האותיות · SES</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:16mm 17mm 16mm 17mm}
+:root{--ink:#1d1a16;--gold:#9a7424;--gold2:#c9a24d;--soft:#6b645a;--line:#e3dccd;--paper:#fbf8f1}
+*{box-sizing:border-box}
+body{font-family:Heebo,'DejaVu Sans',sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.62;margin:0}
+h1,h2,h3,.glyph,.lname,.fg,.tc{font-family:'Frank Ruhl Libre',serif}
+section{page-break-after:always}
+h2{font-size:20pt;color:var(--gold);margin:0 0 4mm;border-bottom:1.5px solid var(--gold2);padding-bottom:2mm}
+h3{font-size:12pt;margin:4mm 0 1mm;color:var(--ink)}
+p{margin:0 0 2mm}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#fff 0,var(--paper) 60%);border:1px solid var(--line)}
+.cover .big{font-family:'Frank Ruhl Libre';font-size:96pt;color:var(--gold);line-height:1}
+.cover h1{font-size:30pt;margin:6mm 0 2mm}
+.cover .sub{font-size:13pt;color:var(--soft);max-width:140mm}
+.cover .row{font-family:'Frank Ruhl Libre';font-size:22pt;letter-spacing:3pt;margin-top:12mm;color:var(--ink)}
+.cover .by{margin-top:14mm;font-size:10pt;color:var(--soft)}
+.box{border:1px solid var(--line);background:var(--paper);border-radius:3mm;padding:3mm 4mm;margin:3mm 0}
+.warn{border-color:#d9b98a;background:#fdf6ea}
+.tag{display:inline-block;font-size:8.5pt;padding:.6mm 2.5mm;border-radius:10mm;margin-top:1.5mm}
+.tl{background:#f3e6c7;color:#6a4c10} .tg{background:#e9e9e9;color:#555} .tm{background:#e6eef3;color:#2d4b5d}
+.letter .lhead{display:flex;align-items:center;gap:7mm;border-bottom:1.5px solid var(--gold2);padding-bottom:3mm}
+.glyph{font-size:92pt;line-height:.9;color:var(--gold);width:38mm;text-align:center;font-weight:700}
+.lname{font-size:26pt;font-weight:700} .lnum{color:var(--soft);font-size:11pt}
+.chips{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:2.5mm;margin:3.5mm 0 1mm}
+.chips>div{border:1px solid var(--line);border-radius:2.5mm;padding:2mm 3mm;background:var(--paper);font-size:9.6pt}
+.chips span:first-child{display:block;font-size:7.8pt;color:var(--soft)}
+.dna{direction:ltr;display:inline-block;font-family:'DejaVu Sans Mono',monospace;font-weight:700;font-size:12pt;letter-spacing:1pt;margin-left:2mm}
+.nt{display:block;font-size:8.6pt;color:var(--soft)}
+i{font-style:normal} .bA{color:#2f7d4f} .bT{color:#b23b3b} .bC{color:#2a5fa8} .bG{color:#b07a12}
+.keys{margin-top:4mm;padding:2mm 3mm;border-right:3px solid var(--gold2);background:var(--paper);font-weight:700;font-size:10pt}
+.trad{margin-top:3mm;padding:2mm 3mm;border:1px solid #d9c9a0;border-radius:2.5mm;background:#fffaf0;font-size:9.8pt}
+.inf{font-size:9pt;color:var(--gold);margin-top:1mm;letter-spacing:.3pt} .inf b{font-size:11pt}
+.note{margin-top:3mm;font-size:9pt;color:#7a5a20}
+table{width:100%;border-collapse:collapse;font-size:9.2pt}
+th{background:#efe7d4;font-weight:700;padding:1.4mm 1.6mm;text-align:right}
+td{border-bottom:1px solid var(--line);padding:1.1mm 1.6mm;vertical-align:top}
+td.tc{font-size:15pt;color:var(--gold);text-align:center;font-weight:700;width:10mm}
+.mono{direction:ltr;text-align:center;font-family:'DejaVu Sans Mono',monospace;font-weight:700}
+.fin{display:flex;gap:5mm;align-items:center;border-bottom:1px solid var(--line);padding:2.5mm 0}
+.fg{font-size:44pt;color:var(--gold);width:20mm;text-align:center;font-weight:700}
+.fc{margin-top:1mm}
+.two{columns:2;column-gap:7mm} .two p{break-inside:avoid}
+ul{margin:1mm 0 2mm;padding-right:5mm} li{margin-bottom:1mm}
+.small{font-size:8.8pt;color:var(--soft)}
+.vow{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:2mm 0}
+.vow div{border:1px solid var(--line);border-radius:2mm;padding:1.5mm;text-align:center;background:var(--paper);font-size:9pt}
+.vow b{display:block;font-family:'Frank Ruhl Libre';font-size:17pt;color:var(--gold)}
+@media screen{body{background:#efe9dc;padding:16px 0}section{max-width:180mm;margin:0 auto 14px;background:#fff;padding:14mm 15mm;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:6px}.cover{height:auto;min-height:220mm}}
+@media screen and (max-width:700px){section{padding:6mm 5mm;margin:0 6px 10px}.chips{grid-template-columns:1fr}.glyph{font-size:64pt;width:22mm}.two{columns:1}.vow{grid-template-columns:repeat(2,1fr)}}
+#pbtn{position:fixed;left:14px;bottom:14px;z-index:9;background:#9a7424;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:700 14px Heebo,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+@media print{#pbtn{display:none}}
+</style></head><body><button id="pbtn" onclick="print()">⬇ שמירה כ-PDF</button>
+
+<section class="cover">
+  <div class="big">א</div>
+  <h1>כוח האותיות</h1>
+  <div class="sub">הכוח הרוחני והפיזי של כל אות ואות, ומה בין האותיות לבין ATCG, המתילציה, החלבונים והחלקיקים שבונים את תאי הגוף ואיבריו</div>
+  <div class="row">אבגדהוזחטיכלמנסעפצקרשת</div>
+  <div class="by">SES · Sentio Ergo Sum · מאיר ולד · דצמבר 2026</div>
+</section>
+
+<section>
+  <h2>איך לקרוא את המסמך</h2>
+  <div class="box" style="border-color:#c9a24d;background:#fffaf0;font-size:11.5pt"><b>כל מה שכתוב כאן הוא קצה של אות.</b> האות עצמה אינסופית. לפי הרב זמיר כהן, אותיות לשון הקודש הן "מים שאין להם סוף": אפשר להעמיק בהן ולהקדיש להן חיים שלמים, ועדיין לא למצות. כמו התורה שיש לה שבעים פנים, כל עמוד אות כאן הוא פן אחד. וה-0 שב-70 הוא האינסוף, שאין לו הגדרה.</div>
+  <p>המסמך נבנה מתמלולי סדרת ההרצאות <b>"Alphabet of Kabbalah"</b> של Gnostic Radio, שהעלית. ההרצאות שייכות לזרם הגנוסטי של <b>סמאעל און ואור</b> (Samael Aun Weor). זו לא הקבלה היהודית המסורתית. היא משלבת קבלה, טארוט, נצרות אזוטרית ויוגה, ובמרכזה עבודה עם כוח היצירה (המיני), התמרתו, וצניעות. כדי לתת קול גם למסורת, הוספתי פרק משיעורי קבלה וזוהר מסורתיים שהעלית.</p>
+  <div class="box">
+    <b>שלושה סוגי מקור מסומנים בכל אות:</b>
+    <div style="margin-top:2mm"><span class="tag tl">מההרצאה</span> התוכן מנוסח מחדש מתוך תמלול ההרצאה על האות. 14 אותיות: ב ג ד ה ו ח ט י כ נ ע פ צ ש.</div>
+    <div><span class="tag tm">הרצאות אחרות בסדרה + ידע כללי</span> לאות אין תמלול משלה, אבל היא נדונה בהרצאות אחרות: א, ז, מ.</div>
+    <div><span class="trad" style="display:inline-block;margin:0;padding:.3mm 2mm;font-size:8.5pt">במסורת</span> בחלק מהאותיות יש גם תיבות מהשיעורים של הרב זמיר כהן ושל הרב מייקל סקובק (קבלה ומסורת יהודית).</div>
+    <div><span class="tag tg">ידע כללי · לא מההרצאה</span> אין תמלול. התוכן מהידע הקבלי הכללי: ל ס ק ר ת והאותיות הסופיות.</div>
+  </div>
+  <h3>מה יש בכל עמוד אות</h3>
+  <ul>
+    <li><b>ארקן:</b> לפי המסורת הגנוסטית, 22 האותיות הן 22 ארקני הטארוט. ההרצאה על ט' אומרת זאת במפורש.</li>
+    <li><b>ספר יצירה:</b> שלוש אמות (א מ ש), שבע כפולות (ב ג ד כ פ ר ת) ושתים-עשרה פשוטות. לכפולות מובאים זוגות ההפכים; לפשוטות המזל והחודש. לפי נוסח הגר"א; בנוסחים אחרים יש הבדלים.</li>
+    <li><b>קוד SES:</b> הקוד שהאות מקבלת בפרטיטורת המחילה. מיקום האות ברשימה (0–26) נכתב בבסיס 4 כשלישיית ATCG, ולצדו התו והתדר שלה בפרטיטורה. <b>CpG</b> מסמן שבקוד יש C ואחריו G, הצירוף שבו מתרחשת מתילציה ב-DNA האמיתי.</li>
+  </ul>
+  <div class="box warn"><b>הבחנה חשובה:</b> כוח האותיות הוא פרשנות רוחנית. הביולוגיה בסוף המסמך היא ידע מדעי. המודל שמחבר ביניהם הוא מפה של רעיונות ומקבילות, <b>לא הוכחה</b>. אין בו טענה רפואית או טענת ריפוי.</div>
+</section>
+
+
+<section>
+  <h2>שלושה מסלולים · 32 נתיבות · 70 פנים</h2>
+  <p>כך נבנה כל עמוד אות במסמך. זה סיכום שלך לשיעור של הרב זמיר כהן ולספר יצירה.</p>
+  <div class="box"><b>"ברא את עולמו בשלושה ספרים: בספר, ספר וסיפור"</b> (ספר יצירה א, א). כל אות נקראת בשלושה מסלולים:
+   <ul style="margin-top:2mm">
+    <li><b>סְפָר, הצורה:</b> אור אחד זורם בכל אות ומקבל את צורת המבנה שלה.</li>
+    <li><b>סֵפֶר, המספר (הגימטריה):</b> המסלול השני שזורם באות.</li>
+    <li><b>סִפּוּר, ההגייה:</b> איך האות נאמרת. זו התשתית.</li>
+   </ul></div>
+  <p><b>32 נתיבות פליאות חכמה</b> הם 22 אותיות ועוד 10 ספירות. 32 הוא גם "לב".</p>
+  <p><b>70 פנים:</b> לפי השיעור, לתורה יש 70 פנים, כמו יהלום שכל זווית אור מגלה בו פן אחר. <b>במודל שלך</b> כל אות מקבלת 70 פנים: 7 פנים כפול 10 סולמות, שבעה כמו שבעת ימי הבריאה ושבע הכפולות, ועשרה כמו עשר הספירות.</p>
+  <p><b>האותיות אינן הסכמיות:</b> לפי ספר הפרדס, שמובא בשיעור, הן לא מוסכמות שבני אדם קבעו. הן מכוונות לפנימיות הנשמה ולאור של עשר הספירות, ושורשן בעולם האצילות. כשהאדם מזכיר אות, הרוחניות שלה מתעוררת.</p>
+  <p><b>לפני הבריאה:</b> לפי השיעור, התורה נכתבה 974 דורות לפני בריאת העולם (תתקע"ד), "אש שחורה על גבי אש לבנה", כי עוד לא היה חומר.</p>
+</section>
+
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">א</div>
+    <div class="lmeta">
+      <div class="lname">אָלֶף</div>
+      <div class="lnum">מספר 1</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tm">הרצאות אחרות בסדרה + ידע כללי</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>1 · המאגוס (הקוסם)</div>
+    <div><span>ספר יצירה</span>אם · אוויר · חזה</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bA>A</i><i class=bA>A</i></span><span class="nt">השם · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>יוד עליונה, יוד תחתונה וו אלכסונית ביניהן (10+6+10 = 26, כמניין שם הוי"ה).</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>האחדות שלפני הכול, הנשימה האלוהית שעוד לא קיבלה צורה. בסדרה האלף מתוארת כנשימה שיוצאת מ"פי אלוהים" ומקבלת צורה דרך הב'. בהרצאת ה' היא אחת משלוש האמות: האב, העמוד הימני.</p>
+  <h3>פן בגוף</h3><p>אוויר ונשימה; החזה והריאות. בהרצאת ה' היא מיוחסת לערוץ האנרגיה הימני (פינגלה). לפי הרצאת ש', ה"אלף" נכנס לריאות עם כל נשימה דרך האף.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> כשא' "פורחת" ממילה, האלוקות מסתלקת. "תאומים" כתוב בלי א' אצל רבקה, כי עשו ברחמה ("תומים"), ועם א' אצל תמר, כי פרץ וזרח צדיקים. גם "מחטו לי", "חטאת" ו"ונטמתם" נכתבו בלי א'. ומי ששמו פותח ב-א', יש בו "מנוע גדול" שיכול להעלות לגבהים או להוריד, והבחירה בידו.</div><div class="trad"><b>במסורת · הרב מייקל סקובק:</b> "אמת" היא א-מ-ת: הראשונה, האמצעית והאחרונה, וכל אחת מהן עומדת על שתי רגליים. "שקר" היא ש-ק-ר, שלוש אותיות צמודות בסוף האלף-בית, וכל אחת על רגל אחת. אמת = 441 = 21×21, כש"אהיה" = 21. ואדם = א' + דם (44).</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> אלוף, האחד. צורתה בלי גג, קיר ורצפה, פורצת לארבע רוחות כמו האינסוף. י-ו-י = 26, כשם הוי"ה. אחרי ץ' (900) חוזרים ל"אלף", 1000. ובמילוי: אלף = 1+30+80 = 111, וגם אז חוזרים לאחד. אדם = א' (הנשמה, מאלוהים) + דם (מהאב והאם). ובגימטריה: דם = 44 = אב (3) + אם (41) = ילד (44). אמת בלי א' היא מת; אהבה בלי א' היא "הבה".</div>
+  <div class="keys">נשימה · אחדות · אוויר · ראשית</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ב</div>
+    <div class="lmeta">
+      <div class="lname">בֵּית</div>
+      <div class="lnum">מספר 2</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>2 · הכוהנת</div>
+    <div><span>ספר יצירה</span>כפולה · חכמה / איוולת</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bA>A</i><i class=bT>T</i></span><span class="nt">דו · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>קו עליון, קו אנכי וקו תחתון שבולט ימינה: בית סגור משלושה צדדים ופתוח קדימה.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>פי אלוהים שדרכו יוצאת הנשימה (האלף) והופכת לבריאה; לכן התורה נפתחת בב' של "בראשית". המספר 2 הוא חוק הזוגיות: כל מה שנברא בא בזוגות, זכר ונקבה. שתי ממלכות, עליונה ותחתונה, ומטרת האדם לאחד אותן ולהיות "בצלם". הב' היא גם המקדש הפנימי שצריך לטהר.</p>
+  <h3>פן בגוף</h3><p>הבית הוא הגוף-המקדש. לפי ההרצאה כל האיברים יוצרים בזוגות: עיניים, אוזניים, ריאות, כליות, ידיים ומוח, ומעל כולם איברי המין, יסוד המקדש. "ירידה לספירה התשיעית" היא העבודה עם כוח היצירה.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> מה בא אחרי האותיות: אחרי א' בא ב', ואחרי ם' בא ן', ולכן "אם" יולדת "בן". "ברכה" היא ריבוי: ב' (2) כפול 10 היא כ' (20), וכפול 10 שוב היא ר' (200). "בכור" כתוב בתורה בלי ו' ("בכר"), כי הוא מקבל פי שניים. ואבן השתייה: העולם הלך והתרחב מאבן קטנה, עד ש"שדי" אמר לעולמו "די".</div><div class="trad"><b>במסורת · הרב מייקל סקובק:</b> למה התורה פותחת בב'? כשסוכמים את האותיות בשלשות החל מ-א' (1+2+3, 4+5+6...), סכום הספרות תמיד 6, מספר ה"שקר" (שקר = 600). החל מ-ב' (2+3+4, 5+6+7...) הוא תמיד 9, מספר ה"אמת" (441 → 9).</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> ריבוי שבא מחלוקה: כך העובר גדל, תא שמתחלק לשניים. בית יוצר פנים וחוץ, ומכאן גם בינה, היכולת לבנות. בתוך הפ' של כתב הסת"ם, הלבן שבפנים הוא ב': פנימיות בתוך חיצוניות. התורה פותחת בב' כי היא פותחת בבריאה; עשרת הדיברות פותחים ב-א' (אנוכי).</div>
+  <div class="keys">בית · מקדש · זוגיות · בריאה · שתי ממלכות</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ג</div>
+    <div class="lmeta">
+      <div class="lname">גִּימֶל</div>
+      <div class="lnum">מספר 3</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>3 · הקיסרית</div>
+    <div><span>ספר יצירה</span>כפולה · עושר / עוני</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bA>A</i><i class=bC>C</i></span><span class="nt">רה · 593 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>וו (קו ישר) שיוצאת מיוד, ובתחתיתה "רגל" נוספת פונה שמאלה, כמו אדם שמתחיל ללכת.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>המספר 3, רוח הקודש וספירת בינה. הגימל מתפשטת מהיוד, הנקודה הראשונה. הרגל ההולכת היא כוח הרצון והפעולה; ההרצאה קושרת את "רץ" ל"רצון". המלאך גבריאל, וגם "גמל" ו"גנום", מובאים כשורשי G.</p>
+  <h3>פן בגוף</h3><p>עמוד השדרה וחוט השדרה; מערכת העצבים המרכזית ("כס האלוהים"); הגרון, מקום הדיבור. ההרצאה מזכירה במפורש שיש לשנות את הגנום כדי לקבל גנוטיפ ופנוטיפ אחרים.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> החסד השלם הוא דרך הג', השלישי: אתה נותן לגבאי צדקה, ואינך יודע למי נתת, והמקבל אינו יודע ממי קיבל.</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> גומל דלים: ה-ג' רצה אל ה-ד'. וגמילה היא גם התנתקות, כמו תינוק שנגמל. החסד השלם הוא לעזור לאדם עד שלא יזדקק לך עוד. ג-ד = "גדל".</div>
+  <div class="keys">רוח הקודש · בינה · עמוד השדרה · רצון · גרון · גנום</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ד</div>
+    <div class="lmeta">
+      <div class="lname">דָּלֶת</div>
+      <div class="lnum">מספר 4</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>4 · הקיסר</div>
+    <div><span>ספר יצירה</span>כפולה · זרע / שממה</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bA>A</i><i class=bG>G</i></span><span class="nt">מי · 665 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>שני קווים בלבד, אופקי ואנכי, שנפגשים בזווית. פשטות שמסתירה עומק.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>הדלת, המתווכת בין שלוש האותיות הראשונות לכל השאר. "דעת" מתחילה בד': הידיעה היא דלת לעדן, ויש לה שני כיוונים, כניסה ויציאה (עץ הדעת טוב ורע). ד' היא אמצע המילה "אדם" ואמצע המילה "עדן". ידע בלי תודעה הופך להרס.</p>
+  <h3>פן בגוף</h3><p>לפי הרצאת ה', הד' היא "האדם הארצי" בתחתית העץ, ובו, בגוף החיוני, טמונים כל הארכיטיפים. הצלב (אופקי ואנכי) והתמרת האנרגיה.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> דל ודלות: עומדת על רגל אחת ומפנה את פניה מה-ג' בבושה. אבל גם דלי ודלייה, הכוח להעלות מן העומק.</div>
+  <div class="keys">דלת · דעת · אדם · עדן · אחריות</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ה</div>
+    <div class="lmeta">
+      <div class="lname">הֵא</div>
+      <div class="lnum">מספר 5</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>5 · ההירופנט (החוק)</div>
+    <div><span>ספר יצירה</span>פשוטה · טלה / ניסן</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bT>T</i><i class=bA>A</i></span><span class="nt">דו · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>ד' ובתוכה רגל שמאלית מנותקת: פתח למעלה. לפי ההרצאה: קו אופקי = מחשבה, קו ימני = דיבור, הרגל הקצרה = מעשה.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>האם האלוהית ונשימת אלוהים; סוד הבריאה. ה' נולדת מאיחוד א-ב-ג-ד. בה יש חמש פנים של האם, חמש נשמות האדם והפנטגרמה, "האדם המושלם". בהרצאה גם שלוש האמות, א-מ-ש, והשם המפורש.</p>
+  <h3>פן בגוף</h3><p>האף והנשימה: דרכם "לוקחים את הזרע" ומזינים את הנשמה, וזו התמרה דרך הנשימה. שלוש האמות בגוף: ש' בעמוד השדרה, א' בערוץ הימני, מ' בערוץ השמאלי.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> "בהבראם" = בה' בראם: העולם הזה נברא בה', והעולם הבא ב-י'. למטה תהום פעורה, ולמעלה חלון: גם מי שנפל יכול לחזור. איש ואישה: ה-י' באיש וה-ה' באישה, ובלעדיהן נשאר "אש".</div>
+  <div class="keys">אם · נשימה · בריאה · חמש · פנטגרמה</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ו</div>
+    <div class="lmeta">
+      <div class="lname">וָו</div>
+      <div class="lnum">מספר 6</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>6 · ההתלבטות (האוהבים)</div>
+    <div><span>ספר יצירה</span>פשוטה · שור / אייר</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bT>T</i><i class=bT>T</i></span><span class="nt">רה · 593 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>קו ישר יורד מיוד: וו, מסמר שמחבר.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>הגשר בין למעלה ללמטה, ה"ו' החיבור": כמעט כל פסוק בבראשית נפתח בו'. האדם עצמו הוא ה-ו' שעומד בין טוב לרע, ומכל מעשיו תלויה התפתחות העולמות. בו' מסוכמות חמש האותיות הראשונות: איך אנרגיה עדינה מתעבה לחומר.</p>
+  <h3>פן בגוף</h3><p>הגוף הפיזי לוקח את כל כוחות העץ ושולח אותם בחזרה למעלה, "גדולים יותר". לפי הרצאת י', עמוד השדרה הוא ה-ו'. בהרצאה גם השכינה ושני העדים. ובמסורת (רבי אלעזר המודעי): "ווי העמודים" לא נשתנו, וה-ו' היא האות שצורתה השתנתה הכי מעט מאז הכתב העברי הקדום.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> וו. הפעם הראשונה שהמילה מופיעה בתורה היא "ווי העמודים" של המשכן: חיבור. וכמעט כל עמודה בספר תורה פותחת באות ו'.</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> וו של תלייה, חיבור. שש: ששה סדרי משנה, וששה צדדים לכל חומר. לפי השיעור, ה-ו' היא הכוח שמחבר את כל העולם הפיזי, עד האטום.</div>
+  <div class="keys">חיבור · גשר · גוף · מעשה · תפארת</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ז</div>
+    <div class="lmeta">
+      <div class="lname">זַיִן</div>
+      <div class="lnum">מספר 7</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tm">הרצאות אחרות בסדרה + ידע כללי</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>7 · הניצחון (המרכבה)</div>
+    <div><span>ספר יצירה</span>פשוטה · תאומים / סיוון</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bT>T</i><i class=bC>C</i></span><span class="nt">מי · 665 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>וו ועליה כתר רחב: חרב, או אדם עם כתר.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>המספר 7: שבת, השלמת הבריאה. "זין" הוא כלי נשק וגם מזון ("זן"). בהרצאת ה' הז' מופיעה כאות שנלקחה מבין האלף לתו ("זאת"), העיקרון הנשי שנבנה מצלע האדם.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: בספר יצירה (נוסח הגר"א) תנועה, הליכה. בהערתך: ז = 7, ו-77 הוא אינסוף, אלוהים.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> זין הוא כלי נשק, ו"זן" ו"מזון" הם אוכל. גם "לחם" ו"מלחמה" קרובים: אנשים נלחמים על המחיה.</div>
+  <div class="keys">שבע · שבת · חרב · מזון · אינסוף (77)</div>
+  <div class="note">תמלול ההרצאה על ז' לא קיים. הקטע מבוסס על הרצאת ה', על ידע כללי ועל ההערה שלך.</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ח</div>
+    <div class="lmeta">
+      <div class="lname">חֵית</div>
+      <div class="lnum">מספר 8</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>8 · הצדק</div>
+    <div><span>ספר יצירה</span>פשוטה · סרטן / תמוז</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bT>T</i><i class=bG>G</i></span><span class="nt">דו · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>שני עמודים וגג שמחבר אותם: שער, חופה.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>האות השמינית "סוגרת" את שבעת ימי בראשית. היא מקודדת את ירידת קרן הבריאה דרך העולמות: אצילות, הארכיטיפים, ואחריה בריאה. "חי": הנפש החיה, חוה, השבת הנשמה, והברית (היוד).</p>
+  <h3>פן בגוף</h3><p>זו ההרצאה היחידה שמדברת על DNA במפורש. ברגע שהזרע והביצית נפגשים הארכיטיפים נפגשים. ה-DNA הוא סליל כפול עם ארבעה רכיבים שמתאימים תמיד בזוגות מדויקים. בחלוקת תא הוא נפתח כמו רוכסן, וכל חצי משלים את חסרו. הארכיטיפים הם הירושה שבכל תא.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> שמונה הוא מעל הטבע: שבע היא הבריאה, ושמונה היא מה שמעבר לה (ברית ביום השמיני, כינור של שמונה מיתרים לימות המשיח). המילה הראשונה בתורה שפותחת ב-ח' היא "חושך". "חטא" פירושו החטאת המטרה, טעות שאפשר לתקן.</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> דומה ל-ה', אבל סגורה למעלה, בלי חלון: חטא שמחטיא את המטרה.</div>
+  <div class="keys">חיים · חוה · קרן הבריאה · DNA · חלוקת תא</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ט</div>
+    <div class="lmeta">
+      <div class="lname">טֵית</div>
+      <div class="lnum">מספר 9</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>9 · הנזיר</div>
+    <div><span>ספר יצירה</span>פשוטה · אריה / אב</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bC>C</i><i class=bA>A</i></span><span class="nt">רה · 593 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>כלי מעוגל שקצהו נכנס פנימה: נחש מכורבל.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>יסוד, הספירה התשיעית; האש היוצרת של בראשית; הנחש, שיש בכוחו להפעיל את הארכיטיפים שבתוכנו. 22 האותיות הן 22 ארקני הטארוט, וכשמזניחים אותן הן "נשכחות" (הושע ד' ו').</p>
+  <h3>פן בגוף</h3><p>עץ החיים על הגוף: עמוד השדרה הוא העמוד האמצעי; הלב הוא תפארת; מהריאות יוצאות הזרועות (חסד וגבורה); מהכליות יוצאות הרגליים (נצח והוד); וכל אלה זורמים אל יסוד, אל איברי המין. כוח המין קשור לכליות.</p>
+  
+  <div class="keys">יסוד · נחש · תשע · אש יוצרת · עץ החיים בגוף</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">י</div>
+    <div class="lmeta">
+      <div class="lname">יוֹד</div>
+      <div class="lnum">מספר 10</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>10 · גלגל המזל (הגמול)</div>
+    <div><span>ספר יצירה</span>פשוטה · בתולה / אלול</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bC>C</i><i class=bT>T</i></span><span class="nt">מי · 665 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>הקטנה באותיות: נקודה שיצאה לדרך. ממנה נבנות כל שאר האותיות.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>הנקודה הראשונה, כתר, האור הראשון שיוצא מהאין. 10 מסכם את כל עשר הספירות; מלכות היא הספירה העשירית. מחזורי חיים ומוות, קארמה, הברית (מילה וטבילה), "הקוסם של הטארוט".</p>
+  <h3>פן בגוף</h3><p>ברית למטה וברית למעלה, ועמוד השדרה (ו') ביניהן. "שלושת גורמי המהפכה": לידה, מוות והקרבה.</p>
+  
+  <div class="keys">נקודה · ראשית · כתר · מלכות · ברית</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">כ</div>
+    <div class="lmeta">
+      <div class="lname">כַּף</div>
+      <div class="lnum">מספר 20</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>11 · השכנוע (האריה המאולף)</div>
+    <div><span>ספר יצירה</span>כפולה · חיים / מוות</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bC>C</i><i class=bC>C</i></span><span class="nt">דו · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>קו אחד מעוגל, דומה לב'. כ' סופית יורדת בקו ישר.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>כף היד, הכתר והראש. הכף והיד (י') קשורות. בהרצאה: כוח רצון ואמונה, הכיפה, הסטיגמטה, הפנטגרמה, ארבע החיות של יחזקאל, פרומתאוס והרצון האלוהי, ריסון המחשבה.</p>
+  <h3>פן בגוף</h3><p>הכף היא היד שמקבלת ונותנת. הכ' הסופית מתוארת כראש (הכף) שיורד בקו ישר באמצע עמוד השדרה.</p>
+  
+  <div class="keys">כף יד · כתר · ראש · רצון · אמונה</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ל</div>
+    <div class="lmeta">
+      <div class="lname">לָמֶד</div>
+      <div class="lnum">מספר 30</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tg">ידע כללי · לא מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>12 · השליחות (התלוי)</div>
+    <div><span>ספר יצירה</span>פשוטה · מאזניים / תשרי</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bC>C</i><i class=bG>G</i></span><span class="nt">מי · 665 הרץ · <b>CpG</b></span></div>
+  </div>
+  <h3>צורה</h3><p>הגבוהה באותיות, עולה מעל השורה: מקל רועה, לב שמתרומם.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>לימוד והוראה, "לב מבין", שאיפה כלפי מעלה. אמצע האלף-בית.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: בספר יצירה (נוסח הגר"א) תשמיש, הזיווג.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> ללמוד וללמד. הגבוהה באותיות: חוכמה שיורדת מלמעלה, לא סתם ידע. ל' בנויה מכ' (20) ומ-ו' (6), יחד 26, כמניין השם.</div>
+  <div class="keys">לימוד · לב · שאיפה · מאזניים</div>
+  <div class="note">אין תמלול להרצאת ל'.</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">מ</div>
+    <div class="lmeta">
+      <div class="lname">מֵם</div>
+      <div class="lnum">מספר 40</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tm">הרצאות אחרות בסדרה + ידע כללי</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>13 · האלמוות</div>
+    <div><span>ספר יצירה</span>אם · מים · בטן</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bG>G</i><i class=bA>A</i></span><span class="nt">דו · 528 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>מ' פתוחה ומ' סופית סגורה (ם): רחם פתוח ורחם סגור.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>מים, האם. בהרצאת ה' היא העמוד השמאלי של העץ, תחת בינה, "המים הנשיים של חוה". היא סוגרת את המילה "אדם". בהרצאת נ': מ'-נ' = מים ודג; 40 שנה במדבר והמן.</p>
+  <h3>פן בגוף</h3><p>בהרצאת ה' היא קשורה לערוץ השמאלי (אידה). ידע כללי: הבטן; המים בגוף.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> באמצע האלף-בית, ולכן גשר: אות של מעבר והתמרה. 40 יום מבול, 40 יום בסיני, 40 שנה במדבר, 40 מלקות, מקווה של 40 סאה, ו-40 יום לעיצוב העובר ב"מי אמו".</div>
+  <div class="keys">מים · אם · רחם · ארבעים · מן</div>
+  <div class="note">אין תמלול להרצאת מ' עצמה; התוכן מגיע מהרצאות ה' ונ'.</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">נ</div>
+    <div class="lmeta">
+      <div class="lname">נוּן</div>
+      <div class="lnum">מספר 50</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>14 · המזיגה (המתינות)</div>
+    <div><span>ספר יצירה</span>פשוטה · עקרב / חשוון</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bG>G</i><i class=bT>T</i></span><span class="nt">פה · 705 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>נ' כפופה ונ' סופית ישרה ויורדת.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>דג בארמית: החיים שבתוך המים, "חוכמה קדמונית במים". נ' תלויה במ'. התנין והלוויתן; הנחש שעולה מול הנחש שיורד (ניוון); תחייה וכפרה; "אמן"; לילה רוחני.</p>
+  <h3>פן בגוף</h3><p>"המים המיניים" והנשמה: הדג שבמים הוא כוח היצירה שבגוף. בהרצאה גם שליטה במחשבה.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> 50 שערי בינה. נ' כפופה היא העניו של היום, ו-ן' סופית תזדקף לעתיד לבוא. כל הסופיות מסמלות את העולם הבא.</div>
+  <div class="keys">דג · מים · נחש · תחייה · אמן</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ס</div>
+    <div class="lmeta">
+      <div class="lname">סָמֶךְ</div>
+      <div class="lnum">מספר 60</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tg">ידע כללי · לא מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>15 · התשוקה</div>
+    <div><span>ספר יצירה</span>פשוטה · קשת / כסלו</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bG>G</i><i class=bC>C</i></span><span class="nt">לה · 888 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>עיגול סגור: מעגל בלי פתח.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>סמיכה, תמיכה, הגנה, "סומך נופלים". מעגל שאין לו התחלה וסוף.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: בספר יצירה (נוסח הגר"א) שינה.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> סמך: לסמוך. יחד עם ע' (עין) ו-פ' (פה): עדות כשרה היא רק עדות ראייה.</div>
+  <div class="keys">תמיכה · מעגל · הגנה · שינה</div>
+  <div class="note">אין תמלול להרצאת ס' (ההרצאה שסומנה ע' נפתחת בפרק "סמך ונון", אך עוסקת בעין).</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ע</div>
+    <div class="lmeta">
+      <div class="lname">עַיִן</div>
+      <div class="lnum">מספר 70</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>16 · המגדל השביר</div>
+    <div><span>ספר יצירה</span>פשוטה · גדי / טבת</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bA>A</i><i class=bG>G</i><i class=bG>G</i></span><span class="nt">פה · 705 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>שני ענפים עולים, שתי עיניים, שנפגשים בבסיס.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>העין היא הארת העצמי: "אם עינך תהיה אחת, כל גופך יהיה מלא אור". העין הרוחנית, לא הפיזית. לאור יש טבע כפול. עין הרע היא ראייה דרך תאווה וגאווה. מדיטציה, ידיעה עצמית, יציאה מ"כלא המחשבה", החזרת הכוח האבוד, שמשון.</p>
+  <h3>פן בגוף</h3><p>העין והראייה. האור שממלא את הגוף כשהמבט טהור.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> ע' ו-א' קרובות, אבל ע' חומרית יותר וא' עדינה ורוחנית: "עושר" מול "אושר", "עור" מול "אור".</div><div class="trad"><b>במסורת · הרב מייקל סקובק:</b> עין. יחד עם ס' ו-פ': "סומכים רק על מה שהעין ראתה והפה העיד".</div>
+  <div class="keys">עין · אור · ראייה · מדיטציה · עין הרע</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">פ</div>
+    <div class="lmeta">
+      <div class="lname">פֵּא</div>
+      <div class="lnum">מספר 80</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>17 · התקווה (הכוכב)</div>
+    <div><span>ספר יצירה</span>כפולה · ממשלה / עבדות</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bA>A</i><i class=bA>A</i></span><span class="nt">סול · 791 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>כף ובתוכה יוד: פה ובו שן (לשון). פ' סופית יורדת ישר.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>הפה, הדיבור, המילה (הלוגוס) של בראשית: "ויאמר אלוהים". כוחות היצירה, שבע קרני הבריאה, כוח הלשונות, "התגלמות המילה", אבראקסס.</p>
+  <h3>פן בגוף</h3><p>הפה, השיניים והלשון; הגרון, שקשור לה' לפי ההרצאה. בהרצאה גם "הזוגיות המושלמת".</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> הב' הלבנה שבתוך הפ' מחויבת בספר תורה. אחד ההסברים: חשוב פעמיים לפני שאתה מדבר.</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> פה, פתח, יציאה החוצה (פורץ, פיצוץ). בתוכה ב' לבנה: החוץ עוטף את הפנים.</div>
+  <div class="keys">פה · דיבור · מילה · לוגוס · יצירה</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">צ</div>
+    <div class="lmeta">
+      <div class="lname">צַדִי</div>
+      <div class="lnum">מספר 90</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>18 · הדמדומים (הירח)</div>
+    <div><span>ספר יצירה</span>פשוטה · דלי / שבט</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bA>A</i><i class=bT>T</i></span><span class="nt">פה · 705 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>יוד שרכובה על גב נון כפופה: הצדיק שמרים את הניצוץ מתוך הדג.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>הצדיק: חניכה, הצל והנשמה, האדם בצלם, שליטה ב"חיות הפנימיות", התבוננות עצמית, ברית המילה, צדק, "דייגי אדם", הקרבה, כנות, אהבה, סובלנות, מחשבה ערה של לוחם, אינטואיציה.</p>
+  <h3>פן בגוף</h3><p>הנ' היא הדג שבמים, כוח היצירה. הי' עליה היא הניצוץ האלוהי שמורם. לידה, מוות והקרבה.</p>
+  
+  <div class="keys">צדיק · חניכה · התבוננות · ברית · הקרבה</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ק</div>
+    <div class="lmeta">
+      <div class="lname">קוֹף</div>
+      <div class="lnum">מספר 100</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tg">ידע כללי · לא מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>19 · ההשראה (השמש)</div>
+    <div><span>ספר יצירה</span>פשוטה · דגים / אדר</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bA>A</i><i class=bC>C</i></span><span class="nt">לה · 888 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>האות היחידה (מלבד הסופיות) שרגלה יורדת מתחת לשורה, והרגל מנותקת מהגג.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>קדושה, וגם "קוף", החיקוי. הרגל היורדת מתארת קדושה שיורדת עד המקומות הנמוכים.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: בספר יצירה (נוסח הגר"א) שחוק, צחוק.</p>
+  <div class="trad"><b>במסורת · הרב מייקל סקובק:</b> קוף = 186 = "מקום", כינוי לאלוהים. הקדושה נלמדת בחיקוי, כמו קוף שמחקה, אבל חיקוי חיצוני בלבד אינו קדושה. האותיות שאחרי ק-ד-ש-ה הן ר-ה-ת-ו, כלומר "תורה".</div>
+  <div class="keys">קדושה · חיקוי · השראה · צחוק</div>
+  <div class="note">אין תמלול להרצאת ק'.</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ר</div>
+    <div class="lmeta">
+      <div class="lname">רֵישׁ</div>
+      <div class="lnum">מספר 200</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tg">ידע כללי · לא מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>20 · התחייה</div>
+    <div><span>ספר יצירה</span>כפולה · שלום / מלחמה</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bA>A</i><i class=bG>G</i></span><span class="nt">פה · 705 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>קו עליון מעוגל ויורד: ראש מורכן.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>ראש, ראשית, וגם "רש", עני. ענווה שבראש.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: הראש והמוח.</p>
+  
+  <div class="keys">ראש · ראשית · ענווה · שלום</div>
+  <div class="note">אין תמלול להרצאת ר'.</div>
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ש</div>
+    <div class="lmeta">
+      <div class="lname">שִׁין</div>
+      <div class="lnum">מספר 300</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tl">מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>21 · ההתמרה (השוטה)</div>
+    <div><span>ספר יצירה</span>אם · אש · ראש</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bT>T</i><i class=bA>A</i></span><span class="nt">סול · 791 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>שלוש "שיניים" (להבות). קיימת גם ש' של ארבע שיניים.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>אש; שלושת הכוחות הראשוניים (אב, בן, רוח הקודש). השם שדי, החרב המתהפכת, "סוד הכוח", התגבשות האש. בהרצאה: לאש יש טבע כפול, אש התשוקה מול אש האלכימיה.</p>
+  <h3>פן בגוף</h3><p>"אש בראש": האב בשורש האף, הבן (חכמה) בבלוטת יותרת המוח (היפופיזה), רוח הקודש (בינה) בבלוטת האצטרובל. כתר בראש, חכמה בלב, בינה במין. ההבדל בין גבר לאישה הוא במין, וכך שלושת הכוחות יוצרים דרך הזוגיות.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> אש: באיש ובאישה יש א-ש. כשהשכינה ביניהן (י' ו-ה') יש שם השם; כשאינה, נשארת אש אוכלת.</div>
+  <div class="keys">אש · שלוש · שדי · יותרת המוח · אצטרובל</div>
+  
+</section>
+<section class="letter">
+  <div class="lhead">
+    <div class="glyph">ת</div>
+    <div class="lmeta">
+      <div class="lname">תָּו</div>
+      <div class="lnum">מספר 400</div>
+      <div class="inf">פן אחד מתוך שבעים · <b>0</b> = אינסוף</div>
+      <div class="tag tg">ידע כללי · לא מההרצאה</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div><span>ארקן (המסורת הגנוסטית)</span>22 · השיבה (כתר החיים)</div>
+    <div><span>ספר יצירה</span>כפולה · חן / כיעור</div>
+    <div><span>קוד SES</span><span class="dna"><i class=bT>T</i><i class=bT>T</i><i class=bT>T</i></span><span class="nt">לה · 888 הרץ</span></div>
+  </div>
+  <h3>צורה</h3><p>ד' ורגל שמאלית: חותם, סימן.</p>
+  <h3>פן רוחני, כפי שנאמר</h3><p>תו, חותם, סימן, השלמה. אות סיום ה"אמת" (א-מ-ת: ראשונה, אמצעית ואחרונה). שיבה אל המקור.</p>
+  <h3>פן בגוף</h3><p>ידע כללי: החותם והסיום.</p>
+  <div class="trad"><b>במסורת · הרב זמיר כהן:</b> האותיות נקראות "אשורית" כי הן "מאשרות" את האדם: גם אישור וגם אושר. ובצורתן רואים את המהות: "עץ" נראה כגזע וענפים, ו"אש" כלהבות עולות.</div><div class="trad"><b>במסורת · הרב זמיר כהן:</b> תו, סימן בעולם הזה. "אות" = א' (האלוהים) + ו' (החיבור) + ת' (הסימן שבחומר).</div>
+  <div class="keys">חותם · אמת · השלמה · שיבה</div>
+  <div class="note">התמלול של ת' לא הגיע. מתי שיגיע, אעדכן.</div>
+</section>
+
+<section>
+  <h2>האותיות הסופיות · מנצפ"ך</h2>
+  <p>חמש אותיות משנות צורה בסוף מילה. לפי הגמרא (שבת קד ע"א), "מנצפ"ך צופים אמרום". בגימטריה המורחבת הן 500–900. בקוד SES הן מקומות 22–26.</p>
+  <div class="fin"><div class="fg">ך</div><div><b>כ' סופית</b> · 500<br>לפי הרצאת כ': הראש (הכף) שיורד בקו ישר באמצע עמוד השדרה.<div class="fc"><span class="dna"><i class=bT>T</i><i class=bT>T</i><i class=bC>C</i></span><span class="nt">רה · 593 הרץ</span></div></div></div><div class="fin"><div class="fg">ם</div><div><b>מ' סופית</b> · 600<br>מ' סגורה מכל צד: רחם סגור, סוד נסתר. לפי הרצאת ה' היא חותמת את המילה "אדם", המים הנשיים.<div class="fc"><span class="dna"><i class=bT>T</i><i class=bT>T</i><i class=bG>G</i></span><span class="nt">לה · 888 הרץ</span></div></div></div><div class="fin"><div class="fg">ן</div><div><b>נ' סופית</b> · 700<br>לפי הרצאת נ' יש לנון שתי צורות, כפופה וסופית. הסופית ישרה ויורדת: הדג שמזדקף.<div class="fc"><span class="dna"><i class=bT>T</i><i class=bC>C</i><i class=bA>A</i></span><span class="nt">סול · 791 הרץ</span></div></div></div><div class="fin"><div class="fg">ף</div><div><b>פ' סופית</b> · 800<br>לפי הרצאת פ': במקום לפנות שמאלה היא ממשיכה למטה בקו ישר, ונכתבת תמיד בסוף מילה.<div class="fc"><span class="dna"><i class=bT>T</i><i class=bC>C</i><i class=bT>T</i></span><span class="nt">לה · 888 הרץ</span></div></div></div><div class="fin"><div class="fg">ץ</div><div><b>צ' סופית</b> · 900<br>ידע כללי: הצדיק "זקוף" בסוף הדרך.<div class="fc"><span class="dna"><i class=bT>T</i><i class=bC>C</i><i class=bC>C</i></span><span class="nt">סול · 791 הרץ</span></div></div></div>
+  <p class="small" style="margin-top:3mm">מקור: הרצאות כ', נ' ופ' בסדרה דיברו על הצורה הסופית, ומ' הסופית נדונה בהרצאת ה'. ץ' מבוססת על ידע כללי. אם תמצא הרצאה על הסופיות, אוסיף.</p>
+</section>
+
+<section>
+  <h2>מן המסורת · טנת"א</h2>
+  <p>בשיעור "תיקוני הזוהר 15" (ישיבת זוהר הרקיע, הרב שמעון יעקב דהן) מוסבר שהקבלה בנויה על ארבע שכבות: <b>ט</b>עמים, <b>נ</b>קודות, <b>ת</b>גין ו<b>א</b>ותיות. לפי השיעור, דרכן אפשר להתקרב היום למה שהיה פעם נבואה. אות בלי ניקוד "לא זזה", וכשמנקדים אותה היא "מתחילה לנוע במחשבה".</p>
+  <p>הזוהר נותן משל: האלוהות נראית לנו כמו השמש לאדם שעומד רחוק. היא נראית כנקודה עם קרן, קו ונקודה, כלומר <b>קמץ</b>. הקמץ "קומץ" את האור פנימה, ולכן הוא הכתר. כך כל ניקוד הוא ספירה:</p>
+  <div class="vow">
+    <div><b>אָ</b>קמץ · כתר</div><div><b>אַ</b>פתח · חכמה</div><div><b>אֵ</b>צירה · בינה</div><div><b>אֶ</b>סגול · חסד</div><div><b>אְ</b>שווא · גבורה</div>
+    <div><b>אֹ</b>חולם · תפארת</div><div><b>אִ</b>חיריק · נצח</div><div><b>אֻ</b>קובוץ · הוד</div><div><b>וּ</b>שורוק · יסוד</div><div><b>—</b>מלכות</div>
+  </div>
+  <div class="box"><b>הקשר ל-SES:</b> השכבה השלישית, <b>התגין</b>, היא בדיוק התגים והכתרים שהעין מעלה מעל האותיות בפרטיטורת המחילה. לפי השיעור, רבי עקיבא "דרש בתגים".</div>
+  <p>בשיעור "קץ שם לחושך" (זוהר מקץ, הרב שאול יודקביץ) מובאת לפי בעל הסולם ההבחנה ש"שמאל בלי ימין" הוא הרצון לקבל לעצמו. מובא שם גם צירוף אותיות יפה: <b>רצון = צינור</b>. אנחנו לא מקור האור אלא צינור שהוא עובר בו.</p>
+  <p><b>נשמה = נשימה.</b> בשיעור של הרב סיימון ג'ייקובסון: בעברית "נשמה" ו"נשימה" הן כמעט אותה מילה. אלוהים נפח באדם "נשמת חיים", והנשמה, כמו הנשימה, בתנועה מתמדת של שאיפה ונשיפה, כמו להבה שאינה נחה. הוא מציע מדיטציה של חזרה לרחם: לשמוע את דופק הלב של האם. זה מתחבר ל-א' ול-ה' (נשימה), ולביולוגיה: חמצן נכנס, פחמן דו-חמצני יוצא.</p>
+  <p><b>הכתב השתנה, ה-ו' לא.</b> בסרט "Transformation" (הרב חיים ריצ'מן): לפי הגמרא (סנהדרין כא ע"ב), התורה ניתנה בכתב עברי, ובימי עזרא ניתנה שוב ב"כתב אשורית", הכתב הארמי המרובע. ממנו התפתח בערך במאה ה-3 לפנה"ס הכתב המרובע, ובו כתובות האותיות שלנו. כל סודות הצורות, התגים והכתרים נדרשים מהכתב הזה. רבי אלעזר המודעי אמר שהכתב "לא נשתנה", כמו ש"ווי העמודים" לא נשתנו. ואכן, ה-ו' היא האות שצורתה השתנתה הכי מעט לאורך כל גלגולי הכתב.</p>
+  <p class="small">ארבעת השיעורים נקראו מהתמלול האוטומטי ונוסחו מחדש. בטבלת הניקוד, שורת המלכות מהידע הכללי.</p>
+</section>
+
+
+<section>
+  <h2>הרב זמיר כהן · סוד האותיות</h2>
+  <p>תמלול השיעור "סוד אותיות לשון הקודש" הוא קבלה יהודית מסורתית, והוא קודם כל משלים את ה-א', שאין לה תמלול בסדרה הגנוסטית. עיקרי הדברים, בניסוח מחדש:</p>
+  <ul>
+   <li><b>שלושה מסלולים בכל אות</b>, לפי "ספר, ספר וסיפור" של ספר יצירה: <b>צורת</b> האות, <b>המספר</b> שלה (הגימטריה) ו<b>ההגייה</b> של שמה. כך בנויים עמודי האותיות במסמך הזה.</li>
+   <li><b>שפה מהותית:</b> כל השפות הסכמיות, ולשון הקודש מבטאת את מהות הדבר. "אור" הוא איחוד הכוחות של א', ו' ו-ר'. הטבע = אלוהים = 86.</li>
+   <li><b>השם כצינור:</b> כל אות בשם האדם היא צינור שפע. "נשמה": נ' (50 שערים, הרוחני), ש-מ (השם), ה' (העולם הזה). השם מוריד את השפע לעולם הזה. זה מתחבר ל"רצון = צינור".</li>
+   <li><b>דומם, צומח, חי, מדבר:</b> לפי עץ חיים, כל אחד בנוי מארבעת היסודות, ובכל אחד שולט יסוד אחר: עפר בדומם, מים בצומח, רוח בחי, ואש במדבר, כלומר באדם. לכן יש "אש" גם ב"איש" וגם ב"אישה".</li>
+   <li><b>הסופיות</b> הן העולם הבא, אחרי תחיית המתים. אחרי ץ' (900) חוזרים ל"אלף", 1000.</li>
+  </ul>
+  <h3>מילים של הגוף · ובדיקה מול הביולוגיה</h3>
+  <table><tr><th>מילה</th><th>לפי השיעור</th><th>מה הביולוגיה אומרת</th></tr>
+   <tr><td><b>אוזן</b></td><td>מלשון איזון</td><td><b>נכון:</b> באוזן הפנימית יש תעלות חצי-מעגליות עם נוזל, שהן חוש שיווי המשקל.</td></tr>
+   <tr><td><b>יד</b> = 14</td><td>14 פרקים באצבעות: 3×4 + 2 באגודל</td><td><b>נכון:</b> לכל יד 14 עצמות אצבע (פלנגות).</td></tr>
+   <tr><td><b>ב'</b></td><td>ריבוי שבא מחלוקה, כך העובר גדל</td><td><b>נכון:</b> חלוקת תאים (מיטוזה): תא אחד הופך לשניים, וכך מזיגוטה לטריליוני תאים.</td></tr>
+   <tr><td><b>לשון</b></td><td>לשה את המזון</td><td><b>נכון:</b> הלשון מערבבת ודוחפת את המזון בלעיסה ובבליעה.</td></tr>
+   <tr><td><b>עין</b></td><td>מלשון מעיין</td><td>העין אכן נשטפת כל הזמן בדמעות ומלאה נוזל.</td></tr>
+   <tr><td><b>אם</b> = 41</td><td>ביום ה-41 העובר מקבל צורה</td><td><b>בערך:</b> בשבוע השישי, סביב יום 40, ניכרים מבנה העובר והתחלות האיברים. "גלי מוח" במובן המלא מתפתחים מאוחר יותר. מקבילה, לא מדידה מדויקת.</td></tr>
+   <tr><td><b>ו'</b></td><td>הכוח שמחבר את החומר</td><td>בפיזיקה, הכוח האלקטרומגנטי מחבר אטומים למולקולות, והכוח החזק מחבר את הגרעין. זו מקבילה של רעיון.</td></tr>
+  </table>
+  <p class="small">מקור: "סוד האותיות", הרב זמיר כהן, מתוך תמלול אוטומטי, מנוסח מחדש.</p>
+</section>
+
+
+<section>
+  <h2>עוד מן השיעור · מה שלא נכנס קודם</h2>
+  <p class="small">כל מה שבעמוד הזה הוא מהשיעור "סוד האותיות" של הרב זמיר כהן, מנוסח מחדש.</p>
+  <h3>בריאה בכוח האותיות</h3>
+  <ul>
+   <li><b>"בראשית ברא אלהים את":</b> לפי חכמי הקבלה, ב"את" (א' עד ת') ברא תחילה את האותיות, ובהן ברא את הבריאה כולה. "בדבר ה' שמים נעשו", "בעשרה מאמרות נברא העולם".</li>
+   <li><b>מי שבקיאים בספר יצירה יכלו לברוא:</b> אמורא שברא עגל לשבת. אחי יוסף, שקיבלו מאברהם את סוד האותיות ואכלו בעלי חיים שנבראו כך (ויוסף, שלא ידע, "הביא דיבתם רעה"). המהר"ל מפראג והגולם. ותלמיד הגאון מווילנה העיד שהגאון התחיל לברוא גולם, ומן השמיים עצרו אותו.</li>
+   <li><b>"עולם" מלשון "העלם":</b> העולם מסתיר את האלוקות בתוך הטבע, ותפקיד האדם לגלות אותה. לכן מנהיגי ישראל היו רועי צאן: בטבע שיד אדם לא נגעה בו רואים את יד ה'.</li>
+   <li><b>ממצרים יצאו בזכות זה שלא שינו את לשונם.</b> גם מי שמגדיר עצמו כופר מדבר אמונה בלי לדעת: "דבר" הוא דיבור, כלומר מה שנברא בדיבורו של ה', ו"חפץ" הוא רצון, כלומר מה שנברא ברצונו.</li>
+  </ul>
+  <h3>כוח הדיבור</h3>
+  <ul>
+   <li><b>"מוות וחיים ביד הלשון".</b> לפי ספר הפרדס, כשאדם מזכיר אות, הרוחניות שלה מתעוררת, ומהבל פיו נוצרות צורות קדושות. גם על האותיות הכתובות שורה רוחניות.</li>
+   <li><b>העולם עומד על הבל פיהם של תינוקות של בית רבן,</b> כי "אינו דומה הבל שאין בו חטא להבל שיש בו חטא". באותו אופן, ניבול פה גורם רעה. הדיבור יוצר מציאות, וזה גם כוח התפילה.</li>
+   <li><b>השם:</b> לפי השיעור, משום כך מוסיפים או מחליפים שם לחולה. המרצה מזהיר: זה צריך להיעשות רק בידי מי שבקי בכך, כי מדובר בשינוי משמעותי.</li>
+   <li><b>לכל אות צד חיובי וצד שלילי, והבחירה בידי האדם.</b> ד' היא דלות, וגם דלייה מן העומק. ח' היא חטא, וגם יש לה צד חיובי.</li>
+  </ul>
+  <h3>שמות בעלי החיים, והאותיות שהם אומרים</h3>
+  <ul>
+   <li><b>אדם הראשון קרא שמות</b> לפי שורש הנשמה של כל בעל חיים: ידע אילו אותיות יצרו אותו.</li>
+   <li><b>מה בשם:</b> כלב, "כולו לב", נאמן לבעליו. חתול "מחתל" את צרכיו. סוס, "סס" אל הקרב. נמלה "מלה", כלומר חותכת, את הנבט שבגרעין כדי שלא ינבוט במחסן. גמל "נגמל" בקלות מאוכל ומשתייה.</li>
+   <li><b>האותיות שבעלי החיים מוציאים:</b> כל בעל חיים מוגבל באותיות שהוא יכול להגות, ורק האדם הוגה את כולן. לתרנגול יש ק' ו-ר'. לפרה ולכבשה מ'. לציפור צ' ו-פ'.</li>
+  </ul>
+  <h3>מילים של הגוף</h3>
+  <p>לשון, "לשה" את המזון. עין, מלשון מעיין. אוזן, מלשון איזון. יד = 14 פרקי אצבעות, יד ועוד יד = "ידיד", ו-14+14 = 28 = "כח". פנים מראים את מה שבפנים. לבוש = "לא בוש". בהמה = "בה מה": כל מהותה בה, ואינה מתעלה.</p>
+</section>
+
+<section>
+  <h2>מפתח השיעור לפי זמנים · "סוד האותיות"</h2>
+  <p class="small">כל נושא בשיעור של הרב זמיר כהן, לפי הסדר, עם הזמן בסרט, כדי שאפשר יהיה לחזור לכל מקום ולשמוע אותו במילים שלו. התיאור כאן מנוסח מחדש ובקצרה.</p>
+  <table><tr><th>זמן</th><th>מה נאמר שם</th></tr><tr><td class="mono" style="white-space:nowrap">0:00</td><td>פתיחה: "יהי אור". האותיות הן אותות וכוחות רוחניים, והשם של אדם הוא צינור שפע.</td></tr><tr><td class="mono" style="white-space:nowrap">2:04</td><td>האותיות הן "מים שאין להם סוף". אפשר להקדיש להן חיים ולא למצות.</td></tr><tr><td class="mono" style="white-space:nowrap">3:03</td><td>כל אות בשם היא צינור. האדם האמיתי הוא הפנימי, והגוף רק לבוש. הוספת שם לחולה, והאזהרה לעשות זאת רק בידי בקי.</td></tr><tr><td class="mono" style="white-space:nowrap">5:06</td><td>כל השפות הסכמיות, ולשון הקודש מהותית.</td></tr><tr><td class="mono" style="white-space:nowrap">5:52</td><td>האותיות קדמו לעולם: 974 דורות, אש שחורה על גבי אש לבנה.</td></tr><tr><td class="mono" style="white-space:nowrap">6:51</td><td>עד דור הפלגה דיברו כולם לשון הקודש. "נבלה" כמו פרח שנובל, ושפות אחרות התפתחו ממנה.</td></tr><tr><td class="mono" style="white-space:nowrap">10:44</td><td>האותיות הן כלי העבודה של הבורא. עשרה מאמרות.</td></tr><tr><td class="mono" style="white-space:nowrap">12:09</td><td>"אור" הוא איחוד הכוחות של א', ו' ו-ר'.</td></tr><tr><td class="mono" style="white-space:nowrap">12:57</td><td>70 פנים לתורה, כמו יהלום. "את" ביום הראשון: א' עד ת'.</td></tr><tr><td class="mono" style="white-space:nowrap">14:04</td><td>ספר יצירה: 32 נתיבות (22 + 10). ספר, ספר וסיפור: צורה, מספר והגייה.</td></tr><tr><td class="mono" style="white-space:nowrap">16:08</td><td>ספר הפרדס: האותיות אינן הסכמיות. מזכירים אות והרוחניות מתעוררת.</td></tr><tr><td class="mono" style="white-space:nowrap">17:05</td><td>מוות וחיים ביד הלשון. הבל פי תינוקות של בית רבן. ניבול פה. כוח התפילה.</td></tr><tr><td class="mono" style="white-space:nowrap">18:34</td><td>"אשורית" מלשון מאשרות. בצורת "עץ" ו"אש" רואים את המהות.</td></tr><tr><td class="mono" style="white-space:nowrap">20:05</td><td>בוראים בספר יצירה: העגל לשבת, אחי יוסף, המהר"ל והגולם, והגאון מווילנה.</td></tr><tr><td class="mono" style="white-space:nowrap">21:43</td><td>הטבע = אלהים = 86. טבע מלשון הטבעה, מטבע. עולם מלשון העלם.</td></tr><tr><td class="mono" style="white-space:nowrap">23:41</td><td>א': אלוף, אחד, צורה בלי גג וקיר. י-ו-י = 26. פלא. אלף שנים הם יום אחד, ואדם חי 930.</td></tr><tr><td class="mono" style="white-space:nowrap">27:30</td><td>גימטריה עד ת' = 400, הסופיות 500 עד 900, וחוזרים לאלף, 1000. אלף = 111.</td></tr><tr><td class="mono" style="white-space:nowrap">29:45</td><td>א' היא הנשמה, כוח הדיבור. אלף: "אאלפך חכמה".</td></tr><tr><td class="mono" style="white-space:nowrap">32:02</td><td>מילה שפותחת ב-א'. אדם = א' + דם. דם = 44 = אב + אם = ילד.</td></tr><tr><td class="mono" style="white-space:nowrap">33:56</td><td>אם = 41: ביום ה-41 העובר מקבל צורה. גלי מוח סביב יום 40.</td></tr><tr><td class="mono" style="white-space:nowrap">36:29</td><td>מי ששמו פותח ב-א': "מנוע גדול", למעלה או למטה.</td></tr><tr><td class="mono" style="white-space:nowrap">37:35</td><td>התורה כספר הוראות של היצרן.</td></tr><tr><td class="mono" style="white-space:nowrap">38:38</td><td>אמת: "כל אחד והאמת שלו". 10,000 ש"ח בחודש מחשבון השותף, "היום האמת שלי היא לא לרצוח". אמת בלי א' היא מת. דם = 44, מת = 440.</td></tr><tr><td class="mono" style="white-space:nowrap">41:10</td><td>אהבה היא נתינה. בלי א' נשאר "הבה".</td></tr><tr><td class="mono" style="white-space:nowrap">42:03</td><td>ביקורת המקרא נופלת כשמבינים את סוד האותיות. כתיב מלא וחסר: תאומים ותומים, מחטו, חטאת, ונטמתם.</td></tr><tr><td class="mono" style="white-space:nowrap">46:14</td><td>א' מול ע': עושר ואושר, עור ואור.</td></tr><tr><td class="mono" style="white-space:nowrap">47:16</td><td>ב': ריבוי מחלוקה, העובר, בית, פנים וחוץ, בינה. חכמה, בינה ודעת.</td></tr><tr><td class="mono" style="white-space:nowrap">50:39</td><td>צורת הב'. אבן השתייה, "שדי" שאמר לעולמו די, וגודל כדור הארץ.</td></tr><tr><td class="mono" style="white-space:nowrap">52:50</td><td>למה התורה פותחת בב' (בריאה) ועשרת הדיברות ב-א' (אנוכי). אב.</td></tr><tr><td class="mono" style="white-space:nowrap">54:06</td><td>האותיות העוקבות: אם יולדת בן.</td></tr><tr><td class="mono" style="white-space:nowrap">54:37</td><td>ב' היא פנימיות ופ' חיצוניות. פה, פתח, פורץ. בכתב סת"ם הב' בתוך הפ'.</td></tr><tr><td class="mono" style="white-space:nowrap">57:08</td><td>ג': גומל דלים, רץ אל הד'. חסד = חס על הד'. צורת הג' כאדם שרץ.</td></tr><tr><td class="mono" style="white-space:nowrap">59:34</td><td>ג' = 3: החסד השלם הוא דרך שלישי, כשהנותן והמקבל אינם יודעים זה את זה.</td></tr><tr><td class="mono" style="white-space:nowrap">1:00:47</td><td>גמילה היא גם התנתקות. גדל = ג' + דל. החסד השלם הוא למצוא לאדם פרנסה. מילה = חיתוך.</td></tr><tr><td class="mono" style="white-space:nowrap">1:03:50</td><td>"דבר" הוא דיבור, "חפץ" הוא רצון. במצרים לא שינו את לשונם.</td></tr><tr><td class="mono" style="white-space:nowrap">1:05:28</td><td>אדם הראשון קרא שמות לפי שורש הנשמה. האותיות של התרנגול, הפרה, הכבשה והציפור.</td></tr><tr><td class="mono" style="white-space:nowrap">1:08:09</td><td>כלב, חתול, סוס, נחש, נמלה וגמל.</td></tr><tr><td class="mono" style="white-space:nowrap">1:10:38</td><td>הגוף: לשון, עין, אוזן, יד וידיד, כח, פנים, לבוש, בהמה.</td></tr><tr><td class="mono" style="white-space:nowrap">1:13:07</td><td>ד': דל, שמפנה את פניו מהג' בבושה. לכל אות צד חיובי ושלילי. דלי ודלייה מן העומק.</td></tr><tr><td class="mono" style="white-space:nowrap">1:14:48</td><td>ה': "בהבראם", העולם הזה נברא בה' והעולם הבא ב-י'. תהום מלמטה וחלון למעלה. חמישה חומשים.</td></tr><tr><td class="mono" style="white-space:nowrap">1:17:11</td><td>ח' דומה לה', אבל סגורה ובלי חלון: חטא שמחטיא את המטרה.</td></tr><tr><td class="mono" style="white-space:nowrap">1:18:45</td><td>איש ואישה: י' ו-ה', ובלעדיהן נשאר "אש". דומם, צומח, חי ומדבר, וארבעת היסודות.</td></tr><tr><td class="mono" style="white-space:nowrap">1:20:15</td><td>תפקידי האיש והאישה, ומצוות התלויות בזמן.</td></tr><tr><td class="mono" style="white-space:nowrap">1:24:41</td><td>ברכה: 2, 20, 200. בכר. שלג.</td></tr><tr><td class="mono" style="white-space:nowrap">1:26:15</td><td>"אות" היא סימן. נשמה = נ' + שם + ה'. נ' כפופה וענווה, ן' סופית תזדקף. הסופיות הן העולם הבא.</td></tr><tr><td class="mono" style="white-space:nowrap">1:28:29</td><td>ת' היא תו, סימן חומרי. ו' היא החיבור, ששת הצדדים, והכוח שמחבר את החומר.</td></tr><tr><td class="mono" style="white-space:nowrap">1:30:32</td><td>אות = א' (האלוקים) + ו' (החיבור) + ת' (הסימן בעולם הזה).</td></tr></table>
+</section>
+<section>
+  <h2>הרב מייקל סקובק · אותיות וגימטריה</h2>
+  <p>בשיעור "Mystical Meaning of the Hebrew Alphabet" (חלקים 2 ו-4) מובאות דוגמאות לגימטריה ולצורת האותיות. חלקן נכנסו לעמודי א, ב, ז, ח, ל, ו, מ, ס, ע, פ, ק. ועוד כמה, בניסוח מחדש:</p>
+  <ul>
+   <li><b>חלום = ח-ל-ו-ם.</b> ח': חושך ומעבר לטבע, ובכל חלום יש משהו לא מדויק. ל': החלום בא ללמד. ו': לחבר. ם': להתמיר. החלום בא מהחושך, מלמד, מחבר, ומשנה אותנו.</li>
+   <li><b>22 בפסוק הראשון:</b> האותיות הראשונות של "בראשית ברא אלהים את השמים ואת הארץ" (ב א א ה ו ה) מסתכמות ב-22, כמספר האותיות.</li>
+   <li><b>1118:</b> "שמע ישראל ה' אלהינו ה' אחד", "הוי דן את כל האדם לכף זכות", ושמות חמש האצבעות בעברית יוצאים, לפי השיעור, כולם 1118. בשלושת שמות השם שבשמע יש 14 אותיות, כמו "יד" (14), ובשמע מכסים את העיניים ביד.</li>
+   <li><b>אמת ושקר:</b> אמת = 441, וסכום הספרות 9. כל כפולה של 9 חוזרת ל-9, כמו שהאמת עקבית. שקר = 600, וסכום הספרות 6.</li>
+   <li><b>שנה = 355</b> (ש-נ-ה), כמעט בדיוק מספר הימים בשנת ירח.</li>
+   <li><b>עברית כשורש כל השפות:</b> השיעור מביא עשרות זוגות, כמו קרן/corner, כפל/couple, אורז/rice, אור/aurora. המרצה עצמו מציין שהתאוריה שנויה במחלוקת.</li>
+   <li><b>נחש</b> = נח + חש: נח בשקט ופתאום מזנק. נחש, נחושת וניחוש מופיעים סמוכים בספר במדבר, ושלושתם עניינם הטעיה.</li>
+   <li><b>הלויים "מתוך" ישראל:</b> כשכותבים במילוי את אותיות "ישראל" ולוקחים את האות האמצעית של כל אחת, יוצא "לויים".</li>
+  </ul>
+  <h3>בדיקה מול הביולוגיה</h3>
+  <table><tr><th>טענה</th><th>מה ידוע</th></tr>
+   <tr><td>דם = 44, החלק הגופני שמקבלים מההורים</td><td><b>מקבילה יפה ונכונה עובדתית:</b> בכל תא בגוף יש 44 כרומוזומים רגילים (22 זוגות) ועוד שני כרומוזומי מין. מכל הורה מקבלים 22 רגילים ועוד כרומוזום מין אחד.</td></tr>
+   <tr><td>שנה = 355</td><td><b>כמעט מדויק:</b> 12 חודשי ירח הם כ-354.4 ימים.</td></tr>
+   <tr><td>עצם הלוז, שלא מתכלה ומשמשת לתחיית המתים</td><td><b>מסורת, לא ביולוגיה:</b> אין בגוף עצם שאינה מתכלה. במסורת חלוקים היכן היא: בראש עמוד השדרה או בעצם הזנב.</td></tr>
+   <tr><td>מילים באנגלית שנגזרו מעברית</td><td><b>חלקית:</b> מילים כמו camel, sack ו-cumin אכן הגיעו משפות שמיות דרך היוונית. רוב הדמיונות האחרים הם, לפי הבלשנות המקובלת, מקריים.</td></tr>
+  </table>
+  <div class="box"><b>הערת כנות:</b> גימטריה היא שפה של פרשנות. כשיש הרבה מילים והרבה שיטות חישוב, צפוי שיימצאו התאמות גם במקרה. לכן התאמה מספרית מעוררת השראה אבל אינה הוכחה. גם "צופני התורה" (דילוגים שווים בין אותיות), שהשיעור מזכיר, שנויים במחלוקת: מחקר שפורסם ב-1994 נבחן מחדש ב-1999, והחוקרים הראו שאפשר להפיק תוצאות דומות גם מטקסטים אחרים.</div>
+  <p class="small">מקור: Rabbi Michael Skobac, Jews for Judaism, מתוך תמלול אוטומטי, מנוסח מחדש.</p>
+</section>
+<section>
+  <h2>מה הביולוגיה יודעת · 1. ה-DNA ו-ATCG</h2>
+  <div class="two">
+  <p><b>ארבע אותיות.</b> ה-DNA כתוב בארבעה בסיסים: אדנין (A), תימין (T), ציטוזין (C) וגואנין (G). הם מתחברים תמיד בזוגות קבועים: A מול T בשני קשרי מימן, ו-C מול G בשלושה. זה מה שתיאר המרצה בהרצאת ח': "ארבעה רכיבים שמתאימים תמיד בזוגות מדויקים".</p>
+  <p><b>סליל כפול.</b> שני גדילים מלופפים זה סביב זה. בשכפול האנזים <b>הליקאז</b> פותח את הרוכסן, ו<b>DNA-פולימראז</b> בונה לכל גדיל את בן הזוג שלו. כך מכל מולקולה נוצרות שתיים, וכל אחת מכילה חצי ישן וחצי חדש.</p>
+  <p><b>מילים של שלוש אותיות.</b> כל שלושה בסיסים (קודון) מסמנים חומצת אמינו אחת. 4×4×4 = 64 קודונים, שמקודדים 20 חומצות אמינו רגילות ושלושה סימני עצירה. AUG (ב-DNA: ATG) הוא גם סימן ההתחלה.</p>
+  <p><b>22.</b> מעבר ל-20 הרגילות, הקוד הגנטי מקודד עוד שתי חומצות אמינו בתנאים מיוחדים: סלנוציסטאין (גם בבני אדם) ופירוליזין (רק בחלק מהחיידקים והארכאות). בסך הכול <b>22 חומצות אמינו מקודדות גנטית</b>, כמספר האותיות. זו מקבילה מספרית מעניינת, לא יותר.</p>
+  <p><b>הגנום האנושי:</b> כ-3.1 מיליארד זוגות בסיסים בכל עותק, 23 זוגות כרומוזומים, וכ-20 אלף גנים שמקודדים חלבונים. רק כ-1.5% מהגנום מקודד חלבון; השאר מווסת, מקפל ושומר.</p>
+  </div>
+</section>
+
+<section>
+  <h2>2. מתילציה · הכתר הקטן על ה-C</h2>
+  <div class="two">
+  <p><b>מה זה.</b> קבוצת מתיל (CH<sub>3</sub>, פחמן אחד ושלושה מימנים) נצמדת לציטוזין, כמעט תמיד כשאחריו בא G (אתר <b>CpG</b>). כך נוצר 5-מתיל-ציטוזין. רצף האותיות לא משתנה, אבל משתנה האופן שבו הוא נקרא.</p>
+  <p><b>דלת סגורה.</b> כשאתרי CpG ב<b>פרומוטור</b> של גן (אזור הפתיחה שלו, "הדלת") ממותלים, הגן בדרך כלל מושתק. גוש CpG לא ממותל משאיר את הדלת פתוחה.</p>
+  <p><b>מי כותב ומי מוחק.</b> האנזימים <b>DNMT3A/B</b> כותבים מתילציה חדשה. <b>DNMT1</b> מעתיק אותה לתא הבת בכל חלוקה, ולכן היא "זיכרון". אנזימי <b>TET</b> מחמצנים אותה ומתחילים להסיר אותה. (TET הוא ראשי תיבות באנגלית, ten-eleven translocation. הדמיון לאות ט' הוא צירוף מקרים של שם.)</p>
+  <p><b>מאיפה בא המתיל.</b> תורם המתיל הכללי של התא הוא <b>SAM</b> (S-אדנוזיל-מתיונין). הוא נבנה מהחומצה מתיונין במעגל "פחמן אחד", שתלוי בחומצה פולית ובוויטמין B12.</p>
+  <p><b>אותו DNA, גורל שונה.</b> לתא כבד ולתא עצב יש בדיוק אותו DNA. מה שמבדיל ביניהם הוא בעיקר דפוס המתילציה וסימני ההיסטונים: אילו דלתות פתוחות ואילו סגורות.</p>
+  <p><b>שעונים אפיגנטיים.</b> דפוסי מתילציה באתרים מסוימים משתנים עם הגיל באופן צפוי. על זה בנויים השעונים של Horvath, Hannum, PhenoAge ו-GrimAge, שמעריכים גיל ביולוגי.</p>
+  <p><b>סביבה.</b> תזונה, עישון, לחץ, שינה ופעילות קשורים בשינויים בדפוסי מתילציה. הקשר נמצא במחקר, אבל הוא מורכב ולא "מתג" פשוט.</p>
+  </div>
+  <div class="box"><b>SES = סעיף · אלוהים · סעיף:</b> המתיל CH<sub>3</sub> הוא ענף קטן אחד שנצמד מבחוץ, כמו תג על אות. זו הקריאה שלך, והיא דימוי יפה. כימית, מתיל אחד הוא פחמן אחד.</div>
+</section>
+
+<section>
+  <h2>3. מגן לחלבון, מתא לאיבר</h2>
+  <div class="two">
+  <p><b>תעתוק.</b> האנזים RNA-פולימראז "קורא" גן פתוח ומעתיק אותו ל-mRNA.</p>
+  <p><b>תרגום.</b> ה-mRNA יוצא מהגרעין אל ה<b>ריבוזום</b>. שם מולקולות tRNA מביאות חומצת אמינו לכל קודון, והשרשרת מתארכת עד קודון עצירה.</p>
+  <p><b>קיפול.</b> שרשרת חומצות האמינו מתקפלת לצורה תלת-ממדית, לפעמים בעזרת חלבוני "מלווים" (צ'פרונים). הצורה היא התפקיד: אנזים, קולטן, שריר, נוגדן.</p>
+  <p><b>מזיגוטה לגוף.</b> הכול מתחיל בתא אחד. בשבוע השלישי להריון נוצרות שלוש שכבות נבט:</p>
+  <ul>
+   <li><b>אקטודרם:</b> עור, מערכת העצבים, המוח וחוט השדרה (מהצינור העצבי).</li>
+   <li><b>מזודרם:</b> עצמות, שרירים, לב, כליות, דם ואיברי המין.</li>
+   <li><b>אנדודרם:</b> מערכת העיכול, כבד, לבלב וריאות.</li>
+  </ul>
+  <p><b>המיטוכונדריה</b> עוברת בתורשה רק מהאם, וה-DNA שלה מעגלי. שם מתרחשת הנשימה התאית: החמצן מקבל את האלקטרונים בסוף השרשרת, ואנזים <b>ATP-סינתאז</b>, מנוע מסתובב זעיר, מייצר ATP, מטבע האנרגיה של התא.</p>
+  <p><b>טלומרים</b> חותמים את קצות הכרומוזומים ומתקצרים עם החלוקות.</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. החלקיקים שמתחת לכל זה</h2>
+  <div class="two">
+  <p><b>ממה עשוי הגוף.</b> לפי משקל, כ-65% חמצן, 18% פחמן, 10% מימן ו-3% חנקן. ארבעה יסודות הם כ-96% מהגוף, וכמעט כל השאר סידן, זרחן ועוד.</p>
+  <p><b>כל הביולוגיה היא אלקטרונים.</b> קשר כימי, קשר מימן בין A ל-T, קיפול חלבון והעברת אנרגיה במיטוכונדריה הם כולם התנהגות של אלקטרונים. לפי מכניקת הקוונטים, האלקטרון אינו כדור במסלול אלא "ענן" הסתברות (אורביטל).</p>
+  <p><b>99% מהמסה הוא אנרגיית קשר.</b> בגרעין האטום כל פרוטון וכל נייטרון בנויים משלושה קווארקים, שקשורים ב<b>גלואונים</b> (הכוח החזק). מסת הקווארקים עצמם היא רק כ-1% ממסת הפרוטון. השאר הוא אנרגיית השדה שקושר אותם (E=mc²). במובן הזה, רוב מסת הגוף היא אנרגיה של קשר. (מהסרטון על האטום שהעלית, ותואם את הפיזיקה המקובלת.)</p>
+  <p><b>האטום לא "ריק".</b> הוא מלא שדות ואי-ודאות. גם הוואקום פעיל, וזה נמדד: אפקט קזימיר, היסט למב.</p>
+  <p><b>בעיית המדידה</b> פתוחה עד היום: כמה פרשנויות (קופנהגן, עולמות רבים, גל טייס) נותנות אותן תחזיות בדיוק.</p>
+  </div>
+  <div class="box">בקבלה של ההרצאות: האור יורד, מתעבה ונעשה חומר (הרצאת ו'). בפיזיקה: המסה היא אנרגיה קשורה. שתי שפות שונות, ותמונה דומה של "אור שנעשה גוף". זו מקבילה, לא זהות.</div>
+</section>
+
+
+<section>
+  <h2>מילים ומציאות · בדיקת כנות</h2>
+  <p>הסרטון "This Hidden Ancient Code Reveals How Your Words Control Reality" (Philosophical Essence) טוען שהמילים שלנו "מתכנתות" את המציאות. הוא מצטט את בראשית, מנטרות, "אני אשר אהיה" ופיזיקה קוונטית. בדקתי את הטענות שלו אחת-אחת:</p>
+  <table><tr><th>טענה</th><th>מה ידוע</th></tr>
+   <tr><td>צליל יוצר צורות במים ובחול (סימטיקה)</td><td><b>נכון.</b> תדר מסוים יוצר דפוס גיאומטרי קבוע על משטח רוטט.</td></tr>
+   <tr><td>מקס פלאנק: "התודעה היא היסוד, והחומר נגזר ממנה"</td><td><b>ציטוט אמיתי</b> מראיון משנת 1931. זו דעה פילוסופית של פלאנק, לא ממצא.</td></tr>
+   <tr><td>אדם אומר כ-16 אלף מילים ביום</td><td><b>נכון בערך.</b> זה ממוצע שנמצא במחקר משנת 2007.</td></tr>
+   <tr><td>מילים וטון משנים את מצב מערכת העצבים</td><td><b>נכון.</b> דיבור עצמי, טון קול ונשימה איטית משפיעים על לחץ, דופק והורמונים.</td></tr>
+   <tr><td>מים "מגיבים" למילים (אמוטו)</td><td><b>לא שוחזר</b> בניסוי מבוקר. גם הסרטון עצמו מודה בזה.</td></tr>
+   <tr><td>שזירה קוונטית: מדידה אחת "משפיעה מיד" על השנייה</td><td><b>מטעה.</b> יש מתאם, אבל אי אפשר להעביר דרכו מידע או השפעה.</td></tr>
+   <tr><td>"התודעה" קורסת את הגל בניסוי שני הסדקים</td><td><b>שנוי במחלוקת.</b> מה שמשנה את התוצאה הוא המדידה, כלומר אינטראקציה פיזית. רוב הפיזיקאים לא מייחסים זאת לתודעה (ר' "בעיית המדידה" בפרק 4).</td></tr>
+  </table>
+  <div class="box"><b>הגשר הכן בין מילה למתילציה:</b> אין ראיה שמילה או תדר משנים את ה-DNA ישירות. אבל יש קו מחקר אמיתי שמחבר בעקיפין: מילים ומחשבות משפיעות על רגש ולחץ, לחץ כרוני משנה את רמות הקורטיזול, ולחץ כרוני ומוקדם בחיים <b>קשור</b> לשינויי מתילציה בגנים של מערכת הלחץ (למשל NR3C1, הקולטן לקורטיזול). זה קשר שנמצא, לא "מתג". ככל שאפשר לומר בכנות: הפה משפיע על הנפש, והנפש על הגוף.</div>
+</section>
+<section>
+  <h2>5. המודל · אות ↔ תפקיד בתא</h2>
+  <p>זו מפת הרעיונות שלך: בכל שורה הכוח של האות לפי ההרצאות, ולצדו התהליך הביולוגי האמיתי שהוא מזכיר. <b>הביולוגיה בעמודה השלישית נכונה; החיבור לאות הוא פרשנות.</b></p>
+  <table><tr><th>אות</th><th>כוח (קבלה)</th><th>מה שזה מזכיר בביולוגיה</th></tr><tr><td class="tc">א</td><td>נשימה</td><td>חמצן ו-ATP: המיטוכונדריה הופכת את החמצן שנשמנו לאנרגיה (ATP). אנזים ATP-סינתאז הוא מנוע מולקולרי מסתובב.</td></tr><tr><td class="tc">ב</td><td>בית / זוגיות</td><td>קרום התא הוא "הבית". 23 זוגות כרומוזומים, מחצית מאב ומחצית מאם.</td></tr><tr><td class="tc">ג</td><td>עמוד שדרה / גנום</td><td>הצינור העצבי של העובר הופך לחוט השדרה. גנום → גנוטיפ → פנוטיפ (ההרצאה עצמה מזכירה זאת).</td></tr><tr><td class="tc">ד</td><td>דלת</td><td>הפרומוטור הוא "דלת" הגן: כאן מתחיל התעתוק. מתילציה של CpG בפרומוטור סוגרת את הדלת. גם נקבוביות הגרעין הן דלתות.</td></tr><tr><td class="tc">ה</td><td>אם / נשימה</td><td>ה-DNA של המיטוכונדריה עובר רק מהאם.</td></tr><tr><td class="tc">ו</td><td>וו / חיבור</td><td>קשרי מימן מחברים את שני גדילי ה-DNA (A=T בשני קשרים, C≡G בשלושה). אנזים ליגאז מחבר קטעים.</td></tr><tr><td class="tc">ז</td><td>חרב / שבע</td><td>אנזימי חיתוך ותיקון; היפרדות התאים בחלוקה.</td></tr><tr><td class="tc">ח</td><td>חיים / DNA</td><td>שכפול DNA: הליקאז פותח את הרוכסן, DNA-פולימראז משלים כל חצי. זה בדיוק מה שתואר בהרצאה.</td></tr><tr><td class="tc">ט</td><td>נחש מכורבל / יסוד</td><td>ה-DNA מלופף סביב היסטונים (נוקלאוזומים) ונדחס; תאי הנבט (ביצית וזרע).</td></tr><tr><td class="tc">י</td><td>נקודה</td><td>הזיגוטה, תא אחד שממנו נבנה הכול. קבוצת המתיל CH3 זעירה כמו יוד, ומשנה את ביטוי הגן.</td></tr><tr><td class="tc">כ</td><td>כף יד</td><td>קולטנים על פני התא, "כפות" שמקבלות אותות. אנזימים הם "הידיים" של התא.</td></tr><tr><td class="tc">ל</td><td>לימוד</td><td>תעתוק: RNA-פולימראז "לומד" ומעתיק את הגן ל-mRNA.</td></tr><tr><td class="tc">מ</td><td>מים / רחם</td><td>כ-60% ממשקל הגוף הם מים. מי השפיר והרחם.</td></tr><tr><td class="tc">נ</td><td>דג במים</td><td>תא הזרע שוחה; החיים בנוזל התא.</td></tr><tr><td class="tc">ס</td><td>מעגל</td><td>ה-DNA של המיטוכונדריה הוא מעגלי. השעון הצירקדי (שינה וערות) הוא מחזור סגור.</td></tr><tr><td class="tc">ע</td><td>עין / אור</td><td>קולטני אור ברשתית (רודופסין). האור מכוון את השעון הביולוגי דרך האצטרובל (מלטונין).</td></tr><tr><td class="tc">פ</td><td>פה / מילה</td><td>הריבוזום "קורא ומדבר": מתרגם את ה-mRNA לחלבון, קודון אחר קודון.</td></tr><tr><td class="tc">צ</td><td>צדיק / שליטה בחיות</td><td>מערכת החיסון ואנזימי ה"הגהה" שמתקנים טעויות בהעתקה.</td></tr><tr><td class="tc">ק</td><td>קדושה / חיקוי</td><td>העתקה מדויקת של תבנית (RNA כתבנית). זו הצעה בלבד.</td></tr><tr><td class="tc">ר</td><td>ראש</td><td>המוח: כ-86 מיליארד תאי עצב.</td></tr><tr><td class="tc">ש</td><td>אש</td><td>חילוף החומרים, "שריפת" סוכר. יותרת המוח מווסתת הורמונים, והאצטרובל מפריש מלטונין (שתיהן הוזכרו בהרצאת ש').</td></tr><tr><td class="tc">ת</td><td>חותם / סוף</td><td>קודון עצירה בסוף כל חלבון. טלומרים חותמים את קצות הכרומוזומים.</td></tr></table>
+</section>
+
+<section>
+  <h2>6. טבלת קוד SES · 27 אותיות</h2>
+  <p>הקוד שבו פרטיטורת המחילה כותבת ATCG מתחת לכל אות: המיקום (0–26) בבסיס 4, כשהספרות 0 1 2 3 הן A T C G. העמודה "אילו היה קודון" מראה איזו חומצת אמינו הייתה נבנית אילו השלישייה הייתה קודון אמיתי ב-DNA. זו סקרנות של המודל, לא ביולוגיה של האותיות.</p>
+  <table><tr><th>אות</th><th>#</th><th>קוד</th><th>CpG</th><th>אילו היה קודון</th><th>תו</th><th>הרץ</th></tr><tr><td class="tc">א</td><td>0</td><td class="mono"><i class=bA>A</i><i class=bA>A</i><i class=bA>A</i></td><td></td><td>ליזין</td><td>השם</td><td>528</td></tr>
+<tr><td class="tc">ב</td><td>1</td><td class="mono"><i class=bA>A</i><i class=bA>A</i><i class=bT>T</i></td><td></td><td>אספרגין</td><td>דו</td><td>528</td></tr>
+<tr><td class="tc">ג</td><td>2</td><td class="mono"><i class=bA>A</i><i class=bA>A</i><i class=bC>C</i></td><td></td><td>אספרגין</td><td>רה</td><td>593</td></tr>
+<tr><td class="tc">ד</td><td>3</td><td class="mono"><i class=bA>A</i><i class=bA>A</i><i class=bG>G</i></td><td></td><td>ליזין</td><td>מי</td><td>665</td></tr>
+<tr><td class="tc">ה</td><td>4</td><td class="mono"><i class=bA>A</i><i class=bT>T</i><i class=bA>A</i></td><td></td><td>איזולאוצין</td><td>דו</td><td>528</td></tr>
+<tr><td class="tc">ו</td><td>5</td><td class="mono"><i class=bA>A</i><i class=bT>T</i><i class=bT>T</i></td><td></td><td>איזולאוצין</td><td>רה</td><td>593</td></tr>
+<tr><td class="tc">ז</td><td>6</td><td class="mono"><i class=bA>A</i><i class=bT>T</i><i class=bC>C</i></td><td></td><td>איזולאוצין</td><td>מי</td><td>665</td></tr>
+<tr><td class="tc">ח</td><td>7</td><td class="mono"><i class=bA>A</i><i class=bT>T</i><i class=bG>G</i></td><td></td><td>מתיונין (התחלה)</td><td>דו</td><td>528</td></tr>
+<tr><td class="tc">ט</td><td>8</td><td class="mono"><i class=bA>A</i><i class=bC>C</i><i class=bA>A</i></td><td></td><td>תראונין</td><td>רה</td><td>593</td></tr>
+<tr><td class="tc">י</td><td>9</td><td class="mono"><i class=bA>A</i><i class=bC>C</i><i class=bT>T</i></td><td></td><td>תראונין</td><td>מי</td><td>665</td></tr>
+<tr><td class="tc">כ</td><td>10</td><td class="mono"><i class=bA>A</i><i class=bC>C</i><i class=bC>C</i></td><td></td><td>תראונין</td><td>דו</td><td>528</td></tr>
+<tr><td class="tc">ל</td><td>11</td><td class="mono"><i class=bA>A</i><i class=bC>C</i><i class=bG>G</i></td><td>✔</td><td>תראונין</td><td>מי</td><td>665</td></tr>
+<tr><td class="tc">מ</td><td>12</td><td class="mono"><i class=bA>A</i><i class=bG>G</i><i class=bA>A</i></td><td></td><td>ארגינין</td><td>דו</td><td>528</td></tr>
+<tr><td class="tc">נ</td><td>13</td><td class="mono"><i class=bA>A</i><i class=bG>G</i><i class=bT>T</i></td><td></td><td>סרין</td><td>פה</td><td>705</td></tr>
+<tr><td class="tc">ס</td><td>14</td><td class="mono"><i class=bA>A</i><i class=bG>G</i><i class=bC>C</i></td><td></td><td>סרין</td><td>לה</td><td>888</td></tr>
+<tr><td class="tc">ע</td><td>15</td><td class="mono"><i class=bA>A</i><i class=bG>G</i><i class=bG>G</i></td><td></td><td>ארגינין</td><td>פה</td><td>705</td></tr>
+<tr><td class="tc">פ</td><td>16</td><td class="mono"><i class=bT>T</i><i class=bA>A</i><i class=bA>A</i></td><td></td><td>עצירה</td><td>סול</td><td>791</td></tr>
+<tr><td class="tc">צ</td><td>17</td><td class="mono"><i class=bT>T</i><i class=bA>A</i><i class=bT>T</i></td><td></td><td>טירוזין</td><td>פה</td><td>705</td></tr>
+<tr><td class="tc">ק</td><td>18</td><td class="mono"><i class=bT>T</i><i class=bA>A</i><i class=bC>C</i></td><td></td><td>טירוזין</td><td>לה</td><td>888</td></tr>
+<tr><td class="tc">ר</td><td>19</td><td class="mono"><i class=bT>T</i><i class=bA>A</i><i class=bG>G</i></td><td></td><td>עצירה</td><td>פה</td><td>705</td></tr>
+<tr><td class="tc">ש</td><td>20</td><td class="mono"><i class=bT>T</i><i class=bT>T</i><i class=bA>A</i></td><td></td><td>לאוצין</td><td>סול</td><td>791</td></tr>
+<tr><td class="tc">ת</td><td>21</td><td class="mono"><i class=bT>T</i><i class=bT>T</i><i class=bT>T</i></td><td></td><td>פנילאלנין</td><td>לה</td><td>888</td></tr>
+<tr><td class="tc">ך</td><td>22</td><td class="mono"><i class=bT>T</i><i class=bT>T</i><i class=bC>C</i></td><td></td><td>פנילאלנין</td><td>רה</td><td>593</td></tr>
+<tr><td class="tc">ם</td><td>23</td><td class="mono"><i class=bT>T</i><i class=bT>T</i><i class=bG>G</i></td><td></td><td>לאוצין</td><td>לה</td><td>888</td></tr>
+<tr><td class="tc">ן</td><td>24</td><td class="mono"><i class=bT>T</i><i class=bC>C</i><i class=bA>A</i></td><td></td><td>סרין</td><td>סול</td><td>791</td></tr>
+<tr><td class="tc">ף</td><td>25</td><td class="mono"><i class=bT>T</i><i class=bC>C</i><i class=bT>T</i></td><td></td><td>סרין</td><td>לה</td><td>888</td></tr>
+<tr><td class="tc">ץ</td><td>26</td><td class="mono"><i class=bT>T</i><i class=bC>C</i><i class=bC>C</i></td><td></td><td>סרין</td><td>סול</td><td>791</td></tr></table>
+  <p class="small">ה-א' מקבלת את טון הבסיס, 528 הרץ ("השם"). שאר האותיות מקבלות את התו של המקש שלהן בפרטיטורה, מחושב מ-528 הרץ.</p>
+</section>
+
+<section>
+  <h2>כנות · מה ידוע ומה לא</h2>
+  <ul>
+    <li><b>ידוע:</b> כל מה שבפרקים 1–4: מבנה ה-DNA, הקוד הגנטי, המתילציה, בניית החלבונים והתאים, הפיזיקה של האטום.</li>
+    <li><b>לא ידוע ולא הוכח:</b> שאותיות, הגייתן, מראן או תדרים (כולל 528 הרץ) משנים מתילציה או DNA בגוף. אין לכך מחקר מבוסס.</li>
+    <li><b>פרשנות:</b> כוח האותיות לפי ההרצאות הוא תורה רוחנית של זרם מסוים, וזרמים אחרים, כמו הקבלה היהודית המסורתית, מפרשים חלק מהאותיות אחרת. המודל שמחבר בין השניים הוא חזון והשראה. הוא יכול להוליד שאלות למחקר, אבל הוא לא תשובה.</li>
+    <li><b>בריאות:</b> המסמך אינו ייעוץ רפואי. שינוי אמיתי בדפוסי מתילציה קשור, לפי המחקר, בעיקר באורח חיים: שינה, תזונה, תנועה, הימנעות מעישון ולחץ מטופל.</li>
+  </ul>
+  <h3>מקורות</h3>
+  <p class="small">תמלולי Gnostic Radio, "Alphabet of Kabbalah", לאותיות ב ג ד ה ו ח ט י כ נ ע פ צ ש. "תיקוני הזוהר 15 · סוד הטנת"א" (ישיבת זוהר הרקיע). "קץ שם לחושך · זוהר מקץ" (LiveKabbalahTV). "סוד האותיות" (הרב זמיר כהן). "Mystical Meaning of the Hebrew Alphabet" חלקים 2 ו-4 (הרב מייקל סקובק). "This Hidden Ancient Code Reveals How Your Words Control Reality" (Philosophical Essence). "The Hebrew word for soul" (הרב סיימון ג'ייקובסון). "Secrets of the Hebrew Alphabet · Transformation" (הרב חיים ריצ'מן). "8 Terrifying Truths About What's Inside Every Atom" (New Cosmic Explorer). ספר יצירה (נוסח הגר"א). פרטיטורת המחילה, carnian-app.github.io/ses. הביולוגיה והפיזיקה: ידע מקובל מספרי לימוד. התמלולים אוטומטיים ומכילים שגיאות, וכל התוכן מהם נוסח מחדש.</p>
+</section>
+<p style="text-align:center;font-size:9pt;color:#6b645a;margin:10px 0 30px">© SES Moments · Sentio Ergo Sum · מאיר ולד · ז'בוטינסקי 54, גבעתיים · jalivald2@gmail.com</p></body></html>

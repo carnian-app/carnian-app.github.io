@@ -134,7 +134,17 @@ footer{text-align:center;font-size:14px;color:var(--mut);margin-top:30px}
 </div>
 
 <div class="card">
-<h2>10. מסלול</h2>
+<h2>10. היקום נושם</h2>
+<p><span class="tag m">המודל של מאיר</span> <b>נשימה:</b> האור של האות נכנס לתודעה, ונוצרים חור שחור ופוטון של אור אינסוף שנעלם. <b>נשיפה:</b> נוצרים חומר ואנטי-חומר חדשים, כדי להחזיק תודעה חדשה. ההתרחבות נצפית עבורנו כמקסימום האפשרויות בחומר. ברוח זו לא התרחבות. זו פעילות מחזורית של נשימה ונשיפה, לפי השימוש באותיות הנשמה. ומי שיבדוק, ירגיש חומר אפל ותת-חומר אפל, וזו כבר רוח הקודש.</p>
+<p><span class="tag s">מקור</span> "והחיות רצוא ושוב" (יחזקאל א, יד). נשמה ונשימה: "על כל נשימה ונשימה שאדם נושם צריך לקלס לבורא" (בראשית רבה יד, ט).</p>
+<p><span class="tag p">מדע</span> בשפת חור שחור נוצרים זוגות של חלקיק ואנטי-חלקיק (קרינת הוקינג). לי סמולין ורוג'ר פנרוז הציעו יקום שנולד מחדש במחזורים. אלה השערות, גם בעיני הפיזיקאים.</p>
+<p class="note">ספירלה: מלמעלה, מבט הרוח, רואים מעגל שחוזר. מהצד, מבט החומר, רואים קפיץ שמתרחק. מעגל אחד הוא 22 נשימות, אות לכל נשימה.</p>
+<div class="ctl"><button id="vw3">מבט החומר</button><span id="ph3" style="min-width:60px">נשימה</span><span id="ct3">נשימות: 0</span><label for="sp3">קצב</label><input type="range" id="sp3" min="1" max="10" value="4"></div>
+<div class="viewer" id="v3"></div>
+</div>
+
+<div class="card">
+<h2>11. מסלול</h2>
 <p><span class="tag m">המודל של מאיר</span> המסלול שלנו, עם הרבה כסף או מעט כסף, נראה קצר כשמביטים מהצד. כולם רוצים להספיק הנאות מהקיים, וכולם מגיעים למקום ההתחלה. ברוח אין מוות. אם היא ממשיכה למעלה או למטה, זה תלוי במסלול שבחרת.</p>
 <blockquote>כַּאֲשֶׁר יָצָא מִבֶּטֶן אִמּוֹ, עָרוֹם יָשׁוּב לָלֶכֶת כְּשֶׁבָּא <span class="note">(קהלת ה, יד)</span></blockquote>
 <blockquote>הַכֹּל צָפוּי, וְהָרְשׁוּת נְתוּנָה <span class="note">(אבות ג, טו)</span></blockquote>
@@ -190,6 +200,54 @@ if(Math.sqrt(best)<0.16&&n<MAX){pos[n*3]=(A[bi].x+B[bj].x)/2;pos[n*3+1]=(A[bi].y
 sm.opacity=0.75+0.25*Math.sin(t*0.07);if(!V.st.drag)V.st.ry+=0.0018;V.world.rotation.set(V.st.rx,V.st.ry,0);
 V.ren.render(V.scene,V.cam);requestAnimationFrame(loop);})();})();
 
+})();
+</script>
+<script>(function(){
+if(!window.THREE)return;
+const box=document.getElementById('v3'),btn=document.getElementById('vw3'),ph=document.getElementById('ph3'),ct=document.getElementById('ct3'),sp=document.getElementById('sp3');
+const H=()=>box.clientHeight,Wd=()=>box.clientWidth;
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setSize(Wd(),H());ren.setClearColor(0x020205,1);box.appendChild(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,Wd()/H(),0.1,200);
+addEventListener('resize',()=>{ren.setSize(Wd(),H());cam.aspect=Wd()/H();cam.updateProjectionMatrix();});
+const R=2,STEP=2*Math.PI/22,DZ=0.05,MAX=3000,GOLD=0xEF9F27,add=THREE.AdditiveBlending;
+const L='אבגדהוזחטיכלמנסעפצקרשת';
+const pos=new Float32Array(MAX*3);let n=0;
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setDrawRange(0,0);
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xE24B4A,size:0.09})));
+function texOf(draw){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');draw(g);const t=new THREE.CanvasTexture(cv);return t;}
+const letterTex=[...L].map(ch=>texOf(g=>{g.fillStyle='#EF9F27';g.font='bold 96px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,68);}));
+const flashTex=texOf(g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(0.35,'rgba(239,159,39,0.6)');r.addColorStop(1,'rgba(239,159,39,0)');g.fillStyle=r;g.fillRect(0,0,128,128);});
+const letter=new THREE.Sprite(new THREE.SpriteMaterial({map:letterTex[0],transparent:true,depthWrite:false}));letter.scale.set(0.8,0.8,1);scene.add(letter);
+const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:flashTex,transparent:true,blending:add,depthWrite:false}));scene.add(flash);
+const hole=new THREE.Group();hole.add(new THREE.Mesh(new THREE.SphereGeometry(0.16,24,16),new THREE.MeshBasicMaterial({color:0x000000})));
+const ringM=new THREE.MeshBasicMaterial({color:GOLD,transparent:true,blending:add,depthWrite:false});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.02,8,64),ringM);hole.add(ring);scene.add(hole);
+const matter=new THREE.Mesh(new THREE.SphereGeometry(0.2,24,16),new THREE.MeshBasicMaterial({color:0xf2efe8,transparent:true}));
+const anti=new THREE.Mesh(new THREE.SphereGeometry(0.2,14,10),new THREE.MeshBasicMaterial({color:0xf2efe8,wireframe:true,transparent:true}));
+scene.add(matter);scene.add(anti);
+function P(k){const a=k*STEP;return new THREE.Vector3(R*Math.cos(a),R*Math.sin(a),k*DZ);}
+let mode=0,m=0,k=0,t=0,last=performance.now();
+btn.onclick=()=>{mode=1-mode;btn.textContent=mode?'מבט הרוח':'מבט החומר';};
+const e=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,v=new THREE.Vector3(),tg=new THREE.Vector3();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt*sp.value*0.12;
+if(t>=1){t-=1;if(n<MAX){const p=P(k);pos[n*3]=p.x;pos[n*3+1]=p.y;pos[n*3+2]=p.z;n++;pg.attributes.position.needsUpdate=true;pg.setDrawRange(0,n);}k++;ct.textContent='נשימות: '+k;}
+const p=P(k),a=k*STEP,tan=new THREE.Vector3(-Math.sin(a),Math.cos(a),0),out=new THREE.Vector3(Math.cos(a),Math.sin(a),0);
+letter.material.map=letterTex[k%22];
+if(t<0.5){ph.textContent='נשימה';const u=e(t/0.5);
+letter.visible=true;letter.position.copy(p).addScaledVector(out,3*(1-u)).add(new THREE.Vector3(0,0,1.6*(1-u)));letter.material.opacity=1-0.7*u;
+const s=Math.max(0.01,1-u);matter.scale.setScalar(s);anti.scale.setScalar(s);matter.position.copy(p).addScaledVector(tan,-0.3*s);anti.position.copy(p).addScaledVector(tan,0.3*s);
+matter.material.opacity=anti.material.opacity=1;
+hole.visible=u>0.75;hole.position.copy(p);hole.scale.setScalar(u>0.75?(u-0.75)*4:0.01);ringM.opacity=1;flash.visible=false;}
+else{ph.textContent='נשיפה';const u=e((t-0.5)/0.5);letter.visible=false;
+hole.visible=u<0.3;hole.position.copy(p);hole.scale.setScalar(1+u*2);ringM.opacity=Math.max(0,1-u/0.3);
+flash.visible=u<0.45;flash.position.copy(p);flash.scale.setScalar(0.4+2.2*u);flash.material.opacity=Math.max(0,1-u/0.45);
+const s=Math.max(0.01,u);matter.scale.setScalar(s);anti.scale.setScalar(s);matter.position.copy(p).addScaledVector(tan,-0.3*s);anti.position.copy(p).addScaledVector(tan,0.3*s);}
+ring.rotation.z+=0.05;
+m+=(mode-m)*0.04;const zc=k*DZ;
+const top=new THREE.Vector3(0,0,zc+11),side=new THREE.Vector3(0,-12,zc*0.5+0.5);
+cam.position.copy(top).lerp(side,m);cam.up.set(0,1-m,m).normalize();tg.set(0,0,zc*(1-m)+zc*0.5*m);cam.lookAt(tg);
+ren.render(scene,cam);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
 })();
 </script>
 </body>

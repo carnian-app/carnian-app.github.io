@@ -117,6 +117,7 @@ body.onfeed .tabs button[aria-current=page]{color:#fff;background:none}
 body.onfeed .tabs button span{background:#fff!important;color:#000!important;box-shadow:-4px 0 0 #25f4ee,4px 0 0 #fe2c55}
 </style>
 <section class="scr on" id="s-feed">
+  <button class="pbtn" data-go="parents">הורים</button>
   <div class="toptabs" role="group" aria-label="קבוצת גיל">
     <button data-ch="all" aria-pressed="true">הכל</button>
     <button data-ch="little" aria-pressed="false">קטנטנים 4–10</button>
@@ -273,6 +274,41 @@ textarea{min-height:140px;resize:vertical}
 .rules li::before{content:counter(r);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
 .rules b{display:block}
 </style>
+<style>
+.pbtn{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:12px;z-index:6;background:#fff;color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:800;min-height:40px;box-shadow:0 2px 0 #fe2c55}
+.pcard{background:var(--card);border-radius:20px;padding:16px 18px;margin:12px 0}
+.pcard h3{font-size:20px;margin:0 0 8px}
+.pq{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:10px 0}
+.pq i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fe2c55;color:#fff;display:grid;place-items:center;font-weight:900}
+.pq input{width:100%;margin-top:6px}
+</style>
+<section class="scr" id="s-parents">
+  <h2 style="font-size:28px;margin:6px 4px">PIPPOP להורים</h2>
+  <p class="note" style="margin:0 4px">מדעי העסקים לג׳וניורים: יושבים יחד על פרסומת אמיתית, מגלים איך היא עובדת, והופכים את הטריק לפרודיה.</p>
+  <div class="pcard"><h3>שיעור של 5 דקות</h3>
+    <label for="pAd">בוחרים פרסומת</label><select id="pAd"></select>
+    <div id="pQ"></div>
+    <p class="note">התשובות נשארות רק אצלכם, לא נשמרות בשום מקום.</p>
+    <button class="btn" data-go="make" style="width:100%;margin-top:6px">עכשיו מצלמים את הפרודיה</button>
+  </div>
+  <div class="pcard"><h3>מה הילד לומד כאן</h3>
+    <div class="pq"><i>1</i><span><b>לזהות מניפולציה.</b> ילד שיודע למצוא את הטריק בפרסומת לא נופל בו בקלות.</span></div>
+    <div class="pq"><i>2</i><span><b>לחשוב על קהל.</b> למי מוכרים, ולמה דווקא ככה.</span></div>
+    <div class="pq"><i>3</i><span><b>ליצור, לא רק לצפות.</b> תסריט, צילום, עבודת צוות.</span></div>
+    <div class="pq"><i>4</i><span><b>להבין ערך.</b> צפיות ולייקים מלמדים שיש ביקוש לרעיון טוב.</span></div>
+  </div>
+  <div class="pcard"><h3>סבא, סבתא ואני</h3>
+    <p style="margin:0">צלמו פרודיה עם סבא או סבתא בתפקיד הראשי. הם מקבלים צחוק וזמן עם הנכדים, והפרודיות האלה הן מהמצחיקות ביותר. מעלים כרגיל, לכל ערוץ.</p>
+  </div>
+  <div class="pcard"><h3>הכללים שלנו להורים</h3>
+    <div class="pq"><i>1</i><span><b>כל סרטון באישור הורה,</b> ועובר בדיקת בטיחות לפני שמישהו רואה אותו.</span></div>
+    <div class="pq"><i>2</i><span><b>הכסף שהילד מרוויח שייך לילד.</b></span></div>
+    <div class="pq"><i>3</i><span><b>אין תגובות ואין הודעות.</b> רק לב ומחיאות כפיים.</span></div>
+    <div class="pq"><i>4</i><span><b>צוחקים על הטריק, לא על אנשים.</b> אין חיקויים של ילדים, מורים או אנשים פרטיים.</span></div>
+    <div class="pq"><i>5</i><span><b>פרודיה על המוצר, לא על הגוף.</b> בלי בגדי ים ובלי פוזות של דוגמנות, גם בפרסומות אופנה.</span></div>
+    <div class="pq"><i>6</i><span><b>אין פרסומות לאלכוהול, טבק, הימורים, היכרויות או נשק.</b></span></div>
+  </div>
+</section>
 <section class="scr" id="s-rules">
   <h2 style="font-size:28px;margin:6px 4px">הכללים של PIPPOP</h2>
   <ol class="rules">
@@ -468,11 +504,15 @@ $('#feed').onclick=e=>{
 };
 $('#sheetClose').onclick=()=>$('#sheet').hidden=true;
 $$('[data-ch]').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;$$('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#feed').scrollTo({top:0});feed()});
+function lesson(){const s=$('#pAd');if(!s.options.length||s.options.length!==ADS.length)s.innerHTML=ADS.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join('');showQ()}
+function showQ(){const n=esc((adName($('#pAd').value)||'').split(':')[0]);
+  $('#pQ').innerHTML=[['מה מוכרים לנו?',`מה ${n} באמת רוצים שנקנה?`],['למי זה מיועד?','מי בבית אמור לרצות את זה, ולמה?'],['מה הטריק?','מה הפרסומת מבטיחה שיקרה לנו אם נקנה?'],['איך הופכים את זה?','באיזה עולם של ילדים הטריק הזה נהיה מצחיק?']].map((q,i)=>`<div class="pq"><i>${i+1}</i><span><b>${q[0]}</b><input type="text" placeholder="${q[1]}" aria-label="${q[0]}"></span></div>`).join('')}
+$('#pAd').onchange=showQ;
 document.body.classList.add('onfeed');
 load();
 
 /* tabs */
-function go(t){document.body.classList.toggle('onfeed',t==='feed');$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===t)||b.setAttribute('aria-current',b.dataset.go===t?'page':''));$$('.tabs button').forEach(b=>{if(b.dataset.go===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+function go(t){document.body.classList.toggle('onfeed',t==='feed');if(t==='parents')lesson();$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===t)||b.setAttribute('aria-current',b.dataset.go===t?'page':''));$$('.tabs button').forEach(b=>{if(b.dataset.go===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(t==='make'&&!$('#done').hidden){$('#done').hidden=true;$('#mk').hidden=false;$('#steps').hidden=false;$('#mk').reset();st=0;show()}
   $('#chrome').hidden=(t==='feed');$('.foot').hidden=(t==='feed');scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});

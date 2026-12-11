@@ -283,7 +283,7 @@ async function me(){
   const mine=CLIPS.filter(c=>c.mine);
   $('#myList').innerHTML=mine.map(c=>`<div class="card row"><div><b>${esc(c.title)}</b><div class="note">${c.status==='live'?c.views+' צפיות · '+c.likes+' לייקים':'מוסתר עד בדיקה'}</div></div><button class="btn alt" data-del="${c.id}">מחיקה</button></div>`).join('')||'<p class="note">עוד לא העלית פרודיה.</p>';
 }
-$('#meSave').onclick=async()=>{try{await rpc('satire_me',{k:ME,new_name:$('#meName').value.slice(0,30)});await load()}catch(e){}};
+$('#meSave').onclick=async()=>{const b=$('#meSave');try{await rpc('satire_me',{k:ME,new_name:$('#meName').value.slice(0,30)});b.textContent='נשמר ✓';setTimeout(()=>b.textContent='שמירה',2500);await load()}catch(e){b.textContent='לא נשמר';setTimeout(()=>b.textContent='שמירה',2500)}};
 $('#myList').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='בטוח? לחיצה נוספת';return}
   try{await rpc('satire_remove',{k:ME,clip:b.dataset.del});CLIPS=CLIPS.filter(c=>c.id!==b.dataset.del);me();feed()}catch(x){}};
 $('#delAcc').onclick=async e=>{const b=e.target;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='בטוח? הכל יימחק. לחיצה נוספת';return}

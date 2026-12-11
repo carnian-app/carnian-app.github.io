@@ -106,9 +106,9 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 </style>
 <section class="scr on" id="s-feed">
   <div class="toptabs" role="group" aria-label="קבוצת גיל">
-    <button data-fage="0" aria-pressed="false">גמדונים 5–8</button>
-    <button data-fage="1" aria-pressed="true">9–12</button>
-    <button data-fage="2" aria-pressed="false">13–16</button>
+    <button data-ch="little" aria-pressed="false">קטנטנים 4–10</button>
+    <button data-ch="standup" aria-pressed="false">סטנדאפ</button>
+    <button data-ch="parody" aria-pressed="true">פרודיות</button>
   </div>
   <div class="feed" id="feed"></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="המבוגר המלווה">
@@ -211,7 +211,8 @@ textarea{min-height:140px;resize:vertical}
     <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
     <form id="mk" novalidate>
       <div data-st="0">
-        <label for="ageSel">קבוצת גיל</label><select id="ageSel"><option value="0">גמדונים 5–8 (ההורה מעלה)</option><option value="1" selected>9–12</option><option value="2">13–16</option></select>
+        <label for="chSel">מה מעלים?</label><select id="chSel"><option value="parody">פרודיה על פרסומת</option><option value="standup">סטנדאפ</option><option value="little">קטנטנים 4–10: סרטון חופשי</option></select>
+        <label for="ageSel">קבוצת גיל</label><select id="ageSel"><option value="0">4–8 (ההורה מעלה)</option><option value="1" selected>9–12</option><option value="2">13–16</option></select>
         <label for="team">שם הצוות</label><input type="text" id="team" maxlength="60" placeholder="למשל: צוות פופקורן">
         <label>מי עושה מה?</label>
         <div class="roles"><select aria-label="כותב"><option>כותב: אני</option><option>כותב: חבר</option></select><select aria-label="שחקן"><option>שחקן: אני</option><option>שחקן: חבר</option></select><select aria-label="צלם"><option>צלם: חבר</option><option>צלם: הורה</option></select><select aria-label="עורך"><option>עורך: אני</option><option>עורך: חבר</option></select></div>
@@ -319,7 +320,7 @@ const CLIPS=[[],[],[]];const URLS={};let ADS=[];const adName=id=>(ADS.find(a=>a.
 async function load(){
   try{
     ADS=await api('/rest/v1/kidpop_ad?select=id,title,link&order=created_at.desc&limit=300');
-    const rows=await api('/rest/v1/liliput_clip?select=id,age_group,team,title,mentor_note,likes,claps,path,ad_id&order=created_at.desc&limit=200');
+    const rows=await api('/rest/v1/liliput_clip?select=id,age_group,team,title,mentor_note,likes,claps,path,ad_id,channel&order=created_at.desc&limit=200');
     CLIPS.forEach(a=>a.length=0);rows.forEach(r=>CLIPS[r.age_group].push(r));
   }catch(e){$('#galNote').textContent='לא הצלחנו לטעון סרטונים. בדקו את החיבור לאינטרנט.'}
   ads();gal();feed();hall();
@@ -351,10 +352,10 @@ let age=1;
 function gal(){
   const list=CLIPS[age].filter(p=>p.likes<T);
   $('#galNote').textContent=list.length?`כל פרודיה שמגיעה ל-${T} לבבות עולה לפיד הראשי.`:'אין כרגע פרודיות שמחכות להצבעה בקבוצת הגיל הזו.';
-  $('#gallery').innerHTML=list.map((p,i)=>{const on=liked.has(p.id);return `<article class="card par"><div class="thumb" style="background:${COL[i%6]}">${esc(p.title)}</div><div><h3>${esc(p.title)}</h3><span class="note">${esc(p.team)}${p.ad_id?' · '+esc(adName(p.ad_id)):''}</span><p class="note" style="margin:6px 0 0">עוד ${Math.max(0,T-p.likes)} לבבות לפיד</p><button class="like" data-alike="${p.id}" aria-pressed="${on}">${on?'אהבתי':'לאהוב'} · ${p.likes}</button> <button class="like" data-watch="${esc(p.path)}">לצפות</button><video class="pv" playsinline controls hidden style="width:100%;border-radius:12px;margin-top:8px"></video></div></article>`}).join('');
+  $('#gallery').innerHTML=list.map((p,i)=>{const on=liked.has(p.id);return `<article class="card par"><div class="thumb" style="background:${COL[i%6]}">${esc(p.title)}</div><div><h3>${esc(p.title)}</h3><span class="note">${esc(p.team)} · ${esc(CHN[p.channel||'parody'])}${p.ad_id?' · '+esc(adName(p.ad_id)):''}</span><p class="note" style="margin:6px 0 0">עוד ${Math.max(0,T-p.likes)} לבבות לפיד</p><button class="like" data-alike="${p.id}" aria-pressed="${on}">${on?'אהבתי':'לאהוב'} · ${p.likes}</button> <button class="like" data-watch="${esc(p.path)}">לצפות</button><video class="pv" playsinline controls hidden style="width:100%;border-radius:12px;margin-top:8px"></video></div></article>`}).join('');
 }
 $('#gallery').onclick=async e=>{
-  const L=e.target.closest('[data-alike]');if(L){const id=L.dataset.alike,p=CLIPS[age].find(c=>c.id===id);const was=liked.has(id);was?liked.delete(id):liked.add(id);saveLiked();p.likes+=was?-1:1;react(id,was?'unlike':'like');gal();if(fage===age)feed();return}
+  const L=e.target.closest('[data-alike]');if(L){const id=L.dataset.alike,p=CLIPS[age].find(c=>c.id===id);const was=liked.has(id);was?liked.delete(id):liked.add(id);saveLiked();p.likes+=was?-1:1;react(id,was?'unlike':'like');gal();feed();return}
   const W=e.target.closest('[data-watch]');if(W){const v=W.parentNode.querySelector('video');v.hidden=false;try{if(!v.src)v.src=await videoUrl(W.dataset.watch);v.play().catch(()=>{})}catch(x){}}
 };
 
@@ -394,7 +395,7 @@ $('#back').onclick=()=>{if(st>0){st--;show()}};
 $('#vid').onchange=e=>{const f=e.target.files[0];if(!f)return;$('#vidInfo').textContent=f.size>31457280?`הסרטון גדול מדי (${(f.size/1048576).toFixed(1)}MB). המקסימום הוא 30MB.`:`נבחר: ${f.name} (${(f.size/1048576).toFixed(1)}MB)`};
 $('#mk').onsubmit=async e=>{e.preventDefault();const err=t=>$('#err').textContent=t;
   if(st===0&&!$('#team').value.trim())return err('תנו שם לצוות');
-  if(st===1&&!$('#idea').value.trim())return err('כתבו איזה טריק מצאתם');
+  if(st===1&&$('#chSel').value==='parody'&&!$('#idea').value.trim())return err('כתבו איזה טריק מצאתם');
   if(st===3){const f=$('#vid').files[0];if(!f)return err('בחרו סרטון');if(f.size>31457280)return err('הסרטון גדול מ-30MB');}
   if(st<4){st++;show();return}
   if($('#parent').value.trim().length<2||!$('#ok1').checked||!$('#ok2').checked)return err('צריך שם הורה ושני אישורים');
@@ -405,7 +406,7 @@ $('#mk').onsubmit=async e=>{e.preventDefault();const err=t=>$('#err').textConten
   try{
     await api('/storage/v1/object/liliput/'+path,{method:'POST',headers:{'Content-Type':type,'x-upsert':'false'},body:f});
     const w=$('#world').value.trim();
-    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),title:(w?'פרודיה: '+w:'פרודיה: '+adName($('#adSel').value)).slice(0,80),ad_id:$('#adSel').value||null,idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
+    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),...(()=>{const c=$('#chSel').value;return c==='parody'?{title:(w?'פרודיה: '+w:'פרודיה: '+adName($('#adSel').value)).slice(0,80),ad_id:$('#adSel').value||null,channel:c}:{title:(w||(c==='standup'?'סטנדאפ':'סרטון של קטנטנים')).slice(0,80),channel:c}})(),idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
     $('#mk').hidden=true;$('#steps').hidden=true;$('#done').hidden=false;
   }catch(x){$('#next').disabled=false;$('#next').textContent='שליחה';err('ההעלאה נכשלה. נסו שוב, או בדקו את החיבור. ('+String(x.message).slice(0,60)+')')}
 };
@@ -416,10 +417,10 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s
  clap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13l-2-2a1.5 1.5 0 0 1 2-2l5 5M10 9l-1-1a1.5 1.5 0 0 1 2-2l5 5a5 5 0 0 1-7 7l-4-4"/><path d="M15 3v2M19 5l-1.5 1.5M21 9h-2"/></svg>',
  mentor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
  tried:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};
-let fage=1;
+let ch='parody';let FEED=[];const CHN={parody:'פרודיות על פרסומות',standup:'סטנדאפ של ילדים',little:'ערוץ הקטנטנים 4–10'};
 function feed(){
-  const items=CLIPS[fage].filter(p=>p.likes>=T);
-  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ADS.length} פרסומות על המסך</span><h2 style="font-size:30px;margin:8px 0">כל פרסומת של הגדולים, בעולם שלכם</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="home">לבחור פרסומת</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
+  const items=FEED=CLIPS.flat().filter(p=>(p.channel||'parody')===ch&&p.likes>=T);
+  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'במה לסטנדאפ של ילדים':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
   $('#feed').innerHTML=week+items.map((p,i)=>{const on=liked.has(p.id);
    return `<div class="clip" data-id="${p.id}" data-path="${esc(p.path)}" style="background:${COL[i%6]}"><video loop playsinline muted preload="none"></video><button class="mute" data-mute>הפעלת קול</button><div class="shade"></div>
    <div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.team)}</p><p class="hash">${p.ad_id?'#'+esc(adName(p.ad_id)):'#PIPPOP'}</p></div>
@@ -434,13 +435,13 @@ function feed(){
 let io;function watch(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(async e=>{const v=e.target.querySelector('video');if(!v)return;
   if(e.isIntersecting){if(!v.src){try{v.src=await videoUrl(e.target.dataset.path)}catch(x){return}}v.play().catch(()=>{})}else v.pause()}),{threshold:.6});$$('.clip').forEach(c=>io.observe(c))}
 $('#feed').onclick=e=>{
-  const L=e.target.closest('[data-like]');if(L){const id=L.dataset.like,p=CLIPS[fage].find(c=>c.id===id);const was=liked.has(id);was?liked.delete(id):liked.add(id);saveLiked();p.likes+=was?-1:1;react(id,was?'unlike':'like');L.setAttribute('aria-pressed',!was);L.nextElementSibling.textContent=p.likes;gal();return}
-  const C=e.target.closest('[data-clap]');if(C){const p=CLIPS[fage].find(c=>c.id===C.dataset.clap);p.claps++;react(p.id,'clap');C.nextElementSibling.textContent=p.claps;C.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],250);return}
-  const M=e.target.closest('[data-mentor]');if(M){$('#sheetText').textContent=CLIPS[fage].filter(p=>p.likes>=T)[+M.dataset.mentor].mentor_note;$('#sheet').hidden=false;return}
+  const L=e.target.closest('[data-like]');if(L){const id=L.dataset.like,p=CLIPS.flat().find(c=>c.id===id);const was=liked.has(id);was?liked.delete(id):liked.add(id);saveLiked();p.likes+=was?-1:1;react(id,was?'unlike':'like');L.setAttribute('aria-pressed',!was);L.nextElementSibling.textContent=p.likes;gal();return}
+  const C=e.target.closest('[data-clap]');if(C){const p=CLIPS.flat().find(c=>c.id===C.dataset.clap);p.claps++;react(p.id,'clap');C.nextElementSibling.textContent=p.claps;C.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],250);return}
+  const M=e.target.closest('[data-mentor]');if(M){$('#sheetText').textContent=FEED[+M.dataset.mentor].mentor_note;$('#sheet').hidden=false;return}
   const U=e.target.closest('[data-mute]');if(U){const v=U.parentNode.querySelector('video');v.muted=!v.muted;U.textContent=v.muted?'הפעלת קול':'השתקה';}
 };
 $('#sheetClose').onclick=()=>$('#sheet').hidden=true;
-$$('[data-fage]').forEach(b=>b.onclick=()=>{fage=+b.dataset.fage;$$('[data-fage]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#feed').scrollTo({top:0});feed()});
+$$('[data-ch]').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;$$('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#feed').scrollTo({top:0});feed()});
 load();
 
 /* tabs */

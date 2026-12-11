@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PIPPOP · אישורים</title>
+<style>
+body{margin:0;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;background:#000;padding:14px 16px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;z-index:2}
+h1{margin:0;font-size:20px}h1 b{color:#fe2c55}
+main{padding:12px 14px 60px;max-width:560px;margin:auto}
+.card{background:#121212;border:1px solid #2a2a2a;border-radius:16px;padding:12px;margin:0 0 14px}
+video{width:100%;max-height:70vh;border-radius:12px;background:#222}
+.tag{display:inline-block;background:#25f4ee;color:#000;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.muted{color:#aaa;font-size:14px}
+input,textarea{width:100%;box-sizing:border-box;background:#1d1d1d;color:#fff;border:1px solid #333;border-radius:12px;padding:10px;font:inherit}
+.row{display:flex;gap:10px;margin-top:10px}
+button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.ok{background:#fe2c55;color:#fff}.no{background:#2a2a2a;color:#fff}
+h2{font-size:17px;margin:18px 0 10px}
+#msg{min-height:22px;color:#25f4ee}
+</style>
+</head>
+<body>
+<header><h1><b>PIPPOP</b> · אישורים</h1><button class="no" id="out" style="flex:0;padding:8px 12px">יציאה</button></header>
+<main>
+<section id="login" hidden>
+  <p>הקוד נשמר רק בטלפון הזה.</p>
+  <input id="code" type="password" autocomplete="current-password" aria-label="קוד מנהל">
+  <div class="row"><button class="ok" id="go">כניסה</button></div>
+</section>
+<p id="msg" role="status"></p>
+<section id="list"></section>
+</main>
+<script>
+const FN='https://tlvugvpvoenhzdheutxi.supabase.co/functions/v1/pippop-admin';
+const CH={parody:'פרודיה לפרסומת',standup:'קומדי סטור',little:'קטנטנים 4–10'},AGE=['4–8','9–12','13–16'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let code='';try{code=localStorage.getItem('pip_admin')||''}catch(e){}
+async function call(body){const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json','x-admin-code':code},body:JSON.stringify(body)});
+  if(r.status===401){try{localStorage.removeItem('pip_admin')}catch(e){}code='';show();throw new Error('קוד שגוי')}
+  const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function show(){$('#login').hidden=!!code;$('#out').hidden=!code;if(!code)$('#list').innerHTML=''}
+$('#go').onclick=()=>{code=$('#code').value.trim();try{localStorage.setItem('pip_admin',code)}catch(e){}show();load()};
+$('#out').onclick=()=>{try{localStorage.removeItem('pip_admin')}catch(e){}code='';show()};
+async function load(){if(!code)return;$('#msg').textContent='טוען…';
+  try{const d=await call({action:'list'});
+    $('#msg').textContent=d.clips.length+d.ads.length?'':'אין כרגע מה לאשר.';
+    $('#list').innerHTML=(d.clips.length?'<h2>סרטונים שמחכים ('+d.clips.length+')</h2>':'')+d.clips.map(c=>`<div class="card" data-k="clip" data-id="${c.id}">
+      ${c.url?`<video src="${esc(c.url)}" controls playsinline preload="metadata"></video>`:'<p class="muted">הסרטון לא נטען</p>'}
+      <p><span class="tag">${esc(CH[c.channel]||c.channel)}</span> <b>${esc(c.title)}</b></p>
+      <p class="muted">צוות: ${esc(c.team)} · גיל ${esc(AGE[c.age_group])} · הורה: ${esc(c.parent_name)} · הסכמת הורה: ${c.consent?'כן':'לא'}<br>${new Date(c.created_at).toLocaleString('he-IL')}</p>
+      ${c.idea?`<p>${esc(c.idea)}</p>`:''}
+      <textarea rows="2" maxlength="300" placeholder="הערת המלווה (רשות, תוצג לצופים)"></textarea>
+      <div class="row"><button class="ok" data-s="approved">לאשר</button><button class="no" data-s="rejected">לדחות</button></div></div>`).join('')
+    +(d.ads.length?'<h2>פרסומות שהציעו ('+d.ads.length+')</h2>':'')+d.ads.map(a=>`<div class="card" data-k="ad" data-id="${a.id}"><b>${esc(a.title)}</b>
+      ${a.link?`<p class="muted" dir="ltr">${esc(a.link)}</p>`:''}<div class="row"><button class="ok" data-s="approved">לאשר</button><button class="no" data-s="rejected">לדחות</button></div></div>`).join('');
+  }catch(e){$('#msg').textContent=e.message}}
+$('#list').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const card=b.closest('.card');
+  card.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{const t=card.querySelector('textarea');const r=await call({action:card.dataset.k,id:card.dataset.id,status:b.dataset.s,note:t?t.value:''});
+    card.outerHTML=`<p class="muted">${b.dataset.s==='approved'?'אושר ✓':'נדחה'}${r.ok?'':' (כבר טופל)'}</p>`}
+  catch(x){$('#msg').textContent=x.message;card.querySelectorAll('button').forEach(y=>y.disabled=false)}};
+show();load();
+</script>
+</body>
+</html>

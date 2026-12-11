@@ -73,6 +73,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .par{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
 .thumb{width:96px;height:96px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;text-align:center;line-height:1.1;padding:6px}
 .par h3{font-size:19px}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.ad h3{font-size:19px}.ad .row{gap:6px}.ad .btn{min-height:44px;padding:8px 14px}
 .mentor{margin:8px 0 0;padding:10px 12px;background:var(--bg);border-radius:14px;font-size:15px}
 .mentor b{color:var(--blue)}
 .like{margin-top:8px;border:2px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700}
@@ -118,14 +119,23 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 </section>
 <section class="scr" id="s-home">
   <div class="card week">
-    <span class="tag">פרסומת השבוע</span>
-    <h2 id="wkTitle">"צוברים נקודות וטסים"</h2>
-    <p id="wkDesc" style="margin:0">קמפיין של כרטיס אשראי: מוציאים כסף, צוברים נקודות, ומקבלים טיסה. איך זה נראה בעולם שלכם?</p>
+    <span class="tag">כל הפרסומות שבטלוויזיה</span>
+    <h2>בוחרים פרסומת ועושים לה פרודיה</h2>
+    <p style="margin:0">כל פרסומת שרצה עכשיו בטלוויזיה או ברשת של המבוגרים יכולה להיכנס לכאן. לא מצאתם אותה ברשימה? הציעו אותה.</p>
     <div class="count" aria-live="polite"><div><b id="cd-d">0</b><span>ימים</span></div><div><b id="cd-h">0</b><span>שעות</span></div><div><b id="cd-m">0</b><span>דקות</span></div></div>
-    <p class="note" style="margin:0 0 12px">ההגשות נסגרות ביום חמישי ב-18:00, והקרנה חיה מתחילה מיד אחר כך.</p>
-    <div class="row"><button class="btn" data-go="make">ליצור פרודיה</button><button class="btn alt" data-go="spy">לחקור את הפרסומת</button></div>
+    <p class="note" style="margin:0">עד ערב ההקרנה החי, ביום חמישי ב-18:00.</p>
   </div>
-  <h2 style="font-size:24px;margin:22px 4px 0" id="galTitle">הפרודיות של השבוע</h2>
+  <div id="ads"></div>
+  <form class="card" id="sug" novalidate>
+    <h3 style="font-size:20px">הצעת פרסומת חדשה</h3>
+    <label for="sugT">איזו פרסומת? (מותג ומה קורה בה)</label>
+    <input type="text" id="sugT" maxlength="90" placeholder="למשל: חטיף שוקולד, כולם רוקדים במעלית">
+    <label for="sugL">קישור לפרסומת ביוטיוב (לא חובה)</label>
+    <input type="text" id="sugL" maxlength="300" dir="ltr" placeholder="https://www.youtube.com/...">
+    <p class="err" id="sugErr" aria-live="polite"></p>
+    <button class="btn">להציע</button>
+  </form>
+  <h2 style="font-size:24px;margin:22px 4px 0" id="galTitle">הפרודיות</h2>
   <p class="note" style="margin:2px 4px" id="galNote"></p>
   <div id="gallery"></div>
   <button class="btn alt" data-go="rules" style="width:100%;margin:8px 0">הכללים של KIDPOP</button>
@@ -207,6 +217,7 @@ textarea{min-height:140px;resize:vertical}
         <div class="roles"><select aria-label="כותב"><option>כותב: אני</option><option>כותב: חבר</option></select><select aria-label="שחקן"><option>שחקן: אני</option><option>שחקן: חבר</option></select><select aria-label="צלם"><option>צלם: חבר</option><option>צלם: הורה</option></select><select aria-label="עורך"><option>עורך: אני</option><option>עורך: חבר</option></select></div>
       </div>
       <div data-st="1" hidden>
+        <label for="adSel">על איזו פרסומת הפרודיה?</label><select id="adSel"></select>
         <label for="idea">הטריק שמצאתם בפרסומת, ואיך תהפכו אותו</label>
         <input type="text" id="idea" placeholder="למשל: הנקודות גורמות לך לעשות יותר">
         <label for="world">לאיזה עולם אתם לוקחים את זה?</label>
@@ -274,7 +285,7 @@ textarea{min-height:140px;resize:vertical}
 </div>
 <nav class="tabs" aria-label="ניווט"><div>
   <button data-go="feed" aria-current="page">בית</button>
-  <button data-go="home">השבוע</button>
+  <button data-go="home">פרסומות</button>
   <button data-go="make" aria-label="יצירת פרודיה" style="flex:.8"><span style="display:inline-grid;place-items:center;width:52px;height:36px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:26px;font-weight:900">+</span></button>
   <button data-go="spy">בלש</button>
   <button data-go="stage">במה</button>
@@ -303,13 +314,14 @@ const SB='https://tlvugvpvoenhzdheutxi.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsdnVndnB2b2VuaHpkaGV1dHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NzEyODksImV4cCI6MjEwNTE0NzI4OX0.K_oXAmASffRiFZH9iLKJO3E8FK-IGKpBzDw89cH-ubU';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 async function api(path,opt={}){const r=await fetch(SB+path,{...opt,headers:{...H,...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));const t=await r.text();return t?JSON.parse(t):null}
-const CLIPS=[[],[],[]];const URLS={};
+const CLIPS=[[],[],[]];const URLS={};let ADS=[];const adName=id=>(ADS.find(a=>a.id===id)||{}).title||'';
 async function load(){
   try{
-    const rows=await api('/rest/v1/liliput_clip?select=id,age_group,team,title,mentor_note,likes,claps,path&order=created_at.desc&limit=200');
+    ADS=await api('/rest/v1/kidpop_ad?select=id,title,link&order=created_at.desc&limit=300');
+    const rows=await api('/rest/v1/liliput_clip?select=id,age_group,team,title,mentor_note,likes,claps,path,ad_id&order=created_at.desc&limit=200');
     CLIPS.forEach(a=>a.length=0);rows.forEach(r=>CLIPS[r.age_group].push(r));
   }catch(e){$('#galNote').textContent='לא הצלחנו לטעון סרטונים. בדקו את החיבור לאינטרנט.'}
-  gal();feed();hall();
+  ads();gal();feed();hall();
 }
 async function videoUrl(path){
   if(URLS[path])return URLS[path];
@@ -320,12 +332,25 @@ function react(id,kind){api('/rest/v1/rpc/liliput_react',{method:'POST',headers:
 const liked=new Set();try{JSON.parse(localStorage.getItem('lili_liked')||'[]').forEach(x=>liked.add(x))}catch(e){}
 function saveLiked(){try{localStorage.setItem('lili_liked',JSON.stringify([...liked]))}catch(e){}}
 
-/* ages + week gallery */
+/* ads list */
+let pickAd='';
+function ads(){
+  const cnt=id=>CLIPS.flat().filter(c=>c.ad_id===id).length;
+  $('#ads').innerHTML=ADS.map(a=>`<div class="card ad"><div><h3>${esc(a.title)}</h3><span class="note">${cnt(a.id)} פרודיות</span>${a.link?` · <a href="${esc(a.link)}" class="note" target="_blank" rel="noopener">לפרסומת המקורית</a>`:''}</div><div class="row"><button class="btn" data-pick="${a.id}">פרודיה</button></div></div>`).join('')||'<p class="note">טוען פרסומות…</p>';
+  $('#adSel').innerHTML=ADS.map(a=>`<option value="${a.id}"${a.id===pickAd?' selected':''}>${esc(a.title)}</option>`).join('');
+}
+$('#ads').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;pickAd=b.dataset.pick;ads();go('make')};
+$('#sug').onsubmit=async e=>{e.preventDefault();const t=$('#sugT').value.trim(),l=$('#sugL').value.trim();
+  if(t.length<3)return $('#sugErr').textContent='כתבו לפחות כמה מילים';
+  if(l&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(l))return $('#sugErr').textContent='רק קישור ליוטיוב';
+  try{await api('/rest/v1/kidpop_ad',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(l?{title:t,link:l}:{title:t})});$('#sug').reset();$('#sugErr').textContent='תודה! הצוות יבדוק ויוסיף לרשימה.'}catch(x){$('#sugErr').textContent='לא נשלח. נסו שוב.'}};
+
+/* ages + gallery */
 let age=1;
 function gal(){
   const list=CLIPS[age];
   $('#galNote').textContent=list.length?'':'עוד אין סרטונים מאושרים בקבוצת הגיל הזו. היו הראשונים!';
-  $('#gallery').innerHTML=list.map((p,i)=>`<article class="card par"><div class="thumb" style="background:${COL[i%6]}">${esc(p.title)}</div><div><h3>${esc(p.title)}</h3><span class="note">${esc(p.team)}</span>${p.mentor_note?`<p class="mentor"><b>המבוגר המלווה:</b> ${esc(p.mentor_note)}</p>`:''}<p class="note" style="margin:6px 0 0">${p.likes+(liked.has(p.id)?0:0)} לבבות · ${p.claps} מחיאות</p></div></article>`).join('');
+  $('#gallery').innerHTML=list.map((p,i)=>`<article class="card par"><div class="thumb" style="background:${COL[i%6]}">${esc(p.title)}</div><div><h3>${esc(p.title)}</h3><span class="note">${esc(p.team)}${p.ad_id?' · '+esc(adName(p.ad_id)):''}</span>${p.mentor_note?`<p class="mentor"><b>המבוגר המלווה:</b> ${esc(p.mentor_note)}</p>`:''}<p class="note" style="margin:6px 0 0">${p.likes+(liked.has(p.id)?0:0)} לבבות · ${p.claps} מחיאות</p></div></article>`).join('');
 }
 $$('.chip').forEach(b=>b.onclick=()=>{age=+b.dataset.age;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));gal()});
 
@@ -350,7 +375,7 @@ $('#hall').innerHTML=Array.from({length:200},()=>'<i class="seat"></i>').join(''
 function hall(){
   const all=CLIPS.flat(),seats=$$('.seat');seats.forEach((s,i)=>s.classList.toggle('lit',i<all.length));
   const t=nextThu();let m=t.getHours()*60+t.getMinutes()+5;
-  const rows=[['18:00','פתיחה: פרסומת השבוע']].concat(all.slice(0,8).map(c=>{const r=[String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),c.team+' · '+c.title];m+=3;return r}));
+  const rows=[['18:00','פתיחה: הפרסומות של השבוע']].concat(all.slice(0,8).map(c=>{const r=[String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),c.team+' · '+c.title];m+=3;return r}));
   $('#lineup').innerHTML=rows.map(r=>`<li><time>${r[0]}</time><span>${esc(r[1])}</span></li>`).join('')+(all.length?'':'<li><span>עוד אין סרטונים מאושרים לערב הזה.</span></li>');
 }
 let claps=0,ct;
@@ -374,7 +399,7 @@ $('#mk').onsubmit=async e=>{e.preventDefault();const err=t=>$('#err').textConten
   try{
     await api('/storage/v1/object/liliput/'+path,{method:'POST',headers:{'Content-Type':type,'x-upsert':'false'},body:f});
     const w=$('#world').value.trim();
-    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),title:(w?'פרודיה: '+w:'פרודיה על פרסומת השבוע').slice(0,80),idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
+    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),title:(w?'פרודיה: '+w:'פרודיה: '+adName($('#adSel').value)).slice(0,80),ad_id:$('#adSel').value||null,idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
     $('#mk').hidden=true;$('#steps').hidden=true;$('#done').hidden=false;
   }catch(x){$('#next').disabled=false;$('#next').textContent='שליחה';err('ההעלאה נכשלה. נסו שוב, או בדקו את החיבור. ('+String(x.message).slice(0,60)+')')}
 };
@@ -388,10 +413,10 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s
 let fage=1;
 function feed(){
   const items=CLIPS[fage];
-  const week=`<div class="clip weekclip"><div class="card"><span class="tag">פרסומת השבוע</span><h2 style="font-size:30px;margin:8px 0">"צוברים נקודות וטסים"</h2><p style="margin:0 0 14px">קמפיין של כרטיס אשראי. ${items.length?'החליקו למעלה כדי לראות את הפרודיות, או צרו אחת בעצמכם.':'עוד אין פרודיות מאושרות בקבוצת הגיל הזו. היו הראשונים!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="make">ליצור פרודיה</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
+  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ADS.length} פרסומות על המסך</span><h2 style="font-size:30px;margin:8px 0">כל פרסומת של הגדולים, בעולם שלכם</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אין פרודיות מאושרות בקבוצת הגיל הזו. היו הראשונים!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="home">לבחור פרסומת</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
   $('#feed').innerHTML=week+items.map((p,i)=>{const on=liked.has(p.id);
    return `<div class="clip" data-id="${p.id}" data-path="${esc(p.path)}" style="background:${COL[i%6]}"><video loop playsinline muted preload="none"></video><button class="mute" data-mute>הפעלת קול</button><div class="shade"></div>
-   <div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.team)}</p><p class="hash">#פרסומת_השבוע</p></div>
+   <div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.team)}</p><p class="hash">${p.ad_id?'#'+esc(adName(p.ad_id)):'#KIDPOP'}</p></div>
    <div class="acts">
     <div><button class="act" data-like="${p.id}" aria-pressed="${on}" aria-label="לאהוב">${ICON.heart}</button><small>${p.likes}</small></div>
     <div><button class="act" data-clap="${p.id}" aria-label="מחיאות כפיים">${ICON.clap}</button><small>${p.claps}</small></div>

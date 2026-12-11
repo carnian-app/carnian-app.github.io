@@ -118,9 +118,10 @@ body.onfeed .tabs button span{background:#fff!important;color:#000!important;box
 </style>
 <section class="scr on" id="s-feed">
   <div class="toptabs" role="group" aria-label="קבוצת גיל">
+    <button data-ch="all" aria-pressed="true">הכל</button>
     <button data-ch="little" aria-pressed="false">קטנטנים 4–10</button>
     <button data-ch="standup" aria-pressed="false">קומדי סטור</button>
-    <button data-ch="parody" aria-pressed="true">פרודיות לפרסומות</button>
+    <button data-ch="parody" aria-pressed="false">פרודיות לפרסומות</button>
   </div>
   <div class="feed" id="feed"></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="המבוגר המלווה">
@@ -429,13 +430,13 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s
  clap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13l-2-2a1.5 1.5 0 0 1 2-2l5 5M10 9l-1-1a1.5 1.5 0 0 1 2-2l5 5a5 5 0 0 1-7 7l-4-4"/><path d="M15 3v2M19 5l-1.5 1.5M21 9h-2"/></svg>',
  mentor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
  tried:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};
-let ch='parody';let FEED=[];const CHN={parody:'פרודיות על פרסומות',standup:'קומדי סטור: סטנדאפ, חיקויים, שירים, תוכניות',little:'ערוץ הקטנטנים 4–10'};
+let ch='all';let FEED=[];const CHN={all:'הכל מהכל',parody:'פרודיות על פרסומות',standup:'קומדי סטור: סטנדאפ, חיקויים, שירים, תוכניות',little:'ערוץ הקטנטנים 4–10'};
 function feed(){
-  const items=FEED=CLIPS.flat().filter(p=>(p.channel||'parody')===ch).sort((a,b)=>(b.likes>=T)-(a.likes>=T)||b.likes-a.likes);const fa=items.findIndex(p=>p.likes<T);
+  const items=FEED=CLIPS.flat().filter(p=>ch==='all'||(p.channel||'parody')===ch).sort((a,b)=>(b.likes>=T)-(a.likes>=T)||b.likes-a.likes);const fa=items.findIndex(p=>p.likes<T);
   const ARENA=`<div class="clip weekclip"><div class="card"><span class="tag">הזירה</span><h2 style="font-size:30px;margin:8px 0">הלייקים מחליטים</h2><p style="margin:0">מכאן והלאה סרטונים חדשים. כל סרטון שמגיע ל-${T} לבבות עולה לראש הפיד. גללו ותנו לייק.</p></div></div>`;
-  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'קומדי סטור של ילדים: סטנדאפ, חיקויים, שירים ותוכניות':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
+  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='all'?'הכל מהכל: פרודיות, קומדי סטור וקטנטנים':ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'קומדי סטור של ילדים: סטנדאפ, חיקויים, שירים ותוכניות':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
   const yt=l=>{const m=/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/.exec(l||'');return m?m[1]:''};
-  const adc=ch!=='parody'?'':ADS.map((a,i)=>{const y=yt(a.link);return `<div class="clip adclip" style="background:${COL[(i+2)%6]}">${y?`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${y}?playsinline=1&rel=0" title="${esc(a.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="adbig"><span dir="ltr">AD</span><h2>${esc(a.title)}</h2><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.title.split(':')[0]+' פרסומת')}" target="_blank" rel="noopener">לראות את הפרסומת</a></div>`}
+  const adc=ch!=='parody'&&ch!=='all'?'':ADS.map((a,i)=>{const y=yt(a.link);return `<div class="clip adclip" style="background:${COL[(i+2)%6]}">${y?`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${y}?playsinline=1&rel=0" title="${esc(a.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="adbig"><span dir="ltr">AD</span><h2>${esc(a.title)}</h2><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.title.split(':')[0]+' פרסומת')}" target="_blank" rel="noopener">לראות את הפרסומת</a></div>`}
    <div class="meta"><p class="hash">#פרסומת_של_הגדולים</p><h3>${esc(a.title)}</h3></div>
    <div class="acts"><div><button class="act" data-pickad="${a.id}" aria-label="לעשות פרודיה על הפרסומת">${ICON.tried}</button><small>פרודיה</small></div></div></div>`}).join('');
   $('#feed').innerHTML=week+items.map((p,i)=>{const on=liked.has(p.id);

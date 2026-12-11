@@ -103,6 +103,18 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .weekclip{display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#ffb400,#ff5a5f)}
 .weekclip .card{color:var(--ink);max-width:420px}
 .mute{position:absolute;top:64px;left:14px;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700}
+.adclip iframe{position:absolute;left:0;width:100%;top:50%;transform:translateY(-60%);aspect-ratio:16/9;border:0;background:#000}
+.adbig{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px 90px 120px 24px}
+.adbig span{font:900 56px/1 Heebo,Arial,sans-serif;letter-spacing:2px;text-shadow:3px 3px 0 #25f4ee,-3px -3px 0 #fe2c55}
+.adbig h2{font-size:28px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.adbig a{background:#fff;color:#000;border-radius:999px;padding:10px 20px;font-weight:800;text-decoration:none}
+.weekclip{background:#000}.weekclip .card{background:#161616;color:#fff;box-shadow:none;border:1px solid #2a2a2a}
+.weekclip .card .tag{background:#fe2c55}
+body.onfeed{background:#000}
+body.onfeed .tabs{background:#000;border-top:1px solid #222}
+body.onfeed .tabs button{color:#9a9a9a}
+body.onfeed .tabs button[aria-current=page]{color:#fff;background:none}
+body.onfeed .tabs button span{background:#fff!important;color:#000!important;box-shadow:-4px 0 0 #25f4ee,4px 0 0 #fe2c55}
 </style>
 <section class="scr on" id="s-feed">
   <div class="toptabs" role="group" aria-label="קבוצת גיל">
@@ -421,6 +433,10 @@ let ch='parody';let FEED=[];const CHN={parody:'פרודיות על פרסומו�
 function feed(){
   const items=FEED=CLIPS.flat().filter(p=>(p.channel||'parody')===ch&&p.likes>=T);
   const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'קומדי סטור של ילדים: סטנדאפ, חיקויים, שירים ותוכניות':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
+  const yt=l=>{const m=/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/.exec(l||'');return m?m[1]:''};
+  const adc=ch!=='parody'?'':ADS.map((a,i)=>{const y=yt(a.link);return `<div class="clip adclip" style="background:${COL[(i+2)%6]}">${y?`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${y}?playsinline=1&rel=0" title="${esc(a.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="adbig"><span dir="ltr">AD</span><h2>${esc(a.title)}</h2><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.title.split(':')[0]+' פרסומת')}" target="_blank" rel="noopener">לראות את הפרסומת</a></div>`}
+   <div class="meta"><p class="hash">#פרסומת_של_הגדולים</p><h3>${esc(a.title)}</h3></div>
+   <div class="acts"><div><button class="act" data-pickad="${a.id}" aria-label="לעשות פרודיה על הפרסומת">${ICON.tried}</button><small>פרודיה</small></div></div></div>`}).join('');
   $('#feed').innerHTML=week+items.map((p,i)=>{const on=liked.has(p.id);
    return `<div class="clip" data-id="${p.id}" data-path="${esc(p.path)}" style="background:${COL[i%6]}"><video loop playsinline muted preload="none"></video><button class="mute" data-mute>הפעלת קול</button><div class="shade"></div>
    <div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.team)}</p><p class="hash">${p.ad_id?'#'+esc(adName(p.ad_id)):'#PIPPOP'}</p></div>
@@ -429,12 +445,13 @@ function feed(){
     <div><button class="act" data-clap="${p.id}" aria-label="מחיאות כפיים">${ICON.clap}</button><small>${p.claps}</small></div>
     ${p.mentor_note?`<div><button class="act" data-mentor="${i}" aria-label="המבוגר המלווה">${ICON.mentor}</button><small>מלווה</small></div>`:''}
     <div><button class="act" data-go="make" aria-label="ניסיתי גם">${ICON.tried}</button><small>ניסיתי גם</small></div>
-   </div></div>`}).join('');
+   </div></div>`}).join('')+adc;
   watch();
 }
 let io;function watch(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(async e=>{const v=e.target.querySelector('video');if(!v)return;
   if(e.isIntersecting){if(!v.src){try{v.src=await videoUrl(e.target.dataset.path)}catch(x){return}}v.play().catch(()=>{})}else v.pause()}),{threshold:.6});$$('.clip').forEach(c=>io.observe(c))}
 $('#feed').onclick=e=>{
+  const P=e.target.closest('[data-pickad]');if(P){pickAd=P.dataset.pickad;ads();$('#chSel').value='parody';go('make');return}
   const L=e.target.closest('[data-like]');if(L){const id=L.dataset.like,p=CLIPS.flat().find(c=>c.id===id);const was=liked.has(id);was?liked.delete(id):liked.add(id);saveLiked();p.likes+=was?-1:1;react(id,was?'unlike':'like');L.setAttribute('aria-pressed',!was);L.nextElementSibling.textContent=p.likes;gal();return}
   const C=e.target.closest('[data-clap]');if(C){const p=CLIPS.flat().find(c=>c.id===C.dataset.clap);p.claps++;react(p.id,'clap');C.nextElementSibling.textContent=p.claps;C.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],250);return}
   const M=e.target.closest('[data-mentor]');if(M){$('#sheetText').textContent=FEED[+M.dataset.mentor].mentor_note;$('#sheet').hidden=false;return}
@@ -442,10 +459,11 @@ $('#feed').onclick=e=>{
 };
 $('#sheetClose').onclick=()=>$('#sheet').hidden=true;
 $$('[data-ch]').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;$$('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#feed').scrollTo({top:0});feed()});
+document.body.classList.add('onfeed');
 load();
 
 /* tabs */
-function go(t){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===t)||b.setAttribute('aria-current',b.dataset.go===t?'page':''));$$('.tabs button').forEach(b=>{if(b.dataset.go===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+function go(t){document.body.classList.toggle('onfeed',t==='feed');$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===t)||b.setAttribute('aria-current',b.dataset.go===t?'page':''));$$('.tabs button').forEach(b=>{if(b.dataset.go===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(t==='make'&&!$('#done').hidden){$('#done').hidden=true;$('#mk').hidden=false;$('#steps').hidden=false;$('#mk').reset();st=0;show()}
   $('#chrome').hidden=(t==='feed');$('.foot').hidden=(t==='feed');scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});

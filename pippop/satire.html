@@ -98,13 +98,30 @@ progress{width:100%;height:10px}
 
 <section class="scr" id="s-ads"><div class="page" style="padding-top:64px">
   <h2>מותגים</h2>
-  <p class="note">כל מותג שמכניס פרסומת משתתף בחגיגה. רק על מותג שאישר מותר לרכוב במפורש. בלי מותג בכלל, הכל פתוח: פרסומות לדברים שלא מוכרים.</p>
-  <div id="weekBox"></div>
-  <h3>משתתפים בחגיגה</h3><div id="inList"></div>
-  <h3>לא משתתפים</h3><div id="outList"></div>
-  <div class="card"><b>מפרסמים? מכניסים פרסומת בחינם</b><p class="note">שולחים לנו את הפרסומת שלכם, ומקבלים את כל הפרודיות של הקהל עליה. בשליחה אתם מאשרים: "אנחנו מכניסים את הפרסומת שלנו ל-PIPPOP ומסכימים לפרודיה וסאטירה עליה, לפי כללי PIPPOP." המותג עולה ללוח "משתתפים בחגיגה" עם תג ✓.</p>
-  <a class="btn" style="display:inline-block;text-decoration:none" href="mailto:jalivald2@gmail.com?subject=PIPPOP%20-%20%D7%94%D7%9B%D7%A0%D7%A1%D7%AA%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA&body=%D7%A9%D7%9D%20%D7%94%D7%9E%D7%95%D7%AA%D7%92%3A%0A%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%9C%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%3A%0A%0A%D7%90%D7%A0%D7%97%D7%A0%D7%95%20%D7%9E%D7%9B%D7%A0%D7%99%D7%A1%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A8%D7%A1%D7%95%D7%9E%D7%AA%20%D7%A9%D7%9C%D7%A0%D7%95%20%D7%9C-PIPPOP%20%D7%95%D7%9E%D7%A1%D7%9B%D7%99%D7%9E%D7%99%D7%9D%20%D7%9C%D7%A4%D7%A8%D7%95%D7%93%D7%99%D7%94%20%D7%95%D7%A1%D7%90%D7%98%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%94%2C%20%D7%9C%D7%A4%D7%99%20%D7%9B%D7%9C%D7%9C%D7%99%20PIPPOP.">להכניס פרסומת</a></div>
+  <div class="row" style="gap:8px;margin-bottom:10px"><button class="btn" id="tabC" aria-pressed="true">אני יוצר</button><button class="btn alt" id="tabA" aria-pressed="false">אני מפרסם</button></div>
+  <div id="paneC">
+    <p class="note">כל מותג שמכניס בעצמו את הפרסומת שלו משתתף בחגיגה. רק על מותג משתתף מותר לרכוב במפורש. בלי מותג בכלל, הכל פתוח: פרסומות לדברים שלא מוכרים.</p>
+    <div id="weekBox"></div>
+    <h3>משתתפים בחגיגה</h3><div id="inList"></div>
+    <h3>בחרו שלא להשתתף</h3><div id="outList"></div>
+  </div>
+  <div id="paneA" hidden>
+    <div class="card"><b>PIPPOP למפרסמים · בחינם</b><p class="note">מכניסים את הפרסומת שלכם, והקהל יוצר עליה פרודיות. כל יצירה מחזירה תשומת לב לפרסומת המקורית. בלי עלות, בלי התחייבות, ואפשר לצאת בכל רגע.</p></div>
+    <label for="aName">שם המותג</label><input type="text" id="aName" maxlength="60">
+    <label for="aContact">שם איש הקשר</label><input type="text" id="aContact" maxlength="60">
+    <label for="aEmail">מייל בחברה (בדומיין של המותג)</label><input type="email" id="aEmail" maxlength="120" dir="ltr">
+    <label for="aTitle">שם הפרסומת</label><input type="text" id="aTitle" maxlength="80">
+    <label for="aFile">הפרסומת המקורית (עד 50MB)</label><input type="file" id="aFile" accept="video/mp4,video/webm,video/quicktime">
+    <label style="font-weight:400"><input type="checkbox" id="aOk"> אני מוסמך/ת לפעול בשם המותג. אנחנו מכניסים את הפרסומת שלנו ל-PIPPOP, מסכימים לפרודיה וסאטירה עליה לפי כללי PIPPOP, ומסכימים שהמותג יוצג בלוח המשתתפים.</label>
+    <progress id="aProg" value="0" max="1" hidden></progress>
+    <p class="err" id="aErr" aria-live="polite"></p>
+    <button class="btn" id="aGo" style="width:100%">להכניס את הפרסומת</button>
+    <p class="note">המותג עולה מיד עם התג "ממתין לאימות". אחרי שנוודא שהמייל שייך למותג, יופיע ✓. המייל לא מוצג לאף אחד.</p>
+    <h3>המותגים שלי</h3><div id="myBrands"></div>
+  </div>
 </div></section>
+
+<div class="gate" id="player" hidden style="place-items:center"><div style="width:100%;max-width:480px"><video id="pv" controls playsinline style="width:100%;max-height:75vh;background:#000;border-radius:14px"></video><p id="pvT" style="text-align:center"></p><button class="btn alt" id="pvX" style="width:100%">סגירה</button></div></div>
 
 <section class="scr" id="s-make"><div class="page" style="padding-top:64px">
   <h2>פרודיה חדשה</h2>
@@ -223,12 +240,35 @@ $$('[data-seg]').forEach(b=>b.onclick=()=>{seg=b.dataset.seg;$$('[data-seg]').fo
 
 function ads(){
   const cnt=id=>CLIPS.filter(c=>c.brand_id===id&&c.status==='live').length,IN=ADS.filter(a=>a.status==='in'),OUT=ADS.filter(a=>a.status==='out'),wk=IN.find(a=>a.weekly);
-  $('#weekBox').innerHTML=wk?`<div class="card"><div class="note">הפרסומת של השבוע</div><b style="font-size:20px">${esc(wk.name)}</b><div class="note">${cnt(wk.id)} יצירות</div><button class="btn" data-pick="${wk.id}">ליצור עכשיו</button></div>`:'';
-  $('#inList').innerHTML=IN.map(a=>`<div class="card row"><div><b>${esc(a.name)}</b><div class="note">${cnt(a.id)} יצירות</div></div><button class="btn" data-pick="${a.id}">ליצור</button></div>`).join('')||'<p class="note">עוד אין מותגים רשומים. בינתיים, הכל פתוח: פרסומות לדברים שלא מוכרים.</p>';
+  const badge=a=>a.verified?'<span style="color:#25f4ee">✓ מאומת</span>':'<span class="note">ממתין לאימות</span>';
+  const orig=a=>a.ad_path?`<button class="btn alt" data-orig="${a.id}">המקור</button>`:'';
+  $('#weekBox').innerHTML=wk?`<div class="card"><div class="note">הפרסומת של השבוע</div><b style="font-size:20px">${esc(wk.name)}</b> ${badge(wk)}<div class="note">${cnt(wk.id)} יצירות</div><div class="row" style="gap:8px">${orig(wk)}<button class="btn" data-pick="${wk.id}">ליצור עכשיו</button></div></div>`:'';
+  $('#inList').innerHTML=IN.map(a=>`<div class="card"><div class="row"><div><b>${esc(a.name)}</b> ${badge(a)}<div class="note">${a.ad_title?esc(a.ad_title)+' · ':''}${cnt(a.id)} יצירות</div></div></div><div class="row" style="gap:8px;margin-top:8px">${orig(a)}<button class="btn" data-pick="${a.id}">ליצור</button></div></div>`).join('')||'<p class="note">עוד אין מותגים. בינתיים, הכל פתוח: פרסומות לדברים שלא מוכרים.</p>';
   $('#outList').innerHTML=OUT.map(a=>`<div class="card"><b>${esc(a.name)}</b></div>`).join('')||'<p class="note">אין.</p>';
-  $('#mAd').innerHTML='<option value="">בלי מותג: פרסומת לדבר שלא מוכרים</option>'+IN.map(a=>`<option value="${a.id}"${a.id===pickAd?' selected':''}>${esc(a.name)} (אישר)</option>`).join('');
+  $('#mAd').innerHTML='<option value="">בלי מותג: פרסומת לדבר שלא מוכרים</option>'+IN.map(a=>`<option value="${a.id}"${a.id===pickAd?' selected':''}>${esc(a.name)}${a.verified?' ✓':''}</option>`).join('');
 }
-document.querySelector('#s-ads').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;pickAd=b.dataset.pick;ads();go('make')};
+document.querySelector('#s-ads').onclick=async e=>{
+  const o=e.target.closest('[data-orig]');if(o){const a=ADS.find(x=>x.id===o.dataset.orig);if(!a)return;try{$('#pv').src=await vurl(a.ad_path)}catch(x){return}$('#pvT').textContent=a.name+(a.ad_title?' · '+a.ad_title:'')+' · הפרסומת המקורית';$('#player').hidden=false;$('#pv').play().catch(()=>{});return}
+  const b=e.target.closest('[data-pick]');if(b){pickAd=b.dataset.pick;ads();go('make');return}
+  const l=e.target.closest('[data-leave]');if(l){if(l.dataset.sure!=='1'){l.dataset.sure='1';l.textContent='בטוח? לחיצה נוספת';return}try{await rpc('satire_brand_leave',{k:ME,brand:l.dataset.leave})}catch(x){}await load();myBrands()}
+};
+$('#pvX').onclick=()=>{$('#pv').pause();$('#pv').removeAttribute('src');$('#player').hidden=true};
+function tab(a){$('#paneA').hidden=!a;$('#paneC').hidden=a;$('#tabA').setAttribute('aria-pressed',a);$('#tabC').setAttribute('aria-pressed',!a);$('#tabA').className='btn'+(a?'':' alt');$('#tabC').className='btn'+(a?' alt':'');if(a)myBrands()}
+$('#tabA').onclick=()=>tab(true);$('#tabC').onclick=()=>tab(false);
+async function myBrands(){let m=[];try{m=await rpc('satire_brand_mine',{k:ME})||[]}catch(e){}
+  $('#myBrands').innerHTML=m.map(b=>`<div class="card"><b>${esc(b.name)}</b> ${b.status==='in'?(b.verified?'<span style="color:#25f4ee">✓ מאומת</span>':'<span class="note">ממתין לאימות</span>'):'<span class="note">יצא מ-PIPPOP</span>'}<div class="note">${esc(b.ad_title||'')} · ${b.clips} יצירות · ${b.views} צפיות</div>${b.status==='in'?`<button class="btn alt" data-leave="${b.id}">לצאת מ-PIPPOP</button>`:''}</div>`).join('')||'<p class="note">עוד לא הכנסת פרסומת.</p>'}
+$('#aGo').onclick=async()=>{
+  const f=$('#aFile').files[0],n=$('#aName').value.trim(),em=$('#aEmail').value.trim(),t=$('#aTitle').value.trim(),err=m=>{$('#aErr').textContent=m};
+  if(n.length<2)return err('כתבו את שם המותג');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('כתבו מייל תקין');if(t.length<2)return err('כתבו את שם הפרסומת');
+  if(!f)return err('בחרו את קובץ הפרסומת');if(f.size>52428800)return err('הקובץ גדול מ-50MB');if(!$('#aOk').checked)return err('צריך לסמן את האישור');
+  err('');$('#aGo').disabled=true;$('#aProg').hidden=false;$('#aProg').removeAttribute('value');
+  const ext=(f.type.split('/')[1]||'mp4').replace('quicktime','mov'),path='u/'+crypto.randomUUID()+'.'+ext;
+  try{const r=await fetch(SB+'/storage/v1/object/satire/'+path,{method:'POST',headers:{...H,'Content-Type':f.type||'video/mp4','x-upsert':'false'},body:f});if(!r.ok)throw new Error('upload '+r.status);
+    await rpc('satire_brand_join',{k:ME,brand_name:n,contact:$('#aContact').value.trim(),email:em,title:t,p:path});
+    ['aName','aContact','aEmail','aTitle','aFile'].forEach(i=>$('#'+i).value='');$('#aOk').checked=false;await load();myBrands();err('הפרסומת נכנסה. היא כבר מופיעה בלוח המשתתפים.');
+  }catch(x){const m=String(x.message);err(m.includes('taken')?'מותג בשם הזה כבר מאומת ב-PIPPOP. אם זה המותג שלכם, כתבו לנו.':m.includes('limit')?'אפשר להכניס עד 3 מותגים ביום.':'ההכנסה לא הצליחה. נסו שוב.')}
+  $('#aGo').disabled=false;$('#aProg').hidden=true;
+};
 
 function index(){
   const week=Date.now()-7*864e5,m={};

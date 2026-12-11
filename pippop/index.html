@@ -45,7 +45,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 <div id="chrome" hidden>
 <header class="top">
   <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="5" y="10" width="36" height="26" rx="6" fill="#1d1b3a"/><rect x="9" y="14" width="28" height="17" rx="3" fill="#ffb400"/><path d="M15 10 9 3M31 10l6-7" stroke="#1d1b3a" stroke-width="3" stroke-linecap="round"/></svg>
-  <div><h1>PIPPOP</h1><p>הגמדים עושים פרודיה על הענקים</p></div>
+  <div><h1>PIPPOP</h1><p>מדעי העסקים לג'וניורים · הגמדים עושים פרודיה על הענקים</p></div>
 </header>
 <div class="hero" aria-label="טלוויזיה ענקית של פרסומת, וילדים קטנים קושרים אותה בחבלים">
   <svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMid meet" id="heroSvg"></svg>
@@ -107,8 +107,8 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 <section class="scr on" id="s-feed">
   <div class="toptabs" role="group" aria-label="קבוצת גיל">
     <button data-ch="little" aria-pressed="false">קטנטנים 4–10</button>
-    <button data-ch="standup" aria-pressed="false">סטנדאפ</button>
-    <button data-ch="parody" aria-pressed="true">פרודיות</button>
+    <button data-ch="standup" aria-pressed="false">קומדי סטור</button>
+    <button data-ch="parody" aria-pressed="true">פרודיות לפרסומות</button>
   </div>
   <div class="feed" id="feed"></div>
   <div class="sheet" id="sheet" hidden role="dialog" aria-label="המבוגר המלווה">
@@ -211,7 +211,7 @@ textarea{min-height:140px;resize:vertical}
     <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
     <form id="mk" novalidate>
       <div data-st="0">
-        <label for="chSel">מה מעלים?</label><select id="chSel"><option value="parody">פרודיה על פרסומת</option><option value="standup">סטנדאפ</option><option value="little">קטנטנים 4–10: סרטון חופשי</option></select>
+        <label for="chSel">מה מעלים?</label><select id="chSel"><option value="parody">פרודיה על פרסומת</option><optgroup label="קומדי סטור"><option value="standup|סטנדאפ">סטנדאפ</option><option value="standup|חיקוי">חיקוי</option><option value="standup|שיר">שיר</option><option value="standup|תוכנית">תוכנית</option></optgroup><option value="little">קטנטנים 4–10: סרטון חופשי</option></select>
         <label for="ageSel">קבוצת גיל</label><select id="ageSel"><option value="0">4–8 (ההורה מעלה)</option><option value="1" selected>9–12</option><option value="2">13–16</option></select>
         <label for="team">שם הצוות</label><input type="text" id="team" maxlength="60" placeholder="למשל: צוות פופקורן">
         <label>מי עושה מה?</label>
@@ -406,7 +406,7 @@ $('#mk').onsubmit=async e=>{e.preventDefault();const err=t=>$('#err').textConten
   try{
     await api('/storage/v1/object/liliput/'+path,{method:'POST',headers:{'Content-Type':type,'x-upsert':'false'},body:f});
     const w=$('#world').value.trim();
-    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),...(()=>{const c=$('#chSel').value;return c==='parody'?{title:(w?'פרודיה: '+w:'פרודיה: '+adName($('#adSel').value)).slice(0,80),ad_id:$('#adSel').value||null,channel:c}:{title:(w||(c==='standup'?'סטנדאפ':'סרטון של קטנטנים')).slice(0,80),channel:c}})(),idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
+    await api('/rest/v1/liliput_clip',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({age_group:+$('#ageSel').value,team:$('#team').value.trim(),...(()=>{const [c,k]=$('#chSel').value.split('|');return c==='parody'?{title:(w?'פרודיה: '+w:'פרודיה: '+adName($('#adSel').value)).slice(0,80),ad_id:$('#adSel').value||null,channel:c}:{title:(c==='standup'?k+(w?': '+w:''):(w||'סרטון של קטנטנים')).slice(0,80),channel:c}})(),idea:$('#idea').value.trim().slice(0,300),path,parent_name:$('#parent').value.trim(),consent:true})});
     $('#mk').hidden=true;$('#steps').hidden=true;$('#done').hidden=false;
   }catch(x){$('#next').disabled=false;$('#next').textContent='שליחה';err('ההעלאה נכשלה. נסו שוב, או בדקו את החיבור. ('+String(x.message).slice(0,60)+')')}
 };
@@ -417,10 +417,10 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s
  clap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13l-2-2a1.5 1.5 0 0 1 2-2l5 5M10 9l-1-1a1.5 1.5 0 0 1 2-2l5 5a5 5 0 0 1-7 7l-4-4"/><path d="M15 3v2M19 5l-1.5 1.5M21 9h-2"/></svg>',
  mentor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
  tried:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'};
-let ch='parody';let FEED=[];const CHN={parody:'פרודיות על פרסומות',standup:'סטנדאפ של ילדים',little:'ערוץ הקטנטנים 4–10'};
+let ch='parody';let FEED=[];const CHN={parody:'פרודיות על פרסומות',standup:'קומדי סטור: סטנדאפ, חיקויים, שירים, תוכניות',little:'ערוץ הקטנטנים 4–10'};
 function feed(){
   const items=FEED=CLIPS.flat().filter(p=>(p.channel||'parody')===ch&&p.likes>=T);
-  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'במה לסטנדאפ של ילדים':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
+  const week=`<div class="clip weekclip"><div class="card"><span class="tag">${ch==='parody'?ADS.length+' פרסומות על המסך':esc(CHN[ch])}</span><h2 style="font-size:30px;margin:8px 0">${ch==='parody'?'כל פרסומת של הגדולים, בעולם שלכם':ch==='standup'?'קומדי סטור של ילדים: סטנדאפ, חיקויים, שירים ותוכניות':'סרטונים של קטנטנים, להורים ולילדים'}</h2><p style="margin:0 0 14px">${items.length?'החליקו למעלה כדי לראות פרודיות, או בחרו פרסומת ועשו אחת בעצמכם.':'עוד אף פרודיה לא הגיעה ל-'+T+' לבבות. היכנסו לזירה בלשונית פרסומות והצביעו!'}</p><div class="row" style="justify-content:center"><button class="btn" data-go="${ch==='parody'?'home':'make'}">${ch==='parody'?'לבחור פרסומת':'להעלות סרטון'}</button><button class="btn alt" data-go="spy">לחקור</button></div></div></div>`;
   $('#feed').innerHTML=week+items.map((p,i)=>{const on=liked.has(p.id);
    return `<div class="clip" data-id="${p.id}" data-path="${esc(p.path)}" style="background:${COL[i%6]}"><video loop playsinline muted preload="none"></video><button class="mute" data-mute>הפעלת קול</button><div class="shade"></div>
    <div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.team)}</p><p class="hash">${p.ad_id?'#'+esc(adName(p.ad_id)):'#PIPPOP'}</p></div>

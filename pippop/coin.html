@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPPOP · מטבע הצד השני</title>
+<meta name="claude:search" content="A concept page for a two-sided gold coin: one side is the stage (prime-time ads, big stars, the investment), the other is the audience that rides on it to become influencers. A floating, spinning surreal coin over a dark sky, followed by where coins are minted, a give-and-take loop and the coin rules. Also called a coin economy explainer or loyalty-points concept.">
+<style>
+:root{--gold:#ffd24a;--gold2:#c8901a;--pink:#fe2c55;--cyan:#25f4ee;--bg:#07060a;--ink:#f3efe6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2a1640 0%,#0d0a14 45%,var(--bg) 100%);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+.page{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;margin:0 0 4px;letter-spacing:.5px}
+h1 i{color:var(--gold);font-style:normal}
+.lead{font-size:20px;font-weight:700;margin:4px 0 22px;color:#e8e0ff}
+h2{font-size:24px;margin:34px 0 10px;color:var(--gold)}
+.card{background:#15111d;border:1px solid #2c2538;border-radius:18px;padding:14px 16px;margin:12px 0}
+.note{color:#a99fb8;font-size:14px}
+a{color:var(--cyan)}
+/* ---- surreal sky ---- */
+.sky{position:relative;height:430px;margin:10px 0 6px;perspective:1200px}
+.horizon{position:absolute;inset:auto 0 40px 0;height:2px;background:linear-gradient(90deg,transparent,#6b4fa0,transparent);opacity:.6}
+.shadow{position:absolute;left:50%;bottom:22px;width:220px;height:26px;margin-left:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);animation:sh 6s ease-in-out infinite}
+@keyframes sh{50%{transform:scale(.7);opacity:.5}}
+.float{position:absolute;left:50%;top:30px;width:300px;height:300px;margin-left:-150px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-18px)}}
+.coin{width:300px;height:300px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite;cursor:pointer}
+.coin.paused{animation-play-state:paused}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:50%}
+.face svg{width:100%;height:100%;display:block}
+.back{transform:rotateY(180deg)}
+.rim{position:absolute;inset:0;border-radius:50%;transform:translateZ(-1px);box-shadow:0 0 60px rgba(255,210,74,.35)}
+.lit{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
+.flameA,.flameB{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.18) scaleX(.9)}}
+@media (prefers-reduced-motion:reduce){.coin,.float,.shadow,.lit,.flameA,.flameB{animation:none!important}}
+.caption{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-top:-4px}
+.caption span{flex:1;text-align:center;padding:8px;border-radius:12px;background:#15111d;border:1px solid #2c2538}
+/* ---- loop ---- */
+.loop{display:grid;grid-template-columns:1fr;gap:8px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start;background:#15111d;border:1px solid #2c2538;border-radius:16px;padding:12px 14px}
+.step b{display:block}
+.num{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206}
+.arrow{text-align:center;color:var(--gold);font-size:22px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mint{border-radius:16px;padding:12px 14px;background:linear-gradient(160deg,#1c1626,#120e18);border:1px solid #3a2f4a}
+.mint .e{font-size:28px}
+.mint b{display:block;margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.chips span{padding:8px 12px;border-radius:999px;background:linear-gradient(160deg,#3a2a08,#1c1408);border:1px solid #8a5e0e;color:#ffe9a8;font-weight:700}
+.big{font-size:22px;font-weight:900;text-align:center;margin:30px 0 6px}
+.big2{font-size:17px;font-weight:700;text-align:center;margin:0 0 20px;color:#e8e0ff}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>PIPPOP · <i>מטבע הצד השני</i></h1>
+  <p class="lead">בכל מקום שיש פריים טיים של קהל עצום, יש מטבע זהב. הצד הראשון שייך לבמה. הצד השני שייך לקהל, ו-PIPPOP טובעת אותו.</p>
+
+  <div class="sky" aria-label="מטבע מסתובב: צד הבמה וצד הקהל">
+    <div class="horizon"></div>
+    <div class="shadow"></div>
+    <div class="float"><div class="coin" id="coin" title="לחיצה עוצרת/ממשיכה">
+      <div class="rim"></div>
+      <!-- side A: the stage -->
+      <div class="face front"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ga" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fff1b0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#9a6a10"/></radialGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="url(#ga)" stroke="#7a520c" stroke-width="4"/>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="#8a5e0e" stroke-width="2" stroke-dasharray="3 6"/>
+        <text x="150" y="56" text-anchor="middle" font-size="17" font-weight="900" fill="#5a3b06" font-family="Arial">צד א׳ · הבמה</text>
+        <path d="M150 66 L96 216 L204 216Z" fill="url(#beam)"/>
+        <!-- the star: one figure, arm raised, lighting the show -->
+        <g fill="#3d2804">
+          <circle cx="150" cy="128" r="12"/>
+          <path d="M136 144 Q150 138 164 144 L168 196 L156 196 L150 168 L144 196 L132 196Z"/>
+          <path d="M160 146 L178 112 L184 115 L168 150Z"/>
+          <path d="M140 146 L124 172 L119 168 L134 144Z"/>
+        </g>
+        <path d="M178 112 L184 115 L188 104 L182 101Z" fill="#3d2804"/>
+        <path class="flameA" d="M186 78 Q176 92 181 102 L190 102 Q196 92 186 78Z" fill="#ff6a1a"/>
+        <path d="M186 88 Q182 95 184 101 L188 101 Q191 95 186 88Z" fill="#fff1b0"/>
+        <rect x="88" y="198" width="124" height="12" rx="4" fill="#7a520c"/>
+        <text x="150" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#5a3b06" font-family="Arial">הכוכב מדליק את ההופעה</text>
+        <text x="150" y="262" text-anchor="middle" font-size="12" font-weight="800" fill="#5a3b06" font-family="Arial" letter-spacing="2">PRIME TIME</text>
+      </svg></div>
+      <!-- side B: the crowd -->
+      <div class="face back"><svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gb" cx="60%" cy="35%" r="75%"><stop offset="0" stop-color="#fff1b0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#9a6a10"/></radialGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ff9a3a" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a1a" stop-opacity="0"/><stop offset="1" stop-color="#ff6a1a" stop-opacity=".7"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="url(#gb)" stroke="#7a520c" stroke-width="4"/>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="#8a5e0e" stroke-width="2" stroke-dasharray="3 6"/>
+        <text x="150" y="56" text-anchor="middle" font-size="17" font-weight="900" fill="#5a3b06" font-family="Arial">צד ב׳ · הקהל</text>
+        <path d="M146 64 L154 64 L156 128 L144 128Z" fill="url(#ray)"/>
+        <g id="crowd" fill="#5a3b06" opacity=".85"></g>
+        <!-- the one who was lit -->
+        <circle class="lit" cx="150" cy="162" r="28" fill="url(#glow)"/>
+        <circle cx="150" cy="158" r="8" fill="#b3122f"/>
+        <path d="M139 184 Q150 164 161 184Z" fill="#b3122f"/>
+        <path class="flameB" d="M150 128 Q142 140 146 148 L154 148 Q158 140 150 128Z" fill="#ff6a1a"/>
+        <text x="150" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="#5a3b06" font-family="Arial">מיליוני צופים · אחד נדלק</text>
+        <text x="150" y="272" text-anchor="middle" font-size="12" font-weight="800" fill="#5a3b06" font-family="Arial" letter-spacing="2">INFLUENCE BORN</text>
+      </svg></div>
+    </div></div>
+  </div>
+  <div class="caption"><span>צד א׳: הכוכב מדליק את ההופעה</span><span>צד ב׳: מיליוני צופים, ואחד נדלק</span></div>
+  <div class="card" style="text-align:center;border-color:#ff7a1a"><b style="font-size:19px">🔥 זו ההמחשה</b><p>בצד אחד של המטבע עולה הכוכב הגדול בעולם ומדליק את ההופעה. המטבע מסתובב, ובצד השני יושבים מיליוני צופים. ההופעה שזה עתה נדלקה מדליקה אחד מהם, ברגע הזה, חד־פעמי, עכשיו בלבד. משפיען נולד.</p></div>
+
+  <h2>שני הצדדים של המטבע</h2>
+  <div class="card" style="border-color:#ffd24a"><b>🪙 צד א׳ · הבמה: השמנת</b><p>הפרסומות בפריים טיים, הטאלנטים הכבדים, הכוכבים הגדולים, ההופעות והמשחקים. מיליונים שכבר הושקעו בהפקה, בזמן מסך ובשמות, כדי לרכז קהל עצום ברגע אחד. זה הזהב שכבר קיים.</p></div>
+  <div class="card" style="border-color:#fe2c55"><b>🪙 צד ב׳ · הקהל: בואי כלה, הכל מוכן</b><p>סידרנו לך הכל: החופה, הפרוכת, טבעת הזהב, האולם המלא והאורחים. צד א׳ כבר השקיע בכל זה. את, אתה, כל אחד, בלי תקציב, בלי מפיק ובלי שם, רק צריך לבוא. לעלות לבמה ברגע של הפריים טיים, לבנות את התדמית ואת המותג שלך, ולהפוך למשפיען/ית רשת.</p><p><b>החופה מוכנה. הרגע שלך הגיע.</b></p></div>
+
+  <h2>המטבע הוא כל הזהב שקיים</h2>
+  <p>הפרסומות, הפריים טיים, הטאלנטים, ההופעות, המשחקים, הקונצרטים והמותגים. כל מה שמישהו כבר השקיע בו כדי לרכז קהל. כל הזהב מכל העולם, במטבע אחד.</p>
+  <div class="chips">
+    <span>📺 פרסומות</span><span>🕗 פריים טיים</span><span>⭐ טאלנטים</span><span>🎤 הופעות</span><span>⚽ ספורט</span><span>🎻 קונצרטים ואופרה</span><span>🚙 מותגים</span><span>🌍 בכל העולם</span>
+  </div>
+
+  <h2>שני הצדדים יחד: מטבע וירטואלי אחד</h2>
+  <p>צד א׳ נותן את הבמה. צד ב׳ עולה עליה ומרוויח. יחד הם מטבע אחד של PIPPOP, והוא פותח דלתות לכל מה שהשותפים בוחרים לתת:</p>
+  <div class="grid">
+    <div class="mint"><div class="e">🤝</div><b>קשרים</b>מפגשים עם מותגים, יוצרים, מפיקים ואנשים שבחרו להכיר.</div>
+    <div class="mint"><div class="e">✈️</div><b>טיסות לחו"ל</b>הטבות על טיסות וחופשות.</div>
+    <div class="mint"><div class="e">🎻</div><b>הופעות בחו"ל</b>קונצרטים, אופרה, פסטיבלים.</div>
+    <div class="mint"><div class="e">🏠</div><b>דירות</b>הטבות מיזמים ומשווקים.</div>
+    <div class="mint"><div class="e">🚗</div><b>רכבים</b>הטבות מיבואנים וסוכנויות.</div>
+    <div class="mint"><div class="e">🏪</div><b>עסקים</b>הנחות, שיתופי פעולה, לקוחות חדשים.</div>
+    <div class="mint"><div class="e">💻</div><b>הייטק</b>חשיפה לחברות שמחפשות כישרון ויצירתיות.</div>
+    <div class="mint"><div class="e">🚀</div><b>סטארטאפים</b>במה למיזמים, ולמשקיעים שמחפשים את הדבר הבא.</div>
+    <div class="mint"><div class="e">∞</div><b>הכל</b>כל מותג או שותף שמצטרף מוסיף דלת. ככה המטבע אינסופי.</div>
+  </div>
+  <p class="note">מה כל דלת נותנת קובע השותף שבחר להצטרף. הרשימה מתארת את הכיוון.</p>
+
+  <h2>איפה נטבעים המטבעות</h2>
+  <p>בכל מקום שיש רגע חי שמרכז קהל עצום באותה שנייה, ומותג שבנה סביבו תבנית. כל אחד מהם הוא מכרה של מטבעות.</p>
+  <div class="grid">
+    <div class="mint"><div class="e">📺</div><b>פרסומת בפריים טיים</b>הקהל עושה פרודיה. <span class="note">פעיל היום</span></div>
+    <div class="mint"><div class="e">🎤</div><b>הופעה חיה</b>הקהל מופיע בחזרה, live performance.</div>
+    <div class="mint"><div class="e">⚽</div><b>משחק כדורגל, כדורסל</b>הקהל הוא היציע והפרשן.</div>
+    <div class="mint"><div class="e">🎻</div><b>קונצרט, אופרה, חו"ל</b>החיים הטובים, והקהל ששר איתם.</div>
+    <div class="mint"><div class="e">🚙</div><b>מותג שהוא אורח חיים</b>ג'יפים, אופניים, ים והרים. הקהל כבר חי את המותג.</div>
+    <div class="mint"><div class="e">🌍</div><b>בכל העולם</b>כל מדינה, כל שפה, כל רגע חי.</div>
+  </div>
+
+  <h2>יד רוחצת יד: המעגל</h2>
+  <div class="loop">
+    <div class="step"><div class="num">1</div><div><b>המותג מביא את הרגע</b>פרסומת, הופעה, משחק. הוא כבר השקיע כדי לרכז קהל עצום.</div></div>
+    <div class="arrow">↓</div>
+    <div class="step"><div class="num">2</div><div><b>הקהל עולה לבמה ב-PIPPOP</b>פרודיה, הופעה, פרשנות. בשידור חי, באותו רגע.</div></div>
+    <div class="arrow">↓</div>
+    <div class="step"><div class="num">3</div><div><b>על כל עלייה לבמה נטבע מטבע</b>לא קונים את המטבע. מרוויחים אותו על הבמה.</div></div>
+    <div class="arrow">↓</div>
+    <div class="step"><div class="num">4</div><div><b>המטבע נפדה אצל המותגים</b>הנחה בהופעה, בבגדים, בטיסה לאופרה, ברכב. כל מותג שמצטרף הוא עוד צד שני של המטבע.</div></div>
+    <div class="arrow">↓</div>
+    <div class="step"><div class="num">5</div><div><b>המותג מקבל מנועי סילון</b>קהל שחוזר אליו, תגובות ונתונים. ולכן הוא מביא את הרגע הבא.</div></div>
+    <div class="arrow">↺</div>
+  </div>
+  <p>כל מותג מוסיף צד, וכל צד מוסיף מותג. ככה המטבע אינסופי.</p>
+
+  <h2>כללי המטבע</h2>
+  <div class="card">
+    <ul>
+      <li>מטבע נקודות של קהילת PIPPOP. לא כסף, לא מטבע דיגיטלי ולא השקעה. אין לו ערך מחוץ ל-PIPPOP ואין המרה לכסף.</li>
+      <li>מותג משתתף רק אם בחר להצטרף, וקובע בעצמו מה הוא נותן תמורת המטבע.</li>
+      <li>PIPPOP יודעת עליכם רק מה שבחרתם לספר, בהסכמה מפורשת. אפשר למחוק הכל בכל רגע.</li>
+      <li>18+ בלבד.</li>
+    </ul>
+    <p class="note">שלב: רעיון ותכנון. המטבע עוד לא פעיל באפליקציה.</p>
+  </div>
+
+  <div class="card" style="text-align:center;border-color:#25f4ee"><b style="font-size:19px">תמיד יש פריים טיים.</b><p>כל ערב, בכל מדינה, בכל ערוץ, בכל אולם ובכל אצטדיון. אף פעם לא הבנו שכל פריים טיים הוא כרטיס לוטו: הזדמנות שבה נולד/ת משפיען/ית.</p></div>
+  <p class="big">PIPPOP · הצד השני של מטבע הזהב.</p>
+  <p class="big2">לא קונים את המטבע. מרוויחים אותו על הבמה.</p>
+
+  <p class="note" style="text-align:center">© 2026 מאיר ולד · SES Moments · כל הזכויות שמורות · <a href="satire.html">ל-PIPPOP</a> · <a href="idea.html">תיעוד הרעיון</a></p>
+</div>
+<script>
+const c=document.getElementById('coin');
+let d='';for(let r=0;r<9;r++){const y=112+r*13,n=11+r%2;for(let i=0;i<n;i++){const x=58+i*184/(n-1)+2*Math.sin(r*7+i*3);if(Math.hypot(x-150,y-164)<26||Math.hypot(x-150,y-150)>125)continue;d+='<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="3.6"/>'}}
+document.getElementById('crowd').innerHTML=d;
+c.addEventListener('click',()=>c.classList.toggle('paused'));
+</script>
+</body>
+</html>

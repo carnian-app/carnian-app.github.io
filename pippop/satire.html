@@ -29,7 +29,7 @@ button{cursor:pointer}
 .act svg{width:36px;height:36px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .act small{font-size:13px;font-weight:700;text-shadow:0 1px 3px #000}
 .act[aria-pressed=true] svg{fill:#fe2c55;stroke:#fe2c55}
-.mute{position:absolute;top:110px;left:12px;background:rgba(0,0,0,.45);border:0;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700}
+.mute{position:absolute;top:132px;left:12px;background:rgba(0,0,0,.45);border:0;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700}
 .top{position:fixed;top:0;left:0;right:0;z-index:5;padding:max(10px,env(safe-area-inset-top)) 8px 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(rgba(0,0,0,.55),transparent)}
 .top::-webkit-scrollbar{display:none}
 .chip{flex:none;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:7px 14px;font-weight:700;min-height:38px;color:#ddd}
@@ -60,6 +60,14 @@ input[type=text],select{width:100%;background:#1d1d1d;border:1px solid #333;bord
 .gate h1{font-size:30px;margin:0}.gate h1 i{font-style:normal;color:#fe2c55}
 .gate li{margin:6px 0}
 progress{width:100%;height:10px}
+.livebar{position:fixed;top:58px;left:8px;right:8px;z-index:6;background:#e0102e;color:#fff;border:0;border-radius:14px;padding:8px 12px;font-weight:800;min-height:44px;font-size:15px;white-space:nowrap;overflow:hidden;display:flex;gap:8px;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(224,16,46,.5)}
+.dot{width:12px;height:12px;border-radius:50%;background:#fff;display:inline-block;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:800;margin:6px 4px 0 0}
+.b-shelf{background:#25f4ee;color:#000}.b-star{background:#ffd400;color:#000}.b-live{background:#e0102e}.b-cr{background:rgba(255,255,255,.18)}
+textarea{width:100%;background:#1d1d1d;border:1px solid #333;border-radius:12px;padding:11px;font:inherit;color:inherit;resize:vertical}
+nav .red{color:#ff4d6a}
 </style>
 </head>
 <body>
@@ -68,6 +76,7 @@ progress{width:100%;height:10px}
   <div class="card">
     <h1>PIPPOP · <i>פרסומטירה</i></h1>
     <p style="font-size:22px;font-weight:700;margin:10px 0">לא מעתיקים. ממציאים. מחייכים.</p>
+    <p style="color:#ff4d6a;font-weight:800;margin:0 0 8px">🔴 כל פריים טיים נולד משפיען.</p>
     <p>ז'אנר חדש: פרסומות לדברים שלא מוכרים. לוקחים את התבנית של פרסומת, את הקצב, הקריין והסלוגן, ובונים ממנה משהו אחר לגמרי. מצחוק נולד משהו אמיתי.</p>
     <p><b>לבני 18 ומעלה בלבד.</b> הכללים:</p>
     <ul>
@@ -86,6 +95,7 @@ progress{width:100%;height:10px}
 <div class="top" id="top">
   <span class="brand">PIPPOP · <i>פרסומטירה</i></span>
   <button class="chip" data-go="about" aria-pressed="false">מה זה?</button>
+  <button class="chip" data-go="index" aria-pressed="false">מדד</button>
   <button class="chip" data-seg="all" aria-pressed="true">כולם</button>
   <button class="chip" data-seg="soldiers" aria-pressed="false">חיילים</button>
   <button class="chip" data-seg="students" aria-pressed="false">סטודנטים</button>
@@ -93,6 +103,30 @@ progress{width:100%;height:10px}
   <button class="chip" data-seg="nightlife" aria-pressed="false">בליינים</button>
   <button class="chip" data-seg="workers" aria-pressed="false">עובדים</button>
   <button class="chip" data-seg="retirees" aria-pressed="false">גמלאים</button>
+</div>
+
+<button class="livebar" id="liveBar" hidden><span class="dot" aria-hidden="true"></span><span>בשידור: <b id="liveBrand"></b></span><span>· לבמה ←</span></button>
+
+<div class="gate" id="stage" hidden role="dialog" aria-label="הבמה החיה">
+  <div class="card" style="width:100%">
+    <div class="row"><b style="color:#ff4d6a"><span class="dot" aria-hidden="true" style="background:#ff4d6a"></span> בשידור עכשיו</b><span class="note" id="stCount"></span></div>
+    <h2 id="stBrand" style="margin:6px 0 2px"></h2><p class="note" id="stTitle" style="margin:0 0 8px"></p>
+    <video id="stV" controls playsinline style="width:100%;max-height:42vh;background:#000;border-radius:12px"></video>
+    <p class="note">בטלוויזיה זה זמן הפרסומות. כאן זו הבמה שלך. מי שמסמן ראשון מקבל יותר ניקוד.</p>
+    <button class="btn" id="stHere" style="width:100%;background:#e0102e">🔴 אני כאן, על הבמה</button>
+    <p id="stRank" style="font-weight:800;text-align:center;min-height:22px"></p>
+    <div id="stNote" hidden>
+      <b>מחברת התסריט · לתפוס את הרעיון לפני שהוא נמחק</b>
+      <label for="scT">כותרת הפרודיה</label><input type="text" id="scT" maxlength="80">
+      <label for="sc1">סצנה 1</label><textarea id="sc1" rows="2" maxlength="300"></textarea>
+      <label for="sc2">סצנה 2</label><textarea id="sc2" rows="2" maxlength="300"></textarea>
+      <label for="sc3">סצנה 3</label><textarea id="sc3" rows="2" maxlength="300"></textarea>
+      <label for="scP">משפט המחץ</label><input type="text" id="scP" maxlength="120">
+      <button class="btn alt" id="scSave" style="width:100%;margin-top:10px">לשמור לכפתור האדום</button>
+      <p class="note">אחרי הפריים טיים, הכפתור האדום למטה מחכה עם התסריט. יש לך עד 14 שעות לצלם ולהעלות.</p>
+    </div>
+    <button class="btn alt" id="stX" style="width:100%;margin-top:8px">חזרה לפיד</button>
+  </div>
 </div>
 
 <section class="scr on" id="s-feed"><div id="feed" style="height:100%"></div></section>
@@ -126,6 +160,7 @@ progress{width:100%;height:10px}
 
 <section class="scr" id="s-make"><div class="page" style="padding-top:64px">
   <h2>פרודיה חדשה</h2>
+  <div class="card" id="mLive" hidden style="border-color:#e0102e"></div>
   <label for="mAd">רוכבים על מותג?</label><select id="mAd"></select>
   <label for="mSeg">לאיזה קהל?</label>
   <select id="mSeg"><option value="all">כולם</option><option value="soldiers">חיילים</option><option value="students">סטודנטים</option><option value="parents">הורים</option><option value="nightlife">בליינים</option><option value="workers">עובדים</option><option value="retirees">גמלאים</option></select>
@@ -135,6 +170,12 @@ progress{width:100%;height:10px}
   <progress id="mProg" value="0" max="1" hidden></progress>
   <p class="err" id="mErr" aria-live="polite"></p>
   <button class="btn" id="mGo" style="width:100%">לפרסם</button>
+</div></section>
+
+<section class="scr" id="s-red"><div class="page" style="padding-top:20px">
+  <h2>🔴 הכפתור האדום</h2>
+  <p class="note">התסריטים שתפסת בפריים טיים. מצלמים לפי התכנון, מעלים, והפרודיה נכנסת לניקוד הפריים טיים: 90% מהחשיפה שלך מחר.</p>
+  <div id="redList"></div>
 </div></section>
 
 <section class="scr" id="s-index"><div class="page" style="padding-top:64px">
@@ -152,6 +193,11 @@ progress{width:100%;height:10px}
   <div class="card"><b>יד רוחצת יד</b><p><b>מפרסם</b> שמכניס בעצמו את הפרסומת שלו מקבל עשרות גרסאות של הקהל, שמחזירות אנשים אל המקור. <b>יוצר</b> מקבל במה, חשיפה, והזדמנות שמותג יגלה אותו. מותג שלא נכנס, לא מופיע.</p></div>
   <div class="card"><b>המסר שבתוך הצחוק</b><p>דרך התבנית של פרסומת אפשר להעביר כל מסר: על משפחה, על צבא, על לימודים, על החיים. אנשים מקשיבים לפרסומת יותר מאשר להטפה. מצחוק נולד משהו אמיתי.</p></div>
   <div class="card"><b>PIPPOP היא הבמה</b><p>כל יוצר אחראי למה שהוא מעלה וחותם על כך. כל מפרסם מחליט בעצמו אם להשתתף. הבמה כותבת את החוקים, שומרת עליהם, ומסירה כל מה שעובר עליהם.</p></div>
+  <div class="card" style="border-color:#e0102e"><b>לכל פרסומת יש שני צדדים</b><p>המפרסם ראה רק צד אחד: דקה יקרה שכולם בורחים ממנה. <b>PIPPOP ראתה את הצד השני:</b> הדקה הזאת היא במה. בטלוויזיה, זמן הפרסומות הוא הזמן לברוח. ב-PIPPOP זה הזמן שלך לעלות לבמה.</p></div>
+  <div class="card"><b>🔴 הבמה החיה</b><p>כשהפרסומת עולה בפריים טיים, המפרסם דוחף אותה ל-PIPPOP באותו רגע. אתם מסמנים "אני כאן", תופסים את הרעיון במחברת התסריט, ואחרי הפריים טיים חוזרים לכפתור האדום, מצלמים ומעלים.</p></div>
+  <div class="card"><b>האלגוריתם: 90/10 ומדף 1–100</b><p>90% מהחשיפה שלך ביום נקבעים לפי מה שעשית בפריים טיים: סימון בזמן אמת ופרודיה שהקהל אישר. 10% לפי הסרטונים האישיים שלך. הקהל מצביע, וכל סרטון נכנס למדף 1–100. סרטון שהקהל מסמן "לא קשור" לא נכנס לניקוד הפריים טיים. הפרודיה הכי אהובה של הערב היא כוכב הערב.</p></div>
+  <div class="card"><b>איפה שהמשפיען הבא נולד</b><p>ה-I ב-P<b>I</b>PPOP הוא אתם, המשפיען הבא. במקום אודישן ושופטים, הקהל הוא השופט והפרסומת היא הבמה. המפרסמים רואים בלוח שלהם את הטאלנטים שנולדו השבוע, ופונים אליהם בעצמם. מכאן סוללים את הדרך לבמות הגדולות.</p></div>
+  <p style="font-size:22px;font-weight:800;text-align:center;margin:18px 0">PIPPOP · כל פריים טיים נולד משפיען.</p>
   <div class="row" style="gap:8px"><button class="btn" data-go="make">+ ליצור פרסומת</button><button class="btn alt" data-go="ads">מותגים</button></div>
   <p class="note" style="margin-top:18px">© מאיר ולד · SES Moments · <a href="privacy-satire.html" style="color:#25f4ee">מדיניות פרטיות</a></p>
 </div></section>
@@ -188,7 +234,7 @@ progress{width:100%;height:10px}
   <button data-go="feed" aria-current="page">בית</button>
   <button data-go="ads">מותגים</button>
   <button data-go="make" aria-label="פרודיה חדשה"><span class="plus">+</span></button>
-  <button data-go="index">מדד</button>
+  <button data-go="red" class="red">🔴 הכפתור</button>
   <button data-go="me">אני</button>
 </nav>
 
@@ -225,12 +271,14 @@ function order(pool){
 let FEED=[];
 function feed(){
   const pool=CLIPS.filter(c=>c.status==='live'&&!BLOCK.has(c.author_id)&&(seg==='all'||c.segment===seg));
-  FEED=order(pool);
+  FEED=pool;
   if(!FEED.length){$('#feed').innerHTML=`<div class="clip"><div class="empty"><div><h2 style="font-size:28px">עוד אין כאן פרודיות${seg!=='all'?' ל'+esc(SEG[seg]):''}</h2><p class="note">לא מעתיקים. ממציאים. מחייכים. תהיו הראשונים.</p><button class="btn" data-go="make">+ פרסומת חדשה</button></div></div></div>`;return}
   $('#feed').innerHTML=FEED.map(p=>`<div class="clip" data-id="${p.id}" data-path="${esc(p.path)}"><video loop playsinline muted preload="none"></video><div class="shade"></div><button class="mute" data-mute>הפעלת קול</button>
-   <div class="meta"><b>@${esc(p.author)}</b><p>${esc(p.title)}</p>${p.brand_id?`<span class="ad">בהשראת: ${esc(adName(p.brand_id))} ✓</span>`:''} <span class="tag">#${esc(SEG[p.segment]||'כולם')}</span></div>
+   <div class="meta"><b>@${esc(p.author)}</b><p>${esc(p.title)}</p>${p.brand_id?`<span class="ad">בהשראת: ${esc(adName(p.brand_id))} ✓</span>`:''} <span class="tag">#${esc(SEG[p.segment]||'כולם')}</span>
+    <div>${p.star?'<span class="badge b-star">⭐ כוכב הערב</span>':''}${p.live_id?'<span class="badge b-live">🔴 מהפריים טיים</span>':''}<span class="badge b-shelf">מדף ${p.shelf||1}</span>${p.creator?'<span class="badge b-cr">יוצר</span>':''}</div></div>
    <div class="acts"><div class="av" aria-hidden="true">${esc((p.author||'?')[0])}</div>
     <button class="act" data-like="${p.id}" aria-pressed="${!!p.liked}" aria-label="לייק">${ICON.heart}<small>${p.likes}</small></button>
+    ${p.live_id?`<button class="act" data-notrel="${p.id}" aria-pressed="${!!p.notrel_mine}" aria-label="לא קשור לפרסומת"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></svg><small>לא קשור</small></button>`:''}
     <button class="act" data-report="${p.id}" aria-label="דיווח">${ICON.flag}<small>דיווח</small></button></div></div>`).join('');
   watch();
 }
@@ -243,6 +291,8 @@ let repId=null;
 $('#feed').onclick=async e=>{
   const L=e.target.closest('[data-like]');if(L){const p=CLIPS.find(c=>c.id===L.dataset.like);p.liked=!p.liked;L.setAttribute('aria-pressed',p.liked);p.likes+=p.liked?1:-1;L.querySelector('small').textContent=p.likes;
     try{p.likes=await rpc('satire_like_set',{k:ME,clip:p.id,on_:p.liked});L.querySelector('small').textContent=p.likes}catch(x){}return}
+  const N=e.target.closest('[data-notrel]');if(N){const p=CLIPS.find(c=>c.id===N.dataset.notrel);p.notrel_mine=!p.notrel_mine;N.setAttribute('aria-pressed',p.notrel_mine);
+    try{await rpc('satire_notrel_set',{k:ME,clip:p.id,on_:p.notrel_mine})}catch(x){}return}
   const R=e.target.closest('[data-report]');if(R){repId=R.dataset.report;$('#sheet').hidden=false;return}
   const U=e.target.closest('[data-mute]');if(U){const v=U.parentNode.querySelector('video');v.muted=!v.muted;U.textContent=v.muted?'הפעלת קול':'השתקה';return}
   const V=e.target.closest('.clip video');if(V){V.paused?V.play():V.pause()}
@@ -265,13 +315,16 @@ function ads(){
 document.querySelector('#s-ads').onclick=async e=>{
   const o=e.target.closest('[data-orig]');if(o){const a=ADS.find(x=>x.id===o.dataset.orig);if(!a)return;try{$('#pv').src=await vurl(a.ad_path)}catch(x){return}$('#pvT').textContent=a.name+(a.ad_title?' · '+a.ad_title:'')+' · הפרסומת המקורית';$('#player').hidden=false;$('#pv').play().catch(()=>{});return}
   const b=e.target.closest('[data-pick]');if(b){pickAd=b.dataset.pick;ads();go('make');return}
+  const pu=e.target.closest('[data-push]');if(pu){pu.disabled=true;try{await rpc('satire_live_push',{k:ME,brand:pu.dataset.push});pu.textContent='🔴 על הבמה ל-4 דקות'}catch(x){pu.textContent=String(x.message).includes('limit')?'הגעתם למגבלה היומית':'לא הצליח, נסו שוב';pu.disabled=false}pollLive();setTimeout(myBrands,1500);return}
   const l=e.target.closest('[data-leave]');if(l){if(l.dataset.sure!=='1'){l.dataset.sure='1';l.textContent='בטוח? לחיצה נוספת';return}try{await rpc('satire_brand_leave',{k:ME,brand:l.dataset.leave})}catch(x){}await load();myBrands()}
 };
 $('#pvX').onclick=()=>{$('#pv').pause();$('#pv').removeAttribute('src');$('#player').hidden=true};
 function tab(a){$('#paneA').hidden=!a;$('#paneC').hidden=a;$('#tabA').setAttribute('aria-pressed',a);$('#tabC').setAttribute('aria-pressed',!a);$('#tabA').className='btn'+(a?'':' alt');$('#tabC').className='btn'+(a?' alt':'');if(a)myBrands()}
 $('#tabA').onclick=()=>tab(true);$('#tabC').onclick=()=>tab(false);
 async function myBrands(){let m=[];try{m=await rpc('satire_brand_mine',{k:ME})||[]}catch(e){}
-  $('#myBrands').innerHTML=m.map(b=>`<div class="card"><b>${esc(b.name)}</b> ${b.status==='in'?(b.verified?'<span style="color:#25f4ee">✓ מאומת</span>':'<span class="note">ממתין לאימות</span>'):'<span class="note">יצא מ-PIPPOP</span>'}<div class="note">${esc(b.ad_title||'')} · ${b.clips} יצירות · ${b.views} צפיות</div>${b.status==='in'?`<button class="btn alt" data-leave="${b.id}">לצאת מ-PIPPOP</button>`:''}</div>`).join('')||'<p class="note">עוד לא הכנסת פרסומת.</p>'}
+  $('#myBrands').innerHTML=m.map(b=>`<div class="card"><b>${esc(b.name)}</b> ${b.status==='in'?(b.verified?'<span style="color:#25f4ee">✓ מאומת</span>':'<span class="note">ממתין לאימות</span>'):'<span class="note">יצא מ-PIPPOP</span>'}<div class="note">${esc(b.ad_title||'')} · ${b.clips} יצירות · ${b.views} צפיות</div>${b.status==='in'&&b.has_ad?(b.live?'<p style="color:#ff4d6a;font-weight:800">🔴 הפרסומת שלכם על הבמה עכשיו</p>':`<button class="btn" data-push="${b.id}" style="width:100%;background:#e0102e;margin:8px 0">🔴 הפרסומת עולה עכשיו בטלוויזיה: לדחוף לבמה</button>`):''}
+   ${(b.talents||[]).length?'<div class="note" style="margin-top:6px"><b>טאלנטים שנולדו השבוע:</b> '+b.talents.map(t=>esc(t.name)+' ('+t.likes+' לייקים)').join(' · ')+'</div>':''}
+   ${b.status==='in'?`<button class="btn alt" data-leave="${b.id}">לצאת מ-PIPPOP</button>`:''}</div>`).join('')||'<p class="note">עוד לא הכנסת פרסומת.</p>'}
 $('#aGo').onclick=async()=>{
   const f=$('#aFile').files[0],n=$('#aName').value.trim(),em=$('#aEmail').value.trim(),t=$('#aTitle').value.trim(),err=m=>{$('#aErr').textContent=m};
   if(n.length<2)return err('כתבו את שם המותג');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('כתבו מייל תקין');if(t.length<2)return err('כתבו את שם הפרסומת');
@@ -313,14 +366,44 @@ $('#mGo').onclick=async()=>{
   try{
     const r=await fetch(SB+'/storage/v1/object/satire/'+path,{method:'POST',headers:{...H,'Content-Type':f.type||'video/mp4','x-upsert':'false'},body:f});
     if(!r.ok)throw new Error('upload '+r.status);
-    await rpc('satire_post2',{k:ME,title:t,brand:$('#mAd').value||null,seg:$('#mSeg').value,p:path});
-    $('#mTitle').value='';$('#mFile').value='';$('#mOk').checked=false;await load();go('feed');
-  }catch(x){err(String(x.message).includes('limit')?'הגעת למגבלה של 20 סרטונים ביום':'ההעלאה לא הצליחה. נסו שוב.')}
+    await rpc('satire_post3',{k:ME,title:t,brand:$('#mAd').value||null,seg:$('#mSeg').value,p:path,live:LIVEPICK||null});
+    LIVEPICK='';$('#mLive').hidden=true;$('#mAd').disabled=false;$('#mTitle').value='';$('#mFile').value='';$('#mOk').checked=false;await load();go('feed');
+  }catch(x){err(String(x.message).includes('limit')?'הגעת למגבלה של 20 סרטונים ביום':String(x.message).includes('window')?'עברו 14 השעות של השידור הזה. אפשר להעלות כפרודיה רגילה.':'ההעלאה לא הצליחה. נסו שוב.')}
   $('#mGo').disabled=false;$('#mProg').hidden=true;
 };
 
-function go(t){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('nav button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('#top').style.display=t==='feed'||t==='index'?'flex':'none';if(t!=='feed')$$('#feed video').forEach(v=>v.pause());if(t==='index')index();if(t==='me')me();if(t==='make')ads()}
+// ---- prime time: live stage, script notebook, red button ----
+let LIVE=null,LIVEPICK='',tick;
+async function pollLive(){let l=[];try{l=await rpc('satire_live_now',{k:ME})||[]}catch(e){}
+  LIVE=l[0]||null;$('#liveBar').hidden=!LIVE||CUR!=='feed';if(LIVE)$('#liveBrand').textContent=LIVE.brand+(LIVE.verified?' ✓':'');
+  if(!LIVE&&!$('#stage').hidden)$('#stCount').textContent='השידור הסתיים. התסריט נשמר לכפתור האדום.'}
+function cd(){if(!LIVE)return;const s=Math.max(0,Math.round((new Date(LIVE.ends_at)-Date.now())/1000));$('#stCount').textContent=s?`נשארו ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'השידור הסתיים'}
+const SK=id=>'satire_script_'+id;
+function fillScript(id,sc){sc=sc||JSON.parse(store.get(SK(id))||'null')||{};$('#scT').value=sc.title||'';$('#sc1').value=(sc.s||[])[0]||'';$('#sc2').value=(sc.s||[])[1]||'';$('#sc3').value=(sc.s||[])[2]||'';$('#scP').value=sc.punch||''}
+const readScript=()=>({title:$('#scT').value.trim(),s:[$('#sc1').value.trim(),$('#sc2').value.trim(),$('#sc3').value.trim()],punch:$('#scP').value.trim()});
+$('#liveBar').onclick=async()=>{if(!LIVE)return;const L=LIVE;$('#stage').dataset.id=L.id;$('#stBrand').textContent=L.brand+(L.verified?' ✓':'');$('#stTitle').textContent=L.ad_title||'';
+  $('#stRank').textContent=L.my_rank?`אתה על הבמה · מקום ${L.my_rank}`:'';$('#stNote').hidden=!L.my_rank;$('#stHere').hidden=!!L.my_rank;fillScript(L.id);
+  $('#stage').hidden=false;$$('#feed video').forEach(v=>v.pause());cd();clearInterval(tick);tick=setInterval(cd,1000);
+  try{$('#stV').src=await vurl(L.ad_path);$('#stV').play().catch(()=>{})}catch(x){}};
+$('#stHere').onclick=async()=>{const id=$('#stage').dataset.id;$('#stHere').disabled=true;
+  try{const r=await rpc('satire_mark_set',{k:ME,live:id});$('#stRank').textContent=`🔴 אתה על הבמה · מקום ${r}`;$('#stHere').hidden=true;$('#stNote').hidden=false;$('#scT').focus()}
+  catch(x){$('#stRank').textContent='השידור כבר הסתיים'}$('#stHere').disabled=false};
+$('#scSave').onclick=async()=>{const id=$('#stage').dataset.id,sc=readScript();store.set(SK(id),JSON.stringify(sc));
+  try{await rpc('satire_script_save',{k:ME,live:id,script:sc});$('#scSave').textContent='נשמר לכפתור האדום ✓'}catch(x){$('#scSave').textContent='נשמר בטלפון ✓'}setTimeout(()=>$('#scSave').textContent='לשמור לכפתור האדום',2500)};
+$('#stX').onclick=()=>{$('#stV').pause();$('#stV').removeAttribute('src');$('#stage').hidden=true;clearInterval(tick)};
+async function red(){let r=[];try{r=await rpc('satire_red',{k:ME})||[]}catch(e){}
+  $('#redList').innerHTML=r.map(x=>{const sc=x.script||JSON.parse(store.get(SK(x.live_id))||'null')||{};const until=new Date(x.until).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="card" style="border-color:#e0102e"><div class="row"><b>🔴 ${esc(x.brand)}</b><span class="note">מקום ${x.rank} · עד ${until}</span></div>
+     ${sc.title?`<p style="font-weight:800;margin:8px 0 4px">${esc(sc.title)}</p>`:''}${(sc.s||[]).filter(Boolean).map((t,i)=>`<p class="note" style="margin:2px 0">סצנה ${i+1}: ${esc(t)}</p>`).join('')}${sc.punch?`<p style="margin:4px 0">💥 ${esc(sc.punch)}</p>`:''}
+     ${x.done?'<p style="color:#25f4ee;font-weight:800">✓ הפרודיה עלתה</p>':`<button class="btn" data-shoot="${x.live_id}" data-brand="${x.brand_id}" data-t="${esc(sc.title||'')}" style="width:100%;margin-top:8px">🎬 לצלם ולהעלות</button>`}</div>`}).join('')
+   ||'<div class="card"><p>עוד אין תסריטים.</p><p class="note">כשפרסומת עולה בשידור חי, מופיע למעלה פס אדום "בשידור עכשיו". לוחצים, מסמנים "אני כאן", ותופסים את הרעיון. התסריט יחכה כאן.</p></div>'}
+$('#redList').onclick=e=>{const b=e.target.closest('[data-shoot]');if(!b)return;LIVEPICK=b.dataset.shoot;pickAd=b.dataset.brand;go('make');
+  $('#mAd').value=pickAd;$('#mAd').disabled=true;$('#mTitle').value=b.dataset.t;$('#mLive').hidden=false;
+  $('#mLive').innerHTML='<b style="color:#ff4d6a">🔴 פרודיה מהפריים טיים</b><p class="note" style="margin:4px 0 0">הסרטון יקושר לשידור החי. אם הקהל יאשר שהוא קשור לפרסומת, הוא ייכנס לניקוד הפריים טיים.</p>'};
+pollLive();setInterval(pollLive,20000);
+
+let CUR='feed';function go(t){CUR=t;$('#liveBar').hidden=!LIVE||t!=='feed';$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('nav button').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#top').style.display=t==='feed'||t==='index'?'flex':'none';if(t!=='feed')$$('#feed video').forEach(v=>v.pause());if(t==='index')index();if(t==='me')me();if(t==='make')ads();if(t==='red')red()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 if(store.get('satire_18')!=='1')$('#gate').hidden=false;
 $('#gateOk').onclick=()=>{store.set('satire_18','1');$('#gate').hidden=true};

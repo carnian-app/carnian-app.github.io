@@ -69,8 +69,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #e
    <div>
     <label class="small" for="hood">השכונה שלך</label>
     <input id="hood" value="גבעתיים" maxlength="40">
-    <label class="small" for="link" style="display:block;margin-top:12px">קישור ההצטרפות שנכנס לקוד</label>
-    <input id="link" dir="ltr" placeholder="https://..." value="https://carnian-app.github.io/moai/">
+    <p class="small" style="margin-top:12px">הקוד בתמונה מוביל תמיד ל־carnian-app.github.io/moai</p>
     <div class="row">
      <button id="dl">שמור תמונה עם חותמת</button>
      <span class="small" id="msg"></span>
@@ -217,7 +216,7 @@ function draw() {
     g.fillStyle = '#fff'; g.fillText(t, x - 18, y + 33); x -= w + 10;
   }
   // QR
-  const link = $('link').value.trim();
+  const link = 'https://carnian-app.github.io/moai/';
   if (link && window.qrcode) {
     const q = qrcode(0, 'M'); q.addData(link); q.make();
     const n = q.getModuleCount(), size = 200, c = size / n, x0 = 40, y0 = H - size - 60;
@@ -233,7 +232,7 @@ $('photo').addEventListener('change', (e) => {
   const f = e.target.files[0]; if (!f) return;
   const im = new Image(); im.onload = () => { img = im; draw(); }; im.src = URL.createObjectURL(f);
 });
-for (const id of ['checks', 'hood', 'link']) $(id).addEventListener('input', draw);
+for (const id of ['checks', 'hood']) $(id).addEventListener('input', draw);
 $('dl').addEventListener('click', () => {
   let out = $('out');
   if (!out) { out = document.createElement('img'); out.id = 'out'; out.alt = 'התמונה עם חותמת מוֹאַי'; out.style.cssText = 'width:100%;max-width:420px;border-radius:12px;margin-top:12px;display:block'; $('msg').after(out); }
@@ -242,7 +241,7 @@ $('dl').addEventListener('click', () => {
 });
 
 $('mk').addEventListener('click', () => {
-  const hood = $('hood').value.trim() || 'השכונה שלנו', link = $('link').value.trim();
+  const hood = $('hood').value.trim() || 'השכונה שלנו', link = 'https://carnian-app.github.io/moai/';
   $('invite').textContent = `מוֹאַי ${hood} נפתח 🌿\nקבוצה קטנה של עד חמישה חברים במרחק הליכה, שבונים יחד את הסיבה לקום בבוקר.\nהולכים ברגל, עובדים בידיים, אוכלים עד 80%, ישנים בחושך, ונפגשים לזמן איכות.\nוביחד עושים משהו משמעותי, בלי כסף.\nרוצה להיות אחד מהחמישה?${link ? '\n' + link : ''}`;
   $('cp').disabled = false;
 });

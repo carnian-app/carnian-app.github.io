@@ -535,9 +535,19 @@ var chrome='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;pack
 var d=document.createElement('div');
 d.style.cssText='position:sticky;top:0;z-index:99;background:#2a1d10;border-bottom:2px solid #e8c77a;color:#f3e6c4;padding:12px 14px;font-size:16px;line-height:1.5;text-align:center';
 d.innerHTML='👁 כדי לחבר את העין צריך מצלמה, והדפדפן שבתוך האפליקציה לא מאפשר אותה.<br>'+
- (isAndroid?'<a href="'+chrome+'" style="display:inline-block;margin-top:8px;background:#e8c77a;color:#111;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700">פתח ב־Chrome</a><br><span style="font-size:13px;opacity:.8">או: ⋮ למעלה ← פתיחה בדפדפן</span>'
+ (isAndroid?'<a id="openChr" href="'+chrome+'" style="display:inline-block;margin-top:8px;background:#e8c77a;color:#111;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700">פתח ב־Chrome</a><br><span id="openHint" style="font-size:13px;opacity:.8">או: ⋮ למעלה ← פתיחה בדפדפן</span>'
  :'<b>לחץ על ⋯ או על סמל השיתוף ← פתיחה ב־Safari</b>');
 document.body.insertBefore(d,document.body.firstChild);
+var b=document.getElementById('openChr');
+if(b)b.addEventListener('click',function(ev){
+  var left=false;var onHide=function(){left=true};document.addEventListener('visibilitychange',onHide);
+  try{window.open(url,'_blank')}catch(e){}
+  setTimeout(function(){document.removeEventListener('visibilitychange',onHide);if(left)return;
+    var h=document.getElementById('openHint');
+    var done=function(ok){if(h)h.innerHTML='<b style="font-size:15px">'+(ok?'הקישור הועתק ✓ ':'')+'פתח את Chrome, הדבק בשורת הכתובת ולחץ אנטר</b><br><span style="direction:ltr;unicode-bidi:embed;user-select:all">'+url+'</span>'};
+    try{navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  },1200);
+});
 }catch(e){}})();
 </script>
 </body>

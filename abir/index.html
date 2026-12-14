@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #e
   <div id="groups"></div>
   <form class="newg" id="newg">
    <h3>לפתוח קבוצה חדשה</h3>
-   <div><label class="lbl" for="gname">שם הקבוצה</label><input id="gname" required maxlength="40" placeholder="חבורת גינת הקהילה"></div>
+   <div><label class="lbl" for="gnum">שם הקבוצה: אביר ומספר פנוי</label><div style="display:flex;gap:8px;align-items:center"><b style="font:800 22px 'Frank Ruhl Libre',serif">אביר</b><input id="gnum" type="number" min="1" max="999999" required inputmode="numeric" style="max-width:140px"></div></div>
    <div><label class="lbl" for="greg">אזור</label><select id="greg"></select></div>
    <div><label class="lbl" for="gcat">קטגוריה</label><select id="gcat"></select></div>
    <div><label class="lbl" for="ghood">שכונה או עיר</label><input id="ghood" required maxlength="40" placeholder="גבעתיים"></div>
@@ -281,7 +281,7 @@ async function rpc(fn, body) {
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
 async function load() {
-  try { const d = await rpc('moai_list', { p_token: token }); cats = d.categories || []; groups = d.groups || []; online = true; if ($('dbmsg').dataset.err) { $('dbmsg').dataset.err = ''; msg(''); } }
+  try { const d = await rpc('moai_list', { p_token: token }); cats = d.categories || []; groups = d.groups || []; online = true; if (!$('gnum').value) $('gnum').value = d.next || 1; if ($('dbmsg').dataset.err) { $('dbmsg').dataset.err = ''; msg(''); } }
   catch { if (!online) { $('dbmsg').dataset.err = '1'; msg('לא הצלחנו לטעון את הקבוצות. נסו שוב בעוד רגע.'); } }
   render();
 }
@@ -346,8 +346,8 @@ function needName() {
   store.set('moai-name', n); return n;
 }
 async function act(fn, body, ok) {
-  try { await rpc(fn, body); if (ok) msg(ok); await load(); }
-  catch (e) { msg(/full/.test(e.message) ? 'הקבוצה כבר מלאה.' : /too many/.test(e.message) ? 'אפשר לפתוח עד חמש קבוצות.' : 'הפעולה לא נשמרה. נסו שוב.'); load(); }
+  try { await rpc(fn, body); if (ok) msg(ok); await load(); return true; }
+  catch (e) { if (/taken/.test(e.message)) $('gnum').value = ''; msg(/full/.test(e.message) ? 'הקבוצה כבר מלאה.' : /too many/.test(e.message) ? 'אפשר לפתוח עד חמש קבוצות.' : /taken/.test(e.message) ? 'המספר הזה כבר תפוס. הצענו לכם מספר פנוי אחר.' : /bad number/.test(e.message) ? 'בחרו מספר בין 1 ל־999999.' : 'הפעולה לא נשמרה. נסו שוב.'); load(); return false; }
 }
 function join(g) { const n = needName(); if (n) act('moai_join', { p_token: token, p_gid: g.id, p_member: n }, 'הצטרפת. פרטי הקשר של הקבוצה מופיעים עכשיו בכרטיס.'); }
 
@@ -360,9 +360,10 @@ $('newg').addEventListener('submit', async (e) => {
   e.preventDefault();
   const n = needName(); if (!n) return;
   const region = $('greg').value;
-  await act('moai_open_group', { p_token: token, p_name: $('gname').value.trim(), p_region: region, p_category: $('gcat').value,
+  const ok = await act('moai_open_group', { p_token: token, p_num: parseInt($('gnum').value, 10), p_region: region, p_category: $('gcat').value,
     p_hood: $('ghood').value.trim(), p_meet: $('gmeet').value.trim(), p_contact: $('gcontact').value.trim(), p_member: n }, 'הקבוצה נפתחה. אתם החבר הראשון בה.');
-  e.target.reset(); fReg = region; fCat = 'all'; render();
+  if (!ok) return;
+  e.target.reset(); fReg = region; fCat = 'all'; render(); load();
 });
 
 render(); msg('טוען את הקבוצות…'); load().then(() => { if (online) msg(''); });

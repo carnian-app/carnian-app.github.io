@@ -192,7 +192,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js" crossorigin="anonymous"></script>
 <script>
 const $=id=>document.getElementById(id);
 const C0=528, TOTAL=46656000, SPEED=110;
@@ -264,7 +264,8 @@ function onRes(r){
   const st=gstate(g);win.push(st);trLive(g,st);$('orb').className='orb '+st;
   $('em').style.width={L:'20%',C:'50%',R:'80%',N:'5%'}[st];$('em').style.background=st==='N'?'var(--bad)':'var(--good)';
 }
-async function loop(){const v=$('cam');try{if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);window.__sent=(window.__sent||0)+1;await fm.send({image:cv})}}catch(e){window.__err=String(e&&e.message||e).slice(0,60)}if(camRun)requestAnimationFrame(loop)}
+async function makeFm(){try{if(fm)fm.close()}catch(e){}fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);await Promise.race([fm.initialize(),new Promise(z=>setTimeout(z,40000))])}
+async function loop(){const v=$('cam');try{if(v.videoWidth&&!window.__fixing){if(cv.width!==v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight}cx.drawImage(v,0,0);window.__sent=(window.__sent||0)+1;await fm.send({image:cv})}}catch(e){window.__err=String(e&&e.message||e).slice(0,60);if(/abort|Assertion|memory/i.test(window.__err)&&(window.__rebuilt||0)<3&&!window.__fixing){window.__rebuilt=(window.__rebuilt||0)+1;window.__fixing=true;try{await makeFm()}catch(x){}window.__fixing=false;window.__err=''}}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
 async function startCam(){
   for(let i=0;i<20&&typeof FaceMesh==='undefined';i++){if(!i)eyeToast('טוען את קורא העין… רגע');await new Promise(z=>setTimeout(z,500))}
@@ -272,7 +273,7 @@ async function startCam(){
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
   catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast(/FBAN|FBAV|Instagram|musical_ly|Bytedance/i.test(navigator.userAgent)?'הדף פתוח בתוך אפליקציה שלא מאפשרת מצלמה. פתח אותו ב־Chrome (⋮ ← פתיחה בדפדפן) ונסה שוב':'המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
-  fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');camRun=true;loop();Promise.race([fm.initialize(),new Promise(z=>setTimeout(z,6000))]).catch(()=>{});
+  eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');try{await makeFm()}catch(e){window.__err=String(e&&e.message||e).slice(0,60)}camRun=true;loop();
   return true;
 }
 function savedCal(){try{return JSON.parse(localStorage.getItem('jtr_cal')||'null')}catch(e){return null}}

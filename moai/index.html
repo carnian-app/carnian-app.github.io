@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #e
    <div class="kanji">模合 · MOAI</div>
    <h1>מוֹאַי</h1>
    <div class="cd" aria-live="off">
-    <div class="cd-n">213</div>
+    <div class="cd-n">213 · אביר</div>
     <div class="cd-t"><b id="cdy">213</b> שנים · <b id="cdd">0</b> ימים · <b id="cdh">00:00:00</b></div>
     <div class="cd-s"><span id="cds">0</span> שניות עד שנת 6000</div>
    </div>
@@ -263,7 +263,7 @@ const $ = (i) => document.getElementById(i);
 const API = 'https://tlvugvpvoenhzdheutxi.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_jS2gJUk3gES0iQIJ0MEsyw_VXo7R8jS';
 const REGIONS = [['north', 'צפון'], ['center', 'מרכז'], ['south', 'דרום'], ['east', 'מזרח']];
-const BASE_CATS = ['גינון', 'נגרות', 'חקלאות', 'תיקונים', 'הליכה', 'בישול ומותססים', 'התנדבות'];
+const BASE_CATS = ['ריטריטים', 'יוגה', 'ויפאסנה', 'מדיטציה', 'טאי צ׳י וצ׳י קונג', 'נשימות ומים קרים', 'הליכה', 'טיולים', 'סאפ וקיאק', 'ריקוד', 'מוזיקה ושירה', 'גינון', 'חקלאות', 'נגרות', 'תיקונים', 'בישול ומותססים', 'מעגלי שיתוף', 'מעגלי גברים', 'מעגלי נשים', 'חברותא ולימוד', 'קבלת שבת', 'תהילים', 'שידוכים', 'חסד וגמ״ח', 'התנדבות'];
 const MAX = 5;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let token = store.get('moai-token');

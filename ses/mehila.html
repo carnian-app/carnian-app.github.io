@@ -257,20 +257,21 @@ function gaze(lm){const e=(c,a,b)=>(lm[c].x-lm[a].x)/((lm[b].x-lm[a].x)||1e-6);r
 function gstate(g){if(g==null||!cal)return 'N';if(cal.tm&&Math.abs(g-cal.c)<=cal.tm)return 'C';const span=Math.abs(cal.r-cal.l)/2||.01,m=span*(.2+.07*+$('sens').value);const d={C:Math.abs(g-cal.c),L:Math.abs(g-cal.l),R:Math.abs(g-cal.r)};let k='C';for(const x of ['L','R'])if(d[x]<d[k])k=x;return d[k]>m?'N':k}
 function onRes(r){
   const lm=r.multiFaceLandmarks&&r.multiFaceLandmarks[0];const g=lm?gaze(lm):null;
+  window.__res=(window.__res||0)+1;if(lm)window.__faces=(window.__faces||0)+1;
   if(g!=null)window.__faceAt=Date.now();
   if(calPh){if(g!=null)calBuf[calPh].push(g);return}
   if(!cal)return;
   const st=gstate(g);win.push(st);trLive(g,st);$('orb').className='orb '+st;
   $('em').style.width={L:'20%',C:'50%',R:'80%',N:'5%'}[st];$('em').style.background=st==='N'?'var(--bad)':'var(--good)';
 }
-async function loop(){const v=$('cam');try{if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);await fm.send({image:cv})}}catch(e){}if(camRun)requestAnimationFrame(loop)}
+async function loop(){const v=$('cam');try{if(v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);window.__sent=(window.__sent||0)+1;await fm.send({image:cv})}}catch(e){window.__err=String(e&&e.message||e).slice(0,60)}if(camRun)requestAnimationFrame(loop)}
 function phase(t,warn){$('ph').className='phase'+(warn?' warn':'');$('ph').textContent=t}
 async function startCam(){
   for(let i=0;i<20&&typeof FaceMesh==='undefined';i++){if(!i)eyeToast('טוען את קורא העין… רגע');await new Promise(z=>setTimeout(z,500))}
   if(typeof FaceMesh==='undefined'){$('es').textContent='לא הצלחתי לטעון את קורא העין.';phase('קורא העין לא נטען · אין תיקון',1);eyeToast('קורא העין לא נטען. בדוק חיבור לאינטרנט ונסה שוב');return false}
   if(camRun)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});$('cam').srcObject=st;await $('cam').play()}
-  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast(/WhatsApp|FBAN|FBAV|Instagram|musical_ly|; wv\)/i.test(navigator.userAgent)?'הדף פתוח בתוך אפליקציה שלא מאפשרת מצלמה. פתח אותו ב־Chrome (⋮ ← פתיחה בדפדפן) ונסה שוב':'המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
+  catch(e){$('es').textContent='המצלמה לא אושרה. בלי עין אין תיקון.';phase('המצלמה לא אושרה · אפשר בינתיים לדבר ולכתוב, בלי בחירת עין',1);eyeToast(/FBAN|FBAV|Instagram|musical_ly|Bytedance/i.test(navigator.userAgent)?'הדף פתוח בתוך אפליקציה שלא מאפשרת מצלמה. פתח אותו ב־Chrome (⋮ ← פתיחה בדפדפן) ונסה שוב':'המצלמה חסומה לאתר הזה. לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מצלמה ← אפשר, ורענן את הדף');return false}
   fm=new FaceMesh({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f});fm.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});fm.onResults(onRes);eyeToast('המצלמה פתוחה · טוען את קורא העין, כמה שניות…');camRun=true;loop();Promise.race([fm.initialize(),new Promise(z=>setTimeout(z,6000))]).catch(()=>{});
   return true;
 }
@@ -280,7 +281,7 @@ function calibrate(){
   if(!(window.__faceAt&&Date.now()-window.__faceAt<1500)){
     if(!window.__calWait){window.__calWait=Date.now();try{$('cal').style.display='block';$('cam2').srcObject=$('cam').srcObject;$('cam2').play()}catch(e){}}
     const w=Math.round((Date.now()-window.__calWait)/1000);
-    try{$('cstep').textContent='מכין את העין… '+w+' שנ׳';$('cc').textContent='';$('cseen').innerHTML='<span style="color:#e9a493">מחפש את העיניים שלך · פנים מול המסך, באור טוב, בלי משקפי שמש</span>'}catch(e){}
+    try{$('cstep').textContent='מכין את העין… '+w+' שנ׳ · מצלמה '+(($('cam').videoWidth||0)+'×'+($('cam').videoHeight||0))+' · תמונות '+(window.__sent||0)+' · תשובות '+(window.__res||0)+' · פנים '+(window.__faces||0)+(window.__err?' · '+window.__err:'');$('cc').textContent='';$('cseen').innerHTML='<span style="color:#e9a493">מחפש את העיניים שלך · פנים מול המסך, באור טוב, בלי משקפי שמש</span>'}catch(e){}
     if(Date.now()-window.__calWait<45000){setTimeout(calibrate,300);return}
     window.__calWait=0;$('cal').style.display='none';phase('לא ראיתי את העיניים · התקרב למסך, באור טוב, בלי משקפי שמש, ולחץ שוב',1);eyeToast('לא ראיתי את העיניים. פנים מול המסך, באור טוב מלפנים (לא מאחור), בלי משקפי שמש, ונסה שוב');return}
   window.__calWait=0;
@@ -526,7 +527,7 @@ $('mic').onclick=()=>{
 /* in-app browser (WhatsApp/Instagram/Facebook/TikTok) cannot open the camera: show "open in Chrome" */
 (function(){try{
 var ua=navigator.userAgent||'';
-var inApp=/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|Line\/|; wv\)/i.test(ua);
+var inApp=/FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|Line\//i.test(ua);
 var noCam=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 if(!inApp&&!noCam)return;
 var url=location.href.split('#')[0];

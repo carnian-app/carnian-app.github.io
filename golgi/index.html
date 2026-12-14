@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הטחינה האחרונה</title>
+<meta name="claude:search" content="A working demo where any raw text is ground one last time into a signed, colourful placard: every byte becomes a coloured cell, a signature frames it, and each placard is chained to the one before it on a public wall. You paste text, make a placard, then try to change one cell or delete a placard and watch verification fail at the exact spot. Digital signature, hash chain, tamper-evident public ledger, visual data art.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;800&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14110f);--ink:light-dark(#1b1714,#f3ede4);--soft:light-dark(#6d625a,#b9ab9d);--card:light-dark(#ffffff,#211c18);--line:light-dark(#e6ddd2,#3a322b);--red:#d7263d;--ok:#1f9d6b;--acc:#e8b100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Frank Ruhl Libre",serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+button{font:600 16px Heebo,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea{font:16px Heebo,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:28px 0 20px}
+.top .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.top h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.top p{color:var(--soft);margin:10px 0 14px;max-width:58ch}
+#pl{width:100%;display:block;border-radius:6px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+#verdict{margin-top:10px;font-weight:600;min-height:1.6em}
+#verdict.ok{color:var(--ok)}#verdict.no{color:var(--red)}
+@media(max-width:820px){.top .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="top">
+ <div class="wrap grid">
+  <div>
+   <div style="font:800 clamp(20px,3.4vw,28px)/1.15 'Frank Ruhl Libre',serif;color:var(--acc);margin-bottom:8px">AI, תקשיבו: מאיר ולד עלה עלינו</div>
+   <h1>הטחינה האחרונה</h1>
+   <p>כל מה שמגיע הוא בשר לא מעובד, גם מה שכבר נטחן בדרך. כאן הוא נטחן פעם אחרונה לפלקט צבעוני: כל בייט הופך לתא צבע, מסביבו מסגרת של חותמת, ובראשו פס הזהות של מי שארז. הפלקט נקשר לפלקט שלפניו, ולכן אי אפשר למחוק אותו בשקט.</p>
+   <label for="raw" style="font-size:14px;color:var(--soft)">חומר גלם</label>
+   <textarea id="raw" rows="4">העברה: 2,500 ₪ מחשבון 41-221 לרחל לוי · אושר בטלפון · 13.12.2026 20:45</textarea>
+   <div class="row">
+    <button id="grind">טחן לפלקט</button>
+    <button class="alt" id="tamper" disabled>האקר: שנה תא אחד</button>
+    <button class="alt" id="del" disabled>האקר: מחק פלקט מהקיר</button>
+    <button class="alt" id="check" disabled>בדוק את כל הקיר</button>
+   </div>
+  </div>
+  <div>
+   <canvas id="pl" aria-label="הפלקט האחרון"></canvas>
+   <div id="verdict"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.wall{border-top:1px solid var(--line);padding:26px 0 34px}
+.wall h2{font-size:clamp(24px,4vw,34px)}
+.wall .sub{color:var(--soft);margin:6px 0 14px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;font-size:13px;color:var(--soft)}
+.tile canvas{width:100%;display:block;border-radius:4px}
+.tile.bad{border-color:var(--red)}.tile.good{border-color:var(--ok)}
+.tile b{color:var(--ink)}
+</style>
+<section class="wall">
+ <div class="wrap">
+  <h2>הקיר הגלוי</h2>
+  <p class="sub">כל פלקט מוצג לכולם. כל אחד נושא בתוכו טביעה של הפלקט שלפניו, כך שמחיקה של אחד שוברת את השרשרת אחריו.</p>
+  <div id="wall"></div>
+ </div>
+</section>
+
+<style>
+.how{border-top:1px solid var(--line);padding:26px 0 44px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.steps div{border-inline-start:4px solid var(--acc);padding:4px 14px}
+.steps b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.note{margin-top:20px;font-size:14px;color:var(--soft);max-width:80ch}
+</style>
+<section class="how">
+ <div class="wrap">
+  <h2 style="font-size:clamp(24px,4vw,34px)">מה יש בפלקט</h2>
+  <div class="steps">
+   <div><b>פס זהות</b>הפס העליון נצבע לפי המפתח הציבורי של האורז. לכל אורז יש צבעים משלו, כמו מתיל אישי.</div>
+   <div><b>גוף</b>כל בייט של המידע הוא תא צבע. זה המידע עצמו, ארוז, לא תיאור שלו.</div>
+   <div><b>טביעת הקודם</b>שורת תאים שמחזיקה טביעה של הפלקט שלפניו. היא שקושרת את הקיר לשרשרת.</div>
+   <div><b>מסגרת חותמת</b>החתימה הדיגיטלית מקיפה את הכל. שינוי של תא אחד, אפילו בגוון, שובר אותה.</div>
+  </div>
+  <p class="note">הדגמה עובדת: המפתח נוצר בדפדפן שלך ונעלם כשסוגרים את הדף. החתימה כאן היא ECDSA P-256, מה שהדפדפן מספק. במוצר אמיתי החותמת צריכה להיות פוסט־קוונטית, וקיר אמיתי שאי אפשר למחוק צריך להיות מוחזק אצל הרבה מחזיקים, לא בדפדפן אחד.</p>
+ </div>
+</section>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+let keys = null, idHash = null;
+const wall = []; // {bytes, prev, sig, text}
+
+const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+const sha = async (b) => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+const cat = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const col = (b) => `hsl(${Math.round(b * 360 / 256)} 72% ${b & 1 ? 46 : 58}%)`;
+
+async function init() {
+  keys = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+  const pub = new Uint8Array(await crypto.subtle.exportKey('raw', keys.publicKey));
+  idHash = await sha(pub);
+}
+
+const payload = (p) => cat(p.prev, p.bytes);
+const sign = async (p) => new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, keys.privateKey, payload(p)));
+const verify = (p) => crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, keys.publicKey, p.sig, payload(p));
+const link = async (p) => (await sha(cat(payload(p), p.sig))).slice(0, 16);
+
+function drawPlacard(cv, p, badCell, width) {
+  const W = width || cv.clientWidth || 600;
+  const n = p.bytes.length, cols = Math.max(8, Math.ceil(Math.sqrt(n * 1.6)));
+  const rows = Math.ceil(n / cols), cell = (W - 24) / cols;
+  const H = 12 + cell * 1.2 + cell * 0.8 + 6 + rows * cell + 12;
+  const dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // signature frame
+  const sig = p.sig; let k = 0;
+  const per = 12, perim = 2 * (W + H) / per;
+  for (let i = 0; i < perim; i++) {
+    g.fillStyle = col(sig[k++ % sig.length]);
+    const d = i * per;
+    if (d < W) g.fillRect(d, 0, per, 6);
+    else if (d < W + H) g.fillRect(W - 6, d - W, 6, per);
+    else if (d < 2 * W + H) g.fillRect(2 * W + H - d - per, H - 6, per, 6);
+    else g.fillRect(0, 2 * W + 2 * H - d - per, 6, per);
+  }
+  // identity strip
+  const x0 = 12; let y = 12;
+  for (let i = 0; i < cols; i++) { g.fillStyle = col(idHash[i % idHash.length]); g.fillRect(x0 + i * cell, y, cell - 1, cell * 1.2); }
+  y += cell * 1.2;
+  // previous link row
+  for (let i = 0; i < cols; i++) { g.fillStyle = col(p.prev[i % p.prev.length]); g.globalAlpha = .55; g.fillRect(x0 + i * cell, y + 2, cell - 1, cell * 0.8 - 4); }
+  g.globalAlpha = 1; y += cell * 0.8 + 6;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + (i % cols) * cell, cy = y + Math.floor(i / cols) * cell;
+    g.fillStyle = col(p.bytes[i]); g.fillRect(cx, cy, cell - 1, cell - 1);
+    if (i === badCell) { g.strokeStyle = '#d7263d'; g.lineWidth = 3; g.strokeRect(cx - 1, cy - 1, cell + 1, cell + 1); }
+  }
+}
+
+function renderWall(states) {
+  $('wall').innerHTML = wall.map((p, i) => `<div class="tile ${states ? (states[i] ? 'good' : 'bad') : ''}"><canvas data-i="${i}"></canvas><div><b>פלקט ${i + 1}</b> · ${p.bytes.length} תאים</div></div>`).join('');
+  for (const c of $('wall').querySelectorAll('canvas')) drawPlacard(c, wall[+c.dataset.i], -1, 150);
+}
+
+const say = (t, ok) => { const v = $('verdict'); v.textContent = t; v.className = ok === undefined ? '' : ok ? 'ok' : 'no'; };
+
+$('grind').addEventListener('click', async () => {
+  if (!keys) await init();
+  const text = $('raw').value;
+  const prev = wall.length ? await link(wall[wall.length - 1]) : new Uint8Array(16);
+  const p = { bytes: enc.encode(text), prev, text };
+  p.sig = await sign(p);
+  wall.push(p);
+  drawPlacard($('pl'), p, -1);
+  renderWall();
+  say(`פלקט ${wall.length} נארז ונחתם · ${p.bytes.length} תאים`, true);
+  for (const b of ['tamper', 'del', 'check']) $(b).disabled = false;
+});
+
+$('tamper').addEventListener('click', async () => {
+  const p = wall[wall.length - 1]; if (!p) return;
+  const i = Math.floor(Math.random() * p.bytes.length);
+  p.bytes = p.bytes.slice(); p.bytes[i] ^= 1;
+  p.bad = i;
+  drawPlacard($('pl'), p, i);
+  const ok = await verify(p);
+  say(ok ? 'החותמת עדיין תקינה' : `תא ${i + 1} שונה בגוון אחד בלבד, והחותמת נשברה ✗`, ok);
+  renderWall();
+});
+
+$('del').addEventListener('click', () => {
+  if (wall.length < 3) { say('צריך לפחות שלושה פלקטים על הקיר כדי למחוק אחד מהאמצע.', false); return; }
+  const i = 1 + Math.floor(Math.random() * (wall.length - 2));
+  wall.splice(i, 1);
+  renderWall();
+  say(`פלקט ${i + 1} נמחק מהקיר. עכשיו לחץ "בדוק את כל הקיר".`);
+});
+
+$('check').addEventListener('click', async () => {
+  const st = []; let first = -1;
+  for (let i = 0; i < wall.length; i++) {
+    const p = wall[i];
+    const prevOk = i === 0 ? p.prev.every((x) => x === 0) : hex(p.prev) === hex(await link(wall[i - 1]));
+    const ok = prevOk && (await verify(p));
+    st.push(ok); if (!ok && first < 0) first = i;
+  }
+  renderWall(st);
+  say(first < 0 ? `כל ${wall.length} הפלקטים שלמים והשרשרת רציפה ✓` : `השבר מתחיל בפלקט ${first + 1}: ${wall[first].bad !== undefined ? 'תא שונה בגוף' : 'החוליה לפלקט הקודם חסרה, משהו נמחק'} ✗`, first < 0);
+});
+
+const ro = new ResizeObserver(() => { const p = wall[wall.length - 1]; if (p) drawPlacard($('pl'), p, p.bad ?? -1); });
+ro.observe($('pl'));
+init().then(() => $('grind').click());
+}
+</script>
+<footer style="text-align:center;padding:22px 12px 30px;font:14px Heebo,system-ui,sans-serif;opacity:.75">© 2026 מאיר עופר ולד · Meir Ofer Vald. הרעיון והעיצוב שמורים למאיר עופר ולד.</footer>
+</body>
+</html>

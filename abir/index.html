@@ -137,7 +137,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #e
   <div class="lbl">אזור</div>
   <div class="chips" id="regions"></div>
   <div class="lbl">חרבות האביר · חרב או בחר</div>
-  <div class="chips" id="cats"></div>
+  <select id="cats" style="max-width:420px;margin:10px 0"></select>
   <div class="row" style="margin-top:4px">
    <input id="newcat" maxlength="24" placeholder="משמעות חדשה, למשל: ספר עם שכנים" style="max-width:320px">
    <button class="alt" id="addcat">בחר משמעות</button>
@@ -263,7 +263,7 @@ const $ = (i) => document.getElementById(i);
 const API = 'https://tlvugvpvoenhzdheutxi.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_jS2gJUk3gES0iQIJ0MEsyw_VXo7R8jS';
 const REGIONS = [['north', 'צפון'], ['center', 'מרכז'], ['south', 'דרום'], ['east', 'מזרח']];
-const BASE_CATS = ['ריטריטים', 'יוגה', 'ויפאסנה', 'מדיטציה', 'טאי צ׳י וצ׳י קונג', 'נשימות ומים קרים', 'הליכה', 'טיולים', 'סאפ וקיאק', 'ריקוד', 'מוזיקה ושירה', 'גינון', 'חקלאות', 'נגרות', 'תיקונים', 'בישול ומותססים', 'מעגלי שיתוף', 'מעגלי גברים', 'מעגלי נשים', 'חברותא ולימוד', 'קבלת שבת', 'תהילים', 'שידוכים', 'חסד וגמ״ח', 'התנדבות', 'ריצה', 'שחייה בים', 'טניס', 'צילום', 'קרמיקה ואומנות', 'כתיבה', 'שחמט', 'בעלי חיים וכלבים', 'קומפוסט ואנרגיה ירוקה', 'סבים ונכדים', 'הורות', 'ליווי קשישים', 'חיילים בודדים', 'מילואימניקים ומשפחות', 'בניית חוסן', 'מניין ותפילה', 'טיולים לחו״ל'];
+const BASE_CATS = ['אגרוף וקרב מגע', 'אומנות', 'אופנה', 'אופנועים', 'אופני הרים', 'אופני כביש', 'איפור', 'אלקטרוניקה', 'אסטרונומיה', 'אפייה', 'בינה מלאכותית', 'ביקור חולים', 'בישול ומותססים', 'בית כנסת', 'בניית חוסן', 'בעלי חיים וכלבים', 'בצ׳אטה', 'בר ובת מצווה', 'ברידג׳', 'בריתות', 'גולף', 'גיטרה', 'גינון', 'גלישת גלים', 'דייג', 'דיסקו', 'דף יומי', 'הופעות ופסטיבלים', 'הורות', 'היסטוריה וארכיאולוגיה', 'הלבשה ותפירה', 'הליכה', 'הפרשת חלה', 'הרים', 'התנדבות', 'וידאו ויוטיוב', 'ויפאסנה', 'חברותא ולימוד', 'חגים ומסורת', 'חיילים בודדים', 'חינות', 'חסד וגמ״ח', 'חקלאות', 'חשמל', 'חתונות', 'טאי צ׳י וצ׳י קונג', 'טבע וצפרות', 'טיולי ג׳יפים', 'טיולים', 'טיולים לחו״ל', 'טיפוס', 'טנגו', 'טניס', 'יד שנייה ותיקון בגדים', 'יוגה', 'יזמות', 'יין ובירה ביתית', 'ים', 'כדורגל', 'כדורסל', 'כדורעף', 'כדורעף חופים', 'כושר', 'כתיבה', 'ליווי קשישים', 'לימודים', 'ליקוט צמחי בר', 'מדיטציה', 'מוזיקה ושירה', 'מילואימניקים ומשפחות', 'מניין ותפילה', 'מסיבות', 'מסיבות גאות', 'מסיבות טבע', 'מעגלי גברים', 'מעגלי הורים', 'מעגלי נשים', 'מעגלי שיתוף', 'מצוות', 'מצעד הגאווה', 'מקהלה', 'משחקי קופסה', 'נגרות', 'נשימות ומים קרים', 'סאפ', 'סבים ונכדים', 'סטנדאפ', 'סלסה', 'ספרים ומועדון קריאה', 'סקי', 'סקיפרים ושיט', 'סריגה', 'עזרה ראשונה', 'עליה וקליטה', 'פאדל', 'פאזלים', 'פילאטיס', 'פיסול', 'פיקלבול', 'ציור', 'צילום', 'צלילה', 'צעדות', 'קבלה', 'קבלת שבת', 'קהילה גאה', 'קהילה וחג', 'קולינריה ובישול', 'קולנוע', 'קומפוסט ואנרגיה ירוקה', 'קיאקים', 'קייטסרפינג', 'קמפינג', 'קפה', 'קפוארה', 'קריוקי', 'קרמיקה', 'רובוטיקה', 'ריטריטים', 'ריצה', 'ריקודי עם', 'ריקודי שורות', 'ריקודים', 'רכבים קלאסיים', 'רכיבה על סוסים', 'שוק ודוכנים', 'שחייה בים', 'שחמט', 'שידוכים', 'שירה', 'שנירקול', 'שפות', 'תהילים', 'תופים', 'תורה', 'תיאטרון', 'תיקונים', 'תכנות'];
 const MAX = 5;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let token = store.get('moai-token');
@@ -290,16 +290,17 @@ function chip(label, pressed, on) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
   b.textContent = label; b.setAttribute('aria-pressed', pressed); b.onclick = on; return b;
 }
-function allCats() { return [...new Set([...BASE_CATS, ...cats])]; }
+function allCats() { return [...new Set([...BASE_CATS, ...cats])].sort((a, b) => a.localeCompare(b, 'he')); }
 
 function renderFilters() {
   $('regions').replaceChildren(chip('הכל', fReg === 'all', () => { fReg = 'all'; render(); }),
     ...REGIONS.map(([k, t]) => chip(t, fReg === k, () => { fReg = k; render(); })));
-  $('cats').replaceChildren(chip('הכל', fCat === 'all', () => { fCat = 'all'; render(); }),
-    ...allCats().map((t) => chip(t, fCat === t, () => { fCat = t; render(); })));
+  const cs = $('cats'), key = allCats().join('|');
+  if (cs.dataset.k !== key) { cs.replaceChildren(new Option(`הכל · ${allCats().length} משמעויות מא׳ עד ת׳`, 'all'), ...allCats().map((t) => new Option(t, t))); cs.dataset.k = key; cs.onchange = () => { fCat = cs.value; render(); }; }
+  cs.value = fCat;
   const gr = $('greg'), keepR = gr.value; gr.replaceChildren(...REGIONS.map(([k, t]) => new Option(t, k)));
   gr.value = keepR || (fReg !== 'all' ? fReg : 'center');
-  const gc = $('gcat'), keepC = gc.value; gc.replaceChildren(...allCats().map((t) => new Option(t, t)));
+  const gc = $('gcat'), keepC = gc.value; if (gc.dataset.k !== key) { gc.replaceChildren(...allCats().map((t) => new Option(t, t))); gc.dataset.k = key; }
   if (keepC) gc.value = keepC;
 }
 

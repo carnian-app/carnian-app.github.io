@@ -38,6 +38,11 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #e
   <div>
    <div class="kanji">模合 · MOAI</div>
    <h1>מוֹאַי</h1>
+   <div class="cd" aria-live="off">
+    <div class="cd-n">213</div>
+    <div class="cd-t"><b id="cdy">213</b> שנים · <b id="cdd">0</b> ימים · <b id="cdh">00:00:00</b></div>
+    <div class="cd-s"><span id="cds">0</span> שניות עד שנת 6000</div>
+   </div>
    <p>חברים שיוצרים יחד את הסיבה לקום בבוקר. קבוצה קטנה וקבועה, במרחק הליכה, שבונה ערכים משותפים, חיה בקצב אחד ונפגשת לזמן איכות. התבנית פתוחה לכולם כמו קוד פתוח, וכל קבוצה בונה את הקהילה שלה בארבע האמות שלה.</p>
    <div class="rules"><span>ברגל לכל מקום</span><span>עבודת ידיים</span><span>לא יותר מ־30 דקות ישיבה</span><span>הארה האצ'י בו · עד 80%</span><span>שינה בחושך</span><span>עבודה משמעותית בלי כסף</span></div>
   </div>
@@ -361,6 +366,32 @@ $('newg').addEventListener('submit', async (e) => {
 
 render(); msg('טוען את הקבוצות…'); load().then(() => { if (online) msg(''); });
 setInterval(() => { if (!document.hidden) load(); }, 20000);
+}
+</script>
+<style>
+.cd{margin:4px 0 14px;padding:12px 16px;border:1px solid #ffffff33;border-radius:14px;background:#0b1424aa;display:inline-block}
+.cd-n{font:800 44px/1 "Frank Ruhl Libre",serif;color:#f0b9a6;letter-spacing:.06em}
+.cd-t{font-size:17px;color:#efe8da;margin-top:6px}
+.cd-t b{font-variant-numeric:tabular-nums}
+.cd-s{font-size:14px;color:#c9cfdb;margin-top:2px;font-variant-numeric:tabular-nums}
+</style>
+<script>
+{
+const END = Date.UTC(2239, 8, 29, 15, 0, 0);
+const $ = (i) => document.getElementById(i);
+const pad = (n) => String(n).padStart(2, '0');
+function tick() {
+  const now = new Date();
+  let ms = Math.max(0, END - now.getTime());
+  let y = 0, d = new Date(now);
+  while (true) { const n = new Date(d); n.setUTCFullYear(n.getUTCFullYear() + 1); if (n.getTime() > END) break; d = n; y++; }
+  let rest = Math.max(0, END - d.getTime());
+  const days = Math.floor(rest / 864e5); rest -= days * 864e5;
+  const h = Math.floor(rest / 36e5), m = Math.floor(rest % 36e5 / 6e4), s = Math.floor(rest % 6e4 / 1e3);
+  $('cdy').textContent = y; $('cdd').textContent = days; $('cdh').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+  $('cds').textContent = Math.floor(ms / 1000).toLocaleString('he-IL');
+}
+tick(); setInterval(tick, 1000);
 }
 </script>
 </body>

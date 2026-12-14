@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצם הלוז</title>
+<meta name="claude:search" content="A working demo of a message hidden inside the Torah: ten rotating rings of Hebrew letters turn a secret key into a stream, and the message travels as a sequence of real Torah words ending with a divine-name seal. You type a key and a message, send it, watch the traffic, tamper with one word, and decode it on the receiving side. Steganography, book cipher, rotor machine, authenticated encryption.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;800&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#2a0a14);--band:light-dark(#4a1022,#1a050c);--ink:light-dark(#2a0a14,#f4ecdc);--soft:light-dark(#6b4a52,#c9b8a8);--tk:#2bb3c0;--card:light-dark(#fffdf7,#3a1220);--line:light-dark(#e3d8c4,#5a2a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Frank Ruhl Libre",serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+button{font:600 16px Heebo,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--tk);color:#06262a;cursor:pointer}
+button.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tk);outline-offset:2px}
+input,textarea{font:16px Heebo,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#f4ecdc;padding:28px 0 34px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.hero p{color:#d9c8b6;max-width:56ch;margin:10px 0 0}
+#rings{width:100%;aspect-ratio:1;display:block}
+.panel{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:18px;margin-top:18px}
+.panel input,.panel textarea{background:#00000040;color:#f4ecdc;border-color:#ffffff30}
+.panel label{color:#d9c8b6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="wrap grid">
+  <div>
+   <h1>עצם הלוז</h1>
+   <p>המסר עובר ברשת כמילים אמיתיות מהתורה, לפי הסדר שלהן בתורה. עשרה מעגלים, כמו הספירות, מסתובבים לפי המפתח שלך ובוחרים אילו מילים "נדלקות". בסוף כל שליחה עומדת חותמת יהוה. מי שאין לו את המפתח רואה רק פסוקים קטועים.</p>
+   <form class="panel" id="send">
+    <label for="k1">המפתח של השולח (המנגינה)</label>
+    <input id="k1" value="המנגינה של מאיר" autocomplete="off">
+    <label for="msg">המסר</label>
+    <textarea id="msg" rows="2">הכסף יגיע מחר ב־10:00 · 2,500 ₪ לחשבון של רחל</textarea>
+    <div class="row"><button type="submit" id="go">שלח דרך התורה</button><span id="stat" style="align-self:center;color:#d9c8b6;font-size:14px">טוען את התורה…</span></div>
+   </form>
+  </div>
+  <canvas id="rings" aria-label="עשרה מעגלי אותיות מסתובבים"></canvas>
+ </div>
+</header>
+
+<style>
+.wire{padding:34px 0}
+.wire h2{font-size:clamp(26px,4vw,36px)}
+.wire .sub{color:var(--soft);margin:6px 0 14px}
+#traffic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:500 21px/1.9 "Frank Ruhl Libre",serif;min-height:120px;word-spacing:4px}
+#traffic span{border-radius:4px;padding:0 2px}
+#traffic .bad{background:#e6394633;outline:2px solid #e63946}
+#traffic .seal{color:var(--tk);font-weight:800}
+.meta{font-size:14px;color:var(--soft);margin-top:8px}
+</style>
+<section class="wire">
+ <div class="wrap">
+  <h2>מה עובר ברשת</h2>
+  <p class="sub">זה כל מה שגנב בדרך רואה: מילים מהתורה, בסדר של התורה, וחותמת בסוף.</p>
+  <div id="traffic" aria-live="polite"></div>
+  <div class="meta" id="tmeta"></div>
+  <div class="row">
+   <button class="alt" id="tamper" disabled>האקר: החלף מילה אחת</button>
+   <button class="alt" id="restore" disabled>החזר את המקור</button>
+   <button class="alt" id="copy" disabled>העתק את התעבורה</button>
+  </div>
+ </div>
+</section>
+
+<style>
+.recv{background:var(--card);border-block:1px solid var(--line);padding:34px 0}
+.recv .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+#out{border-radius:14px;padding:18px;min-height:110px;border:2px solid var(--line);font-size:18px}
+#out.ok{border-color:var(--tk)}#out.no{border-color:#e63946}
+#out b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:24px;margin-bottom:6px}
+@media(max-width:820px){.recv .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="recv">
+ <div class="wrap grid">
+  <div>
+   <h2 style="font-size:clamp(26px,4vw,36px)">הצד השני</h2>
+   <p class="sub" style="color:var(--soft)">המקבל מסובב את אותם עשרה מעגלים לאחור. נסה גם מפתח לא נכון.</p>
+   <label for="k2">המפתח של המקבל</label>
+   <input id="k2" value="המנגינה של מאיר" autocomplete="off">
+   <div class="row"><button id="rcv" disabled>קבל ופענח</button></div>
+  </div>
+  <div id="out">עוד לא התקבל כלום.</div>
+ </div>
+</section>
+
+<style>
+.how{padding:34px 0 46px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.steps div{border-inline-start:4px solid var(--tk);padding:4px 14px}
+.steps b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.note{margin-top:22px;font-size:14px;color:var(--soft);max-width:80ch}
+</style>
+<section class="how">
+ <div class="wrap">
+  <h2 style="font-size:clamp(26px,4vw,36px)">איך זה עובד</h2>
+  <div class="steps">
+   <div><b>מפתח + יהוה</b>המפתח שלך מתערבב עם השם הקבוע יהוה, ומשם נגזרים המצבים של כל עשרת המעגלים.</div>
+   <div><b>עשרה מעגלים</b>כתר עד מלכות. כל מעגל מסתובב בכיוון אחר, ימינה או שמאלה, ובצעד משלו. בכל רגע כל מעגל מצביע על אות בתורה.</div>
+   <div><b>הדלקה</b>סכום האותיות של המעגלים מזיז כל אות במסר. התוצאה נבחרת כמילה הבאה בתורה שמתחילה באות הזו.</div>
+   <div><b>חותמת</b>בסוף מגיעות שמונה מילים שהן חותמת על כל המסר, ואחריהן יהוה. אם נגעו במילה אחת, החותמת נשברת.</div>
+  </div>
+  <p class="note">זו הדגמה עובדת, לא מוצר שנבדק. מה שמונע מהמעגלים לחזור על עצמם, ומה שמחזיק את הביטחון בפועל, הוא HMAC-SHA-256, פונקציה קריפטוגרפית תקנית. המעגלים והתורה הם הצורה. הנשא כאן הוא חמשת חומשי תורה (80,048 מילים, נוסח ווסטמינסטר לנינגרד).</p>
+ </div>
+</section>
+
+<script src="core.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const cv = $('rings'), ctx = cv.getContext('2d');
+let C = null, ringPos = Array(10).fill(0), last = null, orig = null, busy = false;
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function draw() {
+  const w = cv.clientWidth, dpr = devicePixelRatio || 1;
+  if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = w * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, w);
+  const c = w / 2, R0 = w * 0.1, gap = (w * 0.47 - R0) / 10;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let k = 0; k < 10; k++) {
+    const r = R0 + gap * (k + 0.5), M = Math.round((2 * Math.PI * r) / (gap * 0.95));
+    ctx.strokeStyle = '#ffffff14'; ctx.lineWidth = gap * 0.9;
+    ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.stroke();
+    ctx.font = `500 ${Math.max(8, gap * 0.62)}px "Frank Ruhl Libre",serif`;
+    for (let j = 0; j < M; j++) {
+      const off = j - Math.floor(M / 2);
+      const p = C ? ((ringPos[k] + off) % C.letters.length + C.letters.length) % C.letters.length : 0;
+      const ch = C ? C.letters[p] : '·';
+      const a = -Math.PI / 2 + (off / M) * 2 * Math.PI * (k % 2 ? -1 : 1);
+      const x = c + r * Math.cos(a), y = c + r * Math.sin(a);
+      ctx.fillStyle = off === 0 ? '#2bb3c0' : `rgba(244,236,220,${0.85 - Math.abs(off) / M})`;
+      ctx.fillText(ch, x, y);
+    }
+  }
+  ctx.fillStyle = '#2bb3c0'; ctx.font = `800 ${R0 * 0.62}px "Frank Ruhl Libre",serif`;
+  ctx.fillText('יהוה', c, c);
+  ctx.strokeStyle = '#2bb3c0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(c, c - R0); ctx.lineTo(c, c - R0 - gap * 10); ctx.stroke();
+}
+const ro = new ResizeObserver(draw); ro.observe(cv);
+
+function idle() {
+  if (!busy && C) { for (let k = 0; k < 10; k++) ringPos[k] += k % 2 ? -1 : 1; draw(); }
+  if (!still) setTimeout(() => requestAnimationFrame(idle), 260);
+}
+
+function showTraffic(words, bad) {
+  $('traffic').innerHTML = words.map((w, i) => {
+    const cls = i === words.length - 1 ? 'seal' : (i === bad ? 'bad' : '');
+    return `<span class="${cls}">${esc(w)}</span>`;
+  }).join(' ');
+}
+
+fetch('torah.json').then((r) => r.json()).then((words) => {
+  C = LUZ.makeCarrier(words.join(' '));
+  ringPos = ringPos.map((_, k) => 1000 * (k + 1));
+  $('stat').textContent = `התורה נטענה · ${words.length.toLocaleString('he-IL')} מילים`;
+  draw(); idle();
+}).catch(() => { $('stat').textContent = 'לא הצלחתי לטעון את התורה.'; });
+
+$('send').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!C || busy) return;
+  busy = true; $('go').disabled = true; $('stat').textContent = 'המעגלים מסתובבים…';
+  try {
+    const r = await LUZ.encode($('k1').value, $('msg').value, C, async (t, pos) => {
+      ringPos = pos.slice(); draw();
+      if (!still) await new Promise((ok) => setTimeout(ok, 18));
+    });
+    last = r.words.slice(); orig = r.words.slice();
+    showTraffic(last, -1);
+    $('tmeta').textContent = `${last.length} מילים, כולן מהתורה ובסדר שלה. ${r.cipherLen} מהן נושאות את המסר, 8 הן החותמת, והאחרונה היא יהוה.`;
+    $('stat').textContent = 'נשלח.';
+    for (const b of ['tamper', 'restore', 'copy', 'rcv']) $(b).disabled = false;
+    $('out').className = ''; $('out').textContent = 'הגיעה תעבורה. לחץ "קבל ופענח".';
+  } catch (err) { $('stat').textContent = 'שגיאה: ' + err.message; }
+  busy = false; $('go').disabled = false;
+});
+
+$('tamper').addEventListener('click', () => {
+  if (!last) return;
+  const i = 1 + Math.floor(Math.random() * (last.length - 2));
+  let w; do { w = C.words[Math.floor(Math.random() * C.words.length)]; } while (w === last[i]);
+  last[i] = w; showTraffic(last, i);
+  $('tmeta').textContent = `ההאקר החליף את מילה ${i + 1} במילה "${w}", גם היא מהתורה.`;
+});
+$('restore').addEventListener('click', () => { if (orig) { last = orig.slice(); showTraffic(last, -1); $('tmeta').textContent = 'התעבורה חזרה למקור.'; } });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(last.join(' ')); $('tmeta').textContent = 'הועתק.'; } catch { $('tmeta').textContent = 'ההעתקה נחסמה בדפדפן.'; }
+});
+
+$('rcv').addEventListener('click', async () => {
+  if (!last) return;
+  const r = await LUZ.decode($('k2').value, last, C);
+  const o = $('out');
+  if (r.ok) { o.className = 'ok'; o.innerHTML = '<b>חותמת יהוה שלמה ✓</b>'; o.append(document.createTextNode(r.text)); }
+  else { o.className = 'no'; o.innerHTML = '<b>נדחה ✗</b>'; o.append(document.createTextNode(r.why)); }
+});
+}
+</script>
+<footer style="text-align:center;padding:22px 12px 30px;font:14px Heebo,system-ui,sans-serif;opacity:.75">© 2026 מאיר עופר ולד · Meir Ofer Vald. הרעיון והעיצוב שמורים למאיר עופר ולד.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>PIPPOP · מפרסם? הצטרף</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 60px}h1{font-size:30px;margin:6px 0}h1 i{font-style:normal;color:#fe2c55}h1 b{color:#25f4ee}
+.card{background:#111;border:1px solid #262626;border-radius:16px;padding:16px;margin:16px 0}
+label{display:block;margin:12px 0 4px;font-weight:700}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font:inherit}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-weight:400}.ck input{width:24px;height:24px;flex:none}
+.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:17px;background:#fe2c55;color:#fff;cursor:pointer;width:100%}
+#msg{min-height:1.4em;color:#25f4ee;font-weight:700;margin-top:10px}
+ul{padding-inline-start:20px}li{margin:4px 0}
+footer{color:#888;font-size:13px;margin-top:30px;text-align:center}footer a{color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<h1><i>PIP</i><b>POP</b> · מפרסם? הצטרף</h1>
+<p>הפרסומת שלך כבר משודרת בפריים טיים. ב־PIPPOP היא הופכת לאלפי סאטירות של יוצרים, בחינם.</p>
+<div class="card">
+<b>מה קורה אחרי שמאשרים</b>
+<ul>
+<li>בשעת השידור יוצרים מקבלים ביפ וחותמת עם שם המותג.</li>
+<li>הם מכינים סאטירה על הפרסומת ומעלים לטיקטוק עם ‎#PIPPOP.</li>
+<li>הקהל מצביע, וכל יום יש טאלנט.</li>
+<li>אתם קובעים קווים אדומים, ויכולים לבקש להוריד סרטון שחצה אותם.</li>
+</ul>
+</div>
+<form class="card" id="f">
+<label for="brand">שם המותג</label><input id="brand" required maxlength="60">
+<label for="title">שם הפרסומת</label><input id="title" required maxlength="100">
+<label for="air">מתי היא משודרת בפריים טיים</label><input id="air" type="datetime-local" required>
+<label for="red">קווים אדומים (לא חובה)</label><textarea id="red" rows="3" maxlength="500" placeholder="למשל: בלי פוליטיקה, בלי גסויות"></textarea>
+<label for="contact">אימייל ליצירת קשר</label><input id="contact" type="email" required maxlength="120" dir="ltr">
+<label class="ck"><input type="checkbox" id="ok" required><span>אני מוסמך/ת לפעול בשם המותג, ומאשר/ת ליוצרים להכין סאטירה על הפרסומת הזו ולהשתמש בשם המותג בחותמת PIPPOP, בכפוף לקווים האדומים שרשמתי.</span></label>
+<button class="btn">שליחה לאישור</button>
+<div id="msg" role="status"></div>
+<small style="color:#999">כל בקשה נבדקת ידנית לפני שהיא עולה. נחזור אליכם באימייל.</small>
+</form>
+<p><a href="tiktok.html" style="color:#25f4ee">← חזרה ל־PIPPOP</a></p>
+<footer>© כל הזכויות שמורות למאיר עופר ולד · Meir Ofer Vald · PIPPOP · SES Moments<br>PIPPOP אינה קשורה ל־TikTok.<br><a href="https://carnian-app.github.io/rights/">זכויות יוצרים</a> · <a href="privacy-satire.html">פרטיות</a></footer>
+</main>
+<script>
+const SB='https://tlvugvpvoenhzdheutxi.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsdnVndnB2b2VuaHpkaGV1dHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NzEyODksImV4cCI6MjEwNTE0NzI4OX0.K_oXAmASffRiFZH9iLKJO3E8FK-IGKpBzDw89cH-ubU';
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('msg'),v=id=>document.getElementById(id).value.trim();
+ const air=new Date(v('air'));if(isNaN(air)){m.textContent='צריך תאריך ושעה.';return}
+ m.textContent='שולח…';
+ try{const r=await fetch(SB+'/rest/v1/rpc/pp_ad_join',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
+  body:JSON.stringify({p_brand:v('brand'),p_title:v('title'),p_air:air.toISOString(),p_red:v('red'),p_contact:v('contact'),p_consent:document.getElementById('ok').checked})}).then(r=>r.json());
+  if(r&&r.ok){m.textContent='התקבל ✓ הבקשה ממתינה לאישור. נחזור אליכם.';e.target.reset()}
+  else m.textContent={consent:'צריך לסמן את ההסכמה.',time:'שעת השידור עברה.',fields:'חסרים פרטים.',busy:'עומס, נסו בעוד שעה.'}[r&&r.err]||'משהו לא עבד, נסו שוב.'}
+ catch(x){m.textContent='אין חיבור, נסו שוב.'}};
+</script>
+</body>
+</html>

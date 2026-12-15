@@ -17,7 +17,7 @@ ol{padding-inline-start:22px;margin:14px 0}li{margin:6px 0}
 .stamp{width:100%;border-radius:12px;background:repeating-conic-gradient(#222 0 25%,#333 0 50%) 0 0/20px 20px}
 .btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px;background:#fe2c55;color:#fff;text-decoration:none;cursor:pointer}
 .btn.alt{background:#25f4ee;color:#000}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font:inherit;margin:8px 0;direction:ltr}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font:inherit;margin:8px 0;direction:ltr}
 #msg{min-height:1.4em;color:#25f4ee;font-weight:700}
 .row{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
 .rank{font-size:26px;font-weight:900;color:#fe2c55;min-width:44px}
@@ -25,6 +25,9 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;backgroun
 .vote[aria-pressed=true]{background:#fff;color:#000}
 .who{color:#aaa;flex:1;direction:ltr;text-align:left}
 blockquote.tiktok-embed{margin:0 auto}
+.ad{border-top:1px solid #262626;padding:10px 0}.ad:first-child{border:0}.ad .t{color:#aaa;font-size:14px}.ad button,.ad a.b{margin:6px 0 0 6px;border:0;border-radius:10px;padding:8px 12px;font-weight:800;background:#222;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+#beep{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:9;text-align:center;padding:20px}#beep.on{display:grid}#beep img{max-width:90%;margin:14px 0}
+.tagb{display:inline-block;background:#fe2c55;border-radius:6px;padding:0 8px;font-size:13px;font-weight:800;margin-inline-start:6px}
 footer{color:#888;font-size:13px;margin-top:30px;text-align:center}
 footer a{color:#aaa}
 </style>
@@ -38,7 +41,7 @@ footer a{color:#aaa}
 <div class="card">
 <b>איך זה עובד</b>
 <ol>
-<li>מורידים את החותמת.</li>
+<li>בשעת פרסומת פריים טיים מגיע ביפ, ואיתו החותמת של הפרסומת.</li>
 <li>בעורך של טיקטוק מוסיפים אותה לסאטירה שלכם, ומסמנים <b>#PIPPOP</b>.</li>
 <li>מדביקים כאן את הקישור לסרטון. הקהל מצביע, והדירוג קובע מי עולה לפריים טיים.</li>
 <li>סוגרים, וחוזרים לגלול.</li>
@@ -47,15 +50,23 @@ footer a{color:#aaa}
 <p><a class="btn" href="pippop-stamp.png" download="PIPPOP-stamp.png">⬇ הורדת החותמת</a></p>
 </div>
 
+<div class="card" id="prime">
+<b>🔴 פריים טיים · פרסומות פתוחות לסאטירה</b>
+<p style="color:#bbb;margin:6px 0">רק פרסומות שהמפרסם אישר. בשעת השידור יש ביפ.</p>
+<div id="ads">טוען…</div>
+<p style="margin:10px 0 0"><a href="advertiser.html" style="color:#25f4ee">מפרסם? הצטרף ←</a></p>
+</div>
+
 <div class="card">
 <b>הוספת סאטירה מטיקטוק</b>
+<select id="adsel" aria-label="על איזו פרסומת"><option value="">סאטירה חופשית (בלי פרסומת)</option></select>
 <input id="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@name/video/..." aria-label="קישור לסרטון בטיקטוק">
 <button class="btn alt" id="add">הוספה</button>
 <div id="msg" role="status"></div>
 <small style="color:#999">רק סרטון ציבורי שלכם. הסרטון נשאר בטיקטוק, כאן הוא רק מוטמע.</small>
 </div>
 
-<h2>הדירוג · 1 עד 100</h2>
+<h2>הדירוג · 1 עד 100 <small id="flt" style="font-size:15px;color:#25f4ee"></small></h2>
 <div id="list">טוען…</div>
 
 <footer>
@@ -64,6 +75,7 @@ PIPPOP אינה קשורה ל־TikTok. אין פרסומת של מפרסם בל�
 <a href="https://carnian-app.github.io/rights/">זכויות יוצרים</a> · <a href="privacy-satire.html">פרטיות</a>
 </footer>
 </main>
+<div id="beep" role="alertdialog" aria-label="ביפ פריים טיים"><div><div style="font-size:40px">🔴 PIPPOP</div><div id="bbrand" style="font-size:24px;font-weight:900"></div><img id="bimg" alt="חותמת הפרסומת"><p>הפרסומת משודרת עכשיו. הכינו סאטירה בזמן שלכם.</p><a class="btn" id="bdl" download>⬇ חותמת</a> <button class="btn alt" onclick="this.closest('#beep').classList.remove('on')">סגור</button></div></div>
 <script>
 const SB='https://tlvugvpvoenhzdheutxi.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsdnVndnB2b2VuaHpkaGV1dHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NzEyODksImV4cCI6MjEwNTE0NzI4OX0.K_oXAmASffRiFZH9iLKJO3E8FK-IGKpBzDw89cH-ubU';
 let me;try{me=localStorage.getItem('pp_tt_id')}catch(e){}
@@ -73,7 +85,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function load(){
   const L=document.getElementById('list');
   try{
-    const rows=await rpc('pp_tt_top',{p_voter:me});
+    const rows=await rpc('pp_tt_top2',{p_voter:me,p_ad:AD});
     if(!Array.isArray(rows)||!rows.length){L.textContent='עדיין אין סרטונים. היו הראשונים.';return}
     L.innerHTML=rows.map((r,i)=>'<div class="row"><span class="rank">'+(i+1)+'</span><span class="who">@'+esc(r.handle)+'</span><button class="vote" data-id="'+r.id+'" aria-pressed="'+r.mine+'">👍 '+r.votes+'</button></div><blockquote class="tiktok-embed" cite="'+esc(r.url)+'" data-video-id="'+esc(r.video_id)+'" style="max-width:325px;min-width:280px"><section><a href="'+esc(r.url)+'">@'+esc(r.handle)+'</a></section></blockquote>').join('');
     const s=document.createElement('script');s.src='https://www.tiktok.com/embed.js';s.async=true;document.body.appendChild(s);
@@ -88,10 +100,36 @@ document.getElementById('list').addEventListener('click',async e=>{
 document.getElementById('add').onclick=async()=>{
   const m=document.getElementById('msg'),u=document.getElementById('url').value.trim().split('?')[0];
   if(/vm\.tiktok\.com|tiktok\.com\/t\//.test(u)){m.textContent='זה קישור מקוצר. פתחו את הסרטון בדפדפן והעתיקו את הקישור המלא.';return}
-  const r=await rpc('pp_tt_add',{p_url:u,p_voter:me});
+  const r=await rpc('pp_tt_add2',{p_url:u,p_voter:me,p_ad:+document.getElementById('adsel').value||null});
   if(r&&r.ok){m.textContent='נוסף ✓';document.getElementById('url').value='';load()}
   else m.textContent=r&&r.err==='link'?'הקישור צריך להיות בצורה tiktok.com/@שם/video/מספר':'משהו לא עבד, נסו שוב.';
 };
+
+let ADS=[],AD=null;
+const fmt=d=>new Date(d).toLocaleString('he-IL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const base=new Image();base.src='pippop-stamp.png';
+function adStamp(a){return new Promise(res=>{const go=()=>{const c=document.createElement('canvas');c.width=1200;c.height=600;const x=c.getContext('2d');
+x.drawImage(base,0,0);x.fillStyle='rgba(0,0,0,.72)';x.beginPath();x.roundRect(120,430,960,140,70);x.fill();x.strokeStyle='#fff';x.lineWidth=8;x.stroke();
+x.direction='rtl';x.textAlign='center';x.fillStyle='#fff';x.font='bold 56px system-ui,Arial';x.fillText(a.brand,600,500,900);
+x.font='34px system-ui,Arial';x.fillStyle='#25f4ee';x.fillText('פריים טיים · '+new Date(a.air_at).toLocaleDateString('he-IL'),600,548,900);res(c.toDataURL('image/png'))};
+base.complete?go():base.onload=go})}
+function ics(a){const t=new Date(a.air_at),s=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PIPPOP//HE','BEGIN:VEVENT','UID:pippop-'+a.id+'@carnian-app.github.io','DTSTAMP:'+s(new Date()),'DTSTART:'+s(t),'DTEND:'+s(new Date(+t+600000)),
+'SUMMARY:PIPPOP ביפ · '+a.brand,'URL:'+location.href.split('#')[0],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:PIPPOP · '+a.brand,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+return URL.createObjectURL(new Blob([txt],{type:'text/calendar'}))}
+async function loadAds(){const box=document.getElementById('ads'),sel=document.getElementById('adsel');
+ try{ADS=await rpc('pp_ads_live',{});if(!Array.isArray(ADS))ADS=[]}catch(e){ADS=[]}
+ if(!ADS.length){box.textContent='עדיין אין פרסומות מאושרות. בקרוב.';return}
+ box.innerHTML=ADS.map(a=>'<div class="ad"><b>'+esc(a.brand)+'</b> · '+esc(a.ad_title)+'<div class="t">'+fmt(a.air_at)+(a.red_lines?' · קווים אדומים: '+esc(a.red_lines):'')+'</div><button data-s="'+a.id+'">⬇ חותמת</button><a class="b" href="'+ics(a)+'" download="pippop-'+a.id+'.ics">🔔 ביפ ביומן</a><button data-f="'+a.id+'">🏆 הדירוג שלה</button></div>').join('');
+ sel.innerHTML='<option value="">סאטירה חופשית (בלי פרסומת)</option>'+ADS.map(a=>'<option value="'+a.id+'">'+esc(a.brand)+' · '+esc(a.ad_title)+'</option>').join('')}
+document.getElementById('ads').addEventListener('click',async e=>{const s=e.target.closest('[data-s]'),f=e.target.closest('[data-f]');
+ if(s){const a=ADS.find(x=>x.id==s.dataset.s);const u=await adStamp(a);const l=document.createElement('a');l.href=u;l.download='PIPPOP-'+a.id+'.png';l.click()}
+ if(f){AD=+f.dataset.f;const a=ADS.find(x=>x.id==AD);document.getElementById('flt').textContent='· '+a.brand+' ✕';load();document.getElementById('list').scrollIntoView({behavior:'smooth'})}});
+document.getElementById('flt').onclick=()=>{AD=null;document.getElementById('flt').textContent='';load()};
+function tone(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.3,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+async function watch(){const now=Date.now();for(const a of ADS){const d=now-new Date(a.air_at);let seen;try{seen=localStorage.getItem('pp_b'+a.id)}catch(e){}
+ if(d>=0&&d<180000&&!seen){try{localStorage.setItem('pp_b'+a.id,1)}catch(e){}tone();const u=await adStamp(a);document.getElementById('bbrand').textContent=a.brand+' · '+a.ad_title;document.getElementById('bimg').src=u;const l=document.getElementById('bdl');l.href=u;l.download='PIPPOP-'+a.id+'.png';document.getElementById('beep').classList.add('on');break}}}
+loadAds().then(watch);setInterval(watch,20000);setInterval(loadAds,300000);
 load();
 </script>
 </body>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>PIPPOP · חותמת לטיקטוק</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:34px;margin:6px 0 2px}h1 i{font-style:normal;color:#fe2c55}h1 b{color:#25f4ee}
+.sub{color:#bbb;margin:0 0 18px}
+.age{display:inline-block;background:#fe2c55;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px}
+ol{padding-inline-start:22px;margin:14px 0}li{margin:6px 0}
+.card{background:#111;border:1px solid #262626;border-radius:16px;padding:16px;margin:16px 0}
+.stamp{width:100%;border-radius:12px;background:repeating-conic-gradient(#222 0 25%,#333 0 50%) 0 0/20px 20px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px;background:#fe2c55;color:#fff;text-decoration:none;cursor:pointer}
+.btn.alt{background:#25f4ee;color:#000}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font:inherit;margin:8px 0;direction:ltr}
+#msg{min-height:1.4em;color:#25f4ee;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.rank{font-size:26px;font-weight:900;color:#fe2c55;min-width:44px}
+.vote{border:2px solid #fff;background:none;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer}
+.vote[aria-pressed=true]{background:#fff;color:#000}
+.who{color:#aaa;flex:1;direction:ltr;text-align:left}
+blockquote.tiktok-embed{margin:0 auto}
+footer{color:#888;font-size:13px;margin-top:30px;text-align:center}
+footer a{color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<span class="age">18+</span>
+<h1><i>PIP</i><b>POP</b> · חותמת הסאטירה</h1>
+<p class="sub">ממשיכים לגלול בטיקטוק כרגיל. מי שרוצה מוסיף חותמת, מי שלא, לא. הבחירה שלך.</p>
+
+<div class="card">
+<b>איך זה עובד</b>
+<ol>
+<li>מורידים את החותמת.</li>
+<li>בעורך של טיקטוק מוסיפים אותה לסאטירה שלכם, ומסמנים <b>#PIPPOP</b>.</li>
+<li>מדביקים כאן את הקישור לסרטון. הקהל מצביע, והדירוג קובע מי עולה לפריים טיים.</li>
+<li>סוגרים, וחוזרים לגלול.</li>
+</ol>
+<img class="stamp" src="pippop-stamp.png" alt="חותמת PIPPOP">
+<p><a class="btn" href="pippop-stamp.png" download="PIPPOP-stamp.png">⬇ הורדת החותמת</a></p>
+</div>
+
+<div class="card">
+<b>הוספת סאטירה מטיקטוק</b>
+<input id="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@name/video/..." aria-label="קישור לסרטון בטיקטוק">
+<button class="btn alt" id="add">הוספה</button>
+<div id="msg" role="status"></div>
+<small style="color:#999">רק סרטון ציבורי שלכם. הסרטון נשאר בטיקטוק, כאן הוא רק מוטמע.</small>
+</div>
+
+<h2>הדירוג · 1 עד 100</h2>
+<div id="list">טוען…</div>
+
+<footer>
+© כל הזכויות שמורות למאיר עופר ולד · Meir Ofer Vald · PIPPOP · SES Moments<br>
+PIPPOP אינה קשורה ל־TikTok. אין פרסומת של מפרסם בלי אישורו.<br>
+<a href="https://carnian-app.github.io/rights/">זכויות יוצרים</a> · <a href="privacy-satire.html">פרטיות</a>
+</footer>
+</main>
+<script>
+const SB='https://tlvugvpvoenhzdheutxi.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsdnVndnB2b2VuaHpkaGV1dHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NzEyODksImV4cCI6MjEwNTE0NzI4OX0.K_oXAmASffRiFZH9iLKJO3E8FK-IGKpBzDw89cH-ubU';
+let me;try{me=localStorage.getItem('pp_tt_id')}catch(e){}
+if(!me){me=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('pp_tt_id',me)}catch(e){}}
+const rpc=(f,b)=>fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  const L=document.getElementById('list');
+  try{
+    const rows=await rpc('pp_tt_top',{p_voter:me});
+    if(!Array.isArray(rows)||!rows.length){L.textContent='עדיין אין סרטונים. היו הראשונים.';return}
+    L.innerHTML=rows.map((r,i)=>'<div class="row"><span class="rank">'+(i+1)+'</span><span class="who">@'+esc(r.handle)+'</span><button class="vote" data-id="'+r.id+'" aria-pressed="'+r.mine+'">👍 '+r.votes+'</button></div><blockquote class="tiktok-embed" cite="'+esc(r.url)+'" data-video-id="'+esc(r.video_id)+'" style="max-width:325px;min-width:280px"><section><a href="'+esc(r.url)+'">@'+esc(r.handle)+'</a></section></blockquote>').join('');
+    const s=document.createElement('script');s.src='https://www.tiktok.com/embed.js';s.async=true;document.body.appendChild(s);
+  }catch(e){L.textContent='לא הצלחתי לטעון כרגע.'}
+}
+document.getElementById('list').addEventListener('click',async e=>{
+  const b=e.target.closest('.vote');if(!b)return;b.disabled=true;
+  const r=await rpc('pp_tt_vote',{p_id:+b.dataset.id,p_voter:me});
+  if(r&&r.ok){b.textContent='👍 '+r.votes;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}
+  b.disabled=false;
+});
+document.getElementById('add').onclick=async()=>{
+  const m=document.getElementById('msg'),u=document.getElementById('url').value.trim().split('?')[0];
+  if(/vm\.tiktok\.com|tiktok\.com\/t\//.test(u)){m.textContent='זה קישור מקוצר. פתחו את הסרטון בדפדפן והעתיקו את הקישור המלא.';return}
+  const r=await rpc('pp_tt_add',{p_url:u,p_voter:me});
+  if(r&&r.ok){m.textContent='נוסף ✓';document.getElementById('url').value='';load()}
+  else m.textContent=r&&r.err==='link'?'הקישור צריך להיות בצורה tiktok.com/@שם/video/מספר':'משהו לא עבד, נסו שוב.';
+};
+load();
+</script>
+</body>
+</html>

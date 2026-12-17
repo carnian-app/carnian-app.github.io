@@ -787,7 +787,7 @@ var TUN=(function(){
  size(); window.addEventListener("resize",size);
  var AB="אבגדהוזחטיכלמנסעפצקרשת".split(""), FIN="ךםןףץ".split(""), seq=0;
  var C={"0":"#e8c56a","1":"#4a6fa5","3":"#8e9bb0","5":"#a87ec0"};
- var ps=[],maxP=70;
+ var ps=[],maxP=90;
  function push(dig,rem){
   if(ps.length>=maxP) ps.shift();
   var m=seq%27, ch=(m<22)?AB[m]:FIN[m-22];
@@ -800,19 +800,19 @@ var TUN=(function(){
   var mx=W/2,my=H/2;
   // המנהרה עצמה
   for(var k=1;k<=7;k++){
-   var zz=k/7, rr=(Math.min(W,H)*0.46)/zz*0.35;
-   cx.beginPath();cx.arc(mx,my,rr,0,Math.PI*2);
-   cx.strokeStyle="rgba(232,197,106,"+(0.05*(1-zz)+0.02)+")";cx.lineWidth=1;cx.stroke();
+   var zz=k/7, R=(Math.min(W,H)*0.52)/zz*0.30;
+   cx.beginPath();cx.ellipse(mx,my,R*1.5,R,0,0,Math.PI*2);
+   cx.strokeStyle="rgba(232,197,106,"+(0.08*(1-zz)+0.03)+")";cx.lineWidth=1;cx.stroke();
   }
   for(var i=ps.length-1;i>=0;i--){
-   var p=ps[i]; p.z-=0.011;
+   var p=ps[i]; p.z-=0.0085;
    if(p.z<=0.045){ps.splice(i,1);continue;}
-   var sc=1/p.z, rad=(Math.min(W,H)*0.30)*p.r*sc;
-   var x=mx+Math.cos(p.a)*rad, y=my+Math.sin(p.a)*rad*0.62;
-   if(x<-40||x>W+40||y<-40||y>H+40) continue;
-   var fs=Math.max(7,Math.min(46,10*sc));
+   var sc=1/p.z, rr=p.r*sc;
+   var x=mx+Math.cos(p.a)*(W*0.52)*rr, y=my+Math.sin(p.a)*(H*0.62)*rr;
+   if(x<-60||x>W+60||y<-60||y>H+60) continue;
+   var fs=Math.max(8,Math.min(64,13*sc));
    cx.font="700 "+(fs*p.w).toFixed(1)+"px " + "\u0027Frank Ruehl CLM\u0027,\u0027FrankRuehl\u0027,\u0027David\u0027,\u0027Times New Roman\u0027,serif";
-   cx.globalAlpha=Math.max(0,Math.min(1,(1-p.z)*1.15))*0.92;
+   cx.globalAlpha=Math.max(0.18,Math.min(1,(1.15-p.z)*1.5));
    cx.fillStyle=p.c; cx.textAlign="center"; cx.textBaseline="middle";
    cx.fillText(p.ch,x,y);
   }

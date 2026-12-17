@@ -727,7 +727,7 @@ y = 2.0945514815…</pre>
   <span>פגיעות <b id="zlH" style="color:#e6e9ef">0</b></span>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
-  <div style="width:246px;height:140px;opacity:.04;pointer-events:none;border-radius:8px;overflow:hidden;flex:0 0 auto"><div id="zlYT"></div></div>
+  <div style="width:246px;height:140px;opacity:.12;pointer-events:none;border-radius:8px;overflow:hidden;flex:0 0 auto"><div id="zlYT"></div></div>
   <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">המוזיקה והמעבר מופעלים ונעצרים יחד, מכפתור אחד, בלולאה.</div>
  </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
@@ -842,7 +842,12 @@ var VID="2m0n7geeS9I";
 window.onYouTubeIframeAPIReady=function(){
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
   playerVars:{loop:1,playlist:VID,rel:0,modestbranding:1,playsinline:1},
-  events:{onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED && yt.seekTo){yt.seekTo(0);yt.playVideo();} }}});
+  events:{
+   onReady:function(){ try{yt.unMute();yt.setVolume(100);}catch(e){} },
+   onStateChange:function(e){
+     if(e.data===YT.PlayerState.ENDED && yt.seekTo){yt.seekTo(0);yt.playVideo();}
+     if(e.data===YT.PlayerState.PLAYING){ try{ if(yt.isMuted&&yt.isMuted()){yt.unMute();yt.setVolume(100);} }catch(e2){} }
+   }}});
 };
 (function(){var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";
  document.head.appendChild(t);})();
@@ -865,7 +870,7 @@ function show(n){
  if(i2>=N){run=false;document.getElementById("zlPlay").textContent="הפעל";}
 }
 function loop(){if(!run)return;show(+document.getElementById("zlSpd").value);TUN.tick();raf=requestAnimationFrame(loop);}
-document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();yt&&yt.playVideo&&yt.playVideo();}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();}};
+document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();if(yt){try{yt.unMute&&yt.unMute();yt.setVolume&&yt.setVolume(100);yt.playVideo&&yt.playVideo();}catch(e){}}}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();}};
 document.getElementById("zlStep").onclick=function(){show(1);};
 document.getElementById("zlAll").onclick=function(){run=false;document.getElementById("zlPlay").textContent="הפעל";yt&&yt.pauseVideo&&yt.pauseVideo();show(N-i2);};
 document.getElementById("zlRst").onclick=function(){

@@ -745,8 +745,9 @@ y = 2.0945514815…</pre>
   <span>פגיעות <b id="zlH" style="color:#e6e9ef">0</b></span>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
+  <div style="width:200px;height:356px;opacity:.7;border-radius:10px;overflow:hidden;flex:0 0 auto;pointer-events:none;background:#000"><div id="zlVid"></div></div>
   <div style="width:246px;height:140px;opacity:.5;border-radius:8px;overflow:hidden;flex:0 0 auto;transition:opacity .25s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.5"><div id="zlYT"></div></div>
-  <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">לחץ פעם אחת על הנגן כדי לפתוח את הקול. מכאן ואילך הוא מתחיל ונעצר יחד עם המעבר, בלולאה. הנגן עמום — עובר עליו עכבר והוא מתבהר. המעבר חוזר מאליו מההתחלה בכל פעם שהוא מגיע להיום.</div>
+  <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">הסרטון משמאל רץ בלופ ב-70% שקיפות, ללא קול. לחץ פעם אחת על הנגן הקטן כדי לפתוח את הקול. מכאן ואילך הוא מתחיל ונעצר יחד עם המעבר, בלולאה. הנגן עמום — עובר עליו עכבר והוא מתבהר. המעבר חוזר מאליו מההתחלה בכל פעם שהוא מגיע להיום.</div>
  </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
   <button id="zlPlay" class="zlb" style="background:#e8c56a;color:#14100a;border:1px solid #e8c56a;border-radius:7px;padding:7px 15px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit">הפעל</button>
@@ -887,8 +888,14 @@ function flash(d){
   flashed.push(ix); n++;
  }
 }
-var VID="2m0n7geeS9I";
+var VID="2m0n7geeS9I", SHORT="wXJBIizgHFU", vid=null;
 window.onYouTubeIframeAPIReady=function(){
+ vid=new YT.Player("zlVid",{videoId:SHORT,width:200,height:356,
+  playerVars:{loop:1,playlist:SHORT,rel:0,controls:0,modestbranding:1,playsinline:1,mute:1,autoplay:0},
+  events:{
+   onReady:function(){ try{vid.mute();}catch(e){} },
+   onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED && vid.seekTo){vid.seekTo(0);vid.playVideo();} }
+  }});
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
   playerVars:{loop:1,playlist:VID,rel:0,modestbranding:1,playsinline:1},
   events:{
@@ -928,12 +935,13 @@ function show(n){
  }
 }
 function loop(){if(!run)return;show(+document.getElementById("zlSpd").value);TUN.tick();raf=requestAnimationFrame(loop);}
-document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();if(yt){try{yt.unMute&&yt.unMute();yt.setVolume&&yt.setVolume(100);yt.playVideo&&yt.playVideo();}catch(e){}}}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();}};
+document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();if(yt){try{yt.unMute&&yt.unMute();yt.setVolume&&yt.setVolume(100);yt.playVideo&&yt.playVideo();}catch(e){}}if(vid){try{vid.mute();vid.playVideo();}catch(e){}}}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();vid&&vid.pauseVideo&&vid.pauseVideo();}};
 document.getElementById("zlStep").onclick=function(){show(1);};
-document.getElementById("zlAll").onclick=function(){run=false;document.getElementById("zlPlay").textContent="הפעל";yt&&yt.pauseVideo&&yt.pauseVideo();show(N-i2);};
+document.getElementById("zlAll").onclick=function(){run=false;document.getElementById("zlPlay").textContent="הפעל";yt&&yt.pauseVideo&&yt.pauseVideo();vid&&vid.pauseVideo&&vid.pauseVideo();show(N-i2);};
 document.getElementById("zlRst").onclick=function(){
  run=false;document.getElementById("zlPlay").textContent="הפעל";cancelAnimationFrame(raf);
  if(yt&&yt.stopVideo){yt.stopVideo();}
+ if(vid&&vid.stopVideo){vid.stopVideo();}
  for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e){e.style.filter="";e.style.boxShadow="";e.style.transform="";e.style.zIndex="";}}flashed=[];
  lg("");TUN.clear();
  for(var k=0;k<cs.length;k++){cs[k].style.opacity=".07";if(cs[k].className.indexOf("zhit")>-1)cs[k].style.boxShadow=P85[k]==="1"?"inset 0 0 0 1.5px rgba(0,0,0,.55)":"";}

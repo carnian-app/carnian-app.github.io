@@ -718,6 +718,12 @@ y = 2.0945514815…</pre>
 
 <div id="zlPanel" style="direction:rtl;background:#101318;border:1px solid #222733;border-radius:10px;padding:12px;margin:18px 0">
  <div id="zlPi" style="font-family:monospace;font-size:17px;color:#e8c56a;direction:ltr;text-align:left;background:#0b0d10;border:1px solid #222733;border-radius:8px;padding:10px;min-height:76px;line-height:1.5;word-break:break-all;letter-spacing:1px">3.</div>
+ <div style="display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:10px;padding:8px 0;background:#0b0d10;border:1px solid #1b2130;border-radius:8px">
+  <span style="font-size:12px;color:#7c8698">שנה</span>
+  <span id="zlBigY" style="font-size:40px;font-weight:800;color:#e8c56a;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1">1</span>
+  <span style="font-size:13px;color:#7c8698">מתוך 5,787</span>
+  <span id="zlBigL" style="font-size:26px;font-weight:700;color:#fff;margin-right:14px">א</span>
+ </div>
  <canvas id="zlTun" style="width:100%;height:200px;display:block;margin-top:8px;background:#06080b;border:1px solid #1b2130;border-radius:8px"></canvas>
  <div style="font-size:11.5px;color:#6b7383;margin-top:5px;text-align:center">המנהרה — האותיות עוברות מן היקום אל המוח. עשרים ושתיים ועוד חמש סופיות, מאל"ף עד תי"ו, בלי סוף.</div>
  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#9aa4b5">
@@ -781,7 +787,7 @@ var byD={};for(var q=0;q<10;q++)byD[q]=[];
 for(var q=0;q<N;q++)byD[+PI[q]].push(q);
 var flashed=[];
 var TUN=(function(){
- var cv=document.getElementById("zlTun"); if(!cv) return {push:function(){},tick:function(){},clear:function(){}};
+ var cv=document.getElementById("zlTun"); if(!cv) return {push:function(){return "";},tick:function(){},clear:function(){}};
  var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
  size(); window.addEventListener("resize",size);
@@ -794,6 +800,7 @@ var TUN=(function(){
   seq++;
   ps.push({ch:ch,z:1,a:Math.random()*Math.PI*2,r:0.12+Math.random()*0.88,
            c:C[rem]||"#9aa4b5",w:1+dig*0.08});
+  return ch;
  }
  function tick(){
   cx.clearRect(0,0,W,H);
@@ -862,7 +869,9 @@ function show(n){
   if(prev)prev.style.zIndex="";
   prev=c;
   Y_.textContent=c.dataset.y;D_.textContent=c.dataset.d;R_.textContent=c.dataset.r;H_.textContent=hits;
-  TUN.push(+c.dataset.d,c.dataset.r);
+  var BY=document.getElementById("zlBigY"); if(BY) BY.textContent=(+c.dataset.y).toLocaleString("he-IL");
+  var ch=TUN.push(+c.dataset.d,c.dataset.r);
+  var BL=document.getElementById("zlBigL"); if(BL&&ch) BL.textContent=ch;
  }
  if(prev){flash(+prev.dataset.d);lg(prev.dataset.r);}
  var d="";for(var j=1;j<i2;j++)d+=PI[j];
@@ -884,7 +893,7 @@ document.getElementById("zlRst").onclick=function(){
  for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}flashed=[];
  lg("");TUN.clear();
  for(var k=0;k<cs.length;k++){cs[k].style.opacity=".07";if(cs[k].className.indexOf("zhit")>-1)cs[k].style.boxShadow=P85[k]==="1"?"inset 0 0 0 1.5px rgba(0,0,0,.55)":"";}
- i2=0;hits=0;prev=null;piEl.textContent="3.";Y_.textContent="0";D_.textContent="—";R_.textContent="—";H_.textContent="0";
+ i2=0;hits=0;prev=null;var B1=document.getElementById("zlBigY");if(B1)B1.textContent="1";var B2=document.getElementById("zlBigL");if(B2)B2.textContent="א";piEl.textContent="3.";Y_.textContent="0";D_.textContent="—";R_.textContent="—";H_.textContent="0";
 };
 })();
 </script>

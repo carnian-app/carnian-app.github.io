@@ -718,6 +718,8 @@ y = 2.0945514815…</pre>
 
 <div id="zlPanel" style="direction:rtl;background:#101318;border:1px solid #222733;border-radius:10px;padding:12px;margin:18px 0">
  <div id="zlPi" style="font-family:monospace;font-size:17px;color:#e8c56a;direction:ltr;text-align:left;background:#0b0d10;border:1px solid #222733;border-radius:8px;padding:10px;min-height:76px;line-height:1.5;word-break:break-all;letter-spacing:1px">3.</div>
+ <canvas id="zlTun" style="width:100%;height:200px;display:block;margin-top:8px;background:#06080b;border:1px solid #1b2130;border-radius:8px"></canvas>
+ <div style="font-size:11.5px;color:#6b7383;margin-top:5px;text-align:center">המנהרה — האותיות עוברות מן היקום אל המוח. עשרים ושתיים ועוד חמש סופיות, מאל"ף עד תי"ו, בלי סוף.</div>
  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#9aa4b5">
   <span>שנה <b id="zlY" style="color:#e6e9ef">0</b> / 5787</span>
   <span>ספרת פאי <b id="zlD" style="color:#e6e9ef">—</b></span>
@@ -745,10 +747,10 @@ y = 2.0945514815…</pre>
   <div id="zlG" style="display:grid;grid-template-columns:repeat(19,34px);gap:2px;width:max-content;margin:0 auto"></div>
  </div>
  <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:12px;font-size:12px;color:#c6ccd8">
-  <span><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#e8c56a;vertical-align:-2px"></i> שארית 0 — 1,620</span>
-  <span><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#4a6fa5;vertical-align:-2px"></i> 1 — 667</span>
-  <span><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#2f3b4a;vertical-align:-2px"></i> 3 — 1,844</span>
-  <span><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#6b4a7a;vertical-align:-2px"></i> 5 — 1,656</span>
+  <span id="zlLg0" style="transition:all .18s;padding:2px 7px;border-radius:6px"><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#e8c56a;vertical-align:-2px"></i> שארית 0 — 1,620</span>
+  <span id="zlLg1" style="transition:all .18s;padding:2px 7px;border-radius:6px"><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#4a6fa5;vertical-align:-2px"></i> 1 — 667</span>
+  <span id="zlLg3" style="transition:all .18s;padding:2px 7px;border-radius:6px"><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#2f3b4a;vertical-align:-2px"></i> 3 — 1,844</span>
+  <span id="zlLg5" style="transition:all .18s;padding:2px 7px;border-radius:6px"><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#6b4a7a;vertical-align:-2px"></i> 5 — 1,656</span>
   <span><i style="display:inline-block;width:13px;height:13px;border-radius:3px;background:#101318;box-shadow:0 0 0 1.5px #ff9d2e;vertical-align:-2px"></i> ספרת הפאי = השארית</span>
  </div>
 </div>
@@ -778,6 +780,55 @@ var cs=g.children,i2=0,hits=0,run=false,raf=null,prev=null,yt=null;
 var byD={};for(var q=0;q<10;q++)byD[q]=[];
 for(var q=0;q<N;q++)byD[+PI[q]].push(q);
 var flashed=[];
+var TUN=(function(){
+ var cv=document.getElementById("zlTun"); if(!cv) return {push:function(){},tick:function(){},clear:function(){}};
+ var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+ function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+ size(); window.addEventListener("resize",size);
+ var AB="אבגדהוזחטיכלמנסעפצקרשת".split(""), FIN="ךםןףץ".split(""), seq=0;
+ var C={"0":"#e8c56a","1":"#4a6fa5","3":"#8e9bb0","5":"#a87ec0"};
+ var ps=[],maxP=70;
+ function push(dig,rem){
+  if(ps.length>=maxP) ps.shift();
+  var m=seq%27, ch=(m<22)?AB[m]:FIN[m-22];
+  seq++;
+  ps.push({ch:ch,z:1,a:Math.random()*Math.PI*2,r:0.12+Math.random()*0.88,
+           c:C[rem]||"#9aa4b5",w:1+dig*0.08});
+ }
+ function tick(){
+  cx.clearRect(0,0,W,H);
+  var mx=W/2,my=H/2;
+  // המנהרה עצמה
+  for(var k=1;k<=7;k++){
+   var zz=k/7, rr=(Math.min(W,H)*0.46)/zz*0.35;
+   cx.beginPath();cx.arc(mx,my,rr,0,Math.PI*2);
+   cx.strokeStyle="rgba(232,197,106,"+(0.05*(1-zz)+0.02)+")";cx.lineWidth=1;cx.stroke();
+  }
+  for(var i=ps.length-1;i>=0;i--){
+   var p=ps[i]; p.z-=0.011;
+   if(p.z<=0.045){ps.splice(i,1);continue;}
+   var sc=1/p.z, rad=(Math.min(W,H)*0.30)*p.r*sc;
+   var x=mx+Math.cos(p.a)*rad, y=my+Math.sin(p.a)*rad*0.62;
+   if(x<-40||x>W+40||y<-40||y>H+40) continue;
+   var fs=Math.max(7,Math.min(46,10*sc));
+   cx.font="700 "+(fs*p.w).toFixed(1)+"px " + "\u0027Frank Ruehl CLM\u0027,\u0027FrankRuehl\u0027,\u0027David\u0027,\u0027Times New Roman\u0027,serif";
+   cx.globalAlpha=Math.max(0,Math.min(1,(1-p.z)*1.15))*0.92;
+   cx.fillStyle=p.c; cx.textAlign="center"; cx.textBaseline="middle";
+   cx.fillText(p.ch,x,y);
+  }
+  cx.globalAlpha=1;
+  // הנקודה במרכז - האחת
+  cx.beginPath();cx.arc(mx,my,2.4,0,Math.PI*2);cx.fillStyle="#fff";cx.fill();
+ }
+ function clear(){ps=[];cx.clearRect(0,0,W,H);}
+ return {push:push,tick:tick,clear:clear};
+})();
+function lg(r){
+ var L=["0","1","3","5"];
+ for(var k=0;k<4;k++){var e=document.getElementById("zlLg"+L[k]);
+  if(e){ if(L[k]===r){e.style.background="rgba(232,197,106,.16)";e.style.color="#fff";e.style.transform="scale(1.06)";}
+         else {e.style.background="";e.style.color="";e.style.transform="";} } }
+}
 function flash(d){
  for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}
  flashed=[];
@@ -806,13 +857,14 @@ function show(n){
   if(prev)prev.style.zIndex="";
   prev=c;
   Y_.textContent=c.dataset.y;D_.textContent=c.dataset.d;R_.textContent=c.dataset.r;H_.textContent=hits;
+  TUN.push(+c.dataset.d,c.dataset.r);
  }
- if(prev)flash(+prev.dataset.d);
+ if(prev){flash(+prev.dataset.d);lg(prev.dataset.r);}
  var d="";for(var j=1;j<i2;j++)d+=PI[j];
  piEl.innerHTML=d.length<=150?("3."+d):("3."+d.slice(0,70)+" … <span style=\"color:#fff\">"+d.slice(-70)+"</span>");
  if(i2>=N){run=false;document.getElementById("zlPlay").textContent="הפעל";}
 }
-function loop(){if(!run)return;show(+document.getElementById("zlSpd").value);raf=requestAnimationFrame(loop);}
+function loop(){if(!run)return;show(+document.getElementById("zlSpd").value);TUN.tick();raf=requestAnimationFrame(loop);}
 document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();yt&&yt.playVideo&&yt.playVideo();}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();}};
 document.getElementById("zlStep").onclick=function(){show(1);};
 document.getElementById("zlAll").onclick=function(){run=false;document.getElementById("zlPlay").textContent="הפעל";yt&&yt.pauseVideo&&yt.pauseVideo();show(N-i2);};
@@ -820,6 +872,7 @@ document.getElementById("zlRst").onclick=function(){
  run=false;document.getElementById("zlPlay").textContent="הפעל";cancelAnimationFrame(raf);
  if(yt&&yt.stopVideo){yt.stopVideo();}
  for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}flashed=[];
+ lg("");TUN.clear();
  for(var k=0;k<cs.length;k++){cs[k].style.opacity=".07";if(cs[k].className.indexOf("zhit")>-1)cs[k].style.boxShadow=P85[k]==="1"?"inset 0 0 0 1.5px rgba(0,0,0,.55)":"";}
  i2=0;hits=0;prev=null;piEl.textContent="3.";Y_.textContent="0";D_.textContent="—";R_.textContent="—";H_.textContent="0";
 };

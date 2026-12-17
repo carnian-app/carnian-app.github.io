@@ -725,8 +725,8 @@ y = 2.0945514815…</pre>
   <span>פגיעות <b id="zlH" style="color:#e6e9ef">0</b></span>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
-  <div id="zlYT" style="width:246px;height:140px;background:#000;border-radius:8px;overflow:hidden;flex:0 0 auto"></div>
-  <div style="font-size:12px;color:#7c8698;max-width:280px;line-height:1.6">הנגן מתחיל ונעצר יחד עם המעבר, ומתנגן בלולאה.</div>
+  <div id="zlYT" style="width:246px;height:140px;opacity:.04;pointer-events:none;border-radius:8px;overflow:hidden;flex:0 0 auto"></div>
+  <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">המוזיקה והמעבר מופעלים ונעצרים יחד, מכפתור אחד, בלולאה.</div>
  </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
   <button id="zlPlay" class="zlb" style="background:#e8c56a;color:#14100a;border:1px solid #e8c56a;border-radius:7px;padding:7px 15px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit">הפעל</button>
@@ -768,13 +768,25 @@ hd.innerHTML=h;
 var parts=[];
 for(var i=0;i<N;i++){
  var r=REM[i],d=PI[i],hit=(r===d),y=i+1;
- var st="display:flex;align-items:center;justify-content:center;height:21px;border-radius:3px;font-size:11px;opacity:.07;background:"+col[r]+";color:"+txt[r];
+ var st="display:flex;align-items:center;justify-content:center;height:21px;border-radius:3px;font-size:11px;opacity:.07;transition:filter .18s;background:"+col[r]+";color:"+txt[r];
  if(P85[i]==="1") st+=";box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.55)";
  if(y===5725||y===4940) st+=";outline:2px solid #ff4d4d;outline-offset:1px";
  parts.push('<i class="zc'+(hit?" zhit":"")+'" style="'+st+'" data-y="'+y+'" data-d="'+d+'" data-r="'+r+'" title="שנה '+y+' · ספרת פאי '+d+' · שארית '+r+'">'+d+'</i>');
 }
 g.innerHTML=parts.join("");
 var cs=g.children,i2=0,hits=0,run=false,raf=null,prev=null,yt=null;
+var byD={};for(var q=0;q<10;q++)byD[q]=[];
+for(var q=0;q<N;q++)byD[+PI[q]].push(q);
+var flashed=[];
+function flash(d){
+ for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}
+ flashed=[];
+ var L=byD[d],n=0;
+ for(var k=0;k<L.length&&n<36;k++){
+  var ix=L[k]; if(ix>=i2) break;
+  cs[ix].style.filter="brightness(2.4) saturate(1.6)"; flashed.push(ix); n++;
+ }
+}
 var VID="2m0n7geeS9I";
 window.onYouTubeIframeAPIReady=function(){
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
@@ -795,6 +807,7 @@ function show(n){
   prev=c;
   Y_.textContent=c.dataset.y;D_.textContent=c.dataset.d;R_.textContent=c.dataset.r;H_.textContent=hits;
  }
+ if(prev)flash(+prev.dataset.d);
  var d="";for(var j=1;j<i2;j++)d+=PI[j];
  piEl.innerHTML=d.length<=150?("3."+d):("3."+d.slice(0,70)+" … <span style=\"color:#fff\">"+d.slice(-70)+"</span>");
  if(i2>=N){run=false;document.getElementById("zlPlay").textContent="הפעל";}
@@ -806,6 +819,7 @@ document.getElementById("zlAll").onclick=function(){run=false;document.getElemen
 document.getElementById("zlRst").onclick=function(){
  run=false;document.getElementById("zlPlay").textContent="הפעל";cancelAnimationFrame(raf);
  if(yt&&yt.stopVideo){yt.stopVideo();}
+ for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}flashed=[];
  for(var k=0;k<cs.length;k++){cs[k].style.opacity=".07";if(cs[k].className.indexOf("zhit")>-1)cs[k].style.boxShadow=P85[k]==="1"?"inset 0 0 0 1.5px rgba(0,0,0,.55)":"";}
  i2=0;hits=0;prev=null;piEl.textContent="3.";Y_.textContent="0";D_.textContent="—";R_.textContent="—";H_.textContent="0";
 };

@@ -728,7 +728,7 @@ y = 2.0945514815…</pre>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
   <div style="width:246px;height:140px;opacity:.5;border-radius:8px;overflow:hidden;flex:0 0 auto;transition:opacity .25s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.5"><div id="zlYT"></div></div>
-  <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">לחץ פעם אחת על הנגן כדי לפתוח את הקול. מכאן ואילך הוא מתחיל ונעצר יחד עם המעבר, בלולאה. הנגן עמום — עובר עליו עכבר והוא מתבהר.</div>
+  <div style="font-size:12px;color:#7c8698;max-width:300px;line-height:1.6">לחץ פעם אחת על הנגן כדי לפתוח את הקול. מכאן ואילך הוא מתחיל ונעצר יחד עם המעבר, בלולאה. הנגן עמום — עובר עליו עכבר והוא מתבהר. המעבר חוזר מאליו מההתחלה בכל פעם שהוא מגיע להיום.</div>
  </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
   <button id="zlPlay" class="zlb" style="background:#e8c56a;color:#14100a;border:1px solid #e8c56a;border-radius:7px;padding:7px 15px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit">הפעל</button>
@@ -736,7 +736,7 @@ y = 2.0945514815…</pre>
   <button id="zlAll" class="zlb" style="background:#171b22;color:#c6ccd8;border:1px solid #2a3140;border-radius:7px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit">הצג הכול</button>
   <button id="zlRst" class="zlb" style="background:#171b22;color:#c6ccd8;border:1px solid #2a3140;border-radius:7px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit">מהתחלה</button>
   <span style="font-size:12.5px;color:#9aa4b5">מהירות</span>
-  <input type="range" id="zlSpd" min="1" max="60" value="10" style="width:130px;accent-color:#e8c56a">
+  <input type="range" id="zlSpd" min="1" max="24" value="5" style="width:130px;accent-color:#e8c56a">
   <span style="margin-right:10px;font-size:12.5px;color:#9aa4b5">מציג</span>
   <select id="zlMode" style="background:#171b22;color:#c6ccd8;border:1px solid #2a3140;border-radius:7px;padding:6px 10px;font-size:13px;font-family:inherit">
    <option value="p">ספרת פאי</option><option value="r">השארית</option><option value="y">מספר השנה</option>
@@ -826,8 +826,8 @@ var TUN=(function(){
 function lg(r){
  var L=["0","1","3","5"];
  for(var k=0;k<4;k++){var e=document.getElementById("zlLg"+L[k]);
-  if(e){ if(L[k]===r){e.style.background="rgba(232,197,106,.16)";e.style.color="#fff";e.style.transform="scale(1.06)";}
-         else {e.style.background="";e.style.color="";e.style.transform="";} } }
+  if(e){ if(L[k]===r){e.style.background="rgba(232,197,106,.38)";e.style.color="#fff";e.style.transform="scale(1.18)";e.style.boxShadow="0 0 10px rgba(232,197,106,.5)";}
+         else {e.style.background="";e.style.color="";e.style.transform="";e.style.boxShadow="";} } }
 }
 function flash(d){
  for(var k=0;k<flashed.length;k++){var e=cs[flashed[k]];if(e)e.style.filter="";}
@@ -867,7 +867,12 @@ function show(n){
  if(prev){flash(+prev.dataset.d);lg(prev.dataset.r);}
  var d="";for(var j=1;j<i2;j++)d+=PI[j];
  piEl.innerHTML=d.length<=150?("3."+d):("3."+d.slice(0,70)+" … <span style=\"color:#fff\">"+d.slice(-70)+"</span>");
- if(i2>=N){run=false;document.getElementById("zlPlay").textContent="הפעל";}
+ if(i2>=N){
+   for(var k2=0;k2<flashed.length;k2++){var e2=cs[flashed[k2]];if(e2)e2.style.filter="";}
+   flashed=[];
+   for(var k2=0;k2<cs.length;k2++){cs[k2].style.opacity=".07";if(cs[k2].className.indexOf("zhit")>-1)cs[k2].style.boxShadow=P85[k2]==="1"?"inset 0 0 0 1.5px rgba(0,0,0,.55)":"";}
+   i2=0;hits=0;prev=null;TUN.clear();
+ }
 }
 function loop(){if(!run)return;show(+document.getElementById("zlSpd").value);TUN.tick();raf=requestAnimationFrame(loop);}
 document.getElementById("zlPlay").onclick=function(){run=!run;this.textContent=run?"עצור":"הפעל";if(run){loop();if(yt){try{yt.unMute&&yt.unMute();yt.setVolume&&yt.setVolume(100);yt.playVideo&&yt.playVideo();}catch(e){}}}else{cancelAnimationFrame(raf);yt&&yt.pauseVideo&&yt.pauseVideo();}};

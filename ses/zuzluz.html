@@ -906,9 +906,9 @@ window.onYouTubeIframeAPIReady=function(){
      yt.unMute();yt.setVolume(100);
    }catch(e4){} }
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
-  playerVars:{playlist:SONGS.slice(1).join(","),rel:0,modestbranding:1,playsinline:1},
+  playerVars:{rel:0,modestbranding:1,playsinline:1},
   events:{
-   onReady:function(){ try{yt.unMute();yt.setVolume(100);}catch(e){} },
+   onReady:function(){ try{yt.cuePlaylist({playlist:SONGS,index:0});yt.unMute();yt.setVolume(100);}catch(e){} },
    onError:function(){ nextSong(); },
    onStateChange:function(e){
      if(e.data===YT.PlayerState.ENDED){ nextSong(); }

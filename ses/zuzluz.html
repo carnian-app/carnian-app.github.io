@@ -897,10 +897,16 @@ window.onYouTubeIframeAPIReady=function(){
    onReady:function(){ try{vid.mute();}catch(e){} },
    onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED && vid.seekTo){vid.seekTo(0);vid.playVideo();} }
   }});
- function nextSong(){ si=(si+1)%SONGS.length;
-   try{ if(yt.nextVideo){yt.nextVideo();} else {yt.loadVideoById(SONGS[si]);} yt.unMute();yt.setVolume(100); }catch(e4){} }
+ function nextSong(){
+   try{
+     var n=(yt.getPlaylistIndex?yt.getPlaylistIndex():-1);
+     if(n>=0 && n<SONGS.length-1 && yt.nextVideo){ yt.nextVideo(); }
+     else if(yt.playVideoAt){ yt.playVideoAt(0); }
+     else { si=(si+1)%SONGS.length; yt.loadVideoById(SONGS[si]); }
+     yt.unMute();yt.setVolume(100);
+   }catch(e4){} }
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
-  playerVars:{loop:1,playlist:SONGS.join(","),rel:0,modestbranding:1,playsinline:1},
+  playerVars:{playlist:SONGS.slice(1).join(","),rel:0,modestbranding:1,playsinline:1},
   events:{
    onReady:function(){ try{yt.unMute();yt.setVolume(100);}catch(e){} },
    onError:function(){ nextSong(); },

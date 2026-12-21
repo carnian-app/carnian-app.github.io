@@ -888,7 +888,8 @@ function flash(d){
   flashed.push(ix); n++;
  }
 }
-var VID="yuearqsP8Kg", SHORT="wXJBIizgHFU", vid=null;
+var SONGS=["rhx2JHtZ_78","YiEjIo-KWA0","iuQqBRDulZs","37UjyNsWwWw","uUt2FxWxnqY","jhJavhcs7TE","vwN2OTHZl3I","hVu0MsauNNo","UChMQIm_wcc","5WgDt2o8-5Y","nVSp4JVUIO4","6HKRqAuzqVU","9YZ5lR_rWVw","old6reWKTWQ","xHrkZpBHC0M","je0gLidas2g","UgUdv88gPR4","Oq89ffJyl9g","Ian774V2bV0","6Ytak6pgBTA","isRSL9lIyIc","d4IFd_5RrBY","7IJhtbkkkTw","9L9s0LanETE","29pgVfmmjfM","5hi0BJ1SiOI","0LB41FKypG8","iaaEWLzXI3Q","36BD6qmcUu8","nKz2AI8WMCc","0-EmBKF5n40","mFTwwZ9h5to","FZb7axSlkgM","a5ONkKbNLo4","4g6cb1KJ1W4","L4Bs4tA1vtk","1iT5P025ffg","regnHglW2-8","kCxxJpFQ9qI","pzb_13l2CUg","GxnFL5ZNVgQ","AYO1PWXF1Rs","BzlayqTdM00","6K9-_XLC20w","FGbQtuCBcoA","I31LNZXoKgE","ZXTlUm2xlug","Qm5wX5fyTcA","zxfuRYpNhiI","wWZ2xs8Dw6w","QDqGJopDKUw","RQv49An4x1g","y39LdlwCNNM","bX0Ffk6wzj0","R9Kvj6jz7rU","BZ_KgE1gj3c","FtUK535Zfv0","TSbeyDEtGDw","1Cp5-hFxRqY","Fuht1Qns7fs","QR0csu7iefU","bKSQpMJziHY","YknYWiKDeyI","rt1YPzvK-Js","-mCVE7cSKMU","KKjidurCeTE","vDBH5qFkdfI","t4LpBJDTlRA","MxFyzfm2tMM","T_ERp18SUKI","mGQKVIha_ZQ","DCRIKuLzkWU","gFnVOug4nw0","osidPAcfG7I","5OKQTGHjgNw","DLXK2VJ6meY","BpmQ8MZFaOg","vH6RTbmXSxc","nJggEIWqUvQ","F-9WDo53AYY","qPe89CK_Ve0","rZanyEwVr7k","n1m6qn_8KkU","wT8_XzLJcoQ","C-6orvHVEfg","vHsN0j3prik","n7foqL6YSCM","jQURg2EWzIU","T--MlfLlK6s","rYFoTG1Bk-Q","RrOxLmfSq3s","6WVvzKGWhX8","-I0VKcIGq_M","LTfoE19Lhqk","Y7TGJ2NSJP0","BQQ3Fjp5s8M","C56GNYCksLg"], si=0;
+var VID=SONGS[0], SHORT="wXJBIizgHFU", vid=null;
 window.onYouTubeIframeAPIReady=function(){
  vid=new YT.Player("zlVid",{videoId:SHORT,width:200,height:356,
   playerVars:{loop:1,playlist:SHORT,rel:0,controls:0,modestbranding:1,playsinline:1,mute:1,autoplay:0},
@@ -897,11 +898,11 @@ window.onYouTubeIframeAPIReady=function(){
    onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED && vid.seekTo){vid.seekTo(0);vid.playVideo();} }
   }});
  yt=new YT.Player("zlYT",{videoId:VID,width:246,height:140,
-  playerVars:{loop:1,playlist:VID,rel:0,modestbranding:1,playsinline:1},
+  playerVars:{rel:0,modestbranding:1,playsinline:1},
   events:{
    onReady:function(){ try{yt.unMute();yt.setVolume(100);}catch(e){} },
    onStateChange:function(e){
-     if(e.data===YT.PlayerState.ENDED && yt.seekTo){yt.seekTo(0);yt.playVideo();}
+     if(e.data===YT.PlayerState.ENDED){si=(si+1)%SONGS.length; try{yt.loadVideoById(SONGS[si]);yt.unMute();yt.setVolume(100);}catch(e3){}}
      if(e.data===YT.PlayerState.PLAYING){ try{ if(yt.isMuted&&yt.isMuted()){yt.unMute();yt.setVolume(100);} }catch(e2){} }
    }}});
 };

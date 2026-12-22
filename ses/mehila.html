@@ -587,7 +587,12 @@ if(b)b.addEventListener('click',function(ev){
   }
   function extOf(t){return /mp4|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm'}
   function today(){var d=new Date();return d.toLocaleDateString('he-IL')}
-  function defName(){return 'הקלטת יום '+today()}
+  /* the name comes from whatever the page is set to read, plus the date */
+  function srcName(){
+    try{var e=$('ps');if(e&&e.selectedIndex>=0){var t=e.options[e.selectedIndex].textContent.trim();if(t)return t}}catch(x){}
+    return 'הקלטה';
+  }
+  function defName(){return srcName()+' · '+today()}
   function clean(s){return String(s||'').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,70)||defName()}
 
   function open(){return new Promise(function(res,rej){
@@ -727,6 +732,14 @@ if(b)b.addEventListener('click',function(ev){
   clr.onclick=function(){if(confirm('למחוק את ההקלטה מהטלפון?'))wipe().then(draw)};
   if(nm)nm.value=defName();
 
+  /* follow the selection while the name is still the one we proposed */
+  var proposed=defName();
+  function syncName(){
+    if(!nm)return;
+    var v=nm.value.trim();
+    if(v===''||v===proposed){proposed=defName();nm.value=proposed}
+  }
+  try{var pse=$('ps');if(pse)pse.addEventListener('change',syncName)}catch(e){}
   paintMute();
   /* the audio node is built on the first press anywhere, so keep re-applying */
   setInterval(function(){if(standing&&(!recr||recr.state!=='recording'))setLet(0)},900);

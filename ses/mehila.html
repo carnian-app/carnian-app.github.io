@@ -191,7 +191,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   </div>
   <div id="rvl"></div>
   <div id="rvs" style="font-size:13px;color:var(--dim);margin-top:8px"></div>
-  <div style="font-size:13px;color:var(--dim);margin-top:4px">נשמר בטלפון הזה בלבד, הקול שלך בלבד. הקלטה חדשה דורסת את הקודמת.</div>
+  <div style="font-size:13px;color:var(--dim);margin-top:4px">בזמן ההקלטה הכול שותק — האותיות וגם רקע ה-528 — ונשמר הקול שלך בלבד, בטלפון הזה. הקלטה חדשה דורסת את הקודמת.</div>
 </div>
 <div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>
 
@@ -604,9 +604,26 @@ if(b)b.addEventListener('click',function(ev){
   function kb(b){return b>=1048576?(b/1048576).toFixed(1)+' מ״ב':Math.round(b/1024)+' ק״ב'}
   function mmss(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
-  /* the letters go quiet while recording and come back when it ends */
-  var letWas=null;
+  /* everything the page makes goes quiet while recording: the letters, which
+     run through KG, and the 528 background, which is a YouTube frame outside
+     it. duck() is held back too, or its timer would turn the background up
+     again mid-recording. */
+  var letWas=null,duckWas=null;
   function setLet(v){try{if(typeof KG!=='undefined'&&KG)KG.gain.value=v}catch(e){}}
+  function ytSet(v){try{var w=$('yt')&&$('yt').contentWindow;if(w)w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*')}catch(e){}}
+  function hush(on){
+    if(on){
+      setLet(0);ytSet(0);
+      if(duckWas===null&&typeof window.duck==='function'){duckWas=window.duck;window.duck=function(){}}
+      /* the background can be (re)started mid-psalm, so keep pinning it down */
+      hush.t=setInterval(function(){ytSet(0)},700);
+    }else{
+      clearInterval(hush.t);
+      if(duckWas){window.duck=duckWas;duckWas=null}
+      if(letWas!==null){setLet(letWas);letWas=null}
+      ytSet(90);
+    }
+  }
 
   function draw(){
     load().then(function(r){
@@ -643,7 +660,7 @@ if(b)b.addEventListener('click',function(ev){
 
   function reset(){
     clearInterval(tick);tick=null;
-    if(letWas!==null){setLet(letWas);letWas=null}
+    hush(false);
     btn.className='sec';btn.textContent='⏺ הקלט';btn.disabled=false;active=null;
   }
   function stop(){
@@ -677,7 +694,7 @@ if(b)b.addEventListener('click',function(ev){
       };
       recr.start();
       try{letWas=(typeof KG!=='undefined'&&KG)?KG.gain.value:null}catch(e){letWas=null}
-      setLet(0);
+      hush(true);
       wrap.style.display='';
       if(nm&&!nm.value.trim())nm.value=defName();
       active=btn;

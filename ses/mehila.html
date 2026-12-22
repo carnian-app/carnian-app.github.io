@@ -176,7 +176,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button class="sec" id="ce">חבר עין וכייל</button>
   <button class="sec" id="rc" style="display:none">כייל מחדש</button>
   <button id="mic">🎤 דבר</button>
-  <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
+  <select id="cat" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"><option value="ps">תהילים</option><option value="sh">שחרית</option><option value="mn">מנחה</option><option value="mv">ערבית</option><option value="kd">קידוש</option></select><select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן</button>
   <button class="sec" id="rvb">⏺ הקלט</button>
   <button class="sec" id="rvm">🔇 השתק</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
@@ -413,18 +413,48 @@ async function speak(text,t){
 // ---- tehillim ----
 const TAAM={'֫':600,'֑':450,'֗':220,'֭':220};
 function heb(n){let s=n>=100?'ק':'';let m=n%100;if(m===15)return s+'טו';if(m===16)return s+'טז';for(const [v,c] of [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(m>=v){s+=c;m-=v}return s}
-for(let n=1;n<=150;n++){const o=document.createElement('option');o.value=n;o.textContent='תהילים '+heb(n);$('ps').appendChild(o)}
+/* the item list follows the category. Psalms are 1..150; a prayer's parts come
+   from Sefaria's own index of the siddur, so nothing here is hard-coded. */
+const SIDDUR={sh:'Siddur Ashkenaz, Weekday, Shacharit',mn:'Siddur Ashkenaz, Weekday, Minchah',mv:'Siddur Ashkenaz, Weekday, Maariv'};
+let shapeCache=null;
+function heTail(t){const a=String(t||'').split(',');return (a[a.length-1]||'').trim()}
+function fillPsalms(){const s=$('ps');s.innerHTML='';for(let n=1;n<=150;n++){const o=document.createElement('option');o.value=n;o.textContent='תהילים '+heb(n);s.appendChild(o)}}
+async function shape(){
+  if(shapeCache)return shapeCache;
+  const j=await fetch('https://www.sefaria.org/api/shape/Siddur_Ashkenaz').then(r=>r.json());
+  shapeCache=(j&&j[0]&&j[0].chapters)||[];return shapeCache;
+}
+async function fillCat(){
+  const c=$('cat').value,s=$('ps');
+  if(c==='ps'){fillPsalms();try{const last=+localStorage.getItem('jtr_ps');if(last>=1&&last<=150)s.value=last}catch(e){}return}
+  s.innerHTML='';const o=document.createElement('option');o.textContent='מביא…';s.appendChild(o);
+  let list;try{list=await shape()}catch(e){s.innerHTML='';const x=document.createElement('option');x.textContent='לא הצלחתי להביא';s.appendChild(x);return}
+  const keep=c==='kd'?list.filter(r=>/Kiddush/i.test(r.title)):list.filter(r=>String(r.title).indexOf(SIDDUR[c])===0);
+  s.innerHTML='';
+  if(!keep.length){const x=document.createElement('option');x.textContent='אין חלקים';s.appendChild(x);return}
+  keep.forEach(r=>{const op=document.createElement('option');op.value=r.title;op.textContent=heTail(r.heTitle)||r.title;s.appendChild(op)});
+}
+$('cat').onchange=fillCat;
+fillPsalms();
 let psRun=0;
 try{const last=+localStorage.getItem('jtr_ps');if(last>=1&&last<=150)$('ps').value=last}catch(e){}
 let psOn=false;
-function psStop(){psOn=false;psRun++;Q.length=0;$('psb').textContent='📖 נגן מזמור';phase('המזמור נעצר');}
+function psStop(){psOn=false;psRun++;Q.length=0;$('psb').textContent='📖 נגן';phase('נעצר');}
 $('psb').onclick=()=>{if(psOn)psStop();else psPlay();};
 async function psPlay(){
-  psOn=true;$('psb').textContent='⏹ עצור מזמור';
-  audio();ac.resume();ytOn();const n=+$('ps').value;const my=++psRun;try{localStorage.setItem('jtr_ps',n)}catch(e){}Q.length=0;txt.length=0;txi=0;SPH.clear();
-  phase('מביא את תהילים '+heb(n)+'…');
-  let vs;try{const j=await fetch('https://www.sefaria.org/api/texts/Psalms.'+n+'?context=0&pad=0').then(r=>r.json());vs=Array.isArray(j.he)?j.he:[j.he]}catch(e){phase('לא הצלחתי להביא את המזמור כרגע. נסה שוב.',1);return}
-  phase('תהילים '+heb(n)+' · האותיות מתנגנות, והטעמים נושמים');
+  psOn=true;$('psb').textContent='⏹ עצור';
+  audio();ac.resume();ytOn();
+  const raw=$('ps').value,isPs=/^\d+$/.test(raw),n=+raw;
+  const label=isPs?('תהילים '+heb(n)):($('ps').options[$('ps').selectedIndex]||{}).textContent||'הטקסט';
+  const ref=isPs?('Psalms.'+n):raw.replace(/ /g,'_');
+  const my=++psRun;if(isPs){try{localStorage.setItem('jtr_ps',n)}catch(e){}}
+  Q.length=0;txt.length=0;txi=0;SPH.clear();
+  phase('מביא את '+label+'…');
+  let vs;try{const j=await fetch('https://www.sefaria.org/api/texts/'+encodeURI(ref)+'?context=0&pad=0').then(r=>r.json());
+    let he=j.he;if(!he||(Array.isArray(he)&&!he.length))throw 0;
+    vs=Array.isArray(he)?he.flat(9).filter(x=>typeof x==='string'):[he];
+  }catch(e){phase('לא הצלחתי להביא את '+label+' כרגע. נסה שוב.',1);psStop();return}
+  phase(label+' · האותיות מתנגנות, והטעמים נושמים');
   for(const v of vs){
     if(my!==psRun)return;
     const words=v.replace(/<[^>]*>/g,' ').replace(/\{[^}]*\}/g,' ').replace(/&[a-z]+;/g,' ').split(/[\s־]+/).filter(w=>/[א-ת]/.test(w));

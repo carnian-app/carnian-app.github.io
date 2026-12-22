@@ -178,6 +178,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button id="mic">🎤 דבר</button>
   <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
   <button class="sec" id="rvb">⏺ הקלט את קולי</button>
+  <button class="sec" id="rvb2">⏺ הקלט עם המזמור</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
   <a id="cellLink" href="cell.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🧬 תא · מסע של אות</a>
   <a href="masach.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">מסך</a>
@@ -186,6 +187,10 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 <script>document.getElementById('cellLink').onclick=function(e){var l=((document.getElementById('bl')||{}).textContent||'א').trim().charAt(0);if(!/[\u05D0-\u05EA]/.test(l))l='א';this.href='cell.html?l='+encodeURIComponent(l)};</script>
 <div id="rvw" style="display:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px">
   <div style="font-size:14px;color:var(--dim);line-height:1.7">ההקלטה נשמרת <b>רק בטלפון הזה</b>, והקלטה חדשה דורסת את הקודמת. היא לא נשלחת לשום מקום מעצמה — רק אם תלחץ 📤 ותבחר לאן. היא נושאת את התאריך, את המזמור, ואת מה שהעין הכריעה באותה קריאה.</div>
+  <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <label style="font-size:14px;color:var(--dim)">שם ההקלטה</label>
+    <input id="rvn" dir="rtl" style="flex:1;min-width:180px;background:#1a1712;color:#efe9dc;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;font-size:15px" autocomplete="off">
+  </div>
   <div id="rvl" style="margin-top:10px"></div>
   <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
     <button class="sec" id="rvclr" style="padding:6px 14px;font-size:14px">מחק את ההקלטה</button>
@@ -564,33 +569,37 @@ if(b)b.addEventListener('click',function(ev){
 
 <script>
 /* ---- voice recording · one take, kept on this phone -----------------------
-   The file is not the point: the point is that he calibrated his eyes and said
-   that day's psalm. So a new take overwrites the last one. Sharing goes through
-   the phone's own share sheet (WhatsApp and the rest); nothing is uploaded here.
-   Deliberately isolated: own microphone stream, never touches the speech flow. */
+   Two ways in: the voice alone, or the voice together with the psalm — the
+   letters and the piano are tapped straight off the page's own audio node,
+   not through the air. The 528 background comes from YouTube and is outside
+   that node, so it is not in the file.
+   A new take overwrites the last one: the file is not the point, the reading
+   is. Sharing goes through the phone's own share sheet. Nothing is uploaded. */
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var btn=$('rvb'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr');
+  var btn=$('rvb'),btn2=$('rvb2'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr'),nm=$('rvn');
   if(!btn)return;
   var MR=window.MediaRecorder, gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
-  if(!MR||!gum){btn.disabled=true;btn.textContent='⏺ אין הקלטה בדפדפן הזה';return}
+  if(!MR||!gum){btn.disabled=true;btn.textContent='⏺ אין הקלטה בדפדפן הזה';if(btn2)btn2.style.display='none';return}
 
-  var db=null,recr=null,stream=null,chunks=[],t0=0,trust0=null,psalm0=null,tick=null;
+  var db=null,recr=null,mic=null,tap=null,src=null,chunks=[],t0=0,trust0=null,psalm0=null,tick=null,withPs=false,active=null;
 
-  /* a container the phone's other apps will accept, best first */
   function pickType(){
     var want=['audio/mp4','audio/aac','audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/webm'];
     for(var i=0;i<want.length;i++){try{if(MR.isTypeSupported(want[i]))return want[i]}catch(e){}}
     return '';
   }
   function extOf(t){return /mp4|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm'}
+  function today(){var d=new Date();return d.toLocaleDateString('he-IL')}
+  function defName(){return 'הקלטת יום '+today()}
+  function clean(s){return String(s||'').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim().slice(0,70)||defName()}
 
   function open(){return new Promise(function(res,rej){
     if(db)return res(db);
     var r=indexedDB.open('jtr_rec',1);
     r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('recs'))d.createObjectStore('recs',{keyPath:'id'})};
     r.onsuccess=function(){db=r.result;res(db)};r.onerror=function(){rej(r.error)}})}
-  function st(mode){return open().then(function(d){return d.transaction('recs',mode).objectStore('recs')})}
+  function st(m){return open().then(function(d){return d.transaction('recs',m).objectStore('recs')})}
   function save(rec){rec.id=1;return st('readwrite').then(function(s){return new Promise(function(res,rej){var q=s.put(rec);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})})}
   function load(){return st('readonly').then(function(s){return new Promise(function(res){var q=s.get(1);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})})}
   function wipe(){return st('readwrite').then(function(s){return new Promise(function(res){s.clear().onsuccess=function(){res()}})})}
@@ -606,13 +615,14 @@ if(b)b.addEventListener('click',function(ev){
       if(!r){stat.textContent='עוד אין הקלטה';clr.style.display='none';return}
       clr.style.display='';
       stat.textContent='הקלטה אחת · '+kb(r.blob.size)+' · הקלטה חדשה תדרוס אותה';
-      var d=new Date(r.at), six=r.six||0, nine=r.nine||0, tot=six+nine;
+      var d=new Date(r.at),six=r.six||0,nine=r.nine||0,tot=six+nine;
       var row=document.createElement('div');
       row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0;font-size:14px';
       var lab=document.createElement('div');
       lab.style.cssText='flex:1;min-width:190px;line-height:1.6';
-      lab.innerHTML='<b style="color:var(--gold)">'+(r.psalm?psName(r.psalm):'דיבור חופשי')+'</b> · '+d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+
-        '<br><span style="color:var(--dim);font-size:13px">'+(tot?('העין: '+six+'×6 · '+nine+'×9 · '+Math.round(six*100/tot)+'% אמון'):'העין לא הייתה מחוברת')+'</span>';
+      lab.innerHTML='<b style="color:var(--gold)">'+(r.name||defName())+'</b><br><span style="color:var(--dim);font-size:13px">'+
+        (r.psalm?psName(r.psalm):'דיבור חופשי')+(r.withPs?' · עם צלילי האותיות':' · קול בלבד')+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+
+        '<br>'+(tot?('העין: '+six+'×6 · '+nine+'×9 · '+Math.round(six*100/tot)+'% אמון'):'העין לא הייתה מחוברת')+'</span>';
       var play=document.createElement('button');play.className='sec';play.style.cssText='padding:5px 12px;font-size:14px';play.textContent='▶ השמע';
       var au=null;
       play.onclick=function(){
@@ -621,37 +631,51 @@ if(b)b.addEventListener('click',function(ev){
         au.onended=function(){play.textContent='▶ השמע';au=null};
         au.play().catch(function(){play.textContent='▶ השמע';au=null});
       };
-      var name=(r.psalm?('SES '+psName(r.psalm)):'SES דיבור')+' '+d.toLocaleDateString('he-IL').replace(/\./g,'-')+'.'+extOf(r.type||'');
+      var fname=clean(r.name)+'.'+extOf(r.type||'');
       var sh=document.createElement('button');sh.className='sec';sh.style.cssText='padding:5px 12px;font-size:14px';sh.textContent='📤 שלח';
       sh.onclick=function(){
-        var f;
-        try{f=new File([r.blob],name,{type:r.blob.type||'audio/webm'})}catch(e){f=null}
-        if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){
-          navigator.share({files:[f],title:name}).catch(function(){});
-        }else{
-          var a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=name;a.click();
-          setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-        }
+        var f;try{f=new File([r.blob],fname,{type:r.blob.type||'audio/webm'})}catch(e){f=null}
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f],title:r.name||fname}).catch(function(){})}
+        else{var a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=fname;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
       };
       row.appendChild(lab);row.appendChild(play);row.appendChild(sh);slot.appendChild(row);
     }).catch(function(){stat.textContent='לא הצלחתי לקרוא את ההקלטה בטלפון הזה'});
   }
 
+  function reset(){
+    clearInterval(tick);tick=null;
+    btn.className='sec';btn.textContent='⏺ הקלט את קולי';
+    if(btn2){btn2.className='sec';btn2.textContent='⏺ הקלט עם המזמור'}
+    btn.disabled=false;if(btn2)btn2.disabled=false;
+    active=null;
+  }
   function stop(){
     if(!recr)return;
     try{recr.stop()}catch(e){}
-    if(stream)stream.getTracks().forEach(function(t){t.stop()});
-    stream=null;clearInterval(tick);tick=null;
-    btn.className='sec';btn.textContent='⏺ הקלט את קולי';
+    if(mic)mic.getTracks().forEach(function(t){t.stop()});
+    try{if(src)src.disconnect()}catch(e){}
+    try{if(tap&&typeof KG!=='undefined'&&KG)KG.disconnect(tap)}catch(e){}
+    mic=null;src=null;tap=null;reset();
   }
 
-  btn.onclick=function(){
+  function begin(alsoPsalm){
     if(recr&&recr.state==='recording'){stop();return}
+    try{if(typeof audio==='function'){audio();if(typeof ac!=='undefined'&&ac)ac.resume()}}catch(e){}
     gum.call(navigator.mediaDevices,{audio:true}).then(function(s){
-      stream=s;chunks=[];t0=Date.now();trust0=trust();
+      mic=s;chunks=[];t0=Date.now();trust0=trust();withPs=!!alsoPsalm;
       psalm0=(function(){var e=$('ps');var n=e?+e.value:0;return n>=1&&n<=150?n:0})();
+      var stream=s;
+      /* mix the page's own letters and piano in, straight off its audio node */
+      if(alsoPsalm&&typeof ac!=='undefined'&&ac&&typeof KG!=='undefined'&&KG&&ac.createMediaStreamDestination){
+        try{
+          tap=ac.createMediaStreamDestination();
+          KG.connect(tap);
+          src=ac.createMediaStreamSource(s);src.connect(tap);
+          stream=tap.stream;
+        }catch(e){tap=null;src=null;stream=s}
+      }
       var mt=pickType();
-      try{recr=mt?new MR(s,{mimeType:mt}):new MR(s)}catch(e){recr=new MR(s)}
+      try{recr=mt?new MR(stream,{mimeType:mt}):new MR(stream)}catch(e){recr=new MR(stream)}
       recr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
       recr.onstop=function(){
         var dur=Date.now()-t0;
@@ -659,22 +683,30 @@ if(b)b.addEventListener('click',function(ev){
         var type=recr.mimeType||mt||'audio/webm';
         var blob=new Blob(chunks,{type:type});
         var t1=trust();
-        save({at:t0,dur:dur,psalm:psalm0,six:Math.max(0,t1.a-trust0.a),nine:Math.max(0,t1.b-trust0.b),blob:blob,type:type})
+        save({at:t0,dur:dur,psalm:psalm0,withPs:withPs,name:clean(nm&&nm.value),six:Math.max(0,t1.a-trust0.a),nine:Math.max(0,t1.b-trust0.b),blob:blob,type:type})
           .then(draw).catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
       };
       recr.start();
       wrap.style.display='';
-      btn.className='rec';
-      tick=setInterval(function(){btn.textContent='■ עצור · '+mmss(Date.now()-t0)},1000);
-      btn.textContent='■ עצור · 0:00';
+      if(nm&&!nm.value.trim())nm.value=defName();
+      active=alsoPsalm?btn2:btn;
+      (alsoPsalm?btn:btn2).disabled=true;
+      active.className='rec';
+      tick=setInterval(function(){active.textContent='■ עצור · '+mmss(Date.now()-t0)},1000);
+      active.textContent='■ עצור · 0:00';
+      /* start the psalm itself, if it is not already running */
+      if(alsoPsalm){try{var b=$('psb');if(b&&/נגן/.test(b.textContent))b.click()}catch(e){}}
     }).catch(function(){
       alert('המיקרופון לא אושר. בכרום: לחץ על הסמל שמשמאל לכתובת ← הרשאות ← מיקרופון ← אפשר, ורענן את הדף.');
     });
-  };
+  }
 
+  btn.onclick=function(){begin(false)};
+  if(btn2)btn2.onclick=function(){begin(true)};
   clr.onclick=function(){if(confirm('למחוק את ההקלטה מהטלפון?'))wipe().then(draw)};
+  if(nm)nm.value=defName();
 
-  load().then(function(r){if(r){wrap.style.display='';draw()}}).catch(function(){});
+  load().then(function(r){if(r){wrap.style.display='';if(nm&&r.name)nm.value=r.name;draw()}}).catch(function(){});
   window.addEventListener('pagehide',stop);
 })();
 </script>

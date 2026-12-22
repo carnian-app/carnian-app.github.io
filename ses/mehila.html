@@ -195,7 +195,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
     <label style="font-size:14px;color:var(--dim)">עוצמת האותיות <b id="rvgv" style="color:var(--gold)">100%</b></label>
     <input type="range" id="rvg" min="0" max="100" value="100" style="flex:1;min-width:150px">
   </div>
-  <div style="font-size:13px;color:var(--dim);margin-top:6px">כשתתחיל להקליט עם המזמור, העוצמה תרד מעצמה ל-30% כדי שהקול שלך יישמע מעליהן. אפשר להזיז חזרה בכל רגע — מה שאתה שומע הוא מה שנכנס לקובץ.</div>
+  <div style="font-size:13px;color:var(--dim);margin-top:6px">בקובץ נשמר <b>הקול שלך בלבד</b> — צלילי האותיות לא נכנסים אליו. כשתתחיל להקליט עם המזמור הן יושתקו מעצמן, כדי שלא ידלפו דרך הרמקול אל המיקרופון. רוצה לשמוע אותן תוך כדי — הזז את המחוון, ועדיף עם אוזניות.</div>
   <div id="rvl" style="margin-top:10px"></div>
   <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
     <button class="sec" id="rvclr" style="padding:6px 14px;font-size:14px">מחק את ההקלטה</button>
@@ -574,10 +574,9 @@ if(b)b.addEventListener('click',function(ev){
 
 <script>
 /* ---- voice recording · one take, kept on this phone -----------------------
-   Two ways in: the voice alone, or the voice together with the psalm — the
-   letters and the piano are tapped straight off the page's own audio node,
-   not through the air. The 528 background comes from YouTube and is outside
-   that node, so it is not in the file.
+   The file carries the voice alone. Recording with the psalm runs the psalm
+   on screen and silences the letters, so nothing leaks from the speaker into
+   the microphone; the eye still decides 6 or 9 while it runs.
    A new take overwrites the last one: the file is not the point, the reading
    is. Sharing goes through the phone's own share sheet. Nothing is uploaded. */
 (function(){
@@ -634,7 +633,7 @@ if(b)b.addEventListener('click',function(ev){
       var lab=document.createElement('div');
       lab.style.cssText='flex:1;min-width:190px;line-height:1.6';
       lab.innerHTML='<b style="color:var(--gold)">'+(r.name||defName())+'</b><br><span style="color:var(--dim);font-size:13px">'+
-        (r.psalm?psName(r.psalm):'דיבור חופשי')+(r.withPs?' · עם צלילי האותיות':' · קול בלבד')+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+
+        (r.psalm?psName(r.psalm):'דיבור חופשי')+(r.withPs?' · עם המזמור':' · קול בלבד')+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+
         '<br>'+(tot?('העין: '+six+'×6 · '+nine+'×9 · '+Math.round(six*100/tot)+'% אמון'):'העין לא הייתה מחוברת')+'</span>';
       var play=document.createElement('button');play.className='sec';play.style.cssText='padding:5px 12px;font-size:14px';play.textContent='▶ השמע';
       var au=null;
@@ -675,19 +674,11 @@ if(b)b.addEventListener('click',function(ev){
     if(recr&&recr.state==='recording'){stop();return}
     try{if(typeof audio==='function'){audio();if(typeof ac!=='undefined'&&ac)ac.resume()}}catch(e){}
     if(gsl)setLet(+gsl.value);
-    gum.call(navigator.mediaDevices,{audio:true}).then(function(s){
+    gum.call(navigator.mediaDevices,{audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
       mic=s;chunks=[];t0=Date.now();trust0=trust();withPs=!!alsoPsalm;
       psalm0=(function(){var e=$('ps');var n=e?+e.value:0;return n>=1&&n<=150?n:0})();
+      /* the file carries the microphone alone: the letters never join it */
       var stream=s;
-      /* mix the page's own letters and piano in, straight off its audio node */
-      if(alsoPsalm&&typeof ac!=='undefined'&&ac&&typeof KG!=='undefined'&&KG&&ac.createMediaStreamDestination){
-        try{
-          tap=ac.createMediaStreamDestination();
-          KG.connect(tap);
-          src=ac.createMediaStreamSource(s);src.connect(tap);
-          stream=tap.stream;
-        }catch(e){tap=null;src=null;stream=s}
-      }
       var mt=pickType();
       try{recr=mt?new MR(stream,{mimeType:mt}):new MR(stream)}catch(e){recr=new MR(stream)}
       recr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
@@ -701,7 +692,7 @@ if(b)b.addEventListener('click',function(ev){
           .then(draw).catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
       };
       recr.start();
-      if(alsoPsalm&&gsl){gsl.value=30;setLet(30)}
+      if(alsoPsalm&&gsl){gsl.value=0;setLet(0)}
       wrap.style.display='';
       if(nm&&!nm.value.trim())nm.value=defName();
       active=alsoPsalm?btn2:btn;

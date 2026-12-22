@@ -185,10 +185,10 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
 </div>
 <script>document.getElementById('cellLink').onclick=function(e){var l=((document.getElementById('bl')||{}).textContent||'א').trim().charAt(0);if(!/[\u05D0-\u05EA]/.test(l))l='א';this.href='cell.html?l='+encodeURIComponent(l)};</script>
 <div id="rvw" style="display:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px">
-  <div style="font-size:14px;color:var(--dim);line-height:1.7">ההקלטות נשמרות <b>רק בטלפון הזה</b>. הן לא נשלחות לשום מקום ואף אחד לא רואה אותן חוץ ממך. כל הקלטה נושאת את התאריך, את המזמור, ואת מה שהעין הכריעה באותה קריאה.</div>
+  <div style="font-size:14px;color:var(--dim);line-height:1.7">ההקלטה נשמרת <b>רק בטלפון הזה</b>, והקלטה חדשה דורסת את הקודמת. היא לא נשלחת לשום מקום מעצמה — רק אם תלחץ 📤 ותבחר לאן. היא נושאת את התאריך, את המזמור, ואת מה שהעין הכריעה באותה קריאה.</div>
   <div id="rvl" style="margin-top:10px"></div>
   <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <button class="sec" id="rvclr" style="padding:6px 14px;font-size:14px">מחק הכול</button>
+    <button class="sec" id="rvclr" style="padding:6px 14px;font-size:14px">מחק את ההקלטה</button>
     <span id="rvs" style="font-size:13px;color:var(--dim)"></span>
   </div>
 </div>
@@ -563,30 +563,37 @@ if(b)b.addEventListener('click',function(ev){
 </script>
 
 <script>
-/* ---- voice recording · local only ---------------------------------------
-   Keeps the spoken reading itself on this phone, next to the date, the psalm
-   and what the eye decided during that reading. Nothing is uploaded.
-   Deliberately isolated: it opens its own microphone stream and never touches
-   the speech-recognition flow above. */
+/* ---- voice recording · one take, kept on this phone -----------------------
+   The file is not the point: the point is that he calibrated his eyes and said
+   that day's psalm. So a new take overwrites the last one. Sharing goes through
+   the phone's own share sheet (WhatsApp and the rest); nothing is uploaded here.
+   Deliberately isolated: own microphone stream, never touches the speech flow. */
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var btn=$('rvb'),wrap=$('rvw'),list=$('rvl'),stat=$('rvs'),clr=$('rvclr');
+  var btn=$('rvb'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr');
   if(!btn)return;
   var MR=window.MediaRecorder, gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
   if(!MR||!gum){btn.disabled=true;btn.textContent='⏺ אין הקלטה בדפדפן הזה';return}
 
   var db=null,recr=null,stream=null,chunks=[],t0=0,trust0=null,psalm0=null,tick=null;
 
+  /* a container the phone's other apps will accept, best first */
+  function pickType(){
+    var want=['audio/mp4','audio/aac','audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/webm'];
+    for(var i=0;i<want.length;i++){try{if(MR.isTypeSupported(want[i]))return want[i]}catch(e){}}
+    return '';
+  }
+  function extOf(t){return /mp4|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm'}
+
   function open(){return new Promise(function(res,rej){
     if(db)return res(db);
     var r=indexedDB.open('jtr_rec',1);
-    r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('recs'))d.createObjectStore('recs',{keyPath:'id',autoIncrement:true})};
+    r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('recs'))d.createObjectStore('recs',{keyPath:'id'})};
     r.onsuccess=function(){db=r.result;res(db)};r.onerror=function(){rej(r.error)}})}
-  function tx(mode){return open().then(function(d){return d.transaction('recs',mode).objectStore('recs')})}
-  function put(rec){return tx('readwrite').then(function(s){return new Promise(function(res,rej){var q=s.add(rec);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
-  function all(){return tx('readonly').then(function(s){return new Promise(function(res,rej){var q=s.getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){rej(q.error)}})})}
-  function del(id){return tx('readwrite').then(function(s){return new Promise(function(res){s.delete(id).onsuccess=function(){res()}})})}
-  function wipe(){return tx('readwrite').then(function(s){return new Promise(function(res){s.clear().onsuccess=function(){res()}})})}
+  function st(mode){return open().then(function(d){return d.transaction('recs',mode).objectStore('recs')})}
+  function save(rec){rec.id=1;return st('readwrite').then(function(s){return new Promise(function(res,rej){var q=s.put(rec);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})})}
+  function load(){return st('readonly').then(function(s){return new Promise(function(res){var q=s.get(1);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})})}
+  function wipe(){return st('readwrite').then(function(s){return new Promise(function(res){s.clear().onsuccess=function(){res()}})})}
 
   function trust(){try{var t=JSON.parse(localStorage.getItem('jtr_trust')||'{}');return{a:+t.a||0,b:+t.b||0}}catch(e){return{a:0,b:0}}}
   function psName(n){try{if(typeof heb==='function')return 'תהילים '+heb(n)}catch(e){}return 'תהילים '+n}
@@ -594,33 +601,40 @@ if(b)b.addEventListener('click',function(ev){
   function mmss(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
   function draw(){
-    all().then(function(rs){
-      rs.sort(function(a,b){return b.at-a.at});
-      var total=rs.reduce(function(n,r){return n+(r.blob?r.blob.size:0)},0);
-      stat.textContent=rs.length?rs.length+' הקלטות · '+kb(total):'עוד אין הקלטות';
-      list.innerHTML='';
-      rs.forEach(function(r){
-        var row=document.createElement('div');
-        row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0;font-size:14px';
-        var d=new Date(r.at);
-        var six=r.six||0, nine=r.nine||0, tot=six+nine;
-        var eye=tot?('העין: '+six+'×6 · '+nine+'×9'+(tot?' · '+Math.round(six*100/tot)+'% אמון':'')):'העין לא הייתה מחוברת';
-        var lab=document.createElement('div');
-        lab.style.cssText='flex:1;min-width:190px;line-height:1.6';
-        lab.innerHTML='<b style="color:var(--gold)">'+(r.psalm?psName(r.psalm):'דיבור חופשי')+'</b> · '+d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+'<br><span style="color:var(--dim);font-size:13px">'+eye+'</span>';
-        var play=document.createElement('button');play.className='sec';play.style.cssText='padding:5px 12px;font-size:14px';play.textContent='▶ השמע';
-        var au=null;
-        play.onclick=function(){
-          if(au){au.pause();au=null;play.textContent='▶ השמע';return}
-          au=new Audio(URL.createObjectURL(r.blob));play.textContent='■ עצור';
-          au.onended=function(){play.textContent='▶ השמע';au=null};
-          au.play().catch(function(){play.textContent='▶ השמע';au=null});
-        };
-        var x=document.createElement('button');x.className='sec';x.style.cssText='padding:5px 10px;font-size:14px';x.textContent='מחק';
-        x.onclick=function(){if(confirm('למחוק את ההקלטה הזאת?'))del(r.id).then(draw)};
-        row.appendChild(lab);row.appendChild(play);row.appendChild(x);list.appendChild(row);
-      });
-    }).catch(function(){stat.textContent='לא הצלחתי לקרוא את ההקלטות בטלפון הזה'});
+    load().then(function(r){
+      slot.innerHTML='';
+      if(!r){stat.textContent='עוד אין הקלטה';clr.style.display='none';return}
+      clr.style.display='';
+      stat.textContent='הקלטה אחת · '+kb(r.blob.size)+' · הקלטה חדשה תדרוס אותה';
+      var d=new Date(r.at), six=r.six||0, nine=r.nine||0, tot=six+nine;
+      var row=document.createElement('div');
+      row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0;font-size:14px';
+      var lab=document.createElement('div');
+      lab.style.cssText='flex:1;min-width:190px;line-height:1.6';
+      lab.innerHTML='<b style="color:var(--gold)">'+(r.psalm?psName(r.psalm):'דיבור חופשי')+'</b> · '+d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' · '+mmss(r.dur||0)+
+        '<br><span style="color:var(--dim);font-size:13px">'+(tot?('העין: '+six+'×6 · '+nine+'×9 · '+Math.round(six*100/tot)+'% אמון'):'העין לא הייתה מחוברת')+'</span>';
+      var play=document.createElement('button');play.className='sec';play.style.cssText='padding:5px 12px;font-size:14px';play.textContent='▶ השמע';
+      var au=null;
+      play.onclick=function(){
+        if(au){au.pause();au=null;play.textContent='▶ השמע';return}
+        au=new Audio(URL.createObjectURL(r.blob));play.textContent='■ עצור';
+        au.onended=function(){play.textContent='▶ השמע';au=null};
+        au.play().catch(function(){play.textContent='▶ השמע';au=null});
+      };
+      var name=(r.psalm?('SES '+psName(r.psalm)):'SES דיבור')+' '+d.toLocaleDateString('he-IL').replace(/\./g,'-')+'.'+extOf(r.type||'');
+      var sh=document.createElement('button');sh.className='sec';sh.style.cssText='padding:5px 12px;font-size:14px';sh.textContent='📤 שלח';
+      sh.onclick=function(){
+        var f;
+        try{f=new File([r.blob],name,{type:r.blob.type||'audio/webm'})}catch(e){f=null}
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){
+          navigator.share({files:[f],title:name}).catch(function(){});
+        }else{
+          var a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=name;a.click();
+          setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+        }
+      };
+      row.appendChild(lab);row.appendChild(play);row.appendChild(sh);slot.appendChild(row);
+    }).catch(function(){stat.textContent='לא הצלחתי לקרוא את ההקלטה בטלפון הזה'});
   }
 
   function stop(){
@@ -633,18 +647,20 @@ if(b)b.addEventListener('click',function(ev){
 
   btn.onclick=function(){
     if(recr&&recr.state==='recording'){stop();return}
-    gum.call(navigator.mediaDevices,{audio:true}).then(function(st){
-      stream=st;chunks=[];t0=Date.now();trust0=trust();
-      psalm0=(function(){var s=$('ps');var n=s?+s.value:0;return n>=1&&n<=150?n:0})();
-      recr=new MR(st);
+    gum.call(navigator.mediaDevices,{audio:true}).then(function(s){
+      stream=s;chunks=[];t0=Date.now();trust0=trust();
+      psalm0=(function(){var e=$('ps');var n=e?+e.value:0;return n>=1&&n<=150?n:0})();
+      var mt=pickType();
+      try{recr=mt?new MR(s,{mimeType:mt}):new MR(s)}catch(e){recr=new MR(s)}
       recr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
       recr.onstop=function(){
         var dur=Date.now()-t0;
         if(!chunks.length){draw();return}
-        var blob=new Blob(chunks,{type:recr.mimeType||'audio/webm'});
+        var type=recr.mimeType||mt||'audio/webm';
+        var blob=new Blob(chunks,{type:type});
         var t1=trust();
-        put({at:t0,dur:dur,psalm:psalm0,six:Math.max(0,t1.a-trust0.a),nine:Math.max(0,t1.b-trust0.b),blob:blob,type:blob.type}).then(draw)
-          .catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
+        save({at:t0,dur:dur,psalm:psalm0,six:Math.max(0,t1.a-trust0.a),nine:Math.max(0,t1.b-trust0.b),blob:blob,type:type})
+          .then(draw).catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
       };
       recr.start();
       wrap.style.display='';
@@ -656,10 +672,9 @@ if(b)b.addEventListener('click',function(ev){
     });
   };
 
-  clr.onclick=function(){if(confirm('למחוק את כל ההקלטות מהטלפון? אי אפשר לשחזר.'))wipe().then(draw)};
+  clr.onclick=function(){if(confirm('למחוק את ההקלטה מהטלפון?'))wipe().then(draw)};
 
-  /* show the panel from the start if there is already something saved */
-  all().then(function(rs){if(rs.length){wrap.style.display='';draw()}}).catch(function(){});
+  load().then(function(r){if(r){wrap.style.display='';draw()}}).catch(function(){});
   window.addEventListener('pagehide',stop);
 })();
 </script>

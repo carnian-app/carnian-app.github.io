@@ -191,6 +191,11 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
     <label style="font-size:14px;color:var(--dim)">שם ההקלטה</label>
     <input id="rvn" dir="rtl" style="flex:1;min-width:180px;background:#1a1712;color:#efe9dc;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;font-size:15px" autocomplete="off">
   </div>
+  <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <label style="font-size:14px;color:var(--dim)">עוצמת האותיות <b id="rvgv" style="color:var(--gold)">100%</b></label>
+    <input type="range" id="rvg" min="0" max="100" value="100" style="flex:1;min-width:150px">
+  </div>
+  <div style="font-size:13px;color:var(--dim);margin-top:6px">כשתתחיל להקליט עם המזמור, העוצמה תרד מעצמה ל-30% כדי שהקול שלך יישמע מעליהן. אפשר להזיז חזרה בכל רגע — מה שאתה שומע הוא מה שנכנס לקובץ.</div>
   <div id="rvl" style="margin-top:10px"></div>
   <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
     <button class="sec" id="rvclr" style="padding:6px 14px;font-size:14px">מחק את ההקלטה</button>
@@ -577,7 +582,7 @@ if(b)b.addEventListener('click',function(ev){
    is. Sharing goes through the phone's own share sheet. Nothing is uploaded. */
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var btn=$('rvb'),btn2=$('rvb2'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr'),nm=$('rvn');
+  var btn=$('rvb'),btn2=$('rvb2'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr'),nm=$('rvn'),gsl=$('rvg'),gvl=$('rvgv');
   if(!btn)return;
   var MR=window.MediaRecorder, gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
   if(!MR||!gum){btn.disabled=true;btn.textContent='⏺ אין הקלטה בדפדפן הזה';if(btn2)btn2.style.display='none';return}
@@ -608,6 +613,14 @@ if(b)b.addEventListener('click',function(ev){
   function psName(n){try{if(typeof heb==='function')return 'תהילים '+heb(n)}catch(e){}return 'תהילים '+n}
   function kb(b){return b>=1048576?(b/1048576).toFixed(1)+' מ״ב':Math.round(b/1024)+' ק״ב'}
   function mmss(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+  /* the letters' own loudness: the same node the recording is tapped from,
+     so what he hears is what lands in the file */
+  function setLet(pct){
+    if(gvl)gvl.textContent=pct+'%';
+    try{if(typeof KG!=='undefined'&&KG)KG.gain.value=pct/100}catch(e){}
+  }
+  if(gsl){gsl.oninput=function(){setLet(+gsl.value)}}
 
   function draw(){
     load().then(function(r){
@@ -661,6 +674,7 @@ if(b)b.addEventListener('click',function(ev){
   function begin(alsoPsalm){
     if(recr&&recr.state==='recording'){stop();return}
     try{if(typeof audio==='function'){audio();if(typeof ac!=='undefined'&&ac)ac.resume()}}catch(e){}
+    if(gsl)setLet(+gsl.value);
     gum.call(navigator.mediaDevices,{audio:true}).then(function(s){
       mic=s;chunks=[];t0=Date.now();trust0=trust();withPs=!!alsoPsalm;
       psalm0=(function(){var e=$('ps');var n=e?+e.value:0;return n>=1&&n<=150?n:0})();
@@ -687,6 +701,7 @@ if(b)b.addEventListener('click',function(ev){
           .then(draw).catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
       };
       recr.start();
+      if(alsoPsalm&&gsl){gsl.value=30;setLet(30)}
       wrap.style.display='';
       if(nm&&!nm.value.trim())nm.value=defName();
       active=alsoPsalm?btn2:btn;

@@ -178,6 +178,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   <button id="mic">🎤 דבר</button>
   <select id="ps" style="background:#1a1712;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px"></select><button id="psb">📖 נגן מזמור</button>
   <button class="sec" id="rvb">⏺ הקלט</button>
+  <button class="sec" id="rvm">🔇 השתק</button>
   <label>רגישות העין <input type="range" id="sens" min="1" max="10" value="6"></label>
   <a id="cellLink" href="cell.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">🧬 תא · מסע של אות</a>
   <a href="masach.html" style="display:none;color:#d8b26a;border:1px solid #6b5a33;border-radius:8px;padding:6px 10px;text-decoration:none">מסך</a>
@@ -191,7 +192,7 @@ td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
   </div>
   <div id="rvl"></div>
   <div id="rvs" style="font-size:13px;color:var(--dim);margin-top:8px"></div>
-  <div style="font-size:13px;color:var(--dim);margin-top:4px">בזמן ההקלטה הכול שותק — האותיות וגם רקע ה-528 — ונשמר הקול שלך בלבד, בטלפון הזה. הקלטה חדשה דורסת את הקודמת.</div>
+  <div style="font-size:13px;color:var(--dim);margin-top:4px">בזמן ההקלטה הכול שותק מעצמו — האותיות וגם רקע ה-528 — ונשמר הקול שלך בלבד, בטלפון הזה. הקלטה חדשה דורסת את הקודמת.</div>
 </div>
 <div class="stats">אותיות: <b id="cn">0</b> · קודונים: <b id="cd">0</b> · תיקונים של G: <b id="fx">0</b><br>המקום בפאי: <b id="pos">—</b> מתוך 360³ = 46,656,000</div>
 
@@ -572,7 +573,7 @@ if(b)b.addEventListener('click',function(ev){
    is. Sharing goes through the phone's own share sheet. Nothing is uploaded. */
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var btn=$('rvb'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr'),nm=$('rvn');
+  var btn=$('rvb'),mute=$('rvm'),wrap=$('rvw'),slot=$('rvl'),stat=$('rvs'),clr=$('rvclr'),nm=$('rvn');
   if(!btn)return;
   var MR=window.MediaRecorder, gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
   if(!MR||!gum){btn.disabled=true;btn.textContent='⏺ אין הקלטה בדפדפן הזה';return}
@@ -611,6 +612,20 @@ if(b)b.addEventListener('click',function(ev){
   var letWas=null,duckWas=null;
   function setLet(v){try{if(typeof KG!=='undefined'&&KG)KG.gain.value=v}catch(e){}}
   function ytSet(v){try{var w=$('yt')&&$('yt').contentWindow;if(w)w.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'*')}catch(e){}}
+  var standing=false;
+  try{standing=localStorage.getItem('jtr_mute')==='1'}catch(e){}
+  function paintMute(){if(!mute)return;mute.textContent=standing?'🔈 בטל השתקה':'🔇 השתק';mute.className=standing?'':'sec'}
+  function applyStanding(){
+    if(standing){try{letWas=(typeof KG!=='undefined'&&KG&&KG.gain.value>0)?KG.gain.value:letWas}catch(e){}hush(true)}
+    else if(!recr||recr.state!=='recording')hush(false);
+    paintMute();
+  }
+  if(mute)mute.onclick=function(){
+    standing=!standing;
+    try{localStorage.setItem('jtr_mute',standing?'1':'0')}catch(e){}
+    applyStanding();
+  };
+
   function hush(on){
     if(on){
       setLet(0);ytSet(0);
@@ -620,7 +635,7 @@ if(b)b.addEventListener('click',function(ev){
     }else{
       clearInterval(hush.t);
       if(duckWas){window.duck=duckWas;duckWas=null}
-      if(letWas!==null){setLet(letWas);letWas=null}
+      setLet(letWas&&letWas>0?letWas:1);letWas=null;
       ytSet(90);
     }
   }
@@ -660,7 +675,7 @@ if(b)b.addEventListener('click',function(ev){
 
   function reset(){
     clearInterval(tick);tick=null;
-    hush(false);
+    if(standing){paintMute()}else{hush(false)}
     btn.className='sec';btn.textContent='⏺ הקלט';btn.disabled=false;active=null;
   }
   function stop(){
@@ -693,7 +708,7 @@ if(b)b.addEventListener('click',function(ev){
           .then(draw).catch(function(){stat.textContent='ההקלטה לא נשמרה — ייתכן שאין מקום בטלפון'});
       };
       recr.start();
-      try{letWas=(typeof KG!=='undefined'&&KG)?KG.gain.value:null}catch(e){letWas=null}
+      try{var g=(typeof KG!=='undefined'&&KG)?KG.gain.value:0;if(g>0)letWas=g}catch(e){}
       hush(true);
       wrap.style.display='';
       if(nm&&!nm.value.trim())nm.value=defName();
@@ -712,6 +727,9 @@ if(b)b.addEventListener('click',function(ev){
   clr.onclick=function(){if(confirm('למחוק את ההקלטה מהטלפון?'))wipe().then(draw)};
   if(nm)nm.value=defName();
 
+  paintMute();
+  /* the audio node is built on the first press anywhere, so keep re-applying */
+  setInterval(function(){if(standing&&(!recr||recr.state!=='recording'))setLet(0)},900);
   load().then(function(r){if(r){wrap.style.display='';if(nm&&r.name)nm.value=r.name;draw()}}).catch(function(){});
   window.addEventListener('pagehide',stop);
 })();
